@@ -4,7 +4,7 @@ services:
     volumes:
       - mongo-data:/data/db
     ports:
-      - "127.0.0.1:27017:27017"  # only this machine
+      - "127.0.0.1:${MONGO_PORT:-27017}:27017"  # only this machine
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 10s
@@ -19,11 +19,11 @@ services:
     environment:
       MONGODB_URL: mongodb://mongo:27017
       CATALOG_DIR: /catalog
-      CORS_ORIGINS: '["http://localhost:5173"]'
+      CORS_ORIGINS: '["http://localhost:${UI_PORT:-5173}"]'
     volumes:
       - ./catalog:/catalog
     ports:
-      - "127.0.0.1:8000:8000"  # only this machine
+      - "127.0.0.1:${API_PORT:-8000}:8000"  # only this machine
     depends_on:
       mongo:
         condition: service_healthy
@@ -33,7 +33,7 @@ services:
     environment:
       API_PROXY_TARGET: http://backend:8000
     ports:
-      - "127.0.0.1:5173:5173"  # only this machine
+      - "127.0.0.1:${UI_PORT:-5173}:5173"  # only this machine
     depends_on:
       backend:
         condition: service_healthy

@@ -57,6 +57,8 @@ docker compose up --build
 - UI: http://localhost:5173
 - API health: http://localhost:8000/api/health (MongoDB + catalog status)
 
+Ports busy? Set other host ports: `API_PORT=8100 UI_PORT=5273 docker compose up --build`.
+
 ### Without Docker
 
 Requires [uv](https://docs.astral.sh/uv/), Node 22 and a MongoDB on `localhost:27017`.
