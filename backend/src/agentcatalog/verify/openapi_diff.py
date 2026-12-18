@@ -127,101 +127,116 @@ class Walker:
         return node
 
 
-def _compare_operation(
-    action: Action,
-    op: dict[str, Any],
-    path_item: dict[str, Any],
-    walker: Walker,
-    document: dict[str, Any],
-    report: Report,
-) -> None:
-    def bad(where: str, detail: str) -> None:
-        report.mismatches.append(Mismatch(action.id, where, detail))
+class OperationCheck:
+    """Compares one catalog action with one official operation. Each part of the
+    operation has its own method; problems are added to the shared report."""
 
-    def count(what: str) -> None:
-        report.checked[what] = report.checked.get(what, 0) + 1
+    def __init__(
+        self,
+        action: Action,
+        op: dict[str, Any],
+        path_item: dict[str, Any],
+        walker: Walker,
+        document: dict[str, Any],
+        report: Report,
+    ):
+        self.action, self.op, self.path_item = action, op, path_item
+        self.walker, self.document, self.report = walker, document, report
 
-    # identity / metadata
-    count("operations")
-    if action.name != (op.get("summary") or f"{action.method} {action.path}"):
-        bad("summary", f"{action.name!r} != {op.get('summary')!r}")
-    if action.description != op.get("description", ""):
-        bad("description", "differs")
-    if action.category != (op.get("tags") or ["general"])[0]:
-        bad("tags", f"{action.category!r} != {op.get('tags')!r}")
-    if action.deprecated != bool(op.get("deprecated", False)):
-        bad("deprecated", f"{action.deprecated} != {op.get('deprecated')}")
-    op_ids = {s.operation_id for s in action.sources if s.kind == "openapi"}
-    if op.get("operationId") and op["operationId"] not in op_ids:
-        bad("operationId", f"{op['operationId']} not in {op_ids}")
-    security = op.get("security", document.get("security"))
-    expected_auth = (
-        sorted({k for req in security for k in req})
-        if security
-        else list(document.get("components", {}).get("securitySchemes", {}))
-    )
-    if sorted(action.auth) != sorted(expected_auth):
-        bad("security", f"{action.auth} != {expected_auth}")
+    def run(self) -> None:
+        self.metadata()
+        self.parameters()
+        self.request_body()
+        self.responses()
 
-    # parameters
-    official_params: dict[tuple[str, str], dict[str, Any]] = {}
-    for raw in path_item.get("parameters", []) + op.get("parameters", []):
-        p = walker.deref(raw)
-        official_params[(p["name"], p["in"])] = p
-    ours = {(p.name, p.location): p for p in action.parameters}
-    for key in official_params.keys() - ours.keys():
-        bad("parameters", f"missing parameter {key[1]}:{key[0]}")
-    for key in ours.keys() - official_params.keys():
-        bad("parameters", f"extra parameter {key[1]}:{key[0]}")
-    for key in ours.keys() & official_params.keys():
-        count("parameters")
-        theirs, mine = official_params[key], ours[key]
-        if mine.required != bool(theirs.get("required", key[1] == "path")):
-            bad(f"parameters.{key[0]}.required", f"{mine.required} != {theirs.get('required')}")
-        if mine.description != theirs.get("description", ""):
-            bad(f"parameters.{key[0]}.description", "differs")
-        for problem in walker.compare(mine.schema_, theirs.get("schema", {}), f"parameters.{key[0]}.schema"):
-            bad("schema", problem)
+    def bad(self, where: str, detail: str) -> None:
+        self.report.mismatches.append(Mismatch(self.action.id, where, detail))
 
-    # request body
-    official_body = walker.deref(op["requestBody"]) if "requestBody" in op else None
-    if (official_body is None) != (action.request_body is None):
-        bad("requestBody", f"presence differs (catalog {action.request_body is not None})")
-    elif official_body is not None and action.request_body is not None:
-        count("request_bodies")
-        rb = action.request_body
-        if rb.required != bool(official_body.get("required", False)):
-            bad("requestBody.required", f"{rb.required} != {official_body.get('required')}")
-        if rb.description != official_body.get("description", ""):
-            bad("requestBody.description", "differs")
-        official_content = official_body.get("content", {})
-        if set(rb.content) != set(official_content):
-            bad("requestBody.content", f"media types {sorted(rb.content)} != {sorted(official_content)}")
-        for media in set(rb.content) & set(official_content):
-            count("request_schemas")
-            for problem in walker.compare(
-                rb.content[media], official_content[media].get("schema", {}), f"requestBody[{media}]"
-            ):
-                bad("schema", problem)
+    def count(self, what: str) -> None:
+        self.report.checked[what] = self.report.checked.get(what, 0) + 1
 
-    # responses
-    official_responses = {str(k): walker.deref(v) for k, v in op.get("responses", {}).items()}
-    if set(action.responses) != set(official_responses):
-        bad("responses", f"status codes {sorted(action.responses)} != {sorted(official_responses)}")
-    for status in set(action.responses) & set(official_responses):
-        count("responses")
-        mine, theirs = action.responses[status], official_responses[status]
-        if mine.description != theirs.get("description", ""):
-            bad(f"responses.{status}.description", "differs")
-        official_content = theirs.get("content", {}) or {}
-        if set(mine.content) != set(official_content):
-            bad(f"responses.{status}.content", f"{sorted(mine.content)} != {sorted(official_content)}")
-        for media in set(mine.content) & set(official_content):
-            count("response_schemas")
-            for problem in walker.compare(
-                mine.content[media], official_content[media].get("schema", {}), f"responses.{status}[{media}]"
-            ):
-                bad("schema", problem)
+    def schema(self, ours: Any, theirs: Any, where: str) -> None:
+        for problem in self.walker.compare(ours, theirs, where):
+            self.bad("schema", problem)
+
+    def content(self, where: str, ours: dict[str, Any], theirs: dict[str, Any], counter: str) -> None:
+        """Media types and the schema of each one (used by request body and responses)."""
+        if set(ours) != set(theirs):
+            self.bad(f"{where}.content", f"media types {sorted(ours)} != {sorted(theirs)}")
+        for media in set(ours) & set(theirs):
+            self.count(counter)
+            self.schema(ours[media], theirs[media].get("schema", {}), f"{where}[{media}]")
+
+    def metadata(self) -> None:
+        action, op = self.action, self.op
+        self.count("operations")
+        if action.name != (op.get("summary") or f"{action.method} {action.path}"):
+            self.bad("summary", f"{action.name!r} != {op.get('summary')!r}")
+        if action.description != op.get("description", ""):
+            self.bad("description", "differs")
+        if action.category != (op.get("tags") or ["general"])[0]:
+            self.bad("tags", f"{action.category!r} != {op.get('tags')!r}")
+        if action.deprecated != bool(op.get("deprecated", False)):
+            self.bad("deprecated", f"{action.deprecated} != {op.get('deprecated')}")
+        op_ids = {s.operation_id for s in action.sources if s.kind == "openapi"}
+        if op.get("operationId") and op["operationId"] not in op_ids:
+            self.bad("operationId", f"{op['operationId']} not in {op_ids}")
+        security = op.get("security", self.document.get("security"))
+        expected_auth = (
+            sorted({k for req in security for k in req})
+            if security
+            else list(self.document.get("components", {}).get("securitySchemes", {}))
+        )
+        if sorted(action.auth) != sorted(expected_auth):
+            self.bad("security", f"{action.auth} != {expected_auth}")
+
+    def parameters(self) -> None:
+        official: dict[tuple[str, str], dict[str, Any]] = {}
+        for raw in self.path_item.get("parameters", []) + self.op.get("parameters", []):
+            param = self.walker.deref(raw)
+            official[(param["name"], param["in"])] = param
+        ours = {(p.name, p.location): p for p in self.action.parameters}
+        for name, location in official.keys() - ours.keys():
+            self.bad("parameters", f"missing parameter {location}:{name}")
+        for name, location in ours.keys() - official.keys():
+            self.bad("parameters", f"extra parameter {location}:{name}")
+        for key in ours.keys() & official.keys():
+            self.count("parameters")
+            theirs, mine = official[key], ours[key]
+            name = key[0]
+            if mine.required != bool(theirs.get("required", key[1] == "path")):
+                self.bad(f"parameters.{name}.required", f"{mine.required} != {theirs.get('required')}")
+            if mine.description != theirs.get("description", ""):
+                self.bad(f"parameters.{name}.description", "differs")
+            self.schema(mine.schema_, theirs.get("schema", {}), f"parameters.{name}.schema")
+
+    def request_body(self) -> None:
+        official = self.walker.deref(self.op["requestBody"]) if "requestBody" in self.op else None
+        ours = self.action.request_body
+        if (official is None) != (ours is None):
+            self.bad("requestBody", f"presence differs (catalog {ours is not None})")
+            return
+        if official is None or ours is None:
+            return
+        self.count("request_bodies")
+        if ours.required != bool(official.get("required", False)):
+            self.bad("requestBody.required", f"{ours.required} != {official.get('required')}")
+        if ours.description != official.get("description", ""):
+            self.bad("requestBody.description", "differs")
+        self.content("requestBody", ours.content, official.get("content", {}), "request_schemas")
+
+    def responses(self) -> None:
+        official = {str(k): self.walker.deref(v) for k, v in self.op.get("responses", {}).items()}
+        ours = self.action.responses
+        if set(ours) != set(official):
+            self.bad("responses", f"status codes {sorted(ours)} != {sorted(official)}")
+        for status in set(ours) & set(official):
+            self.count("responses")
+            if ours[status].description != official[status].get("description", ""):
+                self.bad(f"responses.{status}.description", "differs")
+            self.content(
+                f"responses.{status}", ours[status].content, official[status].get("content") or {}, "response_schemas"
+            )
 
 
 def verify(actions: list[Action], official: list[tuple[str, dict[str, Any]]]) -> Report:
@@ -246,7 +261,7 @@ def verify(actions: list[Action], official: list[tuple[str, dict[str, Any]]]) ->
                     report.missing.append(f"{key[0]} {key[1]}")
                     continue
                 report.matched_ops += 1
-                _compare_operation(action, path_item[method], path_item, walker, document, report)
+                OperationCheck(action, path_item[method], path_item, walker, document, report).run()
     report.extra = sorted(f"{m} {p}" for (m, p) in public.keys() - seen)
     return report
 

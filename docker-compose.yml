@@ -4,7 +4,7 @@ services:
     volumes:
       - mongo-data:/data/db
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"  # only this machine
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 10s
@@ -23,7 +23,7 @@ services:
     volumes:
       - ./catalog:/catalog
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"  # only this machine
     depends_on:
       mongo:
         condition: service_healthy
@@ -33,7 +33,7 @@ services:
     environment:
       API_PROXY_TARGET: http://backend:8000
     ports:
-      - "5173:5173"
+      - "127.0.0.1:5173:5173"  # only this machine
     depends_on:
       backend:
         condition: service_healthy

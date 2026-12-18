@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pymongo import AsyncMongoClient
 from pymongo.asynchronous.database import AsyncDatabase
+from pymongo.errors import PyMongoError
 
 from agentcatalog.settings import Settings
 
@@ -16,9 +17,9 @@ class Mongo:
     async def ping(self) -> bool:
         try:
             await self.client.admin.command("ping")
-            return True
-        except Exception:  # any connection problem means "not ready"
+        except PyMongoError:
             return False
+        return True
 
     async def close(self) -> None:
         await self.client.close()

@@ -36,6 +36,9 @@ def cmd_discover(args: argparse.Namespace) -> int:
 
 def cmd_verify(args: argparse.Namespace) -> int:
     store = CatalogStore()
+    if not store.exists():
+        print(f"no catalog in {store.dir}: run `agentcatalog discover <url>` first", file=sys.stderr)
+        return 1
     urls = args.spec or store.meta().spec_sources
     official = fetch_official(urls)
     report = verify(store.load_all(), official)

@@ -7,11 +7,14 @@ WORKDIR /app
 
 # dependencies first, for layer cache
 COPY pyproject.toml uv.lock .python-version ./
-RUN uv sync --frozen --no-install-project
+RUN uv sync --frozen --no-dev --no-install-project
 
 COPY src ./src
-COPY tests ./tests
-RUN uv sync --frozen
+RUN uv sync --frozen --no-dev
+
+# do not run as root
+RUN useradd --create-home --uid 10001 app
+USER app
 
 ENV PATH="/app/.venv/bin:$PATH"
 EXPOSE 8000

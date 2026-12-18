@@ -4,7 +4,13 @@ type Health = {
   status: string
   env: string
   mongodb: string
-  catalog: { path: string; found: boolean; actions?: number }
+  catalog: { found: boolean; readable?: boolean; actions?: number }
+}
+
+function catalogText(catalog: Health['catalog']): string {
+  if (!catalog.found) return 'not found'
+  if (catalog.readable === false) return 'found, but it cannot be read'
+  return `${catalog.actions ?? 0} actions`
 }
 
 export default function App() {
@@ -12,10 +18,15 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    fetch('/api/health')
+    const controller = new AbortController()
+    // /api/health answers 503 with a JSON body when MongoDB is down, so we read the body either way
+    fetch('/api/health', { signal: controller.signal })
       .then((r) => r.json() as Promise<Health>)
       .then(setHealth)
-      .catch((e: unknown) => setError(String(e)))
+      .catch((e: unknown) => {
+        if (!controller.signal.aborted) setError(e instanceof Error ? e.message : String(e))
+      })
+    return () => controller.abort()
   }, [])
 
   return (
@@ -34,9 +45,7 @@ export default function App() {
             <li>
               MongoDB: <strong className={health.mongodb === 'ok' ? 'good' : 'bad'}>{health.mongodb}</strong>
             </li>
-            <li>
-              Catalog: {health.catalog.found ? `${health.catalog.actions} actions` : 'not found'}
-            </li>
+            <li>Catalog: {catalogText(health.catalog)}</li>
           </ul>
         )}
       </section>
