@@ -33,8 +33,11 @@ class Settings(BaseSettings):
     llm_model: str = ""
     openai_api_key: SecretStr | None = None
 
-    # optional: the target product's API key can also be entered in the UI
-    brevo_api_key: SecretStr | None = None
+    # Connected accounts: secrets are stored encrypted in DATA_DIR (git-ignored).
+    # SECRET_KEY is a Fernet key; without it a local key file is created in DATA_DIR.
+    # A product's API key can also come from <PRODUCT>_API_KEY (e.g. BREVO_API_KEY).
+    data_dir: Path = REPO_ROOT / ".data"
+    secret_key: SecretStr | None = None
 
 
 @lru_cache

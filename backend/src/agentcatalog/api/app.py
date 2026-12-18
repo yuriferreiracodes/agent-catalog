@@ -18,9 +18,11 @@ from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
 from agentcatalog.api.db import Mongo
-from agentcatalog.api.routes import catalog, discovery
+from agentcatalog.api.routes import catalog, connections, discovery
 from agentcatalog.catalog.repository import CatalogRepository
 from agentcatalog.catalog.store import CatalogStore, product_dirs
+from agentcatalog.connections.secrets import SecretVault, install_log_redaction
+from agentcatalog.connections.service import ConnectionService
 from agentcatalog.discovery.runs import DiscoveryRunRepository
 from agentcatalog.settings import Settings, get_settings
 from agentcatalog.verify.service import VerificationRepository
@@ -49,6 +51,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.catalog = CatalogRepository(mongo.db)
         app.state.runs = DiscoveryRunRepository(mongo.db)
         app.state.verifications = VerificationRepository(mongo.db)
+        vault = SecretVault(settings.data_dir, settings.secret_key.get_secret_value() if settings.secret_key else None)
+        app.state.connections = ConnectionService(mongo.db, app.state.catalog, vault)
+        install_log_redaction()
         if await mongo.ping():
             await app.state.catalog.ensure_indexes()
             await app.state.runs.ensure_indexes()
@@ -67,6 +72,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.include_router(discovery.router)
     app.include_router(catalog.router)
+    app.include_router(connections.router)
 
     @app.get("/api/health/live")
     async def live() -> dict[str, str]:

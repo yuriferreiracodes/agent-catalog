@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Connect from './Connect'
 
 type Health = {
   status: string
@@ -52,6 +53,7 @@ export default function App() {
           </ul>
         )}
       </section>
+      <Connect />
     </main>
   )
 }

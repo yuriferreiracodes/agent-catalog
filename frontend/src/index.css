@@ -9,3 +9,15 @@ body { margin: 0; }
 .muted { color: #5f6670; }
 .good { color: #1a7f37; }
 .bad { color: #b42318; }
+.card + .card { margin-top: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row > input { flex: 1; min-width: 240px; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+label.inline { flex-direction: row; align-items: center; gap: 6px; }
+input, textarea, select { font: inherit; padding: 6px 8px; border: 1px solid #c9ced6; border-radius: 6px; }
+textarea { font-family: ui-monospace, monospace; font-size: 12px; }
+button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #1c1f24; background: #1c1f24; color: #fff; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+button[type='button'], .row > button:not([type]) { background: #fff; color: #1c1f24; }
+h3 { margin-top: 20px; font-size: 16px; }

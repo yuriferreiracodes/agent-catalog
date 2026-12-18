@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import Request
 
 from agentcatalog.catalog.repository import CatalogRepository
+from agentcatalog.connections.service import ConnectionService
 from agentcatalog.discovery.public import discover_public
 from agentcatalog.discovery.runs import DiscoveryRunRepository
 from agentcatalog.discovery.service import DiscoverFn
@@ -30,3 +31,7 @@ def get_verification_repo(request: Request) -> VerificationRepository:
 
 def get_fetch_official() -> FetchFn:
     return fetch_official
+
+
+def get_connections(request: Request) -> ConnectionService:
+    return request.app.state.connections

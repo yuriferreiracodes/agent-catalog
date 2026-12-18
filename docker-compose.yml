@@ -22,6 +22,7 @@ services:
       CORS_ORIGINS: '["http://localhost:${UI_PORT:-5173}"]'
     volumes:
       - ./catalog:/catalog
+      - app-data:/data  # encrypted secrets of connected accounts
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"  # only this machine
     depends_on:
@@ -40,3 +41,4 @@ services:
 
 volumes:
   mongo-data:
+  app-data:

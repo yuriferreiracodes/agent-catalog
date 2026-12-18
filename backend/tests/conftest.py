@@ -9,6 +9,16 @@ from agentcatalog.catalog.repository import CatalogRepository
 from agentcatalog.settings import Settings
 
 
+@pytest.fixture(autouse=True)
+def _secrets_in_tmp(tmp_path, monkeypatch):
+    """Never write a vault or key file into the repo; never read the developer's real keys."""
+    monkeypatch.setenv("DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.delenv("SECRET_KEY", raising=False)
+    monkeypatch.setattr("agentcatalog.connections.service.dotenv_values", lambda path: {})
+    for name in [n for n in os.environ if n.endswith("_API_KEY")]:
+        monkeypatch.delenv(name)
+
+
 @pytest.fixture
 def anyio_backend():
     return "asyncio"

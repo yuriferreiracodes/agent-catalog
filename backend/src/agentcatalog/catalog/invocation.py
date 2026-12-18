@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import quote
 
+import httpx
 from jsonschema import Draft202012Validator
 from pydantic import BaseModel, Field, SecretStr
 
@@ -200,3 +201,17 @@ def _query_value(value: Any) -> str | list[str]:
     if isinstance(value, list):
         return [_scalar(v) for v in value]
     return _scalar(value)
+
+
+def send(request: PreparedRequest, client: httpx.Client) -> httpx.Response:
+    """Send a prepared request. Redirects are not followed: a redirect to a login page
+    must be seen as 'not signed in', not as success."""
+    return client.request(
+        request.method,
+        request.url,
+        params=request.params,
+        headers=request.headers,
+        json=request.json,
+        data=request.data,
+        follow_redirects=False,
+    )

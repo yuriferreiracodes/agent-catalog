@@ -21,13 +21,16 @@ product-specific facts belong in data (catalog, config), not in `if product == .
 ```
 backend/   Python 3.12, FastAPI, uv
   src/agentcatalog/
-    api/          FastAPI app (app.py), MongoDB client (db.py), deps.py, routes/ (discovery, catalog)
+    api/          FastAPI app (app.py), MongoDB client (db.py), deps.py, routes/ (discovery, catalog, connections)
     catalog/      model.py (Action), classify.py (public/private/both), invocation.py (inputs -> HTTP request),
                   store.py (JSON files), repository.py (MongoDB + versions), sync.py (import/export)
     discovery/    spec_finder.py (find specs from a URL), url_guard.py (public addresses only),
-                  openapi_extract.py (spec -> actions), public.py, runs.py (runs in MongoDB), service.py (run -> version)
+                  openapi_extract.py (spec -> actions), public.py, runs.py (runs in MongoDB), service.py (run -> version),
+                  auth_detect.py (login methods of a product)
     verify/       openapi_diff.py (compare with the official spec), duplicates.py, report.py (JSON + Markdown),
                   service.py (run + store verifications)
+    connections/  secrets.py (encrypted vault, log redaction), probe.py (test a key or session, cURL parser),
+                  service.py (connect, status in MongoDB without secrets, credentials for the executor)
     agent/        chat agent (later)
     settings.py   all config from env vars
     cli.py        `agentcatalog discover|verify|import|export|versions|diff`
@@ -64,7 +67,8 @@ npm run lint && npm run typecheck && npm run build
 3. **The verifier must stay independent** from the extractor (own fetch, own `$ref` walking). If you change one, do not reuse the other's code to make tests pass. Every new check gets a test that breaks the catalog on purpose and expects a failure.
 4. **Fetch only public addresses.** Any code that downloads a URL from a user or a page must use `guarded_client` (url_guard.py).
 5. **Private actions run over HTTP only** (httpx + saved session). Never automate clicks in the product UI to execute an action. Playwright is only for login and for recording network calls.
-6. **Evidence is redacted** before it is written outside `evidence/raw/`.
+6. **Evidence is redacted** before it is written outside `evidence/raw/` (`scrub_headers`, `redactor.redact`).
+   Secrets of connected accounts live only in the encrypted vault (`DATA_DIR`), never in MongoDB or API answers.
 7. **Ask before actions with side effects** on a real account (send email, delete data) in the agent and in tests.
 8. **Keep it simple.** No new dependency or abstraction without a clear need.
 
