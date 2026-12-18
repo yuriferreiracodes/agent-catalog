@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "0 6 * * 1"  # every Monday: catch changes in the official specs
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -32,6 +35,22 @@ jobs:
         run: uv run ruff format --check .
       - name: Pytest
         run: uv run pytest -q
+
+  catalog:
+    # Live check: the committed catalog must still match the official OpenAPI specs,
+    # and the committed report must be the one the check produces today.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - name: Verify catalog against the official spec
+        run: uv run agentcatalog verify --product brevo
+      - name: Committed report is up to date
+        run: git diff --exit-code -- ../catalog
 
   frontend:
     runs-on: ubuntu-latest

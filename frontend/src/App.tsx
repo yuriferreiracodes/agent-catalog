@@ -4,13 +4,16 @@ type Health = {
   status: string
   env: string
   mongodb: string
-  catalog: { found: boolean; readable?: boolean; actions?: number }
+  // actions per product, or "unreadable" when a catalog file is broken
+  catalog: { products: Record<string, number | 'unreadable'> }
 }
 
-function catalogText(catalog: Health['catalog']): string {
-  if (!catalog.found) return 'not found'
-  if (catalog.readable === false) return 'found, but it cannot be read'
-  return `${catalog.actions ?? 0} actions`
+function catalogText(catalog: Health['catalog'] | undefined): string {
+  const products = Object.entries(catalog?.products ?? {})
+  if (products.length === 0) return 'no catalog yet'
+  return products
+    .map(([name, count]) => (count === 'unreadable' ? `${name}: cannot be read` : `${name}: ${count} actions`))
+    .join(', ')
 }
 
 export default function App() {

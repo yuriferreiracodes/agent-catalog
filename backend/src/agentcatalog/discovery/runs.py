@@ -33,6 +33,9 @@ class RunResult(BaseModel):
     new_version: bool
     counts: dict[str, int]
     skipped_operations: int = 0
+    # filled when the new version was checked against the official spec
+    verification_ok: bool | None = None
+    coverage_percent: float | None = None
 
 
 class DiscoveryRun(BaseModel):

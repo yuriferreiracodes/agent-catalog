@@ -26,7 +26,8 @@ backend/   Python 3.12, FastAPI, uv
                   store.py (JSON files), repository.py (MongoDB + versions), sync.py (import/export)
     discovery/    spec_finder.py (find specs from a URL), url_guard.py (public addresses only),
                   openapi_extract.py (spec -> actions), public.py, runs.py (runs in MongoDB), service.py (run -> version)
-    verify/       openapi_diff.py: compare catalog with the official spec
+    verify/       openapi_diff.py (compare with the official spec), duplicates.py, report.py (JSON + Markdown),
+                  service.py (run + store verifications)
     agent/        chat agent (later)
     settings.py   all config from env vars
     cli.py        `agentcatalog discover|verify|import|export|versions|diff`

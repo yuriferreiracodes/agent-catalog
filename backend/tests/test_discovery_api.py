@@ -4,15 +4,35 @@ import pytest
 from fastapi.testclient import TestClient
 
 from agentcatalog.api.app import create_app
-from agentcatalog.api.deps import get_discover
+from agentcatalog.api.deps import get_discover, get_fetch_official
+from agentcatalog.discovery.openapi_extract import merge_public
+from agentcatalog.discovery.spec_finder import FoundSpec
 
-from .factories import action, contact_actions, meta
+from .factories import action, meta
+from .test_verify_catches_mismatches import SPEC
+
+SPEC_URL = "https://acme.test/spec.json"
+
+
+def official_actions():
+    actions, _ = merge_public([FoundSpec(url=SPEC_URL, document=SPEC, found_via="test")])
+    return actions
+
+
+def acme_meta():
+    return meta("Acme").model_copy(update={"spec_sources": [SPEC_URL]})
 
 
 def fake_discover(product_url, spec_urls=None, emit=lambda *a, **k: None):
-    emit("spec", "Found OpenAPI 3.1.0 spec with 3 operations: https://acme.test/spec.json")
+    """Real extraction of a small spec; only the network is fake."""
+    emit("spec", f"Found OpenAPI 3.1.0 spec with 4 operations: {SPEC_URL}")
     emit("skipped", "GET /weird: cannot read")
-    return meta("Acme"), contact_actions()
+    return acme_meta(), official_actions()
+
+
+def fake_fetch(urls):
+    assert urls == [SPEC_URL]
+    return [(SPEC_URL, SPEC)]
 
 
 def broken_discover(product_url, spec_urls=None, emit=lambda *a, **k: None):
@@ -20,7 +40,7 @@ def broken_discover(product_url, spec_urls=None, emit=lambda *a, **k: None):
 
 
 def empty_discover(product_url, spec_urls=None, emit=lambda *a, **k: None):
-    return meta("Acme"), []
+    return acme_meta(), []
 
 
 @pytest.fixture
@@ -28,6 +48,7 @@ def api(mongo_settings):
     def make(discover=fake_discover):
         app = create_app(mongo_settings)
         app.dependency_overrides[get_discover] = lambda: discover
+        app.dependency_overrides[get_fetch_official] = lambda: fake_fetch
         return TestClient(app)
 
     return make
@@ -49,17 +70,21 @@ def test_discovery_saves_actions_in_mongodb(api):
             "product": "acme",
             "version": 1,
             "new_version": True,
-            "counts": {"total": 3, "public": 3},
+            "counts": {"total": 4, "public": 4},
             "skipped_operations": 1,
+            "verification_ok": True,
+            "coverage_percent": 100.0,
         }
-        assert [e["stage"] for e in run["events"]] == ["spec", "skipped", "saved"]
+        assert [e["stage"] for e in run["events"]] == ["spec", "skipped", "saved", "verify", "verified"]
 
         catalogs = client.get("/api/catalogs").json()
         assert [(c["product"], c["version"]) for c in catalogs] == [("acme", 1)]
         ids = [a["id"] for a in client.get("/api/catalogs/acme/actions").json()]
-        assert ids == ["contacts_create", "contacts_delete", "contacts_get"]
-        detail = client.get("/api/catalogs/acme/actions/contacts_create").json()
+        assert ids == ["create_contact", "delete_contact", "get_contacts", "get_folders"]
+        detail = client.get("/api/catalogs/acme/actions/create_contact").json()
         assert detail["request_body"]["required"] is True
+        latest = client.get("/api/catalogs/acme/verifications/latest").json()
+        assert latest["ok"] is True and latest["version"] == 1
 
 
 def test_running_again_without_changes_keeps_the_version(api):
@@ -86,15 +111,17 @@ def test_private_actions_survive_a_new_public_discovery(api, mongo_settings):
     private = action("web_stats", "GET", "/api/stats", visibility="private", auth=["session"])
 
     def with_private(product_url, spec_urls=None, emit=None):
-        return meta("Acme"), contact_actions()
+        return acme_meta(), official_actions()
 
     with api(with_private) as client:
         start(client)
         repo = client.app.state.catalog
         _, actions = client.portal.call(repo.load_all, "acme")
-        client.portal.call(repo.save, meta("Acme"), actions + [private], "manual")
+        client.portal.call(repo.save, acme_meta(), actions + [private], "manual")
         run = start(client)
-        assert run["result"]["counts"] == {"total": 4, "public": 3, "private": 1}
+        assert run["result"]["counts"] == {"total": 5, "public": 4, "private": 1}
+        # private actions are not compared with the public spec
+        assert run["result"]["verification_ok"] is True
 
 
 @pytest.mark.parametrize(
@@ -116,3 +143,25 @@ def test_bad_input_and_unknown_ids(api):
         assert client.get("/api/catalogs/nope/actions").status_code == 404
         start(client)
         assert client.get("/api/catalogs/acme/actions/nope").status_code == 404
+
+
+def test_verification_api_and_failures(api):
+    with api() as client:
+        assert client.get("/api/catalogs/acme/verifications/latest").status_code == 404
+        assert client.post("/api/catalogs/acme/verifications").status_code == 404
+        start(client)
+        report = client.post("/api/catalogs/acme/verifications").json()
+        assert report["summary"]["coverage_percent"] == 100.0
+        assert set(report["by_category"]) == {"contacts", "folders"}
+
+
+def test_verification_problem_does_not_fail_the_run(api):
+    def offline(urls):
+        raise ConnectionError("docs site is down")
+
+    with api() as client:
+        client.app.dependency_overrides[get_fetch_official] = lambda: offline
+        run = start(client)
+    assert run["status"] == "succeeded"
+    assert run["result"]["verification_ok"] is None
+    assert "could not run" in run["events"][-1]["message"]

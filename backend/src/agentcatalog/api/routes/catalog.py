@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
-from agentcatalog.api.deps import get_catalog_repo
+from agentcatalog.api.deps import get_catalog_repo, get_fetch_official, get_verification_repo
 from agentcatalog.catalog.model import Action, ActionSummary, Visibility
 from agentcatalog.catalog.repository import CatalogRepository, CatalogVersion, NotFound
+from agentcatalog.discovery.service import verify_version
+from agentcatalog.verify.service import FetchFn, NoSpecSources, VerificationRepository
 
 router = APIRouter(prefix="/api/catalogs", tags=["catalog"])
 Repo = Annotated[CatalogRepository, Depends(get_catalog_repo)]
+Verifications = Annotated[VerificationRepository, Depends(get_verification_repo)]
 
 
 def _not_found(exc: NotFound) -> HTTPException:
@@ -50,3 +53,29 @@ async def get_action(product: str, action_id: str, repo: Repo, version: int | No
         return await repo.get_action(product, action_id, version)
     except NotFound as exc:
         raise _not_found(exc) from None
+
+
+@router.post("/{product}/verifications")
+async def run_verification(
+    product: str,
+    repo: Repo,
+    verifications: Verifications,
+    fetch: Annotated[FetchFn, Depends(get_fetch_official)],
+    version: int | None = None,
+) -> dict[str, Any]:
+    """Compare a catalog version (default: latest) with the official spec and save the report."""
+    try:
+        found, actions = await repo.load_all(product, version)
+        return await verify_version(product, found.version, actions, found.meta.spec_sources, verifications, fetch)
+    except NotFound as exc:
+        raise _not_found(exc) from None
+    except NoSpecSources as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc)) from None
+
+
+@router.get("/{product}/verifications/latest")
+async def latest_verification(product: str, verifications: Verifications, version: int | None = None) -> dict[str, Any]:
+    found = await verifications.latest(product, version)
+    if found is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"no verification for {product}")
+    return found

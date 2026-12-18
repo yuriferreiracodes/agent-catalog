@@ -23,6 +23,7 @@ from agentcatalog.catalog.repository import CatalogRepository
 from agentcatalog.catalog.store import CatalogStore, product_dirs
 from agentcatalog.discovery.runs import DiscoveryRunRepository
 from agentcatalog.settings import Settings, get_settings
+from agentcatalog.verify.service import VerificationRepository
 
 log = logging.getLogger(__name__)
 
@@ -47,9 +48,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.mongo = mongo
         app.state.catalog = CatalogRepository(mongo.db)
         app.state.runs = DiscoveryRunRepository(mongo.db)
+        app.state.verifications = VerificationRepository(mongo.db)
         if await mongo.ping():
             await app.state.catalog.ensure_indexes()
             await app.state.runs.ensure_indexes()
+            await app.state.verifications.ensure_indexes()
         else:
             log.warning("MongoDB not reachable at startup; /api/health will report it")
         yield

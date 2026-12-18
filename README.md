@@ -10,8 +10,9 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 
 1. **Public discovery** (`agentcatalog discover <product-url>`): finds the product's developer docs (common subdomains, homepage links, `llms.txt`), follows links to OpenAPI/Swagger documents (including HTML pages that index several specs) and turns every operation into a catalog action with its full parameters, request schema and response schemas. Nothing in the code is Brevo-specific.
 2. **Verification** (`agentcatalog verify`): downloads the official spec again and compares it with the catalog on disk, action by action and schema by schema. `$ref`s on the official side are followed lazily by a different code path than the extractor's, so an extraction bug shows up as a mismatch instead of being copied to both sides. Tests break the catalog on purpose (13 kinds of errors) to prove the check fails when it should.
+3. **Duplicates and coverage**: the same check finds duplicate actions (same id, or same method + path template) and writes a coverage report per API area (tag). CI runs it live against the official spec on every PR and every Monday.
 
-Current result for Brevo: 324/324 documented operations, 0 mismatches ([report](catalog/brevo/verification/public-vs-openapi.md)).
+Current result for Brevo: 324/324 documented operations, 100% exact, 0 mismatches, 0 duplicates ([report](catalog/brevo/verification/report.md)).
 
 ## Catalog format
 
@@ -19,7 +20,7 @@ One folder per product, so the same tool can hold catalogs of several products:
 
 - `catalog/<product>/catalog.json`: metadata (auth methods, spec sources, version, content hash) + one summary line per action. This is what an agent searches.
 - `catalog/<product>/actions/<id>.json`: one full action (method, path, parameters, request body schema, response schemas per status, visibility `public` / `private` / `both`, sources, replay status). An agent loads only the action it is about to execute.
-- `catalog/<product>/verification/`: the report of `agentcatalog verify`.
+- `catalog/<product>/verification/report.md` (and `.json`): the report of `agentcatalog verify`: result, coverage by category, missing, extra, mismatches and duplicates.
 
 ### Public, private or both
 
@@ -56,6 +57,8 @@ docker compose up --build
 - UI: http://localhost:5173
 - API health: http://localhost:8000/api/health (MongoDB + catalog status)
 
+Ports busy? Set other host ports: `API_PORT=8100 UI_PORT=5273 docker compose up --build`.
+
 ### Without Docker
 
 Requires [uv](https://docs.astral.sh/uv/), Node 22 and a MongoDB on `localhost:27017`.
@@ -89,6 +92,8 @@ npm run dev                                         # UI on :5173
 | `GET` | `/api/catalogs/{product}/versions` | All versions of a product. |
 | `GET` | `/api/catalogs/{product}/actions?visibility=&q=&version=` | Search actions (filter by public/private/both, text search). |
 | `GET` | `/api/catalogs/{product}/actions/{id}` | One full action with its schemas. |
+| `POST` | `/api/catalogs/{product}/verifications?version=` | Compare a version with the official spec now; saves and returns the report. |
+| `GET` | `/api/catalogs/{product}/verifications/latest` | Latest report (also made at the end of every discovery run). |
 | `GET` | `/api/health` | MongoDB and catalog status. |
 
 Interactive docs: http://localhost:8000/docs
