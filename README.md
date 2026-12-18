@@ -64,7 +64,8 @@ Requires [uv](https://docs.astral.sh/uv/), Node 22 and a MongoDB on `localhost:2
 cd backend
 uv sync
 uv run uvicorn agentcatalog.api.app:app --reload   # API on :8000
-uv run agentcatalog discover https://www.brevo.com  # rebuild the public catalog
+uv run agentcatalog discover https://www.brevo.com  # find specs, save a version in MongoDB, export files
+uv run agentcatalog discover https://resend.com --spec https://resend.com/openapi.yaml  # give the spec URL
 uv run agentcatalog verify                          # compare with the official spec
 uv run agentcatalog import                          # JSON files -> MongoDB (new version if changed)
 uv run agentcatalog versions                        # list versions
@@ -76,6 +77,23 @@ cd ../frontend
 npm ci
 npm run dev                                         # UI on :5173
 ```
+
+## API
+
+| Method | Path | What it does |
+| --- | --- | --- |
+| `POST` | `/api/discoveries` | Start a public discovery. Body: `{"product_url": "brevo.com", "spec_urls": []}`. `spec_urls` is optional: give an OpenAPI URL (or a page that lists specs) to skip the search. Returns the run (`202`). |
+| `GET` | `/api/discoveries` | Recent runs. |
+| `GET` | `/api/discoveries/{id}` | One run: status (`queued`, `running`, `succeeded`, `failed`), progress events and result (version, counts). |
+| `GET` | `/api/catalogs` | Latest catalog version of each product. |
+| `GET` | `/api/catalogs/{product}/versions` | All versions of a product. |
+| `GET` | `/api/catalogs/{product}/actions?visibility=&q=&version=` | Search actions (filter by public/private/both, text search). |
+| `GET` | `/api/catalogs/{product}/actions/{id}` | One full action with its schemas. |
+| `GET` | `/api/health` | MongoDB and catalog status. |
+
+Interactive docs: http://localhost:8000/docs
+
+Discovery only calls public internet addresses. Every request, redirects included, is checked: `localhost`, private networks, Docker service names and cloud metadata addresses are blocked.
 
 ## Configuration
 

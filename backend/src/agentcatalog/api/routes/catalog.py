@@ -1,0 +1,52 @@
+"""Read the catalogs saved in MongoDB."""
+
+from __future__ import annotations
+
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+
+from agentcatalog.api.deps import get_catalog_repo
+from agentcatalog.catalog.model import Action, ActionSummary, Visibility
+from agentcatalog.catalog.repository import CatalogRepository, CatalogVersion, NotFound
+
+router = APIRouter(prefix="/api/catalogs", tags=["catalog"])
+Repo = Annotated[CatalogRepository, Depends(get_catalog_repo)]
+
+
+def _not_found(exc: NotFound) -> HTTPException:
+    return HTTPException(status.HTTP_404_NOT_FOUND, str(exc))
+
+
+@router.get("")
+async def list_catalogs(repo: Repo) -> list[CatalogVersion]:
+    """The latest version of every product."""
+    return [v for p in await repo.products() if (v := await repo.latest(p)) is not None]
+
+
+@router.get("/{product}/versions")
+async def list_versions(product: str, repo: Repo) -> list[CatalogVersion]:
+    return await repo.list_versions(product)
+
+
+@router.get("/{product}/actions")
+async def search_actions(
+    product: str,
+    repo: Repo,
+    visibility: Visibility | None = None,
+    q: Annotated[str | None, Query(max_length=200)] = None,
+    version: int | None = None,
+    limit: Annotated[int, Query(ge=1, le=500)] = 100,
+) -> list[ActionSummary]:
+    try:
+        return await repo.search(product, version=version, visibility=visibility, text=q, limit=limit)
+    except NotFound as exc:
+        raise _not_found(exc) from None
+
+
+@router.get("/{product}/actions/{action_id}")
+async def get_action(product: str, action_id: str, repo: Repo, version: int | None = None) -> Action:
+    try:
+        return await repo.get_action(product, action_id, version)
+    except NotFound as exc:
+        raise _not_found(exc) from None

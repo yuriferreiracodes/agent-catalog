@@ -1,6 +1,6 @@
 """Command line entry points.
 
-uv run agentcatalog discover https://www.brevo.com
+uv run agentcatalog discover https://www.brevo.com [--spec URL] [--files-only]
 uv run agentcatalog verify [--product brevo] [--spec URL]
 uv run agentcatalog import [--product brevo]          # JSON files -> MongoDB (new version if changed)
 uv run agentcatalog export [--product brevo] [--version N]
@@ -23,6 +23,7 @@ from agentcatalog.catalog.repository import CatalogRepository, NotFound
 from agentcatalog.catalog.store import CatalogStore, catalog_root, product_dirs
 from agentcatalog.catalog.sync import export_catalog, import_catalog
 from agentcatalog.discovery.public import discover_public
+from agentcatalog.discovery.service import known_private_actions
 from agentcatalog.settings import get_settings
 from agentcatalog.verify.openapi_diff import fetch_official, render_markdown, verify
 
@@ -47,16 +48,28 @@ def _store(product: str | None) -> CatalogStore:
 
 
 def cmd_discover(args: argparse.Namespace) -> int:
-    meta, public = discover_public(args.url, emit=_print_event)
+    meta, public = discover_public(args.url, spec_urls=args.spec, emit=_print_event)
     if not public:
-        raise CliError("no public actions found")
+        raise CliError("no public actions found; try --spec <OpenAPI URL>")
     store = CatalogStore.for_product(meta.product)
-    # keep private actions found earlier (captures are not re-run by this command)
-    private = [a for a in store.load_all() if a.visibility == "private"] if store.exists() else []
-    actions = classify(public, private)
-    store.save(meta, actions)
-    print(f"saved {len(actions)} actions to {store.dir}")
-    return 0
+    if args.files_only:
+        # keep private actions found earlier (captures are not re-run by this command)
+        private = [a for a in store.load_all() if a.visibility == "private"] if store.exists() else []
+        actions = classify(public, private)
+        store.save(meta, actions)
+        print(f"saved {len(actions)} actions to {store.dir} (files only)")
+        return 0
+
+    async def work(repo: CatalogRepository) -> int:
+        actions = classify(public, await known_private_actions(repo, meta.slug))
+        version, created = await repo.save(meta, actions, source="discover")
+        state = "new version" if created else "no changes, kept version"
+        print(f"{version.product}: {state} {version.version} ({version.counts.get('total', 0)} actions) in MongoDB")
+        await export_catalog(repo, version.product, store)
+        print(f"exported to {store.dir}")
+        return 0
+
+    return asyncio.run(_with_repo(work))
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
@@ -154,8 +167,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="agentcatalog")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    d = sub.add_parser("discover", help="discover public actions from a product URL")
-    d.add_argument("url")
+    d = sub.add_parser("discover", help="discover public actions, save them in MongoDB and export the files")
+    d.add_argument("url", help="product URL, e.g. https://www.brevo.com")
+    d.add_argument("--spec", action="append", help="OpenAPI URL to read instead of searching (repeatable)")
+    d.add_argument("--files-only", action="store_true", help="write JSON files only, no MongoDB")
     d.set_defaults(func=cmd_discover)
 
     v = sub.add_parser("verify", help="compare the catalog with official OpenAPI spec(s)")
