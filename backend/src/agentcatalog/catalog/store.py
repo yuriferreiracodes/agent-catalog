@@ -15,9 +15,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from agentcatalog.catalog.model import Action, AuthMethod, CatalogMeta
-
-ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_DIR = ROOT / "catalog"
+from agentcatalog.settings import get_settings
 
 
 def now_iso() -> str:
@@ -25,9 +23,9 @@ def now_iso() -> str:
 
 
 class CatalogStore:
-    def __init__(self, directory: Path = DEFAULT_DIR):
-        self.dir = directory
-        self.actions_dir = directory / "actions"
+    def __init__(self, directory: Path | None = None):
+        self.dir = directory or get_settings().catalog_dir
+        self.actions_dir = self.dir / "actions"
 
     # -- write ----------------------------------------------------------------
     def save(self, meta: CatalogMeta, actions: list[Action]) -> None:

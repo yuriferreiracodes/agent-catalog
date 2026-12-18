@@ -1,0 +1,78 @@
+# CLAUDE.md
+
+Context and rules for AI coding agents working in this repo.
+
+## What this project is
+
+agent-catalog finds what a user can do in a SaaS product and turns those business
+actions into a catalog an AI agent can use.
+
+- **Public actions**: from the product's documented API (OpenAPI specs).
+- **Private actions**: things a signed-in user can do in the web app that the public API does not offer. Found by recording the app's network calls.
+- Each action is labeled `public`, `private` or `both`.
+- A web app lets a user connect an account, run discovery, browse the catalog and run actions through a chat agent.
+
+The system must work for **products it has never seen**. Brevo (brevo.com) is the
+target product used to build and test it. Never add Brevo-only logic to discovery code:
+product-specific facts belong in data (catalog, config), not in `if product == ...`.
+
+## Architecture
+
+```
+backend/   Python 3.12, FastAPI, uv
+  src/agentcatalog/
+    api/          FastAPI app (app.py), MongoDB client (db.py)
+    catalog/      Action model (model.py) and JSON store (store.py)
+    discovery/    spec_finder.py (find specs from a URL), openapi_extract.py (spec -> actions), public.py
+    verify/       openapi_diff.py: compare catalog with the official spec
+    agent/        chat agent (later)
+    settings.py   all config from env vars
+    cli.py        `agentcatalog discover|verify`
+  tests/
+frontend/  React, TypeScript, Vite (calls the backend on /api)
+catalog/   the generated catalog (committed): catalog.json + actions/<id>.json + verification/
+evidence/  redacted captures and replay results (committed); evidence/raw/ is git-ignored
+docker-compose.yml   mongo + backend + frontend
+```
+
+## Commands
+
+```bash
+docker compose up --build                 # full stack: UI on :5173, API on :8000
+
+cd backend
+uv sync
+uv run uvicorn agentcatalog.api.app:app --reload
+uv run agentcatalog discover https://www.brevo.com
+uv run agentcatalog verify                # must say PASS
+uv run ruff check . && uv run ruff format --check .
+uv run pytest -q
+
+cd frontend
+npm ci && npm run dev
+npm run lint && npm run typecheck && npm run build
+```
+
+## Rules
+
+1. **No secrets in the repo.** No API keys, passwords, cookies, session tokens or personal data in code, catalog, evidence, tests, logs or commit messages. Config comes from env vars (`.env` is git-ignored; document new vars in `.env.example`). Use `SecretStr` for secrets in settings.
+2. **The catalog must match the official spec.** Public schemas are copied from the spec, never invented or "improved". After any change to discovery or the catalog, run `agentcatalog verify`; it must PASS.
+3. **The verifier must stay independent** from the extractor (own fetch, own `$ref` walking). If you change one, do not reuse the other's code to make tests pass. Every new check gets a test that breaks the catalog on purpose and expects a failure.
+4. **Private actions run over HTTP only** (httpx + saved session). Never automate clicks in the product UI to execute an action. Playwright is only for login and for recording network calls.
+5. **Evidence is redacted** before it is written outside `evidence/raw/`.
+6. **Ask before actions with side effects** on a real account (send email, delete data) in the agent and in tests.
+7. **Keep it simple.** No new dependency or abstraction without a clear need.
+
+## Coding standards
+
+- Python: type hints everywhere, Ruff (lint + format, line length 120), small functions, docstrings that explain *why*.
+- Pydantic models for data that crosses a boundary (API, files, DB).
+- Tests with pytest; network calls are mocked in unit tests.
+- TypeScript: strict mode, function components, no `any`.
+
+## Git and PRs
+
+- Branches: `feat/<name>`, one task from the project board per PR.
+- Write titles, commits and PR text in **simple English (A1/A2)**.
+- PR body sections: **Why**, **Changes**, **Acceptance Criteria** (with bold **Given:** / **When:** / **Then:**), **Testing** (real commands and results; say what was not run and why), **Impact**.
+- Open PRs as draft first.

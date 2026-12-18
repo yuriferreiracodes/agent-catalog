@@ -32,7 +32,10 @@ SPEC = {
             },
             "Folder": {  # recursive
                 "type": "object",
-                "properties": {"name": {"type": "string"}, "children": {"type": "array", "items": {"$ref": "#/components/schemas/Folder"}}},
+                "properties": {
+                    "name": {"type": "string"},
+                    "children": {"type": "array", "items": {"$ref": "#/components/schemas/Folder"}},
+                },
             },
         },
     },
@@ -44,26 +47,48 @@ SPEC = {
                 "summary": "List contacts",
                 "tags": ["contacts"],
                 "parameters": [{"$ref": "#/components/parameters/Limit"}],
-                "responses": {"200": {"description": "ok", "content": {"application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Contact"}}}}}},
+                "responses": {
+                    "200": {
+                        "description": "ok",
+                        "content": {
+                            "application/json": {
+                                "schema": {"type": "array", "items": {"$ref": "#/components/schemas/Contact"}}
+                            }
+                        },
+                    }
+                },
             },
             "post": {
                 "operationId": "createContact",
                 "summary": "Create a contact",
                 "tags": ["contacts"],
-                "requestBody": {"required": True, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Contact"}}}},
+                "requestBody": {
+                    "required": True,
+                    "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Contact"}}},
+                },
                 "responses": {"201": {"description": "created"}, "400": {"description": "bad request"}},
             },
         },
         "/contacts/{id}": {
             "parameters": [{"name": "id", "in": "path", "required": True, "schema": {"type": "string"}}],
-            "delete": {"operationId": "deleteContact", "summary": "Delete a contact", "tags": ["contacts"], "responses": {"204": {"description": "deleted"}}},
+            "delete": {
+                "operationId": "deleteContact",
+                "summary": "Delete a contact",
+                "tags": ["contacts"],
+                "responses": {"204": {"description": "deleted"}},
+            },
         },
         "/folders": {
             "get": {
                 "operationId": "getFolders",
                 "summary": "List folders",
                 "tags": ["folders"],
-                "responses": {"200": {"description": "ok", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Folder"}}}}},
+                "responses": {
+                    "200": {
+                        "description": "ok",
+                        "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Folder"}}},
+                    }
+                },
             }
         },
     },
@@ -130,7 +155,9 @@ def _drop_response(acts):
 
 
 def _response_schema(acts):
-    by_id(acts, "get_contacts").responses["200"].content["application/json"]["items"]["properties"]["email"]["format"] = "uri"
+    by_id(acts, "get_contacts").responses["200"].content["application/json"]["items"]["properties"]["email"][
+        "format"
+    ] = "uri"
 
 
 def _break_recursion(acts):

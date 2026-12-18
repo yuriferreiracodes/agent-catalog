@@ -77,7 +77,7 @@ class Action(BaseModel):
     replay_hints: dict[str, Any] = Field(default_factory=dict)
     replay: Replay = Field(default_factory=Replay)
 
-    def summary(self) -> "ActionSummary":
+    def summary(self) -> ActionSummary:
         return ActionSummary(
             id=self.id,
             name=self.name,

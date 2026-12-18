@@ -48,6 +48,7 @@ class FoundSpec:
     url: str
     document: dict[str, Any]
     found_via: str
+    index_url: str | None = None  # the HTML page that listed this spec, if any
 
     @property
     def version(self) -> str:
@@ -57,19 +58,12 @@ class FoundSpec:
     def fingerprint(self) -> tuple:
         """Same API served twice (e.g. .json and .yaml) -> same fingerprint."""
         info = self.document.get("info", {})
-        ops = sorted(
-            (m, p) for p, item in self.document.get("paths", {}).items() for m in item if m in HTTP_METHODS
-        )
+        ops = sorted((m, p) for p, item in self.document.get("paths", {}).items() for m in item if m in HTTP_METHODS)
         return (info.get("title"), info.get("version"), tuple(ops))
 
     @property
     def operation_count(self) -> int:
-        return sum(
-            1
-            for item in self.document.get("paths", {}).values()
-            for m in item
-            if m in HTTP_METHODS
-        )
+        return sum(1 for item in self.document.get("paths", {}).values() for m in item if m in HTTP_METHODS)
 
 
 @dataclass
@@ -79,7 +73,7 @@ class DiscoveryResult:
     llms_txt: dict[str, str] = field(default_factory=dict)
 
 
-def _noop(*_: Any, **__: Any) -> None:
+def noop(*_: Any, **__: Any) -> None:
     pass
 
 
@@ -103,13 +97,21 @@ def parse_spec(text: str) -> dict[str, Any] | None:
 
 
 class SpecFinder:
-    def __init__(self, client: httpx.Client | None = None, emit: Emit = _noop, max_fetches: int = 80):
-        self.client = client or httpx.Client(
-            headers={"User-Agent": USER_AGENT}, follow_redirects=True, timeout=30
-        )
+    """Use as a context manager so the HTTP client is closed: `with SpecFinder() as f: ...`"""
+
+    def __init__(self, client: httpx.Client | None = None, emit: Emit = noop, max_fetches: int = 80):
+        self._owns_client = client is None
+        self.client = client or httpx.Client(headers={"User-Agent": USER_AGENT}, follow_redirects=True, timeout=30)
         self.emit = emit
         self.max_fetches = max_fetches
         self._fetched: dict[str, httpx.Response | None] = {}
+
+    def __enter__(self) -> SpecFinder:
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        if self._owns_client:
+            self.client.close()
 
     def _get(self, url: str) -> httpx.Response | None:
         if url in self._fetched:
@@ -163,19 +165,19 @@ class SpecFinder:
             found.append((urljoin(root, path), f"well-known path on {root}"))
         return found
 
-    def _resolve(self, url: str, via: str, depth: int = 0) -> list[FoundSpec]:
+    def _resolve(self, url: str, via: str, index_url: str | None = None) -> list[FoundSpec]:
         resp = self._get(url)
         if resp is None or resp.status_code >= 400:
             return []
         doc = parse_spec(resp.text)
         if doc is not None:
-            return [FoundSpec(url=str(resp.url), document=doc, found_via=via)]
-        # an HTML "API index" that links to several specs: follow one level
-        if depth == 0 and "html" in resp.headers.get("content-type", ""):
+            return [FoundSpec(url=str(resp.url), document=doc, found_via=via, index_url=index_url)]
+        # an HTML "API index" that links to several specs: follow one level only
+        if index_url is None and "html" in resp.headers.get("content-type", ""):
             specs: list[FoundSpec] = []
             for href in HREF.findall(resp.text):
                 if re.search(r"\.(json|ya?ml)$", href, re.I):
-                    specs += self._resolve(urljoin(str(resp.url), href), f"{via} -> index {url}", depth + 1)
+                    specs += self._resolve(urljoin(str(resp.url), href), f"{via} -> index {url}", index_url=url)
             return specs
         return []
 
@@ -206,5 +208,5 @@ class SpecFinder:
             if result.specs:
                 break
         if not result.specs:
-            self.emit("spec", "No machine-readable spec found; fall back to docs crawling")
+            self.emit("spec", "No machine-readable spec found")
         return result

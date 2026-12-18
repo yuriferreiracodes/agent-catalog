@@ -1,7 +1,7 @@
 """Command line entry points.
 
-    uv run agentcatalog discover https://www.brevo.com
-    uv run agentcatalog verify --spec https://developers.brevo.com/openapi.json
+uv run agentcatalog discover https://www.brevo.com
+uv run agentcatalog verify --spec https://developers.brevo.com/openapi.json
 """
 
 from __future__ import annotations
@@ -11,11 +11,9 @@ import json
 import sys
 from dataclasses import asdict
 
-from agentcatalog.catalog.store import ROOT, CatalogStore
+from agentcatalog.catalog.store import CatalogStore
 from agentcatalog.discovery.public import discover_public
 from agentcatalog.verify.openapi_diff import fetch_official, render_markdown, verify
-
-REPORT_DIR = ROOT / "catalog" / "verification"
 
 
 def _print_event(stage: str, message: str, **_: object) -> None:
@@ -38,13 +36,17 @@ def cmd_discover(args: argparse.Namespace) -> int:
 
 def cmd_verify(args: argparse.Namespace) -> int:
     store = CatalogStore()
+    if not store.exists():
+        print(f"no catalog in {store.dir}: run `agentcatalog discover <url>` first", file=sys.stderr)
+        return 1
     urls = args.spec or store.meta().spec_sources
     official = fetch_official(urls)
     report = verify(store.load_all(), official)
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    report_dir = store.dir / "verification"
+    report_dir.mkdir(parents=True, exist_ok=True)
     sources = [u for u, _ in official]
-    (REPORT_DIR / "public-vs-openapi.md").write_text(render_markdown(report, sources))
-    (REPORT_DIR / "public-vs-openapi.json").write_text(
+    (report_dir / "public-vs-openapi.md").write_text(render_markdown(report, sources))
+    (report_dir / "public-vs-openapi.json").write_text(
         json.dumps(
             {
                 "ok": report.ok,
