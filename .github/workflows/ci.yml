@@ -14,6 +14,14 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+    env:
+      MONGODB_URL: mongodb://localhost:27017
+      REQUIRE_MONGO: "1"  # repository tests must run here, not be skipped
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6

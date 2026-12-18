@@ -6,10 +6,14 @@ signed-in web app (private), or both.
 
 The full action (with request/response schemas) is what an agent needs to *execute*.
 The compact `ActionSummary` is what an agent needs to *search*.
+
+How to call an action (URL, where each input goes, which credential to add) is in
+`invocation.py`; how public and private actions are matched is in `classify.py`.
 """
 
 from __future__ import annotations
 
+import re
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
@@ -44,6 +48,8 @@ class Response(BaseModel):
 
 
 class Source(BaseModel):
+    """Where we learned about the action. A `both` action has one of each kind."""
+
     kind: Literal["openapi", "capture"]
     ref: str  # spec URL or capture file path
     operation_id: str | None = None
@@ -76,6 +82,11 @@ class Action(BaseModel):
     # for private actions: things replay has to take care of (csrf header, etc.)
     replay_hints: dict[str, Any] = Field(default_factory=dict)
     replay: Replay = Field(default_factory=Replay)
+
+    @property
+    def requires_confirmation(self) -> bool:
+        """Anything that changes data must be confirmed by the user before an agent runs it."""
+        return self.effect != "read"
 
     def summary(self) -> ActionSummary:
         return ActionSummary(
@@ -117,3 +128,23 @@ class CatalogMeta(BaseModel):
     spec_sources: list[str] = Field(default_factory=list)
     auth_methods: list[AuthMethod] = Field(default_factory=list)
     counts: dict[str, int] = Field(default_factory=dict)
+    # set when the catalog comes from (or is exported out of) the database
+    version: int | None = None
+    content_hash: str | None = None
+
+    @property
+    def slug(self) -> str:
+        return product_slug(self.product)
+
+
+def count_by_visibility(actions: list[Action]) -> dict[str, int]:
+    """{"total": 324, "public": 300, "both": 24, ...} for catalog metadata."""
+    counts: dict[str, int] = {"total": len(actions)}
+    for action in actions:
+        counts[action.visibility] = counts.get(action.visibility, 0) + 1
+    return counts
+
+
+def product_slug(name: str) -> str:
+    """'Brevo' -> 'brevo', 'Acme Cloud' -> 'acme-cloud'. Used for folder names and DB keys."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "product"

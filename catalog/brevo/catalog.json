@@ -25,9 +25,11 @@
       }
     ],
     "counts": {
-      "public": 324,
-      "total": 324
-    }
+      "total": 324,
+      "public": 324
+    },
+    "version": 1,
+    "content_hash": "3eda47a063ad3e3c45b60e23449727514657bcb0b402c0a31582afbacc1d1063"
   },
   "actions": [
     {
@@ -51,16 +53,6 @@
       "replay": "not_run"
     },
     {
-      "id": "automation_list_workflows",
-      "name": "List automation workflows",
-      "category": "automation",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/automation/workflows",
-      "replay": "not_run"
-    },
-    {
       "id": "automation_get_workflow",
       "name": "Get an automation workflow",
       "category": "automation",
@@ -81,153 +73,13 @@
       "replay": "not_run"
     },
     {
-      "id": "balance_get_active_balances_api",
-      "name": "Get Active Balances API",
-      "category": "balance",
+      "id": "automation_list_workflows",
+      "name": "List automation workflows",
+      "category": "automation",
       "visibility": "public",
       "effect": "read",
       "method": "GET",
-      "path": "/loyalty/balance/programs/{pid}/active-balance",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_get_balance_definition_list",
-      "name": "Get balance definition list",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/loyalty/balance/programs/{pid}/balance-definitions",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_create_balance_definition",
-      "name": "Create balance definition",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/loyalty/balance/programs/{pid}/balance-definitions",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_delete_balance_definition",
-      "name": "Delete balance definition",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_get_balance_definition",
-      "name": "Get balance definition",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_update_balance_definition",
-      "name": "Update balance definition",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_create_balance_limit",
-      "name": "Create balance limits",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}/limits",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_delete_balance_limit",
-      "name": "Delete balance limit",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}/limits/{blid}",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_get_balance_limit",
-      "name": "Get balance limits",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}/limits/{blid}",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_update_balance_limit",
-      "name": "Updates balance limit",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}/limits/{blid}",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_get_contact_balances",
-      "name": "Get balance list",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/loyalty/balance/programs/{pid}/contact-balances",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_create_balance_order",
-      "name": "Create balance order",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/loyalty/balance/programs/{pid}/create-order",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_get_subscription_balances",
-      "name": "Get subscription balances",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/loyalty/balance/programs/{pid}/subscriptions/{cid}/balances",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_create_subscription_balances",
-      "name": "Create subscription balances",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/loyalty/balance/programs/{pid}/subscriptions/{cid}/balances",
-      "replay": "not_run"
-    },
-    {
-      "id": "balance_get_transaction_history_api",
-      "name": "Get Transaction History API",
-      "category": "balance",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/loyalty/balance/programs/{pid}/transaction-history",
+      "path": "/automation/workflows",
       "replay": "not_run"
     },
     {
@@ -261,33 +113,153 @@
       "replay": "not_run"
     },
     {
-      "id": "branding_update_brand_website",
-      "name": "Set the website of the brand kit",
-      "category": "branding",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/branding/account/website",
-      "replay": "not_run"
-    },
-    {
-      "id": "branding_get_brand",
-      "name": "Get the brand kit",
-      "category": "branding",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/branding/brand",
-      "replay": "not_run"
-    },
-    {
-      "id": "branding_update_brand",
-      "name": "Update the brand kit",
-      "category": "branding",
+      "id": "balance_create_balance_definition",
+      "name": "Create balance definition",
+      "category": "balance",
       "visibility": "public",
       "effect": "write",
       "method": "POST",
-      "path": "/branding/brand",
+      "path": "/loyalty/balance/programs/{pid}/balance-definitions",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_create_balance_limit",
+      "name": "Create balance limits",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}/limits",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_create_balance_order",
+      "name": "Create balance order",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/loyalty/balance/programs/{pid}/create-order",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_create_subscription_balances",
+      "name": "Create subscription balances",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/loyalty/balance/programs/{pid}/subscriptions/{cid}/balances",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_delete_balance_definition",
+      "name": "Delete balance definition",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_delete_balance_limit",
+      "name": "Delete balance limit",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}/limits/{blid}",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_get_active_balances_api",
+      "name": "Get Active Balances API",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/balance/programs/{pid}/active-balance",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_get_balance_definition",
+      "name": "Get balance definition",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_get_balance_definition_list",
+      "name": "Get balance definition list",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/balance/programs/{pid}/balance-definitions",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_get_balance_limit",
+      "name": "Get balance limits",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}/limits/{blid}",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_get_contact_balances",
+      "name": "Get balance list",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/balance/programs/{pid}/contact-balances",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_get_subscription_balances",
+      "name": "Get subscription balances",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/balance/programs/{pid}/subscriptions/{cid}/balances",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_get_transaction_history_api",
+      "name": "Get Transaction History API",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/balance/programs/{pid}/transaction-history",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_update_balance_definition",
+      "name": "Update balance definition",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}",
+      "replay": "not_run"
+    },
+    {
+      "id": "balance_update_balance_limit",
+      "name": "Updates balance limit",
+      "category": "balance",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}/limits/{blid}",
       "replay": "not_run"
     },
     {
@@ -301,6 +273,16 @@
       "replay": "not_run"
     },
     {
+      "id": "branding_get_brand",
+      "name": "Get the brand kit",
+      "category": "branding",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/branding/brand",
+      "replay": "not_run"
+    },
+    {
       "id": "branding_get_social_icons",
       "name": "List custom social icons",
       "category": "branding",
@@ -308,6 +290,26 @@
       "effect": "read",
       "method": "GET",
       "path": "/branding/social-icons",
+      "replay": "not_run"
+    },
+    {
+      "id": "branding_update_brand",
+      "name": "Update the brand kit",
+      "category": "branding",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/branding/brand",
+      "replay": "not_run"
+    },
+    {
+      "id": "branding_update_brand_website",
+      "name": "Set the website of the brand kit",
+      "category": "branding",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/branding/account/website",
       "replay": "not_run"
     },
     {
@@ -321,16 +323,6 @@
       "replay": "not_run"
     },
     {
-      "id": "companies_get_all_companies",
-      "name": "Get all Companies",
-      "category": "companies",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/companies",
-      "replay": "not_run"
-    },
-    {
       "id": "companies_create_acompany",
       "name": "Create a company",
       "category": "companies",
@@ -341,23 +333,13 @@
       "replay": "not_run"
     },
     {
-      "id": "companies_import_companies_creation_and_updation",
-      "name": "Import companies(creation and updation)",
+      "id": "companies_create_acompany_deal_attribute",
+      "name": "Create a company/deal attribute",
       "category": "companies",
       "visibility": "public",
       "effect": "write",
       "method": "POST",
-      "path": "/companies/import",
-      "replay": "not_run"
-    },
-    {
-      "id": "companies_link_and_unlink_company_with_contact_and_deal",
-      "name": "Link and Unlink company with contact and deal",
-      "category": "companies",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PATCH",
-      "path": "/companies/link-unlink/{id}",
+      "path": "/crm/attributes",
       "replay": "not_run"
     },
     {
@@ -381,23 +363,13 @@
       "replay": "not_run"
     },
     {
-      "id": "companies_update_acompany",
-      "name": "Update a company",
+      "id": "companies_get_all_companies",
+      "name": "Get all Companies",
       "category": "companies",
       "visibility": "public",
-      "effect": "write",
-      "method": "PATCH",
-      "path": "/companies/{id}",
-      "replay": "not_run"
-    },
-    {
-      "id": "companies_create_acompany_deal_attribute",
-      "name": "Create a company/deal attribute",
-      "category": "companies",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/crm/attributes",
+      "effect": "read",
+      "method": "GET",
+      "path": "/companies",
       "replay": "not_run"
     },
     {
@@ -411,13 +383,33 @@
       "replay": "not_run"
     },
     {
-      "id": "consent_groups_get_consent_groups",
-      "name": "List all consent groups",
-      "category": "consentGroups",
+      "id": "companies_import_companies_creation_and_updation",
+      "name": "Import companies(creation and updation)",
+      "category": "companies",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/contacts/consent-groups",
+      "effect": "write",
+      "method": "POST",
+      "path": "/companies/import",
+      "replay": "not_run"
+    },
+    {
+      "id": "companies_link_and_unlink_company_with_contact_and_deal",
+      "name": "Link and Unlink company with contact and deal",
+      "category": "companies",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PATCH",
+      "path": "/companies/link-unlink/{id}",
+      "replay": "not_run"
+    },
+    {
+      "id": "companies_update_acompany",
+      "name": "Update a company",
+      "category": "companies",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PATCH",
+      "path": "/companies/{id}",
       "replay": "not_run"
     },
     {
@@ -451,6 +443,16 @@
       "replay": "not_run"
     },
     {
+      "id": "consent_groups_get_consent_groups",
+      "name": "List all consent groups",
+      "category": "consentGroups",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contacts/consent-groups",
+      "replay": "not_run"
+    },
+    {
       "id": "consent_groups_update_consent_group",
       "name": "Update a consent group",
       "category": "consentGroups",
@@ -458,226 +460,6 @@
       "effect": "write",
       "method": "PUT",
       "path": "/contacts/consent-groups/{id}",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_get_contacts",
-      "name": "Get all the contacts",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/contacts",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_create_contact",
-      "name": "Create a contact",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/contacts",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_get_attributes",
-      "name": "List all attributes",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/contacts/attributes",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_delete_attribute",
-      "name": "Delete an attribute",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/contacts/attributes/{attributeCategory}/{attributeName}",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_create_attribute",
-      "name": "Create contact attribute",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/contacts/attributes/{attributeCategory}/{attributeName}",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_update_attribute",
-      "name": "Update contact attribute",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/contacts/attributes/{attributeCategory}/{attributeName}",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_delete_multi_attribute_options",
-      "name": "Delete a multiple-choice attribute option",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/contacts/attributes/{attributeType}/{multipleChoiceAttribute}/{multipleChoiceAttributeOption}",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_create_doi_contact",
-      "name": "Create Contact via DOI (Double-Opt-In) Flow",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/contacts/doubleOptinConfirmation",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_request_contact_export",
-      "name": "Export contacts",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/contacts/export",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_get_folders",
-      "name": "Get all folders",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/contacts/folders",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_create_folder",
-      "name": "Create a folder",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/contacts/folders",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_delete_folder",
-      "name": "Delete a folder (and all its lists)",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/contacts/folders/{folderId}",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_get_folder",
-      "name": "Returns a folder's details",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/contacts/folders/{folderId}",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_update_folder",
-      "name": "Update a folder",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/contacts/folders/{folderId}",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_get_folder_lists",
-      "name": "Get lists in a folder",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/contacts/folders/{folderId}/lists",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_import_contacts",
-      "name": "Import contacts",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/contacts/import",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_get_lists",
-      "name": "Get all the lists",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/contacts/lists",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_create_list",
-      "name": "Create a list",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/contacts/lists",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_delete_list",
-      "name": "Delete a list",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/contacts/lists/{listId}",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_get_list",
-      "name": "Get a list's details",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/contacts/lists/{listId}",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_update_list",
-      "name": "Update a list",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/contacts/lists/{listId}",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_get_contacts_from_list",
-      "name": "Get contacts in a list",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/contacts/lists/{listId}/contacts",
       "replay": "not_run"
     },
     {
@@ -691,23 +473,63 @@
       "replay": "not_run"
     },
     {
-      "id": "contacts_remove_contact_from_list",
-      "name": "Delete a contact from a list",
+      "id": "contacts_create_attribute",
+      "name": "Create contact attribute",
       "category": "contacts",
       "visibility": "public",
       "effect": "write",
       "method": "POST",
-      "path": "/contacts/lists/{listId}/contacts/remove",
+      "path": "/contacts/attributes/{attributeCategory}/{attributeName}",
       "replay": "not_run"
     },
     {
-      "id": "contacts_get_segments",
-      "name": "Get all the segments",
+      "id": "contacts_create_contact",
+      "name": "Create a contact",
       "category": "contacts",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/contacts/segments",
+      "effect": "write",
+      "method": "POST",
+      "path": "/contacts",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_create_doi_contact",
+      "name": "Create Contact via DOI (Double-Opt-In) Flow",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/contacts/doubleOptinConfirmation",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_create_folder",
+      "name": "Create a folder",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/contacts/folders",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_create_list",
+      "name": "Create a list",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/contacts/lists",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_delete_attribute",
+      "name": "Delete an attribute",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/contacts/attributes/{attributeCategory}/{attributeName}",
       "replay": "not_run"
     },
     {
@@ -721,22 +543,52 @@
       "replay": "not_run"
     },
     {
+      "id": "contacts_delete_folder",
+      "name": "Delete a folder (and all its lists)",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/contacts/folders/{folderId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_delete_list",
+      "name": "Delete a list",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/contacts/lists/{listId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_delete_multi_attribute_options",
+      "name": "Delete a multiple-choice attribute option",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/contacts/attributes/{attributeType}/{multipleChoiceAttribute}/{multipleChoiceAttributeOption}",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_get_attributes",
+      "name": "List all attributes",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contacts/attributes",
+      "replay": "not_run"
+    },
+    {
       "id": "contacts_get_contact_info",
       "name": "Get a contact's details",
       "category": "contacts",
       "visibility": "public",
       "effect": "read",
       "method": "GET",
-      "path": "/contacts/{identifier}",
-      "replay": "not_run"
-    },
-    {
-      "id": "contacts_update_contact",
-      "name": "Update a contact",
-      "category": "contacts",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
       "path": "/contacts/{identifier}",
       "replay": "not_run"
     },
@@ -751,23 +603,153 @@
       "replay": "not_run"
     },
     {
-      "id": "conversations_sets_agents_status_to_online_for23_minutes",
-      "name": "Sets agent's status to online for 2-3 minutes",
-      "category": "conversations",
+      "id": "contacts_get_contacts",
+      "name": "Get all the contacts",
+      "category": "contacts",
       "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/conversations/agentOnlinePing",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contacts",
       "replay": "not_run"
     },
     {
-      "id": "conversations_send_amessage_as_an_agent",
-      "name": "Send a message as an agent",
-      "category": "conversations",
+      "id": "contacts_get_contacts_from_list",
+      "name": "Get contacts in a list",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contacts/lists/{listId}/contacts",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_get_folder",
+      "name": "Returns a folder's details",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contacts/folders/{folderId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_get_folder_lists",
+      "name": "Get lists in a folder",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contacts/folders/{folderId}/lists",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_get_folders",
+      "name": "Get all folders",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contacts/folders",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_get_list",
+      "name": "Get a list's details",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contacts/lists/{listId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_get_lists",
+      "name": "Get all the lists",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contacts/lists",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_get_segments",
+      "name": "Get all the segments",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contacts/segments",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_import_contacts",
+      "name": "Import contacts",
+      "category": "contacts",
       "visibility": "public",
       "effect": "write",
       "method": "POST",
-      "path": "/conversations/messages",
+      "path": "/contacts/import",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_remove_contact_from_list",
+      "name": "Delete a contact from a list",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/contacts/lists/{listId}/contacts/remove",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_request_contact_export",
+      "name": "Export contacts",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/contacts/export",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_update_attribute",
+      "name": "Update contact attribute",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/contacts/attributes/{attributeCategory}/{attributeName}",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_update_contact",
+      "name": "Update a contact",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/contacts/{identifier}",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_update_folder",
+      "name": "Update a folder",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/contacts/folders/{folderId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "contacts_update_list",
+      "name": "Update a list",
+      "category": "contacts",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/contacts/lists/{listId}",
       "replay": "not_run"
     },
     {
@@ -781,36 +763,6 @@
       "replay": "not_run"
     },
     {
-      "id": "conversations_get_amessage",
-      "name": "Get a message",
-      "category": "conversations",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/conversations/messages/{id}",
-      "replay": "not_run"
-    },
-    {
-      "id": "conversations_update_amessage_sent_by_an_agent",
-      "name": "Update a message sent by an agent",
-      "category": "conversations",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/conversations/messages/{id}",
-      "replay": "not_run"
-    },
-    {
-      "id": "conversations_send_an_automated_message_to_avisitor",
-      "name": "Send an automated message to a visitor",
-      "category": "conversations",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/conversations/pushedMessages",
-      "replay": "not_run"
-    },
-    {
       "id": "conversations_delete_an_automated_message",
       "name": "Delete an automated message",
       "category": "conversations",
@@ -818,6 +770,16 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/conversations/pushedMessages/{id}",
+      "replay": "not_run"
+    },
+    {
+      "id": "conversations_get_amessage",
+      "name": "Get a message",
+      "category": "conversations",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/conversations/messages/{id}",
       "replay": "not_run"
     },
     {
@@ -831,13 +793,23 @@
       "replay": "not_run"
     },
     {
-      "id": "conversations_update_an_automated_message",
-      "name": "Update an automated message",
+      "id": "conversations_send_amessage_as_an_agent",
+      "name": "Send a message as an agent",
       "category": "conversations",
       "visibility": "public",
       "effect": "write",
-      "method": "PUT",
-      "path": "/conversations/pushedMessages/{id}",
+      "method": "POST",
+      "path": "/conversations/messages",
+      "replay": "not_run"
+    },
+    {
+      "id": "conversations_send_an_automated_message_to_avisitor",
+      "name": "Send an automated message to a visitor",
+      "category": "conversations",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/conversations/pushedMessages",
       "replay": "not_run"
     },
     {
@@ -851,13 +823,33 @@
       "replay": "not_run"
     },
     {
-      "id": "coupons_get_coupon_collections",
-      "name": "Get all your coupon collections",
-      "category": "coupons",
+      "id": "conversations_sets_agents_status_to_online_for23_minutes",
+      "name": "Sets agent's status to online for 2-3 minutes",
+      "category": "conversations",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/couponCollections",
+      "effect": "write",
+      "method": "POST",
+      "path": "/conversations/agentOnlinePing",
+      "replay": "not_run"
+    },
+    {
+      "id": "conversations_update_amessage_sent_by_an_agent",
+      "name": "Update a message sent by an agent",
+      "category": "conversations",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/conversations/messages/{id}",
+      "replay": "not_run"
+    },
+    {
+      "id": "conversations_update_an_automated_message",
+      "name": "Update an automated message",
+      "category": "conversations",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/conversations/pushedMessages/{id}",
       "replay": "not_run"
     },
     {
@@ -871,6 +863,16 @@
       "replay": "not_run"
     },
     {
+      "id": "coupons_create_coupons",
+      "name": "Create coupons for a coupon collection",
+      "category": "coupons",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/coupons",
+      "replay": "not_run"
+    },
+    {
       "id": "coupons_get_coupon_collection",
       "name": "Get a coupon collection by id",
       "category": "coupons",
@@ -878,6 +880,16 @@
       "effect": "read",
       "method": "GET",
       "path": "/couponCollections/{id}",
+      "replay": "not_run"
+    },
+    {
+      "id": "coupons_get_coupon_collections",
+      "name": "Get all your coupon collections",
+      "category": "coupons",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/couponCollections",
       "replay": "not_run"
     },
     {
@@ -891,13 +903,13 @@
       "replay": "not_run"
     },
     {
-      "id": "coupons_create_coupons",
-      "name": "Create coupons for a coupon collection",
-      "category": "coupons",
+      "id": "custom_objects_batch_delete_object_records",
+      "name": "Delete multiple object records (up to 1000) asynchronously",
+      "category": "customObjects",
       "visibility": "public",
       "effect": "write",
       "method": "POST",
-      "path": "/coupons",
+      "path": "/objects/{object_type}/batch/delete",
       "replay": "not_run"
     },
     {
@@ -911,13 +923,13 @@
       "replay": "not_run"
     },
     {
-      "id": "custom_objects_batch_delete_object_records",
-      "name": "Delete multiple object records (up to 1000) asynchronously",
+      "id": "custom_objects_getrecords",
+      "name": "Get the list of object records and total records count for an object.",
       "category": "customObjects",
       "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/objects/{object_type}/batch/delete",
+      "effect": "read",
+      "method": "GET",
+      "path": "/objects/{object_type}/records",
       "replay": "not_run"
     },
     {
@@ -931,36 +943,6 @@
       "replay": "not_run"
     },
     {
-      "id": "custom_objects_getrecords",
-      "name": "Get the list of object records and total records count for an object.",
-      "category": "customObjects",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/objects/{object_type}/records",
-      "replay": "not_run"
-    },
-    {
-      "id": "deals_get_deal_attributes",
-      "name": "Get deal attributes",
-      "category": "deals",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/attributes/deals",
-      "replay": "not_run"
-    },
-    {
-      "id": "deals_get_all_deals",
-      "name": "Get all deals",
-      "category": "deals",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/deals",
-      "replay": "not_run"
-    },
-    {
       "id": "deals_create_adeal",
       "name": "Create a deal",
       "category": "deals",
@@ -968,26 +950,6 @@
       "effect": "write",
       "method": "POST",
       "path": "/crm/deals",
-      "replay": "not_run"
-    },
-    {
-      "id": "deals_import_deals_creation_and_updation",
-      "name": "Import deals(creation and updation)",
-      "category": "deals",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/crm/deals/import",
-      "replay": "not_run"
-    },
-    {
-      "id": "deals_link_and_unlink_adeal_with_contacts_and_companies",
-      "name": "Link and Unlink a deal with contacts and companies",
-      "category": "deals",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PATCH",
-      "path": "/crm/deals/link-unlink/{id}",
       "replay": "not_run"
     },
     {
@@ -1011,23 +973,13 @@
       "replay": "not_run"
     },
     {
-      "id": "deals_update_adeal",
-      "name": "Update a deal",
-      "category": "deals",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PATCH",
-      "path": "/crm/deals/{id}",
-      "replay": "not_run"
-    },
-    {
-      "id": "deals_get_pipeline_stages",
-      "name": "Get pipeline stages",
+      "id": "deals_get_all_deals",
+      "name": "Get all deals",
       "category": "deals",
       "visibility": "public",
       "effect": "read",
       "method": "GET",
-      "path": "/crm/pipeline/details",
+      "path": "/crm/deals",
       "replay": "not_run"
     },
     {
@@ -1051,13 +1003,63 @@
       "replay": "not_run"
     },
     {
-      "id": "domains_get_domains",
-      "name": "Get the list of all sender domains",
-      "category": "domains",
+      "id": "deals_get_deal_attributes",
+      "name": "Get deal attributes",
+      "category": "deals",
       "visibility": "public",
       "effect": "read",
       "method": "GET",
-      "path": "/senders/domains",
+      "path": "/crm/attributes/deals",
+      "replay": "not_run"
+    },
+    {
+      "id": "deals_get_pipeline_stages",
+      "name": "Get pipeline stages",
+      "category": "deals",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/pipeline/details",
+      "replay": "not_run"
+    },
+    {
+      "id": "deals_import_deals_creation_and_updation",
+      "name": "Import deals(creation and updation)",
+      "category": "deals",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/crm/deals/import",
+      "replay": "not_run"
+    },
+    {
+      "id": "deals_link_and_unlink_adeal_with_contacts_and_companies",
+      "name": "Link and Unlink a deal with contacts and companies",
+      "category": "deals",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PATCH",
+      "path": "/crm/deals/link-unlink/{id}",
+      "replay": "not_run"
+    },
+    {
+      "id": "deals_update_adeal",
+      "name": "Update a deal",
+      "category": "deals",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PATCH",
+      "path": "/crm/deals/{id}",
+      "replay": "not_run"
+    },
+    {
+      "id": "domains_authenticate_domain",
+      "name": "Authenticate a sender domain",
+      "category": "domains",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/senders/domains/{domainName}/authenticate",
       "replay": "not_run"
     },
     {
@@ -1091,53 +1093,13 @@
       "replay": "not_run"
     },
     {
-      "id": "domains_authenticate_domain",
-      "name": "Authenticate a sender domain",
+      "id": "domains_get_domains",
+      "name": "Get the list of all sender domains",
       "category": "domains",
       "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/senders/domains/{domainName}/authenticate",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_get_categories",
-      "name": "Return all your categories",
-      "category": "ecommerce",
-      "visibility": "public",
       "effect": "read",
       "method": "GET",
-      "path": "/categories",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_create_update_category",
-      "name": "Create/Update a category",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/categories",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_create_update_batch_category",
-      "name": "Create categories in batch",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/categories/batch",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_get_category_info",
-      "name": "Get a category details",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/categories/{id}",
+      "path": "/senders/domains",
       "replay": "not_run"
     },
     {
@@ -1151,73 +1113,13 @@
       "replay": "not_run"
     },
     {
-      "id": "ecommerce_get_attribution_metrics_for_one_or_more_brevo_campaigns_or_workflows",
-      "name": "Get attribution metrics for one or more Brevo campaigns or workflows",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/ecommerce/attribution/metrics",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_get_detailed_attribution_metrics_for_asingle_brevo_campaign_or_workflow",
-      "name": "Get detailed attribution metrics for a single Brevo campaign or workflow",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/ecommerce/attribution/metrics/{conversionSource}/{conversionSourceId}",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_get_attributed_product_sales_for_asingle_brevo_campaign_or_workflow",
-      "name": "Get attributed product sales for a single Brevo campaign or workflow",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/ecommerce/attribution/products/{conversionSource}/{conversionSourceId}",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_get_the_iso4217_compliant_display_currency_code_for_your_brevo_account",
-      "name": "Get the ISO 4217 compliant display currency code for your Brevo account",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/ecommerce/config/displayCurrency",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_set_config_display_currency",
-      "name": "Set the ISO 4217 compliant display currency code for your Brevo account",
+      "id": "ecommerce_add_wishlist_item",
+      "name": "Add a product to a wishlist",
       "category": "ecommerce",
       "visibility": "public",
       "effect": "write",
       "method": "POST",
-      "path": "/ecommerce/config/displayCurrency",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_get_orders",
-      "name": "Get order details",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/orders",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_create_order",
-      "name": "Managing the status of the order",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/orders/status",
+      "path": "/wishlists/{id}/items",
       "replay": "not_run"
     },
     {
@@ -1231,63 +1133,13 @@
       "replay": "not_run"
     },
     {
-      "id": "ecommerce_get_products",
-      "name": "Return all your products",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/products",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_create_update_product",
-      "name": "Create/Update a product",
+      "id": "ecommerce_create_order",
+      "name": "Managing the status of the order",
       "category": "ecommerce",
       "visibility": "public",
       "effect": "write",
       "method": "POST",
-      "path": "/products",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_create_update_batch_products",
-      "name": "Create products in batch",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/products/batch",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_get_product_info",
-      "name": "Get a product's details",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/products/{id}",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_delete_product_alerts",
-      "name": "Delete all the alerts of a product",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/products/{id}/alerts",
-      "replay": "not_run"
-    },
-    {
-      "id": "ecommerce_delete_product_alert",
-      "name": "Delete a product alert for a contact",
-      "category": "ecommerce",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/products/{id}/alerts/{type}",
+      "path": "/orders/status",
       "replay": "not_run"
     },
     {
@@ -1301,13 +1153,23 @@
       "replay": "not_run"
     },
     {
-      "id": "ecommerce_get_wishlists",
-      "name": "Return the wishlists of a contact",
+      "id": "ecommerce_create_update_batch_category",
+      "name": "Create categories in batch",
       "category": "ecommerce",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/wishlists",
+      "effect": "write",
+      "method": "POST",
+      "path": "/categories/batch",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_create_update_batch_products",
+      "name": "Create products in batch",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/products/batch",
       "replay": "not_run"
     },
     {
@@ -1321,13 +1183,23 @@
       "replay": "not_run"
     },
     {
-      "id": "ecommerce_delete_wishlist",
-      "name": "Delete a wishlist",
+      "id": "ecommerce_create_update_category",
+      "name": "Create/Update a category",
       "category": "ecommerce",
       "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/wishlists/{id}",
+      "effect": "write",
+      "method": "POST",
+      "path": "/categories",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_create_update_product",
+      "name": "Create/Update a product",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/products",
       "replay": "not_run"
     },
     {
@@ -1341,13 +1213,133 @@
       "replay": "not_run"
     },
     {
-      "id": "ecommerce_add_wishlist_item",
-      "name": "Add a product to a wishlist",
+      "id": "ecommerce_delete_product_alert",
+      "name": "Delete a product alert for a contact",
       "category": "ecommerce",
       "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/wishlists/{id}/items",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/products/{id}/alerts/{type}",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_delete_product_alerts",
+      "name": "Delete all the alerts of a product",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/products/{id}/alerts",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_delete_wishlist",
+      "name": "Delete a wishlist",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/wishlists/{id}",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_get_attributed_product_sales_for_asingle_brevo_campaign_or_workflow",
+      "name": "Get attributed product sales for a single Brevo campaign or workflow",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/ecommerce/attribution/products/{conversionSource}/{conversionSourceId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_get_attribution_metrics_for_one_or_more_brevo_campaigns_or_workflows",
+      "name": "Get attribution metrics for one or more Brevo campaigns or workflows",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/ecommerce/attribution/metrics",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_get_categories",
+      "name": "Return all your categories",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/categories",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_get_category_info",
+      "name": "Get a category details",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/categories/{id}",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_get_detailed_attribution_metrics_for_asingle_brevo_campaign_or_workflow",
+      "name": "Get detailed attribution metrics for a single Brevo campaign or workflow",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/ecommerce/attribution/metrics/{conversionSource}/{conversionSourceId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_get_orders",
+      "name": "Get order details",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/orders",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_get_product_info",
+      "name": "Get a product's details",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/products/{id}",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_get_products",
+      "name": "Return all your products",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/products",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_get_the_iso4217_compliant_display_currency_code_for_your_brevo_account",
+      "name": "Get the ISO 4217 compliant display currency code for your Brevo account",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/ecommerce/config/displayCurrency",
+      "replay": "not_run"
+    },
+    {
+      "id": "ecommerce_get_wishlists",
+      "name": "Return the wishlists of a contact",
+      "category": "ecommerce",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/wishlists",
       "replay": "not_run"
     },
     {
@@ -1361,13 +1353,13 @@
       "replay": "not_run"
     },
     {
-      "id": "email_campaigns_get_email_campaigns",
-      "name": "Return all your created email campaigns",
-      "category": "emailCampaigns",
+      "id": "ecommerce_set_config_display_currency",
+      "name": "Set the ISO 4217 compliant display currency code for your Brevo account",
+      "category": "ecommerce",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/emailCampaigns",
+      "effect": "write",
+      "method": "POST",
+      "path": "/ecommerce/config/displayCurrency",
       "replay": "not_run"
     },
     {
@@ -1381,16 +1373,6 @@
       "replay": "not_run"
     },
     {
-      "id": "email_campaigns_upload_image_to_gallery",
-      "name": "Upload an image to your account's image gallery",
-      "category": "emailCampaigns",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/emailCampaigns/images",
-      "replay": "not_run"
-    },
-    {
       "id": "email_campaigns_delete_email_campaign",
       "name": "Delete an email campaign",
       "category": "emailCampaigns",
@@ -1401,23 +1383,13 @@
       "replay": "not_run"
     },
     {
-      "id": "email_campaigns_get_email_campaign",
-      "name": "Get an email campaign report",
-      "category": "emailCampaigns",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/emailCampaigns/{campaignId}",
-      "replay": "not_run"
-    },
-    {
-      "id": "email_campaigns_update_email_campaign",
-      "name": "Update an email campaign",
+      "id": "email_campaigns_email_export_recipients",
+      "name": "Export the recipients of an email campaign",
       "category": "emailCampaigns",
       "visibility": "public",
       "effect": "write",
-      "method": "PUT",
-      "path": "/emailCampaigns/{campaignId}",
+      "method": "POST",
+      "path": "/emailCampaigns/{campaignId}/exportRecipients",
       "replay": "not_run"
     },
     {
@@ -1431,13 +1403,33 @@
       "replay": "not_run"
     },
     {
-      "id": "email_campaigns_email_export_recipients",
-      "name": "Export the recipients of an email campaign",
+      "id": "email_campaigns_get_email_campaign",
+      "name": "Get an email campaign report",
       "category": "emailCampaigns",
       "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/emailCampaigns/{campaignId}/exportRecipients",
+      "effect": "read",
+      "method": "GET",
+      "path": "/emailCampaigns/{campaignId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "email_campaigns_get_email_campaigns",
+      "name": "Return all your created email campaigns",
+      "category": "emailCampaigns",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/emailCampaigns",
+      "replay": "not_run"
+    },
+    {
+      "id": "email_campaigns_get_shared_template_url",
+      "name": "Get a shared template url",
+      "category": "emailCampaigns",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/emailCampaigns/{campaignId}/sharedUrl",
       "replay": "not_run"
     },
     {
@@ -1471,16 +1463,6 @@
       "replay": "not_run"
     },
     {
-      "id": "email_campaigns_get_shared_template_url",
-      "name": "Get a shared template url",
-      "category": "emailCampaigns",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/emailCampaigns/{campaignId}/sharedUrl",
-      "replay": "not_run"
-    },
-    {
       "id": "email_campaigns_update_campaign_status",
       "name": "Update an email campaign status",
       "category": "emailCampaigns",
@@ -1488,6 +1470,26 @@
       "effect": "write",
       "method": "PUT",
       "path": "/emailCampaigns/{campaignId}/status",
+      "replay": "not_run"
+    },
+    {
+      "id": "email_campaigns_update_email_campaign",
+      "name": "Update an email campaign",
+      "category": "emailCampaigns",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/emailCampaigns/{campaignId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "email_campaigns_upload_image_to_gallery",
+      "name": "Upload an image to your account's image gallery",
+      "category": "emailCampaigns",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/emailCampaigns/images",
       "replay": "not_run"
     },
     {
@@ -1521,13 +1523,13 @@
       "replay": "not_run"
     },
     {
-      "id": "event_get_events",
-      "name": "Get events",
+      "id": "event_create_batch_events",
+      "name": "Create events in batch",
       "category": "event",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/events",
+      "effect": "write",
+      "method": "POST",
+      "path": "/events/batch",
       "replay": "not_run"
     },
     {
@@ -1541,23 +1543,13 @@
       "replay": "not_run"
     },
     {
-      "id": "event_create_batch_events",
-      "name": "Create events in batch",
+      "id": "event_get_events",
+      "name": "Get events",
       "category": "event",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/events/batch",
-      "replay": "not_run"
-    },
-    {
-      "id": "external_feeds_get_all_external_feeds",
-      "name": "Get all external feeds",
-      "category": "externalFeeds",
       "visibility": "public",
       "effect": "read",
       "method": "GET",
-      "path": "/feeds",
+      "path": "/events",
       "replay": "not_run"
     },
     {
@@ -1581,6 +1573,16 @@
       "replay": "not_run"
     },
     {
+      "id": "external_feeds_get_all_external_feeds",
+      "name": "Get all external feeds",
+      "category": "externalFeeds",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/feeds",
+      "replay": "not_run"
+    },
+    {
       "id": "external_feeds_get_external_feed_by_uuid",
       "name": "Get external feed details",
       "category": "externalFeeds",
@@ -1598,26 +1600,6 @@
       "effect": "write",
       "method": "PUT",
       "path": "/feeds/{uuid}",
-      "replay": "not_run"
-    },
-    {
-      "id": "files_get_all_files",
-      "name": "Get all files",
-      "category": "files",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/files",
-      "replay": "not_run"
-    },
-    {
-      "id": "files_upload_afile",
-      "name": "Upload a file",
-      "category": "files",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/crm/files",
       "replay": "not_run"
     },
     {
@@ -1641,6 +1623,16 @@
       "replay": "not_run"
     },
     {
+      "id": "files_get_all_files",
+      "name": "Get all files",
+      "category": "files",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/files",
+      "replay": "not_run"
+    },
+    {
       "id": "files_get_file_details",
       "name": "Get file details",
       "category": "files",
@@ -1648,6 +1640,16 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/files/{id}/data",
+      "replay": "not_run"
+    },
+    {
+      "id": "files_upload_afile",
+      "name": "Upload a file",
+      "category": "files",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/crm/files",
       "replay": "not_run"
     },
     {
@@ -1681,126 +1683,6 @@
       "replay": "not_run"
     },
     {
-      "id": "master_account_create_anew_group_of_sub_accounts",
-      "name": "Create a new group of sub-accounts",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/corporate/group",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_delete_sub_account_from_group",
-      "name": "Delete sub-account from group",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/corporate/group/unlink/{groupId}/subAccounts",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_delete_agroup",
-      "name": "Delete a group",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/corporate/group/{id}",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_get_agroup_details",
-      "name": "GET a group details",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/corporate/group/{id}",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_update_agroup_of_sub_accounts",
-      "name": "Update a group of sub-accounts",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/corporate/group/{id}",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_get_sub_account_groups",
-      "name": "Get the list of groups",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/corporate/groups",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_get_corporate_invited_users_list",
-      "name": "Get the list of all admin users",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/corporate/invited/users",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_list_of_all_ips",
-      "name": "List of all IPs",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/corporate/ip",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_get_the_details_of_requested_master_account",
-      "name": "Get the details of requested master account",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/corporate/masterAccount",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_generate_sso_token_to_access_admin_account",
-      "name": "Generate SSO token to access admin account",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/corporate/ssoToken",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_get_the_list_of_all_the_sub_accounts_of_the_master_account",
-      "name": "Get the list of all the sub-accounts of the master account.",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/corporate/subAccount",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_create_anew_sub_account_under_amaster_account",
-      "name": "Create a new sub-account under a master account.",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/corporate/subAccount",
-      "replay": "not_run"
-    },
-    {
       "id": "master_account_associate_an_ip_to_sub_accounts",
       "name": "Associate an IP to sub-accounts",
       "category": "masterAccount",
@@ -1811,13 +1693,13 @@
       "replay": "not_run"
     },
     {
-      "id": "master_account_dissociate_an_ip_to_sub_accounts",
-      "name": "Dissociate an IP to sub-accounts",
+      "id": "master_account_change_admin_user_permissions",
+      "name": "Change admin user permissions",
       "category": "masterAccount",
       "visibility": "public",
       "effect": "write",
       "method": "PUT",
-      "path": "/corporate/subAccount/ip/dissociate",
+      "path": "/corporate/user/{email}/permissions",
       "replay": "not_run"
     },
     {
@@ -1831,63 +1713,23 @@
       "replay": "not_run"
     },
     {
-      "id": "master_account_generate_sso_token_to_access_sub_account",
-      "name": "Generate SSO token to access sub-account",
+      "id": "master_account_create_anew_group_of_sub_accounts",
+      "name": "Create a new group of sub-accounts",
       "category": "masterAccount",
       "visibility": "public",
       "effect": "write",
       "method": "POST",
-      "path": "/corporate/subAccount/ssoToken",
+      "path": "/corporate/group",
       "replay": "not_run"
     },
     {
-      "id": "master_account_delete_asub_account",
-      "name": "Delete a sub-account",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/corporate/subAccount/{id}",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_get_sub_account_details",
-      "name": "Get sub-account details",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/corporate/subAccount/{id}",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_enable_disable_sub_account_application_s",
-      "name": "Enable/disable sub-account application(s)",
+      "id": "master_account_create_anew_sub_account_under_amaster_account",
+      "name": "Create a new sub-account under a master account.",
       "category": "masterAccount",
       "visibility": "public",
       "effect": "write",
-      "method": "PUT",
-      "path": "/corporate/subAccount/{id}/applications/toggle",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_update_sub_account_plan",
-      "name": "Update sub-account plan",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/corporate/subAccount/{id}/plan",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_list_sub_account_api_keys",
-      "name": "List sub-account API keys",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/corporate/subAccount/{subAccountId}/key",
+      "method": "POST",
+      "path": "/corporate/subAccount",
       "replay": "not_run"
     },
     {
@@ -1901,6 +1743,26 @@
       "replay": "not_run"
     },
     {
+      "id": "master_account_delete_agroup",
+      "name": "Delete a group",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/corporate/group/{id}",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_delete_asub_account",
+      "name": "Delete a sub-account",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/corporate/subAccount/{id}",
+      "replay": "not_run"
+    },
+    {
       "id": "master_account_delete_sub_account_api_key",
       "name": "Delete a sub-account API key",
       "category": "masterAccount",
@@ -1908,6 +1770,86 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/corporate/subAccount/{subAccountId}/key/{keyId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_delete_sub_account_from_group",
+      "name": "Delete sub-account from group",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/corporate/group/unlink/{groupId}/subAccounts",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_dissociate_an_ip_to_sub_accounts",
+      "name": "Dissociate an IP to sub-accounts",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/corporate/subAccount/ip/dissociate",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_enable_disable_sub_account_application_s",
+      "name": "Enable/disable sub-account application(s)",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/corporate/subAccount/{id}/applications/toggle",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_generate_sso_token_to_access_admin_account",
+      "name": "Generate SSO token to access admin account",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/corporate/ssoToken",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_generate_sso_token_to_access_sub_account",
+      "name": "Generate SSO token to access sub-account",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/corporate/subAccount/ssoToken",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_get_agroup_details",
+      "name": "GET a group details",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/corporate/group/{id}",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_get_corporate_invited_users_list",
+      "name": "Get the list of all admin users",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/corporate/invited/users",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_get_corporate_user_permission",
+      "name": "Check admin user permissions",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/corporate/user/{email}/permissions",
       "replay": "not_run"
     },
     {
@@ -1921,23 +1863,43 @@
       "replay": "not_run"
     },
     {
-      "id": "master_account_update_sub_account_api_key",
-      "name": "Update a sub-account API key",
+      "id": "master_account_get_sub_account_details",
+      "name": "Get sub-account details",
       "category": "masterAccount",
       "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/corporate/subAccount/{subAccountId}/key/{keyId}",
+      "effect": "read",
+      "method": "GET",
+      "path": "/corporate/subAccount/{id}",
       "replay": "not_run"
     },
     {
-      "id": "master_account_update_sub_accounts_plan",
-      "name": "Update sub-accounts plan",
+      "id": "master_account_get_sub_account_groups",
+      "name": "Get the list of groups",
       "category": "masterAccount",
       "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/corporate/subAccounts/plan",
+      "effect": "read",
+      "method": "GET",
+      "path": "/corporate/groups",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_get_the_details_of_requested_master_account",
+      "name": "Get the details of requested master account",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/corporate/masterAccount",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_get_the_list_of_all_the_sub_accounts_of_the_master_account",
+      "name": "Get the list of all the sub-accounts of the master account.",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/corporate/subAccount",
       "replay": "not_run"
     },
     {
@@ -1948,6 +1910,26 @@
       "effect": "write",
       "method": "POST",
       "path": "/corporate/user/invitation/send",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_list_of_all_ips",
+      "name": "List of all IPs",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/corporate/ip",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_list_sub_account_api_keys",
+      "name": "List sub-account API keys",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/corporate/subAccount/{subAccountId}/key",
       "replay": "not_run"
     },
     {
@@ -1971,33 +1953,43 @@
       "replay": "not_run"
     },
     {
-      "id": "master_account_get_corporate_user_permission",
-      "name": "Check admin user permissions",
-      "category": "masterAccount",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/corporate/user/{email}/permissions",
-      "replay": "not_run"
-    },
-    {
-      "id": "master_account_change_admin_user_permissions",
-      "name": "Change admin user permissions",
+      "id": "master_account_update_agroup_of_sub_accounts",
+      "name": "Update a group of sub-accounts",
       "category": "masterAccount",
       "visibility": "public",
       "effect": "write",
       "method": "PUT",
-      "path": "/corporate/user/{email}/permissions",
+      "path": "/corporate/group/{id}",
       "replay": "not_run"
     },
     {
-      "id": "notes_get_all_notes",
-      "name": "Get all notes",
-      "category": "notes",
+      "id": "master_account_update_sub_account_api_key",
+      "name": "Update a sub-account API key",
+      "category": "masterAccount",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/notes",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/corporate/subAccount/{subAccountId}/key/{keyId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_update_sub_account_plan",
+      "name": "Update sub-account plan",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/corporate/subAccount/{id}/plan",
+      "replay": "not_run"
+    },
+    {
+      "id": "master_account_update_sub_accounts_plan",
+      "name": "Update sub-accounts plan",
+      "category": "masterAccount",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/corporate/subAccounts/plan",
       "replay": "not_run"
     },
     {
@@ -2018,6 +2010,16 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/crm/notes/{id}",
+      "replay": "not_run"
+    },
+    {
+      "id": "notes_get_all_notes",
+      "name": "Get all notes",
+      "category": "notes",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/notes",
       "replay": "not_run"
     },
     {
@@ -2071,16 +2073,6 @@
       "replay": "not_run"
     },
     {
-      "id": "process_get_processes",
-      "name": "Get background processes",
-      "category": "process",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/processes",
-      "replay": "not_run"
-    },
-    {
       "id": "process_get_process",
       "name": "Get process details",
       "category": "process",
@@ -2091,13 +2083,13 @@
       "replay": "not_run"
     },
     {
-      "id": "program_get_lplist",
-      "name": "Get loyalty program list",
-      "category": "program",
+      "id": "process_get_processes",
+      "name": "Get background processes",
+      "category": "process",
       "visibility": "public",
       "effect": "read",
       "method": "GET",
-      "path": "/loyalty/config/programs",
+      "path": "/processes",
       "replay": "not_run"
     },
     {
@@ -2108,6 +2100,26 @@
       "effect": "write",
       "method": "POST",
       "path": "/loyalty/config/programs",
+      "replay": "not_run"
+    },
+    {
+      "id": "program_delete_contact_members",
+      "name": "Delete subscription member",
+      "category": "program",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/loyalty/config/programs/{pid}/subscription-members",
+      "replay": "not_run"
+    },
+    {
+      "id": "program_delete_contact_subscription",
+      "name": "Delete subscription",
+      "category": "program",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/loyalty/config/programs/{pid}/contact/{cid}",
       "replay": "not_run"
     },
     {
@@ -2131,23 +2143,13 @@
       "replay": "not_run"
     },
     {
-      "id": "program_partially_update_loyalty_program",
-      "name": "Partially update loyalty program",
+      "id": "program_get_lplist",
+      "name": "Get loyalty program list",
       "category": "program",
       "visibility": "public",
-      "effect": "write",
-      "method": "PATCH",
-      "path": "/loyalty/config/programs/{pid}",
-      "replay": "not_run"
-    },
-    {
-      "id": "program_update_loyalty_program",
-      "name": "Update loyalty program",
-      "category": "program",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/loyalty/config/programs/{pid}",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/config/programs",
       "replay": "not_run"
     },
     {
@@ -2161,13 +2163,13 @@
       "replay": "not_run"
     },
     {
-      "id": "program_delete_contact_subscription",
-      "name": "Delete subscription",
+      "id": "program_partially_update_loyalty_program",
+      "name": "Partially update loyalty program",
       "category": "program",
       "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/loyalty/config/programs/{pid}/contact/{cid}",
+      "effect": "write",
+      "method": "PATCH",
+      "path": "/loyalty/config/programs/{pid}",
       "replay": "not_run"
     },
     {
@@ -2178,16 +2180,6 @@
       "effect": "write",
       "method": "POST",
       "path": "/loyalty/config/programs/{pid}/publish",
-      "replay": "not_run"
-    },
-    {
-      "id": "program_delete_contact_members",
-      "name": "Delete subscription member",
-      "category": "program",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/loyalty/config/programs/{pid}/subscription-members",
       "replay": "not_run"
     },
     {
@@ -2211,23 +2203,23 @@
       "replay": "not_run"
     },
     {
-      "id": "reward_get_code_count",
-      "name": "Get code count",
-      "category": "reward",
+      "id": "program_update_loyalty_program",
+      "name": "Update loyalty program",
+      "category": "program",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/loyalty/offer/programs/{pid}/code-pools/{cpid}/codes-count",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/loyalty/config/programs/{pid}",
       "replay": "not_run"
     },
     {
-      "id": "reward_get_reward_page_api",
-      "name": "Get Reward Page API",
+      "id": "reward_complete_redeem_transaction",
+      "name": "Complete redeem voucher request",
       "category": "reward",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/loyalty/offer/programs/{pid}/offers",
+      "effect": "write",
+      "method": "POST",
+      "path": "/loyalty/offer/programs/{pid}/rewards/redeem/{tid}/complete",
       "replay": "not_run"
     },
     {
@@ -2251,6 +2243,46 @@
       "replay": "not_run"
     },
     {
+      "id": "reward_get_code_count",
+      "name": "Get code count",
+      "category": "reward",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/offer/programs/{pid}/code-pools/{cpid}/codes-count",
+      "replay": "not_run"
+    },
+    {
+      "id": "reward_get_reward_information",
+      "name": "Get reward information",
+      "category": "reward",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/offer/programs/{pid}/rewards/{rid}",
+      "replay": "not_run"
+    },
+    {
+      "id": "reward_get_reward_page_api",
+      "name": "Get Reward Page API",
+      "category": "reward",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/offer/programs/{pid}/offers",
+      "replay": "not_run"
+    },
+    {
+      "id": "reward_get_voucher_for_acontact",
+      "name": "Get voucher for a contact",
+      "category": "reward",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/offer/programs/{pid}/vouchers",
+      "replay": "not_run"
+    },
+    {
       "id": "reward_redeem_voucher",
       "name": "Create redeem voucher request",
       "category": "reward",
@@ -2258,16 +2290,6 @@
       "effect": "write",
       "method": "POST",
       "path": "/loyalty/offer/programs/{pid}/rewards/redeem",
-      "replay": "not_run"
-    },
-    {
-      "id": "reward_complete_redeem_transaction",
-      "name": "Complete redeem voucher request",
-      "category": "reward",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/loyalty/offer/programs/{pid}/rewards/redeem/{tid}/complete",
       "replay": "not_run"
     },
     {
@@ -2291,36 +2313,6 @@
       "replay": "not_run"
     },
     {
-      "id": "reward_get_reward_information",
-      "name": "Get reward information",
-      "category": "reward",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/loyalty/offer/programs/{pid}/rewards/{rid}",
-      "replay": "not_run"
-    },
-    {
-      "id": "reward_get_voucher_for_acontact",
-      "name": "Get voucher for a contact",
-      "category": "reward",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/loyalty/offer/programs/{pid}/vouchers",
-      "replay": "not_run"
-    },
-    {
-      "id": "segments_list_segments",
-      "name": "Get all segments",
-      "category": "segments",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/segments",
-      "replay": "not_run"
-    },
-    {
       "id": "segments_create_segment",
       "name": "Create a segment",
       "category": "segments",
@@ -2328,16 +2320,6 @@
       "effect": "write",
       "method": "POST",
       "path": "/segments",
-      "replay": "not_run"
-    },
-    {
-      "id": "segments_list_segment_folders",
-      "name": "Get all segment folders",
-      "category": "segments",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/segments/folders",
       "replay": "not_run"
     },
     {
@@ -2361,13 +2343,23 @@
       "replay": "not_run"
     },
     {
-      "id": "segments_update_segment_metadata",
-      "name": "Update segment name or folder",
+      "id": "segments_list_segment_folders",
+      "name": "Get all segment folders",
       "category": "segments",
       "visibility": "public",
-      "effect": "write",
-      "method": "PATCH",
-      "path": "/segments/{segmentId}",
+      "effect": "read",
+      "method": "GET",
+      "path": "/segments/folders",
+      "replay": "not_run"
+    },
+    {
+      "id": "segments_list_segments",
+      "name": "Get all segments",
+      "category": "segments",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/segments",
       "replay": "not_run"
     },
     {
@@ -2381,13 +2373,13 @@
       "replay": "not_run"
     },
     {
-      "id": "senders_get_senders",
-      "name": "Get email senders",
-      "category": "senders",
+      "id": "segments_update_segment_metadata",
+      "name": "Update segment name or folder",
+      "category": "segments",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/senders",
+      "effect": "write",
+      "method": "PATCH",
+      "path": "/segments/{segmentId}",
       "replay": "not_run"
     },
     {
@@ -2401,16 +2393,6 @@
       "replay": "not_run"
     },
     {
-      "id": "senders_get_ips",
-      "name": "Get all the dedicated IPs for your account",
-      "category": "senders",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/senders/ips",
-      "replay": "not_run"
-    },
-    {
       "id": "senders_delete_sender",
       "name": "Delete a sender",
       "category": "senders",
@@ -2421,13 +2403,13 @@
       "replay": "not_run"
     },
     {
-      "id": "senders_update_sender",
-      "name": "Update a sender",
+      "id": "senders_get_ips",
+      "name": "Get all the dedicated IPs for your account",
       "category": "senders",
       "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/senders/{senderId}",
+      "effect": "read",
+      "method": "GET",
+      "path": "/senders/ips",
       "replay": "not_run"
     },
     {
@@ -2441,6 +2423,26 @@
       "replay": "not_run"
     },
     {
+      "id": "senders_get_senders",
+      "name": "Get email senders",
+      "category": "senders",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/senders",
+      "replay": "not_run"
+    },
+    {
+      "id": "senders_update_sender",
+      "name": "Update a sender",
+      "category": "senders",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/senders/{senderId}",
+      "replay": "not_run"
+    },
+    {
       "id": "senders_validate_sender_by_otp",
       "name": "Validate a sender using OTP",
       "category": "senders",
@@ -2448,16 +2450,6 @@
       "effect": "write",
       "method": "PUT",
       "path": "/senders/{senderId}/validate",
-      "replay": "not_run"
-    },
-    {
-      "id": "sms_campaigns_get_sms_campaigns",
-      "name": "Returns the information for all your created SMS campaigns",
-      "category": "smsCampaigns",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/smsCampaigns",
       "replay": "not_run"
     },
     {
@@ -2491,13 +2483,13 @@
       "replay": "not_run"
     },
     {
-      "id": "sms_campaigns_update_sms_campaign",
-      "name": "Update an SMS campaign",
+      "id": "sms_campaigns_get_sms_campaigns",
+      "name": "Returns the information for all your created SMS campaigns",
       "category": "smsCampaigns",
       "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/smsCampaigns/{campaignId}",
+      "effect": "read",
+      "method": "GET",
+      "path": "/smsCampaigns",
       "replay": "not_run"
     },
     {
@@ -2541,6 +2533,16 @@
       "replay": "not_run"
     },
     {
+      "id": "sms_campaigns_update_sms_campaign",
+      "name": "Update an SMS campaign",
+      "category": "smsCampaigns",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/smsCampaigns/{campaignId}",
+      "replay": "not_run"
+    },
+    {
       "id": "sms_campaigns_update_sms_campaign_status",
       "name": "Update a campaign's status",
       "category": "smsCampaigns",
@@ -2548,16 +2550,6 @@
       "effect": "write",
       "method": "PUT",
       "path": "/smsCampaigns/{campaignId}/status",
-      "replay": "not_run"
-    },
-    {
-      "id": "tasks_get_all_tasks",
-      "name": "Get all tasks",
-      "category": "tasks",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/tasks",
       "replay": "not_run"
     },
     {
@@ -2581,6 +2573,26 @@
       "replay": "not_run"
     },
     {
+      "id": "tasks_get_all_task_types",
+      "name": "Get all task types",
+      "category": "tasks",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/tasktypes",
+      "replay": "not_run"
+    },
+    {
+      "id": "tasks_get_all_tasks",
+      "name": "Get all tasks",
+      "category": "tasks",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/tasks",
+      "replay": "not_run"
+    },
+    {
       "id": "tasks_get_atask",
       "name": "Get a task",
       "category": "tasks",
@@ -2601,16 +2613,6 @@
       "replay": "not_run"
     },
     {
-      "id": "tasks_get_all_task_types",
-      "name": "Get all task types",
-      "category": "tasks",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/tasktypes",
-      "replay": "not_run"
-    },
-    {
       "id": "tier_add_subscription_to_tier",
       "name": "Assign a tier",
       "category": "tier",
@@ -2618,56 +2620,6 @@
       "effect": "write",
       "method": "POST",
       "path": "/loyalty/tier/programs/{pid}/contacts/{cid}/tiers/{tid}",
-      "replay": "not_run"
-    },
-    {
-      "id": "tier_get_list_of_tier_groups",
-      "name": "List tier groups",
-      "category": "tier",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/loyalty/tier/programs/{pid}/tier-groups",
-      "replay": "not_run"
-    },
-    {
-      "id": "tier_create_tier_group",
-      "name": "Create a tier group",
-      "category": "tier",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/loyalty/tier/programs/{pid}/tier-groups",
-      "replay": "not_run"
-    },
-    {
-      "id": "tier_delete_tier_group",
-      "name": "Delete tier group",
-      "category": "tier",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/loyalty/tier/programs/{pid}/tier-groups/{gid}",
-      "replay": "not_run"
-    },
-    {
-      "id": "tier_get_tier_group",
-      "name": "Get tier group",
-      "category": "tier",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/loyalty/tier/programs/{pid}/tier-groups/{gid}",
-      "replay": "not_run"
-    },
-    {
-      "id": "tier_update_tier_group",
-      "name": "Update tier group",
-      "category": "tier",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/loyalty/tier/programs/{pid}/tier-groups/{gid}",
       "replay": "not_run"
     },
     {
@@ -2681,13 +2633,13 @@
       "replay": "not_run"
     },
     {
-      "id": "tier_get_loyalty_program_tier",
-      "name": "List tiers",
+      "id": "tier_create_tier_group",
+      "name": "Create a tier group",
       "category": "tier",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/loyalty/tier/programs/{pid}/tiers",
+      "effect": "write",
+      "method": "POST",
+      "path": "/loyalty/tier/programs/{pid}/tier-groups",
       "replay": "not_run"
     },
     {
@@ -2701,6 +2653,46 @@
       "replay": "not_run"
     },
     {
+      "id": "tier_delete_tier_group",
+      "name": "Delete tier group",
+      "category": "tier",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/loyalty/tier/programs/{pid}/tier-groups/{gid}",
+      "replay": "not_run"
+    },
+    {
+      "id": "tier_get_list_of_tier_groups",
+      "name": "List tier groups",
+      "category": "tier",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/tier/programs/{pid}/tier-groups",
+      "replay": "not_run"
+    },
+    {
+      "id": "tier_get_loyalty_program_tier",
+      "name": "List tiers",
+      "category": "tier",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/tier/programs/{pid}/tiers",
+      "replay": "not_run"
+    },
+    {
+      "id": "tier_get_tier_group",
+      "name": "Get tier group",
+      "category": "tier",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/tier/programs/{pid}/tier-groups/{gid}",
+      "replay": "not_run"
+    },
+    {
       "id": "tier_update_tier",
       "name": "Update tier",
       "category": "tier",
@@ -2711,33 +2703,13 @@
       "replay": "not_run"
     },
     {
-      "id": "transactional_emails_get_transac_blocked_contacts",
-      "name": "Get the list of blocked or unsubscribed transactional contacts",
-      "category": "transactionalEmails",
+      "id": "tier_update_tier_group",
+      "name": "Update tier group",
+      "category": "tier",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/smtp/blockedContacts",
-      "replay": "not_run"
-    },
-    {
-      "id": "transactional_emails_unblock_or_resubscribe_atransactional_contact",
-      "name": "Unblock or resubscribe a transactional contact",
-      "category": "transactionalEmails",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/smtp/blockedContacts/{email}",
-      "replay": "not_run"
-    },
-    {
-      "id": "transactional_emails_get_blocked_domains",
-      "name": "Get the list of blocked domains",
-      "category": "transactionalEmails",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/smtp/blockedDomains",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/loyalty/tier/programs/{pid}/tier-groups/{gid}",
       "replay": "not_run"
     },
     {
@@ -2748,6 +2720,26 @@
       "effect": "write",
       "method": "POST",
       "path": "/smtp/blockedDomains",
+      "replay": "not_run"
+    },
+    {
+      "id": "transactional_emails_create_smtp_template",
+      "name": "Create an email template",
+      "category": "transactionalEmails",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/smtp/templates",
+      "replay": "not_run"
+    },
+    {
+      "id": "transactional_emails_delete_an_smtp_transactional_log",
+      "name": "Delete an SMTP transactional log",
+      "category": "transactionalEmails",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/smtp/log/{identifier}",
       "replay": "not_run"
     },
     {
@@ -2771,16 +2763,6 @@
       "replay": "not_run"
     },
     {
-      "id": "transactional_emails_send_transac_email",
-      "name": "Send a transactional email",
-      "category": "transactionalEmails",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/smtp/email",
-      "replay": "not_run"
-    },
-    {
       "id": "transactional_emails_delete_scheduled_email_by_id",
       "name": "Delete scheduled emails by batchId or messageId",
       "category": "transactionalEmails",
@@ -2788,106 +2770,6 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/smtp/email/{identifier}",
-      "replay": "not_run"
-    },
-    {
-      "id": "transactional_emails_get_scheduled_email_by_id",
-      "name": "Fetch scheduled emails by batchId or messageId",
-      "category": "transactionalEmails",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/smtp/emailStatus/{identifier}",
-      "replay": "not_run"
-    },
-    {
-      "id": "transactional_emails_get_transac_emails_list",
-      "name": "Get the list of transactional emails on the basis of allowed filters",
-      "category": "transactionalEmails",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/smtp/emails",
-      "replay": "not_run"
-    },
-    {
-      "id": "transactional_emails_get_transac_email_content",
-      "name": "Get the personalized content of a sent transactional email",
-      "category": "transactionalEmails",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/smtp/emails/{uuid}",
-      "replay": "not_run"
-    },
-    {
-      "id": "transactional_emails_delete_an_smtp_transactional_log",
-      "name": "Delete an SMTP transactional log",
-      "category": "transactionalEmails",
-      "visibility": "public",
-      "effect": "delete",
-      "method": "DELETE",
-      "path": "/smtp/log/{identifier}",
-      "replay": "not_run"
-    },
-    {
-      "id": "transactional_emails_get_aggregated_smtp_report",
-      "name": "Get your transactional email activity aggregated over a period of time",
-      "category": "transactionalEmails",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/smtp/statistics/aggregatedReport",
-      "replay": "not_run"
-    },
-    {
-      "id": "transactional_emails_get_email_event_report",
-      "name": "Get all your transactional email activity (unaggregated events)",
-      "category": "transactionalEmails",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/smtp/statistics/events",
-      "replay": "not_run"
-    },
-    {
-      "id": "transactional_emails_get_smtp_report",
-      "name": "Get your transactional email activity aggregated per day",
-      "category": "transactionalEmails",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/smtp/statistics/reports",
-      "replay": "not_run"
-    },
-    {
-      "id": "transactional_emails_post_preview_smtp_email_templates",
-      "name": "Generate the rendered preview of transactional template",
-      "category": "transactionalEmails",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/smtp/template/preview",
-      "replay": "not_run"
-    },
-    {
-      "id": "transactional_emails_get_smtp_templates",
-      "name": "Get the list of email templates",
-      "category": "transactionalEmails",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/smtp/templates",
-      "replay": "not_run"
-    },
-    {
-      "id": "transactional_emails_create_smtp_template",
-      "name": "Create an email template",
-      "category": "transactionalEmails",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/smtp/templates",
       "replay": "not_run"
     },
     {
@@ -2901,6 +2783,56 @@
       "replay": "not_run"
     },
     {
+      "id": "transactional_emails_get_aggregated_smtp_report",
+      "name": "Get your transactional email activity aggregated over a period of time",
+      "category": "transactionalEmails",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/smtp/statistics/aggregatedReport",
+      "replay": "not_run"
+    },
+    {
+      "id": "transactional_emails_get_blocked_domains",
+      "name": "Get the list of blocked domains",
+      "category": "transactionalEmails",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/smtp/blockedDomains",
+      "replay": "not_run"
+    },
+    {
+      "id": "transactional_emails_get_email_event_report",
+      "name": "Get all your transactional email activity (unaggregated events)",
+      "category": "transactionalEmails",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/smtp/statistics/events",
+      "replay": "not_run"
+    },
+    {
+      "id": "transactional_emails_get_scheduled_email_by_id",
+      "name": "Fetch scheduled emails by batchId or messageId",
+      "category": "transactionalEmails",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/smtp/emailStatus/{identifier}",
+      "replay": "not_run"
+    },
+    {
+      "id": "transactional_emails_get_smtp_report",
+      "name": "Get your transactional email activity aggregated per day",
+      "category": "transactionalEmails",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/smtp/statistics/reports",
+      "replay": "not_run"
+    },
+    {
       "id": "transactional_emails_get_smtp_template",
       "name": "Returns the template information",
       "category": "transactionalEmails",
@@ -2911,13 +2843,53 @@
       "replay": "not_run"
     },
     {
-      "id": "transactional_emails_update_smtp_template",
-      "name": "Update an email template",
+      "id": "transactional_emails_get_smtp_templates",
+      "name": "Get the list of email templates",
+      "category": "transactionalEmails",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/smtp/templates",
+      "replay": "not_run"
+    },
+    {
+      "id": "transactional_emails_get_transac_blocked_contacts",
+      "name": "Get the list of blocked or unsubscribed transactional contacts",
+      "category": "transactionalEmails",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/smtp/blockedContacts",
+      "replay": "not_run"
+    },
+    {
+      "id": "transactional_emails_get_transac_email_content",
+      "name": "Get the personalized content of a sent transactional email",
+      "category": "transactionalEmails",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/smtp/emails/{uuid}",
+      "replay": "not_run"
+    },
+    {
+      "id": "transactional_emails_get_transac_emails_list",
+      "name": "Get the list of transactional emails on the basis of allowed filters",
+      "category": "transactionalEmails",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/smtp/emails",
+      "replay": "not_run"
+    },
+    {
+      "id": "transactional_emails_post_preview_smtp_email_templates",
+      "name": "Generate the rendered preview of transactional template",
       "category": "transactionalEmails",
       "visibility": "public",
       "effect": "write",
-      "method": "PUT",
-      "path": "/smtp/templates/{templateId}",
+      "method": "POST",
+      "path": "/smtp/template/preview",
       "replay": "not_run"
     },
     {
@@ -2931,23 +2903,33 @@
       "replay": "not_run"
     },
     {
-      "id": "transactional_sms_send_async_transactional_sms",
-      "name": "Send SMS message asynchronously to a mobile number",
-      "category": "transactionalSms",
+      "id": "transactional_emails_send_transac_email",
+      "name": "Send a transactional email",
+      "category": "transactionalEmails",
       "visibility": "public",
       "effect": "write",
       "method": "POST",
-      "path": "/transactionalSMS/send",
+      "path": "/smtp/email",
       "replay": "not_run"
     },
     {
-      "id": "transactional_sms_get_transac_aggregated_sms_report",
-      "name": "Get your SMS activity aggregated over a period of time",
-      "category": "transactionalSms",
+      "id": "transactional_emails_unblock_or_resubscribe_atransactional_contact",
+      "name": "Unblock or resubscribe a transactional contact",
+      "category": "transactionalEmails",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/transactionalSMS/statistics/aggregatedReport",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/smtp/blockedContacts/{email}",
+      "replay": "not_run"
+    },
+    {
+      "id": "transactional_emails_update_smtp_template",
+      "name": "Update an email template",
+      "category": "transactionalEmails",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/smtp/templates/{templateId}",
       "replay": "not_run"
     },
     {
@@ -2961,6 +2943,16 @@
       "replay": "not_run"
     },
     {
+      "id": "transactional_sms_get_transac_aggregated_sms_report",
+      "name": "Get your SMS activity aggregated over a period of time",
+      "category": "transactionalSms",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/transactionalSMS/statistics/aggregatedReport",
+      "replay": "not_run"
+    },
+    {
       "id": "transactional_sms_get_transac_sms_report",
       "name": "Get your SMS activity aggregated per day",
       "category": "transactionalSms",
@@ -2971,13 +2963,13 @@
       "replay": "not_run"
     },
     {
-      "id": "transactional_whats_app_send_whatsapp_message",
-      "name": "Send a WhatsApp message",
-      "category": "transactionalWhatsApp",
+      "id": "transactional_sms_send_async_transactional_sms",
+      "name": "Send SMS message asynchronously to a mobile number",
+      "category": "transactionalSms",
       "visibility": "public",
       "effect": "write",
       "method": "POST",
-      "path": "/whatsapp/sendMessage",
+      "path": "/transactionalSMS/send",
       "replay": "not_run"
     },
     {
@@ -2991,23 +2983,13 @@
       "replay": "not_run"
     },
     {
-      "id": "user_get_invited_users_list",
-      "name": "Get the list of all your users",
-      "category": "user",
+      "id": "transactional_whats_app_send_whatsapp_message",
+      "name": "Send a WhatsApp message",
+      "category": "transactionalWhatsApp",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/organization/invited/users",
-      "replay": "not_run"
-    },
-    {
-      "id": "user_get_custom_roles",
-      "name": "Get custom roles",
-      "category": "user",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/organization/roles",
+      "effect": "write",
+      "method": "POST",
+      "path": "/whatsapp/sendMessage",
       "replay": "not_run"
     },
     {
@@ -3031,6 +3013,16 @@
       "replay": "not_run"
     },
     {
+      "id": "user_edit_user_permission",
+      "name": "Update permission for a user",
+      "category": "user",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/organization/user/update/permissions",
+      "replay": "not_run"
+    },
+    {
       "id": "user_get_custom_role",
       "name": "Get a custom role",
       "category": "user",
@@ -3041,53 +3033,23 @@
       "replay": "not_run"
     },
     {
-      "id": "user_update_custom_role",
-      "name": "Update a custom role",
+      "id": "user_get_custom_roles",
+      "name": "Get custom roles",
       "category": "user",
       "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/organization/roles/{roleId}",
+      "effect": "read",
+      "method": "GET",
+      "path": "/organization/roles",
       "replay": "not_run"
     },
     {
-      "id": "user_put_revoke_user_permission",
-      "name": "Revoke user permission",
+      "id": "user_get_invited_users_list",
+      "name": "Get the list of all your users",
       "category": "user",
       "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/organization/user/invitation/revoke/{email}",
-      "replay": "not_run"
-    },
-    {
-      "id": "user_inviteuser",
-      "name": "Send invitation to user",
-      "category": "user",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/organization/user/invitation/send",
-      "replay": "not_run"
-    },
-    {
-      "id": "user_putresendcancelinvitation",
-      "name": "Resend / Cancel invitation",
-      "category": "user",
-      "visibility": "public",
-      "effect": "write",
-      "method": "PUT",
-      "path": "/organization/user/invitation/{action}/{email}",
-      "replay": "not_run"
-    },
-    {
-      "id": "user_edit_user_permission",
-      "name": "Update permission for a user",
-      "category": "user",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/organization/user/update/permissions",
+      "effect": "read",
+      "method": "GET",
+      "path": "/organization/invited/users",
       "replay": "not_run"
     },
     {
@@ -3101,13 +3063,43 @@
       "replay": "not_run"
     },
     {
-      "id": "wallet_redeem_wallet_pass",
-      "name": "Redeem a wallet pass",
-      "category": "wallet",
+      "id": "user_inviteuser",
+      "name": "Send invitation to user",
+      "category": "user",
       "visibility": "public",
       "effect": "write",
       "method": "POST",
-      "path": "/wallet/passes/{installationId}/redeem",
+      "path": "/organization/user/invitation/send",
+      "replay": "not_run"
+    },
+    {
+      "id": "user_put_revoke_user_permission",
+      "name": "Revoke user permission",
+      "category": "user",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/organization/user/invitation/revoke/{email}",
+      "replay": "not_run"
+    },
+    {
+      "id": "user_putresendcancelinvitation",
+      "name": "Resend / Cancel invitation",
+      "category": "user",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/organization/user/invitation/{action}/{email}",
+      "replay": "not_run"
+    },
+    {
+      "id": "user_update_custom_role",
+      "name": "Update a custom role",
+      "category": "user",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/organization/roles/{roleId}",
       "replay": "not_run"
     },
     {
@@ -3121,13 +3113,13 @@
       "replay": "not_run"
     },
     {
-      "id": "webhooks_get_webhooks",
-      "name": "Get all webhooks",
-      "category": "webhooks",
+      "id": "wallet_redeem_wallet_pass",
+      "name": "Redeem a wallet pass",
+      "category": "wallet",
       "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/webhooks",
+      "effect": "write",
+      "method": "POST",
+      "path": "/wallet/passes/{installationId}/redeem",
       "replay": "not_run"
     },
     {
@@ -3141,16 +3133,6 @@
       "replay": "not_run"
     },
     {
-      "id": "webhooks_export_webhooks_history",
-      "name": "Export webhook history",
-      "category": "webhooks",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/webhooks/export",
-      "replay": "not_run"
-    },
-    {
       "id": "webhooks_delete_webhook",
       "name": "Delete a webhook",
       "category": "webhooks",
@@ -3158,6 +3140,16 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/webhooks/{webhookId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "webhooks_export_webhooks_history",
+      "name": "Export webhook history",
+      "category": "webhooks",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/webhooks/export",
       "replay": "not_run"
     },
     {
@@ -3171,6 +3163,16 @@
       "replay": "not_run"
     },
     {
+      "id": "webhooks_get_webhooks",
+      "name": "Get all webhooks",
+      "category": "webhooks",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/webhooks",
+      "replay": "not_run"
+    },
+    {
       "id": "webhooks_update_webhook",
       "name": "Update a webhook",
       "category": "webhooks",
@@ -3178,16 +3180,6 @@
       "effect": "write",
       "method": "PUT",
       "path": "/webhooks/{webhookId}",
-      "replay": "not_run"
-    },
-    {
-      "id": "whats_app_campaigns_get_whats_app_campaigns",
-      "name": "Return all your created WhatsApp campaigns",
-      "category": "whatsAppCampaigns",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/whatsappCampaigns",
       "replay": "not_run"
     },
     {
@@ -3201,16 +3193,6 @@
       "replay": "not_run"
     },
     {
-      "id": "whats_app_campaigns_get_whats_app_config",
-      "name": "Get your WhatsApp API account information",
-      "category": "whatsAppCampaigns",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/whatsappCampaigns/config",
-      "replay": "not_run"
-    },
-    {
       "id": "whats_app_campaigns_create_whats_app_template",
       "name": "Create a WhatsApp template",
       "category": "whatsAppCampaigns",
@@ -3218,26 +3200,6 @@
       "effect": "write",
       "method": "POST",
       "path": "/whatsappCampaigns/template",
-      "replay": "not_run"
-    },
-    {
-      "id": "whats_app_campaigns_get_whats_app_templates",
-      "name": "Return all your created WhatsApp templates",
-      "category": "whatsAppCampaigns",
-      "visibility": "public",
-      "effect": "read",
-      "method": "GET",
-      "path": "/whatsappCampaigns/template-list",
-      "replay": "not_run"
-    },
-    {
-      "id": "whats_app_campaigns_send_whats_app_template_approval",
-      "name": "Send your WhatsApp template for approval",
-      "category": "whatsAppCampaigns",
-      "visibility": "public",
-      "effect": "write",
-      "method": "POST",
-      "path": "/whatsappCampaigns/template/approval/{templateId}",
       "replay": "not_run"
     },
     {
@@ -3258,6 +3220,46 @@
       "effect": "read",
       "method": "GET",
       "path": "/whatsappCampaigns/{campaignId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "whats_app_campaigns_get_whats_app_campaigns",
+      "name": "Return all your created WhatsApp campaigns",
+      "category": "whatsAppCampaigns",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/whatsappCampaigns",
+      "replay": "not_run"
+    },
+    {
+      "id": "whats_app_campaigns_get_whats_app_config",
+      "name": "Get your WhatsApp API account information",
+      "category": "whatsAppCampaigns",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/whatsappCampaigns/config",
+      "replay": "not_run"
+    },
+    {
+      "id": "whats_app_campaigns_get_whats_app_templates",
+      "name": "Return all your created WhatsApp templates",
+      "category": "whatsAppCampaigns",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/whatsappCampaigns/template-list",
+      "replay": "not_run"
+    },
+    {
+      "id": "whats_app_campaigns_send_whats_app_template_approval",
+      "name": "Send your WhatsApp template for approval",
+      "category": "whatsAppCampaigns",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/whatsappCampaigns/template/approval/{templateId}",
       "replay": "not_run"
     },
     {

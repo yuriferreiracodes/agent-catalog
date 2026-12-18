@@ -1,20 +1,21 @@
 """Read/write the catalog on disk.
 
-Layout (all committed, none of it secret):
+Layout (all committed, none of it secret), one folder per product:
 
     catalog/
-      catalog.json          meta + one summary line per action (what an agent searches)
-      actions/<id>.json     full action: params, request/response schemas, sources, replay
+      <product>/
+        catalog.json          meta + one summary line per action (what an agent searches)
+        actions/<id>.json     full action: params, request/response schemas, sources, replay
+        verification/        reports from `agentcatalog verify`
 """
 
 from __future__ import annotations
 
 import json
-from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
-from agentcatalog.catalog.model import Action, AuthMethod, CatalogMeta
+from agentcatalog.catalog.model import Action, AuthMethod, CatalogMeta, count_by_visibility, product_slug
 from agentcatalog.settings import get_settings
 
 
@@ -22,10 +23,26 @@ def now_iso() -> str:
     return datetime.now(UTC).replace(microsecond=0).isoformat()
 
 
+def catalog_root() -> Path:
+    return get_settings().catalog_dir
+
+
+def product_dirs(root: Path | None = None) -> list[Path]:
+    """Every product folder that holds a catalog."""
+    root = root or catalog_root()
+    return sorted(p.parent for p in root.glob("*/catalog.json"))
+
+
 class CatalogStore:
-    def __init__(self, directory: Path | None = None):
-        self.dir = directory or get_settings().catalog_dir
+    """Files of ONE product's catalog."""
+
+    def __init__(self, directory: Path):
+        self.dir = directory
         self.actions_dir = self.dir / "actions"
+
+    @classmethod
+    def for_product(cls, product: str, root: Path | None = None) -> CatalogStore:
+        return cls((root or catalog_root()) / product_slug(product))
 
     # -- write ----------------------------------------------------------------
     def save(self, meta: CatalogMeta, actions: list[Action]) -> None:
@@ -36,10 +53,11 @@ class CatalogStore:
                 stale.unlink()
         for action in actions:
             self.save_action(action)
-        meta.counts = dict(Counter(a.visibility for a in actions)) | {"total": len(actions)}
+        meta = meta.model_copy(update={"counts": count_by_visibility(actions)})
         index = {
             "meta": meta.model_dump(),
-            "actions": [a.summary().model_dump() for a in actions],
+            # sorted by id: the file does not change when only the order of actions does
+            "actions": [a.summary().model_dump() for a in sorted(actions, key=lambda a: a.id)],
         }
         (self.dir / "catalog.json").write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n")
 
