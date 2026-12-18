@@ -22,15 +22,16 @@ product-specific facts belong in data (catalog, config), not in `if product == .
 backend/   Python 3.12, FastAPI, uv
   src/agentcatalog/
     api/          FastAPI app (app.py), MongoDB client (db.py)
-    catalog/      Action model (model.py) and JSON store (store.py)
+    catalog/      model.py (Action), classify.py (public/private/both), invocation.py (inputs -> HTTP request),
+                  store.py (JSON files), repository.py (MongoDB + versions), sync.py (import/export)
     discovery/    spec_finder.py (find specs from a URL), openapi_extract.py (spec -> actions), public.py
     verify/       openapi_diff.py: compare catalog with the official spec
     agent/        chat agent (later)
     settings.py   all config from env vars
-    cli.py        `agentcatalog discover|verify`
+    cli.py        `agentcatalog discover|verify|import|export|versions|diff`
   tests/
 frontend/  React, TypeScript, Vite (calls the backend on /api)
-catalog/   the generated catalog (committed): catalog.json + actions/<id>.json + verification/
+catalog/   the generated catalogs (committed), one folder per product: <product>/catalog.json, actions/, verification/
 evidence/  redacted captures and replay results (committed); evidence/raw/ is git-ignored
 docker-compose.yml   mongo + backend + frontend
 ```
@@ -45,6 +46,7 @@ uv sync
 uv run uvicorn agentcatalog.api.app:app --reload
 uv run agentcatalog discover https://www.brevo.com
 uv run agentcatalog verify                # must say PASS
+uv run agentcatalog import | export | versions | diff OLD NEW
 uv run ruff check . && uv run ruff format --check .
 uv run pytest -q
 
@@ -67,7 +69,8 @@ npm run lint && npm run typecheck && npm run build
 
 - Python: type hints everywhere, Ruff (lint + format, line length 120), small functions, docstrings that explain *why*.
 - Pydantic models for data that crosses a boundary (API, files, DB).
-- Tests with pytest; network calls are mocked in unit tests.
+- Tests with pytest; network calls are mocked in unit tests. Repository tests use a real MongoDB on a throw-away database (skipped locally without MongoDB, required in CI).
+- Catalog files are written sorted by action id, so a diff shows real changes only.
 - TypeScript: strict mode, function components, no `any`.
 
 ## Git and PRs

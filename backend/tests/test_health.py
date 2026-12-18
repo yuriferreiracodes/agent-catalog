@@ -22,7 +22,8 @@ class FakeMongo:
 
 @pytest.fixture
 def catalog_dir(tmp_path: Path) -> Path:
-    CatalogStore(tmp_path).save(CatalogMeta(product="Demo", product_url="https://x", generated_at="now"), [])
+    meta = CatalogMeta(product="Demo", product_url="https://x", generated_at="now")
+    CatalogStore.for_product("Demo", root=tmp_path).save(meta, [])
     return tmp_path
 
 
@@ -41,7 +42,7 @@ def test_health_ok_when_mongo_answers(catalog_dir, monkeypatch):
         r = c.get("/api/health")
     assert r.status_code == 200
     assert r.json()["mongodb"] == "ok"
-    assert r.json()["catalog"] == {"found": True, "actions": 0}
+    assert r.json()["catalog"] == {"products": {"demo": 0}}
 
 
 def test_health_503_when_mongo_is_down(catalog_dir, monkeypatch):
@@ -52,8 +53,9 @@ def test_health_503_when_mongo_is_down(catalog_dir, monkeypatch):
 
 
 def test_health_does_not_leak_paths_and_survives_a_broken_catalog(tmp_path, monkeypatch):
-    (tmp_path / "catalog.json").write_text("{not json")
+    (tmp_path / "broken").mkdir()
+    (tmp_path / "broken" / "catalog.json").write_text("{not json")
     with client(True, tmp_path, monkeypatch) as c:
         body = c.get("/api/health").json()
-    assert body["catalog"] == {"found": True, "readable": False}
+    assert body["catalog"] == {"products": {"broken": "unreadable"}}
     assert str(tmp_path) not in str(body)
