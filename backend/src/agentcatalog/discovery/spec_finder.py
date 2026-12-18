@@ -23,6 +23,8 @@ from urllib.parse import urljoin, urlparse
 import httpx
 import yaml
 
+from agentcatalog.discovery.url_guard import BlockedURL, UnresolvableHost, guarded_client
+
 Emit = Callable[..., None]
 
 USER_AGENT = "agentcatalog-discovery/0.1 (+api catalog builder)"
@@ -83,12 +85,26 @@ def registrable_domain(url: str) -> str:
     return ".".join(parts[-2:]) if len(parts) >= 2 else host
 
 
+class _SpecYamlLoader(yaml.SafeLoader):
+    """SafeLoader that keeps dates and times as strings.
+
+    Plain YAML turns `example: 2023-10-06` into a datetime object. OpenAPI documents
+    are JSON-compatible, so such values must stay strings (and datetimes cannot be
+    stored as JSON or hashed later)."""
+
+
+_SpecYamlLoader.yaml_implicit_resolvers = {
+    first: [(tag, regex) for tag, regex in resolvers if tag != "tag:yaml.org,2002:timestamp"]
+    for first, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
+}
+
+
 def parse_spec(text: str) -> dict[str, Any] | None:
     try:
         doc = json.loads(text)
     except ValueError:
         try:
-            doc = yaml.safe_load(text)
+            doc = yaml.load(text, Loader=_SpecYamlLoader)  # noqa: S506 - SafeLoader subclass
         except yaml.YAMLError:
             return None
     if isinstance(doc, dict) and ("openapi" in doc or "swagger" in doc) and "paths" in doc:
@@ -101,10 +117,12 @@ class SpecFinder:
 
     def __init__(self, client: httpx.Client | None = None, emit: Emit = noop, max_fetches: int = 80):
         self._owns_client = client is None
-        self.client = client or httpx.Client(headers={"User-Agent": USER_AGENT}, follow_redirects=True, timeout=30)
+        # the default client refuses non-public addresses on every request (see url_guard)
+        self.client = client or guarded_client(USER_AGENT)
         self.emit = emit
         self.max_fetches = max_fetches
         self._fetched: dict[str, httpx.Response | None] = {}
+        self._bad_hosts: set[str] = set()  # blocked or not resolvable: report once, then skip
 
     def __enter__(self) -> SpecFinder:
         return self
@@ -118,8 +136,19 @@ class SpecFinder:
             return self._fetched[url]
         if len(self._fetched) >= self.max_fetches:
             return None
+        host = urlparse(url).hostname or ""
+        if host in self._bad_hosts:
+            return None
         try:
             resp = self.client.get(url)
+        except UnresolvableHost as exc:
+            self._bad_hosts.add(host)
+            self.emit("fetch_error", str(exc))
+            resp = None
+        except BlockedURL as exc:
+            self._bad_hosts.add(host)
+            self.emit("blocked", str(exc))
+            resp = None
         except httpx.HTTPError as exc:
             self.emit("fetch_error", f"{url}: {exc}")
             resp = None
@@ -187,22 +216,10 @@ class SpecFinder:
         result.roots = self.candidate_roots(product_url)
         self.emit("roots", f"Candidate doc roots: {', '.join(result.roots)}", roots=result.roots)
 
-        seen_specs: set[str] = set()
-        seen_fingerprints: set[tuple] = set()
         for root in result.roots:
             for url, via in self._spec_candidates_from_root(root, result):
                 for spec in self._resolve(url, via):
-                    if spec.url in seen_specs or spec.fingerprint in seen_fingerprints:
-                        continue
-                    seen_specs.add(spec.url)
-                    seen_fingerprints.add(spec.fingerprint)
-                    result.specs.append(spec)
-                    self.emit(
-                        "spec",
-                        f"Found OpenAPI {spec.version} spec with {spec.operation_count} operations: {spec.url}",
-                        url=spec.url,
-                        operations=spec.operation_count,
-                    )
+                    self._add(result, spec)
             # once a root yields specs we stop probing further roots: they are
             # usually mirrors or the API host itself
             if result.specs:
@@ -210,3 +227,27 @@ class SpecFinder:
         if not result.specs:
             self.emit("spec", "No machine-readable spec found")
         return result
+
+    def from_urls(self, urls: list[str]) -> DiscoveryResult:
+        """The user gave the spec URL(s): skip the search. An index page is followed too."""
+        result = DiscoveryResult()
+        for url in urls:
+            self.emit("spec", f"Reading spec URL given by the user: {url}")
+            specs = self._resolve(url, "given by the user")
+            if not specs:
+                self.emit("spec", f"No OpenAPI or Swagger document at {url}")
+            for spec in specs:
+                self._add(result, spec)
+        return result
+
+    def _add(self, result: DiscoveryResult, spec: FoundSpec) -> None:
+        """Keep a spec unless we already have it (same URL, or same API in another format)."""
+        if any(s.url == spec.url or s.fingerprint == spec.fingerprint for s in result.specs):
+            return
+        result.specs.append(spec)
+        self.emit(
+            "spec",
+            f"Found OpenAPI {spec.version} spec with {spec.operation_count} operations: {spec.url}",
+            url=spec.url,
+            operations=spec.operation_count,
+        )

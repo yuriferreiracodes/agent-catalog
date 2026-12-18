@@ -68,3 +68,34 @@ def test_does_not_close_a_client_it_does_not_own():
     with SpecFinder(client=client):
         pass
     assert not client.is_closed
+
+
+def test_spec_urls_given_by_the_user_skip_the_search():
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    with SpecFinder(client=client) as finder:
+        result = finder.from_urls(["https://developers.acme.test/openapi.json"])  # an index page
+    assert sorted(s.document["info"]["title"] for s in result.specs) == ["Billing", "Contacts"]
+    assert result.roots == []  # no homepage, no subdomain guessing
+
+
+def test_yaml_dates_stay_strings():
+    from agentcatalog.discovery.spec_finder import parse_spec
+
+    doc = parse_spec("openapi: 3.0.3\npaths: {}\nx-example:\n  created: 2023-10-06\n  at: 2023-10-06T10:00:00Z\n")
+    assert doc["x-example"] == {"created": "2023-10-06", "at": "2023-10-06T10:00:00Z"}
+
+
+def test_a_blocked_host_is_reported_once():
+    from agentcatalog.discovery.url_guard import BlockedURL
+
+    def handler(request):
+        raise AssertionError("must not be called")
+
+    def block(request):
+        raise BlockedURL(f"{request.url.host} points to a non-public address")
+
+    client = httpx.Client(transport=httpx.MockTransport(handler), event_hooks={"request": [block]})
+    events = []
+    with SpecFinder(client=client, emit=lambda stage, msg, **_: events.append(stage)) as finder:
+        finder.discover("http://localhost:8000")
+    assert events.count("blocked") == 6  # localhost + 5 guessed doc subdomains, once each

@@ -6,6 +6,7 @@ uv run uvicorn agentcatalog.api.app:app --reload
 from __future__ import annotations
 
 import asyncio
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -17,8 +18,13 @@ from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
 from agentcatalog.api.db import Mongo
+from agentcatalog.api.routes import catalog, discovery
+from agentcatalog.catalog.repository import CatalogRepository
 from agentcatalog.catalog.store import CatalogStore, product_dirs
+from agentcatalog.discovery.runs import DiscoveryRunRepository
 from agentcatalog.settings import Settings, get_settings
+
+log = logging.getLogger(__name__)
 
 
 def catalog_status(root: Path) -> dict[str, Any]:
@@ -37,9 +43,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        app.state.mongo = Mongo(settings)
+        mongo = Mongo(settings)
+        app.state.mongo = mongo
+        app.state.catalog = CatalogRepository(mongo.db)
+        app.state.runs = DiscoveryRunRepository(mongo.db)
+        if await mongo.ping():
+            await app.state.catalog.ensure_indexes()
+            await app.state.runs.ensure_indexes()
+        else:
+            log.warning("MongoDB not reachable at startup; /api/health will report it")
         yield
-        await app.state.mongo.close()
+        await mongo.close()
 
     app = FastAPI(title="agent-catalog", version="0.1.0", lifespan=lifespan)
     app.add_middleware(
@@ -48,6 +62,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    app.include_router(discovery.router)
+    app.include_router(catalog.router)
 
     @app.get("/api/health/live")
     async def live() -> dict[str, str]:

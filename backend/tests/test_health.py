@@ -1,4 +1,5 @@
 from pathlib import Path
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from fastapi.testclient import TestClient
@@ -10,8 +11,12 @@ from agentcatalog.settings import Settings
 
 
 class FakeMongo:
+    """Health tests do not need a database: collections accept index creation only."""
+
     def __init__(self, ok: bool):
         self.ok = ok
+        self.db = MagicMock()
+        self.db.__getitem__.return_value.create_index = AsyncMock()
 
     async def ping(self) -> bool:
         return self.ok

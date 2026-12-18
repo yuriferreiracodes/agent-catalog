@@ -21,10 +21,11 @@ product-specific facts belong in data (catalog, config), not in `if product == .
 ```
 backend/   Python 3.12, FastAPI, uv
   src/agentcatalog/
-    api/          FastAPI app (app.py), MongoDB client (db.py)
+    api/          FastAPI app (app.py), MongoDB client (db.py), deps.py, routes/ (discovery, catalog)
     catalog/      model.py (Action), classify.py (public/private/both), invocation.py (inputs -> HTTP request),
                   store.py (JSON files), repository.py (MongoDB + versions), sync.py (import/export)
-    discovery/    spec_finder.py (find specs from a URL), openapi_extract.py (spec -> actions), public.py
+    discovery/    spec_finder.py (find specs from a URL), url_guard.py (public addresses only),
+                  openapi_extract.py (spec -> actions), public.py, runs.py (runs in MongoDB), service.py (run -> version)
     verify/       openapi_diff.py: compare catalog with the official spec
     agent/        chat agent (later)
     settings.py   all config from env vars
@@ -60,10 +61,11 @@ npm run lint && npm run typecheck && npm run build
 1. **No secrets in the repo.** No API keys, passwords, cookies, session tokens or personal data in code, catalog, evidence, tests, logs or commit messages. Config comes from env vars (`.env` is git-ignored; document new vars in `.env.example`). Use `SecretStr` for secrets in settings.
 2. **The catalog must match the official spec.** Public schemas are copied from the spec, never invented or "improved". After any change to discovery or the catalog, run `agentcatalog verify`; it must PASS.
 3. **The verifier must stay independent** from the extractor (own fetch, own `$ref` walking). If you change one, do not reuse the other's code to make tests pass. Every new check gets a test that breaks the catalog on purpose and expects a failure.
-4. **Private actions run over HTTP only** (httpx + saved session). Never automate clicks in the product UI to execute an action. Playwright is only for login and for recording network calls.
-5. **Evidence is redacted** before it is written outside `evidence/raw/`.
-6. **Ask before actions with side effects** on a real account (send email, delete data) in the agent and in tests.
-7. **Keep it simple.** No new dependency or abstraction without a clear need.
+4. **Fetch only public addresses.** Any code that downloads a URL from a user or a page must use `guarded_client` (url_guard.py).
+5. **Private actions run over HTTP only** (httpx + saved session). Never automate clicks in the product UI to execute an action. Playwright is only for login and for recording network calls.
+6. **Evidence is redacted** before it is written outside `evidence/raw/`.
+7. **Ask before actions with side effects** on a real account (send email, delete data) in the agent and in tests.
+8. **Keep it simple.** No new dependency or abstraction without a clear need.
 
 ## Coding standards
 

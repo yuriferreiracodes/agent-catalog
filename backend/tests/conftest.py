@@ -2,6 +2,7 @@ import os
 import uuid
 
 import pytest
+from pymongo import MongoClient
 
 from agentcatalog.api.db import Mongo
 from agentcatalog.catalog.repository import CatalogRepository
@@ -32,3 +33,24 @@ async def repo():
     yield repository
     await mongo.client.drop_database(settings.mongodb_db)
     await mongo.close()
+
+
+def _skip_or_fail(reason: str) -> None:
+    if os.environ.get("REQUIRE_MONGO") == "1":
+        pytest.fail(reason)
+    pytest.skip(reason)
+
+
+@pytest.fixture
+def mongo_settings(tmp_path):
+    """Settings pointing to a fresh, throw-away MongoDB database (dropped after the test)."""
+    settings = Settings(mongodb_db=f"test_{uuid.uuid4().hex[:12]}", catalog_dir=tmp_path)
+    client = MongoClient(settings.mongodb_url, serverSelectionTimeoutMS=2000)
+    try:
+        client.admin.command("ping")
+    except Exception:
+        client.close()
+        _skip_or_fail(f"MongoDB not reachable at {settings.mongodb_url}")
+    yield settings
+    client.drop_database(settings.mongodb_db)
+    client.close()

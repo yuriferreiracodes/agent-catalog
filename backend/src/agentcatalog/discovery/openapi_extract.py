@@ -15,6 +15,7 @@ from __future__ import annotations
 import copy
 import re
 from typing import Any
+from urllib.parse import urljoin, urlparse
 
 from agentcatalog.catalog.model import (
     Action,
@@ -24,7 +25,7 @@ from agentcatalog.catalog.model import (
     Response,
     Source,
 )
-from agentcatalog.discovery.spec_finder import FoundSpec
+from agentcatalog.discovery.spec_finder import Emit, FoundSpec, noop
 
 HTTP_METHODS = ("get", "post", "put", "patch", "delete")
 
@@ -111,71 +112,100 @@ def _content(resolver: RefResolver, content: dict[str, Any] | None) -> dict[str,
     return {media: resolver.inline(body.get("schema", {})) for media, body in (content or {}).items()}
 
 
-def extract_actions(spec: FoundSpec) -> list[Action]:
-    doc = spec.document
-    resolver = RefResolver(doc)
-    servers = doc.get("servers") or [{"url": ""}]
-    base_url = servers[0]["url"].rstrip("/")
-    global_security = doc.get("security")
-    scheme_ids = list(doc.get("components", {}).get("securitySchemes", {}).keys())
+def base_url_of(spec: FoundSpec) -> str:
+    """First server URL, with default values for `{variables}`. A relative server
+    URL (e.g. "/v3") is relative to where the spec was downloaded."""
+    servers = spec.document.get("servers") or [{"url": ""}]
+    server = servers[0]
+    url = server.get("url", "")
+    for name, variable in (server.get("variables") or {}).items():
+        url = url.replace("{" + name + "}", str(variable.get("default", "")))
+    return urljoin(spec.url, url).rstrip("/") if not urlparse(url).scheme else url.rstrip("/")
 
+
+def _action_from_operation(
+    spec: FoundSpec, resolver: RefResolver, base_url: str, path: str, method: str, path_item: dict[str, Any]
+) -> Action:
+    doc = spec.document
+    op = path_item[method]
+    body = None
+    if "requestBody" in op:
+        rb = resolver.inline(op["requestBody"])
+        content = _content(resolver, rb.get("content"))
+        body = RequestBody(
+            required=bool(rb.get("required", False)),
+            description=rb.get("description", ""),
+            content_type=next(iter(content), "application/json"),
+            content=content,
+        )
+    responses = {}
+    for status, raw_resp in op.get("responses", {}).items():
+        resp = resolver.inline(raw_resp)
+        responses[str(status)] = Response(
+            description=resp.get("description", ""),
+            content=_content(resolver, resp.get("content")),
+        )
+    security = op.get("security", doc.get("security"))
+    scheme_ids = list(doc.get("components", {}).get("securitySchemes", {}).keys())
+    return Action(
+        id=action_id(method, path, op),
+        name=op.get("summary") or f"{method.upper()} {path}",
+        description=op.get("description", ""),
+        category=(op.get("tags") or ["general"])[0],
+        visibility="public",
+        effect=effect_of(method),
+        method=method.upper(),
+        base_url=base_url,
+        path=path,
+        auth=sorted({k for req in security for k in req}) if security else scheme_ids,
+        parameters=_parameters(resolver, path_item, op),
+        request_body=body,
+        responses=responses,
+        deprecated=bool(op.get("deprecated", False)),
+        sources=[Source(kind="openapi", ref=spec.url, operation_id=op.get("operationId"))],
+    )
+
+
+def extract_actions(spec: FoundSpec, emit: Emit = noop) -> list[Action]:
+    """One action per operation. An operation we cannot read (for example a `$ref` to
+    another file) is skipped and reported, so one bad operation never stops discovery."""
+    resolver = RefResolver(spec.document)
+    base_url = base_url_of(spec)
     actions: list[Action] = []
-    for path, raw_item in doc.get("paths", {}).items():
-        path_item = resolver.inline(raw_item) if "$ref" in raw_item else raw_item
+    for path, raw_item in spec.document.get("paths", {}).items():
+        try:
+            path_item = resolver.inline(raw_item) if "$ref" in raw_item else raw_item
+        except (ValueError, KeyError, TypeError) as exc:
+            emit("skipped", f"{path}: cannot read path item ({exc})")
+            continue
         for method in HTTP_METHODS:
             if method not in path_item:
                 continue
-            op = path_item[method]
-            body = None
-            if "requestBody" in op:
-                rb = resolver.inline(op["requestBody"])
-                content = _content(resolver, rb.get("content"))
-                body = RequestBody(
-                    required=bool(rb.get("required", False)),
-                    description=rb.get("description", ""),
-                    content_type=next(iter(content), "application/json"),
-                    content=content,
-                )
-            responses = {}
-            for status, raw_resp in op.get("responses", {}).items():
-                resp = resolver.inline(raw_resp)
-                responses[str(status)] = Response(
-                    description=resp.get("description", ""),
-                    content=_content(resolver, resp.get("content")),
-                )
-            security = op.get("security", global_security)
-            auth = sorted({k for req in security for k in req}) if security else scheme_ids
-            actions.append(
-                Action(
-                    id=action_id(method, path, op),
-                    name=op.get("summary") or f"{method.upper()} {path}",
-                    description=op.get("description", ""),
-                    category=(op.get("tags") or ["general"])[0],
-                    visibility="public",
-                    effect=effect_of(method),
-                    method=method.upper(),
-                    base_url=base_url,
-                    path=path,
-                    auth=auth,
-                    parameters=_parameters(resolver, path_item, op),
-                    request_body=body,
-                    responses=responses,
-                    deprecated=bool(op.get("deprecated", False)),
-                    sources=[Source(kind="openapi", ref=spec.url, operation_id=op.get("operationId"))],
-                )
-            )
+            try:
+                actions.append(_action_from_operation(spec, resolver, base_url, path, method, path_item))
+            except (ValueError, KeyError, TypeError) as exc:  # pydantic ValidationError is a ValueError
+                emit("skipped", f"{method.upper()} {path}: {exc.__class__.__name__}: {str(exc)[:200]}")
     return actions
 
 
-def merge_public(specs: list[FoundSpec]) -> tuple[list[Action], list[AuthMethod]]:
+def is_openapi3(spec: FoundSpec) -> bool:
+    return str(spec.document.get("openapi", "")).startswith("3.")
+
+
+def merge_public(specs: list[FoundSpec], emit: Emit = noop) -> tuple[list[Action], list[AuthMethod]]:
     """Merge actions from several specs. The same (method, path) declared twice is
     kept once; the later source is recorded so the overlap is visible."""
     by_key: dict[tuple[str, str], Action] = {}
     auth: dict[str, AuthMethod] = {}
     for spec in specs:
+        if not is_openapi3(spec):
+            # Swagger 2.0 has another shape (no requestBody/content); reading it as 3.x
+            # would give wrong schemas, so we say so instead of guessing.
+            emit("skipped", f"{spec.url}: Swagger/OpenAPI {spec.version} is not supported yet (only 3.x)")
+            continue
         for method in auth_methods_from(spec.document):
             auth.setdefault(method.id, method)
-        for action in extract_actions(spec):
+        for action in extract_actions(spec, emit):
             key = (action.method, action.path)
             if key in by_key:
                 by_key[key].sources += action.sources
