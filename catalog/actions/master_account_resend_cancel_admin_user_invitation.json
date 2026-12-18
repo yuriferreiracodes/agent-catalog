@@ -1,0 +1,92 @@
+{
+  "id": "master_account_resend_cancel_admin_user_invitation",
+  "name": "Resend / cancel admin user invitation",
+  "description": "This endpoint will allow the user to:\n- Resend an admin user invitation\n- Cancel an admin user invitation\n",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PUT",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/user/invitation/{action}/{email}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "action",
+      "in": "path",
+      "required": true,
+      "description": "Action to be performed (cancel / resend)",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "resend",
+          "cancel"
+        ],
+        "title": "CorporateUserInvitationActionEmailPutParametersAction"
+      }
+    },
+    {
+      "name": "email",
+      "in": "path",
+      "required": true,
+      "description": "Email address of the recipient",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Response of the action performed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string",
+              "description": "Action success message"
+            }
+          },
+          "title": "Master account_resendCancelAdminUserInvitation_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_resendCancelAdminUserInvitation"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

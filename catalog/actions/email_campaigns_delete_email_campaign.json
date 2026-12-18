@@ -1,0 +1,197 @@
+{
+  "id": "email_campaigns_delete_email_campaign",
+  "name": "Delete an email campaign",
+  "description": "Delete an email campaign by its campaign ID. Only campaigns that have not been scheduled can be deleted; attempting to delete a campaign that has already been scheduled will return a 403 permission denied error. Related data in templates, newsletter builder, and schedule collections is also cleaned up.",
+  "category": "emailCampaigns",
+  "visibility": "public",
+  "effect": "delete",
+  "method": "DELETE",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/emailCampaigns/{campaignId}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "campaignId",
+      "in": "path",
+      "required": true,
+      "description": "id of the campaign",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    }
+  ],
+  "responses": {
+    "204": {
+      "description": "Email campaign has been deleted",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "EmailCampaignsCampaignIdDeleteResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DeleteEmailCampaignRequestBadRequestError"
+        }
+      }
+    },
+    "403": {
+      "description": "Permission denied. A campaign that has already been scheduled cannot be deleted.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "EmailCampaignsCampaignIdDeleteResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DeleteEmailCampaignRequestNotFoundError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
+      "operation_id": "emailCampaigns_deleteEmailCampaign"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "id": "companies_update_acompany",
+  "name": "Update a company",
+  "description": "Update an existing company''s attributes, name, linked contacts, or linked deals. Note that passing `linkedContactsIds` or `linkedDealsIds` replaces the entire list of associations, so omitted IDs will be removed. The company name cannot be set to an empty string.",
+  "category": "companies",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PATCH",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/companies/{id}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "Updated company details.",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "type": "object",
+            "properties": {},
+            "description": "Attributes for company update",
+            "title": "CompaniesIdPatchRequestBodyContentApplicationJsonSchemaAttributes"
+          },
+          "countryCode": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Country code if phone_number is passed in attributes."
+          },
+          "linkedContactsIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "Warning - Using PATCH on linkedContactIds replaces the list of linked contacts. Omitted IDs will be removed."
+          },
+          "linkedDealsIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "objectID"
+            },
+            "description": "Warning - Using PATCH on linkedDealsIds replaces the list of linked deals. Omitted IDs will be removed."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of company"
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Company updated successfully",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "attributes": {
+              "type": "object",
+              "properties": {},
+              "description": "Company attributes with values",
+              "title": "CompanyAttributes"
+            },
+            "id": {
+              "type": "string",
+              "description": "Unique company id"
+            },
+            "linkedContactsIds": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "description": "Contact ids for contacts linked to this company"
+            },
+            "linkedDealsIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Deal ids for deals linked to this company"
+            }
+          },
+          "description": "Company Details",
+          "title": "Company"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "CompaniesIdPatchResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "UpdateACompanyRequestBadRequestError"
+        }
+      }
+    },
+    "404": {
+      "description": "Returned when company id is not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/sales-crm.json",
+      "operation_id": "companies_updateACompany"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

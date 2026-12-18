@@ -1,0 +1,267 @@
+{
+  "id": "whats_app_campaigns_get_whats_app_campaigns",
+  "name": "Return all your created WhatsApp campaigns",
+  "description": "Retrieve a paginated list of all your WhatsApp campaigns with their statistics and metadata. Results can be filtered by creation date range using startDate and endDate, with a default limit of 50 and maximum of 100 per page. The sort order defaults to descending by modification date.",
+  "category": "whatsAppCampaigns",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/whatsappCampaigns",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if endDate is used**. Starting (urlencoded) UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ) to filter the WhatsApp campaigns created. **Prefer to pass your timezone in date-time format for accurate result**\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if startDate is used**. Ending (urlencoded) UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ) to filter the WhatsApp campaigns created. **Prefer to pass your timezone in date-time format for accurate result**\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of documents per page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 0,
+        "maximum": 100,
+        "default": 50
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Index of the first document in the page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "default": 0
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order of record modification. Default order is **descending** if `sort` is not passed",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc",
+        "title": "WhatsappCampaignsGetParametersSort"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "WhatsApp campaigns information",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "campaigns": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "campaignName": {
+                    "type": "string",
+                    "description": "Name of the WhatsApp Campaign"
+                  },
+                  "campaignStatus": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "scheduled",
+                      "pending",
+                      "approved",
+                      "running",
+                      "suspended",
+                      "rejected",
+                      "sent"
+                    ],
+                    "description": "Status of the Whatsapp Campaign",
+                    "title": "WhatsappCampaignsGetResponsesContentApplicationJsonSchemaCampaignsItemsCampaignStatus"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "description": "Creation UTC date-time of the WhatsApp campaign (YYYY-MM-DDTHH:mm:ss.SSSZ)"
+                  },
+                  "errorReason": {
+                    "type": "string",
+                    "description": "Error Reason associated with the WhatsApp campaign sending"
+                  },
+                  "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the WhatsApp Campaign"
+                  },
+                  "invalidatedContacts": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Count of invalidated contacts"
+                  },
+                  "modifiedAt": {
+                    "type": "string",
+                    "description": "UTC date-time of last modification of the WhatsApp campaign (YYYY-MM-DDTHH:mm:ss.SSSZ)"
+                  },
+                  "readPercentage": {
+                    "type": "string",
+                    "title": "float",
+                    "description": "Read percentage of the the whatsapp campaign created"
+                  },
+                  "scheduledAt": {
+                    "type": "string",
+                    "description": "UTC date-time on which WhatsApp campaign is scheduled. Should be in YYYY-MM-DDTHH:mm:ss.SSSZ format"
+                  },
+                  "stats": {
+                    "type": "object",
+                    "properties": {
+                      "delivered": {
+                        "type": "integer"
+                      },
+                      "notSent": {
+                        "type": "integer"
+                      },
+                      "read": {
+                        "type": "integer"
+                      },
+                      "sent": {
+                        "type": "integer"
+                      },
+                      "unsubscribe": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "delivered",
+                      "notSent",
+                      "read",
+                      "sent",
+                      "unsubscribe"
+                    ],
+                    "title": "WhatsappCampStats"
+                  },
+                  "templateId": {
+                    "type": "string",
+                    "description": "Id of the WhatsApp template"
+                  }
+                },
+                "required": [
+                  "campaignName",
+                  "campaignStatus",
+                  "createdAt",
+                  "id",
+                  "modifiedAt",
+                  "scheduledAt",
+                  "templateId"
+                ],
+                "title": "WhatsappCampaignsGetResponsesContentApplicationJsonSchemaCampaignsItems"
+              }
+            },
+            "count": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Number of WhatsApp campaigns retrieved"
+            }
+          },
+          "title": "WhatsApp Campaigns_getWhatsAppCampaigns_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "WhatsappCampaignsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetWhatsAppCampaignsRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
+      "operation_id": "whatsAppCampaigns_getWhatsAppCampaigns"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

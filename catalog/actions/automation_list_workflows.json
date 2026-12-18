@@ -1,0 +1,195 @@
+{
+  "id": "automation_list_workflows",
+  "name": "List automation workflows",
+  "description": "Returns the account's automation workflows with their ID, name and status, newest first. Filter by part of the name with `name` and by status with `status`. At most `limit` workflows are returned (50 by default); when `total_workflows_count` is larger, page with `offset`.\n",
+  "category": "automation",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/automation/workflows",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "name",
+      "in": "query",
+      "required": false,
+      "description": "Optional. Part of the automation's name, case-insensitive (for example \"welcome\" finds \"Welcome series\"). A value made only of digits also matches the automation with that ID. 1 to 255 characters.",
+      "schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      }
+    },
+    {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "description": "Optional. Only automations with this status. active, pause, or inactive (a draft or a stopped automation).",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "active",
+          "pause",
+          "inactive"
+        ],
+        "title": "AutomationWorkflowsGetParametersStatus"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Optional. Number of automations to return, 1 to 100 (default 50). If `total_workflows_count` is larger than the number returned, page with `offset` or narrow with `name`.",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Optional. Number of matching automations to skip, for paging with `limit`.",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 0
+      }
+    },
+    {
+      "name": "triggerTypes",
+      "in": "query",
+      "required": false,
+      "description": "Optional. Comma-separated object types that start the automation, as the Brevo automation list filters them (`contacts` for automations on contacts). Usually leave it out.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "The matching automations",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "total_workflows_count": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Number of automations that match the filters, whatever `limit` and `offset`"
+            },
+            "workflows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the automation, for `GET /automation/workflows/{workflowId}` and `PUT /automation/workflows/{workflowId}`"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name of the automation, as shown in Brevo"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "active, pause, or inactive (a draft or a stopped automation)"
+                  }
+                },
+                "title": "AutomationWorkflowsGetResponsesContentApplicationJsonSchemaWorkflowsItems"
+              },
+              "description": "The matching automations, newest first"
+            }
+          },
+          "title": "Automation_listWorkflows_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "A query parameter is unknown, given twice, or out of range",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "401": {
+      "description": "Authentication failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/automation.json",
+      "operation_id": "automation_listWorkflows"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

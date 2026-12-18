@@ -1,0 +1,182 @@
+{
+  "id": "master_account_invite_admin_user",
+  "name": "Send invitation to an admin user",
+  "description": "`This endpoint allows you to invite a member to manage the Admin account\nFeatures and their respective permissions are as below: - `my_plan`:\n  - \"all\"\n- `api`:\n  - \"none\"\n- `user_management`:\n  - \"all\"\n- `app_management` | Not available in ENTv2:\n  - \"all\"\n- `sub_organization_groups`\n  - \"create\"\n  - \"edit_delete\"\n- `create_sub_organizations`\n  - \"all\"\n- `manage_sub_organizations`\n  - \"all\"\n- `analytics`\n  - \"download_data\"\n  - \"create_alerts\"\n  - \"my_looks\"\n  - \"explore_create\"\n- `security`\n  - \"all\"\n**Note**: - If `all_features_access: false` then only privileges are\nrequired otherwise if `true` then it's assumed that all permissions will be\nthere for the invited admin user.",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/user/invitation/send",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "Payload to send an invitation",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "all_features_access": {
+            "type": "boolean",
+            "description": "All access to the features"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email address for the organization"
+          },
+          "groupIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of Group"
+          },
+          "privileges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature": {
+                  "type": "string",
+                  "enum": [
+                    "my_plan",
+                    "api",
+                    "user_management",
+                    "app_management",
+                    "sub_organization_groups",
+                    "create_sub_organizations",
+                    "manage_sub_organizations",
+                    "analytics",
+                    "security"
+                  ],
+                  "description": "Feature name",
+                  "title": "CorporateUserInvitationSendPostRequestBodyContentApplicationJsonSchemaPrivilegesItemsFeature"
+                },
+                "permissions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "none",
+                      "create",
+                      "edit_delete",
+                      "download_data",
+                      "create_alerts"
+                    ],
+                    "title": "CorporateUserInvitationSendPostRequestBodyContentApplicationJsonSchemaPrivilegesItemsPermissionsItems"
+                  },
+                  "description": "Permissions for a given feature"
+                }
+              },
+              "description": "Privileges given to the user",
+              "title": "CorporateUserInvitationSendPostRequestBodyContentApplicationJsonSchemaPrivilegesItems"
+            }
+          }
+        },
+        "required": [
+          "all_features_access",
+          "email",
+          "privileges"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "201": {
+      "description": "Invitation ID",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            }
+          },
+          "title": "Master account_inviteAdminUser_Response_201"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "CorporateUserInvitationSendPostResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "InviteAdminUserRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_inviteAdminUser"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

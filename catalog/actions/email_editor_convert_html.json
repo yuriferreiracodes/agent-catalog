@@ -1,0 +1,317 @@
+{
+  "id": "email_editor_convert_html",
+  "name": "Convert HTML into a drag-and-drop design",
+  "description": "Convert email HTML into a design for Brevo's drag-and-drop editor, to preview or inspect the design or the normalizer report before saving. Nothing is saved. To save email HTML as an editable template, prefer sending the HTML directly as `html` to `POST /smtp/template/user-templates` or `PUT /smtp/template/user-templates/{templateId}`; it is converted the same way in that one call, and the large design does not have to be copied back. If you do save the result of this endpoint, pass `design` unmodified as `newsletterContent`. By default the HTML is first rewritten into shapes the converter understands; `normalizer` lists the changes and `notKept` lists what the editor cannot hold. Check the reply before saving: an unclosed brace named in `notKept.styleRules.warning` or an image dropped from a button (`normalizer.dropped`, move it to its own row) are worth fixing in the HTML before converting again; when saving, set `notKept.hidden` text as `previewText`. Mobile or dark-mode styles are not supported yet, and Outlook-only content is not kept. Hover effects and font imports are expected to be dropped.",
+  "category": "emailEditor",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/smtp/template/convert-html",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "HTML to convert",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "html": {
+            "type": "string",
+            "description": "The email HTML to convert. Must not be blank; at most 2 MiB. The whole request body is limited to 5 MiB."
+          },
+          "normalize": {
+            "type": "boolean",
+            "default": true,
+            "description": "Rewrite the HTML into shapes the converter understands before converting it. Defaults to `true`; leave it on unless the HTML must be converted as written. HTML larger than 128 KiB is never normalized; `normalizer.warning` then says so.\n"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "json",
+              "yaml"
+            ],
+            "default": "json",
+            "description": "Shape of `design` in the response. `json` (default) returns an object that can be passed unmodified as `newsletterContent` to `POST /smtp/template/user-templates` or `PUT /smtp/template/user-templates/{templateId}`. `yaml` returns the same design as a YAML string, easier to read but not accepted by those endpoints. To save HTML as a template, send it as `html` to those endpoints instead of copying `design`.\n",
+            "title": "SmtpTemplateConvertHtmlPostRequestBodyContentApplicationJsonSchemaFormat"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Email subject stored on the design"
+          },
+          "name": {
+            "type": "string",
+            "description": "Template name stored on the design"
+          }
+        },
+        "required": [
+          "html"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "The converted design, the normalizer report when normalizing was on, and what the editor cannot hold (`notKept`)",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "type": "string",
+              "enum": [
+                "json",
+                "yaml"
+              ],
+              "description": "Format of `design`, as requested",
+              "title": "SmtpTemplateConvertHtmlPostResponsesContentApplicationJsonSchemaFormat"
+            },
+            "design": {
+              "description": "The drag-and-drop design. An object when `format` is `json`; a YAML string when `format` is `yaml`."
+            },
+            "normalizer": {
+              "type": "object",
+              "properties": {
+                "applied": {
+                  "type": "boolean",
+                  "description": "The HTML was rewritten"
+                },
+                "changes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "rule": {
+                        "type": "string"
+                      },
+                      "where": {
+                        "type": "string",
+                        "description": "Path to the element in the HTML"
+                      },
+                      "what": {
+                        "type": "string"
+                      },
+                      "dropped": {
+                        "type": "boolean",
+                        "description": "Present and true when the rewrite removed content"
+                      }
+                    },
+                    "title": "SmtpTemplateConvertHtmlPostResponsesContentApplicationJsonSchemaNormalizerChangesItems"
+                  },
+                  "description": "Every rewrite, in order"
+                },
+                "dropped": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "rule": {
+                        "type": "string"
+                      },
+                      "where": {
+                        "type": "string"
+                      },
+                      "what": {
+                        "type": "string"
+                      }
+                    },
+                    "title": "SmtpTemplateConvertHtmlPostResponsesContentApplicationJsonSchemaNormalizerDroppedItems"
+                  },
+                  "description": "Content the normalizer removed while rewriting the HTML, such as an image or a second link inside a button. Only present when `normalize` is `true`. Change that part of the HTML, for example put the image in its own row next to the button, and convert again. What the editor cannot hold at all is in `notKept`."
+                },
+                "remaining": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "rule": {
+                        "type": "string"
+                      },
+                      "where": {
+                        "type": "string"
+                      },
+                      "problem": {
+                        "type": "string"
+                      }
+                    },
+                    "title": "SmtpTemplateConvertHtmlPostResponsesContentApplicationJsonSchemaNormalizerRemainingItems"
+                  },
+                  "description": "Problems still found after rewriting"
+                },
+                "warning": {
+                  "type": "string",
+                  "description": "Why the original HTML was used (larger than 128 KiB, or the normalizer failed)"
+                }
+              },
+              "description": "What the normalizer did. Left out when `normalize` is `false`.",
+              "title": "SmtpTemplateConvertHtmlPostResponsesContentApplicationJsonSchemaNormalizer"
+            },
+            "notKept": {
+              "type": "object",
+              "properties": {
+                "styleRules": {
+                  "type": "object",
+                  "properties": {
+                    "notCopied": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "reason": {
+                            "type": "string",
+                            "enum": [
+                              "mobile",
+                              "dark-mode",
+                              "pseudo-class",
+                              "font",
+                              "other-at-rule"
+                            ],
+                            "description": "- `mobile`: an `@media` rule for a screen size or device (`max-width`, `orientation`, ...). Not supported yet: the mobile layout is not kept.\n- `dark-mode`: an `@media (prefers-color-scheme: dark)` rule, or an Outlook.com dark mode selector (`[data-ogsc]`, `[data-ogsb]`). Not supported yet: the dark mode colours are not kept.\n- `pseudo-class`: a rule for a state or a part of an element (`:hover`, `:focus`, `::before`, ...). Usually nothing to do.\n- `font`: an `@font-face` or `@import` rule. Usually nothing to do: the design uses the editor's fonts.\n- `other-at-rule`: any other `@` rule (`@keyframes`, `@supports`, `@page`, an `@media` for print or every screen).\n",
+                            "title": "SmtpTemplateConvertHtmlPostResponsesContentApplicationJsonSchemaNotKeptStyleRulesNotCopiedItemsReason"
+                          },
+                          "count": {
+                            "type": "integer",
+                            "description": "Number of distinct rules. An at-rule counts once for all the rules inside it; each selector of a list counts on its own."
+                          },
+                          "examples": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The first two rules seen, a selector (`.btn:hover`) or an at-rule with its condition (`@media (max-width:600px)`). An example longer than 80 characters is cut and ends with `…`."
+                          }
+                        },
+                        "required": [
+                          "reason",
+                          "count",
+                          "examples"
+                        ],
+                        "title": "SmtpTemplateConvertHtmlPostResponsesContentApplicationJsonSchemaNotKeptStyleRulesNotCopiedItems"
+                      },
+                      "description": "One group per reason, in the order of `reason`. A reason with no rule is left out."
+                    },
+                    "warning": {
+                      "type": "string",
+                      "description": "Why no rule at all was copied, a fixed sentence; absent when rules were copied. \"A <style> block has an unclosed brace, so its rules were not copied onto the elements.\" (`notCopied` is then empty): close the brace and send the HTML again. The other values say the HTML is larger than 128 KiB, or that the rules could not be copied."
+                    }
+                  },
+                  "required": [
+                    "notCopied"
+                  ],
+                  "description": "`<style>` rules that could not be copied onto the elements, when the reader can notice it. The converter reads only `style` attributes, so the rules of a `<style>` block are first copied onto the elements they match. Rules whose loss is not visible are never listed: resets (`*`), `:link`, `:visited` and `:root` rules, email client workarounds, and rules that style no element.",
+                  "title": "SmtpTemplateConvertHtmlPostResponsesContentApplicationJsonSchemaNotKeptStyleRules"
+                },
+                "hidden": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Hidden text, usually the inbox preview line (preheader); the converter removes elements hidden with `display:none`. Set it as the template's `previewText` instead. Whitespace is collapsed and template tags are kept as written. Elements without text, such as a tracking pixel, are not listed."
+                },
+                "outlookOnly": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Content shown only in Outlook, in conditional comments such as `<!--[if mso]>...<![endif]-->`; the converter removes every comment. If it matters, move it into the normal HTML and send it again. Content shown to other clients (`<!--[if !mso]><!-->...<!--<![endif]-->`) is kept. Blocks that hold only layout or repeat kept content (the VML copy of a button) are not listed; a block with images but no text is listed as `Outlook-only image: <src>`."
+                }
+              },
+              "required": [
+                "styleRules",
+                "hidden",
+                "outlookOnly"
+              ],
+              "description": "What the drag-and-drop editor cannot hold, so the design leaves it out on purpose. Always returned, even when `normalize` is `false`. Content the normalizer removed while rewriting is in `normalizer.dropped`; anything missing from a saved template is in `conversion.lost` of the create or update template response. Each list is empty when there is nothing to report and holds at most 20 items, without duplicates, in the order they appear in the HTML.",
+              "title": "SmtpTemplateConvertHtmlPostResponsesContentApplicationJsonSchemaNotKept"
+            }
+          },
+          "title": "Email editor_convertHtml_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "Bad request. The body is not valid JSON, `html` is missing or blank, or `format` is not `json` or `yaml`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "413": {
+      "description": "Too large. The HTML is larger than 2 MiB, or the request body is larger than 5 MiB.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "422": {
+      "description": "The HTML could not be converted to a drag-and-drop design",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/email-api.json",
+      "operation_id": "emailEditor_convertHtml"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

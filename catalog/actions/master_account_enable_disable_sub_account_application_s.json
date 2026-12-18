@@ -1,0 +1,203 @@
+{
+  "id": "master_account_enable_disable_sub_account_application_s",
+  "name": "Enable/disable sub-account application(s)",
+  "description": "API endpoint for the Corporate owner to enable/disable applications on the\nsub-account",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PUT",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/subAccount/{id}/applications/toggle",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Id of the sub-account organization (mandatory)",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "List of applications to activate or deactivate on a sub-account",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "analytics": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable Analytics on the\nsub-account. Requires the master account's plan to include\nAnalytics; otherwise the call returns a 400 error."
+          },
+          "automation": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable Automation on the\nsub-account"
+          },
+          "conversations": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable Conversations on the\nsub-account"
+          },
+          "crm": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable Sales CRM on the sub-account"
+          },
+          "email-campaigns": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable Email Campaigns on the\nsub-account"
+          },
+          "facebook-ads": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable Facebook ads on the\nsub-account"
+          },
+          "inbox": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable Inbox on the sub-account /\nNot applicable on ENTv2"
+          },
+          "landing-pages": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable Landing pages on the\nsub-account"
+          },
+          "meetings": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable Meetings on the sub-account"
+          },
+          "sms-campaigns": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable SMS Marketing on the\nsub-account"
+          },
+          "transactional-emails": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable Transactional Email on the\nsub-account"
+          },
+          "transactional-sms": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable Transactional SMS on the\nsub-account"
+          },
+          "web-push": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable Web Push on the sub-account"
+          },
+          "whatsapp": {
+            "type": "boolean",
+            "description": "Set this field to enable or disable Whatsapp campaigns on the\nsub-account"
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "Sub-account application(s) enabled/disabled",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "CorporateSubAccountIdApplicationsTogglePutResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "EnableDisableSubAccountApplicationSRequestBadRequestError"
+        }
+      }
+    },
+    "403": {
+      "description": "Current account is not a master account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_enableDisableSubAccountApplicationS"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

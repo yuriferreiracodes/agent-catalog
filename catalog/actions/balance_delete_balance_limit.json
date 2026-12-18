@@ -1,0 +1,181 @@
+{
+  "id": "balance_delete_balance_limit",
+  "name": "Delete balance limit",
+  "description": "Delete balance limit",
+  "category": "balance",
+  "visibility": "public",
+  "effect": "delete",
+  "method": "DELETE",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}/limits/{blid}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "description": "Loyalty Program Id",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "bdid",
+      "in": "path",
+      "required": true,
+      "description": "Balance Definition Id",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "blid",
+      "in": "path",
+      "required": true,
+      "description": "Balance Limit Id",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "responses": {
+    "204": {
+      "description": "Successful deletion of balance definition",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "401": {
+      "description": "Request Authentication Failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Cannot Authenticate Request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "422": {
+      "description": "Validation errors",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "500": {
+      "description": "Internal error occurred",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/loyalty.json",
+      "operation_id": "balance_deleteBalanceLimit"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

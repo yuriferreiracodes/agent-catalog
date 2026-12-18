@@ -1,0 +1,247 @@
+{
+  "id": "webhooks_get_webhook",
+  "name": "Get a webhook details",
+  "description": "Retrieves detailed information about a specific webhook configuration.\n\nUse this to:\n- Get complete webhook configuration and settings\n- Check webhook event subscriptions and triggers\n- Review authentication and security settings\n- Verify webhook URL and custom headers\n- Access webhook creation and modification history\n\nKey information returned:\n- Complete webhook details and configuration\n- Event types and channel subscriptions\n- Authentication credentials and methods\n- Custom headers and request settings\n- Webhook status and activity information",
+  "category": "webhooks",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/webhooks/{webhookId}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "webhookId",
+      "in": "path",
+      "required": true,
+      "description": "Id of the webhook",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Webhook informations",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "auth": {
+              "type": "object",
+              "properties": {},
+              "description": "Authentication header to be send with the webhook requests",
+              "title": "GetWebhookAuth"
+            },
+            "batched": {
+              "type": "boolean",
+              "description": "Batching configuration of the webhook, we send batched webhooks if its\ntrue"
+            },
+            "createdAt": {
+              "type": "string",
+              "description": "Creation UTC date-time of the webhook (YYYY-MM-DDTHH:mm:ss.SSSZ)"
+            },
+            "description": {
+              "type": "string",
+              "description": "Description of the webhook"
+            },
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "headers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {},
+                "description": "Headers send with the requests to the webhook",
+                "title": "GetWebhookHeadersItems"
+              }
+            },
+            "id": {
+              "type": "integer",
+              "format": "int64",
+              "description": "ID of the webhook"
+            },
+            "modifiedAt": {
+              "type": "string",
+              "description": "Last modification UTC date-time of the webhook (YYYY-MM-DDTHH:mm:ss.SSSZ)"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "marketing",
+                "transactional",
+                "inbound"
+              ],
+              "description": "Type of webhook (marketing, transactional, or inbound)",
+              "title": "GetWebhookType"
+            },
+            "domain": {
+              "type": "string",
+              "description": "Inbound domain of the webhook, only returned for inbound type webhooks"
+            },
+            "url": {
+              "type": "string",
+              "format": "url",
+              "description": "URL of the webhook"
+            }
+          },
+          "required": [
+            "createdAt",
+            "description",
+            "events",
+            "id",
+            "modifiedAt",
+            "type",
+            "url"
+          ],
+          "title": "getWebhook"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "WebhooksWebhookIdGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetWebhookRequestBadRequestError"
+        }
+      }
+    },
+    "404": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "WebhooksWebhookIdGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetWebhookRequestNotFoundError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "webhooks_getWebhook"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

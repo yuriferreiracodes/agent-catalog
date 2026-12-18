@@ -1,0 +1,177 @@
+{
+  "id": "user_get_custom_roles",
+  "name": "Get custom roles",
+  "description": "Returns the custom roles of the organization. Available for enterprise sub-accounts only.",
+  "category": "user",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/organization/roles",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number.",
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 1
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of roles per page.",
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 10
+      }
+    },
+    {
+      "name": "search",
+      "in": "query",
+      "required": false,
+      "description": "Filter roles by name.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Custom roles",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "description": "Total number of roles."
+            },
+            "current_page": {
+              "type": "integer"
+            },
+            "total_pages": {
+              "type": "integer"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "users_count": {
+                    "type": "integer",
+                    "description": "Number of users assigned to the role."
+                  },
+                  "vertical_access": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Access level per product area (for example `marketing`, `crm`, `conversation`)."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "users_count"
+                ],
+                "title": "OrganizationRolesGetResponsesContentApplicationJsonSchemaRolesItems"
+              }
+            }
+          },
+          "required": [
+            "count",
+            "current_page",
+            "total_pages",
+            "roles"
+          ],
+          "title": "User_getCustomRoles_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "Error",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure."
+            },
+            "role_id": {
+              "type": "string",
+              "description": "Existing role with the same permissions (`role_duplicate_privileges` only)."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetCustomRolesRequestBadRequestError"
+        }
+      }
+    },
+    "403": {
+      "description": "Error",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure."
+            },
+            "role_id": {
+              "type": "string",
+              "description": "Existing role with the same permissions (`role_duplicate_privileges` only)."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetCustomRolesRequestForbiddenError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "user_getCustomRoles"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

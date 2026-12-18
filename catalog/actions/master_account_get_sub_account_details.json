@@ -1,0 +1,323 @@
+{
+  "id": "master_account_get_sub_account_details",
+  "name": "Get sub-account details",
+  "description": "This endpoint will provide the details for the specified sub-account company",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/subAccount/{id}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Id of the sub-account organization",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Sub-account organization details",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "companyName": {
+              "type": "string",
+              "description": "Sub-account company name"
+            },
+            "email": {
+              "type": "string",
+              "description": "Email id of the sub-account organization"
+            },
+            "groups": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Group id"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name of the group"
+                  }
+                },
+                "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaGroupsItems"
+              },
+              "description": "List of groups associated with the sub-account"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the sub-account user"
+            },
+            "planInfo": {
+              "type": "object",
+              "properties": {
+                "credits": {
+                  "type": "object",
+                  "properties": {
+                    "emails": {
+                      "type": "object",
+                      "properties": {
+                        "quantity": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Quantity of email messaging limits provided"
+                        },
+                        "remaining": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Available email messaging limits for use"
+                        }
+                      },
+                      "description": "Email credits remaining on the sub-account",
+                      "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaPlanInfoCreditsEmails"
+                    },
+                    "externalFeeds": {
+                      "type": "object",
+                      "properties": {
+                        "quantity": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Quantity of externalFeeds messaging limits\nprovided"
+                        },
+                        "remaining": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Available externalFeeds messaging limits for use"
+                        }
+                      },
+                      "description": "externalFeeds credits remaining on the sub-account",
+                      "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaPlanInfoCreditsExternalFeeds"
+                    },
+                    "sms": {
+                      "type": "object",
+                      "properties": {
+                        "quantity": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Quantity of SMS messaging limits provided"
+                        },
+                        "remaining": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Available SMS messaging limits for use"
+                        }
+                      },
+                      "description": "SMS credits remaining on the sub-account",
+                      "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaPlanInfoCreditsSms"
+                    },
+                    "whatsapp": {
+                      "type": "object",
+                      "properties": {
+                        "quantity": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Quantity of whatsapp messaging limits provided"
+                        },
+                        "remaining": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Available whatsapp messaging limits for use"
+                        }
+                      },
+                      "description": "Whatsapp credits remaining on the sub-account",
+                      "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaPlanInfoCreditsWhatsapp"
+                    },
+                    "wpSubscribers": {
+                      "type": "object",
+                      "properties": {
+                        "quantity": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Quantity of Push sending limits provided"
+                        },
+                        "remaining": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Available Push sending limits for use"
+                        }
+                      },
+                      "description": "Push credits remaining on the sub-account",
+                      "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaPlanInfoCreditsWpSubscribers"
+                    }
+                  },
+                  "description": "Credits quota and remaining credits on the sub-account",
+                  "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaPlanInfoCredits"
+                },
+                "features": {
+                  "type": "object",
+                  "properties": {
+                    "inbox": {
+                      "type": "object",
+                      "properties": {
+                        "quantity": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Quantity of inbox provided"
+                        },
+                        "remaining": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Available inboxes for use"
+                        }
+                      },
+                      "description": "Inbox details / Not applicable on ENTv2",
+                      "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaPlanInfoFeaturesInbox"
+                    },
+                    "landingPage": {
+                      "type": "object",
+                      "properties": {
+                        "quantity": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Quantity of landing pages provided"
+                        },
+                        "remaining": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Available landing pages for use"
+                        }
+                      },
+                      "description": "Landing page details / Not applicable on ENTv2",
+                      "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaPlanInfoFeaturesLandingPage"
+                    },
+                    "salesUsers": {
+                      "type": "object",
+                      "properties": {
+                        "quantity": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Quantity of sales users provided"
+                        },
+                        "remaining": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Available sales users for use"
+                        }
+                      },
+                      "description": "Sales and service users to use phone, sales and\nconversations",
+                      "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaPlanInfoFeaturesSalesUsers"
+                    },
+                    "users": {
+                      "type": "object",
+                      "properties": {
+                        "quantity": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Quantity of marketing users provided"
+                        },
+                        "remaining": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Available marketing users for use"
+                        }
+                      },
+                      "description": "Marketing users to manage the marketing channels",
+                      "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaPlanInfoFeaturesUsers"
+                    }
+                  },
+                  "description": "Features available on the sub-account",
+                  "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaPlanInfoFeatures"
+                },
+                "planType": {
+                  "type": "string",
+                  "description": "type of the plan"
+                }
+              },
+              "description": "Sub-account plan details",
+              "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaPlanInfo"
+            }
+          },
+          "title": "Master account_getSubAccountDetails_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "CorporateSubAccountIdGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetSubAccountDetailsRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_getSubAccountDetails"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

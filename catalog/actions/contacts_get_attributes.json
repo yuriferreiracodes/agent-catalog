@@ -1,0 +1,190 @@
+{
+  "id": "contacts_get_attributes",
+  "name": "List all attributes",
+  "description": "Retrieve all contact attributes defined in your Brevo account, grouped by category (normal, transactional, category, calculated, global). Each attribute includes its name, type, and category, along with enumeration values for category-type attributes and options for multiple-choice-type attributes.",
+  "category": "contacts",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/contacts/attributes",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "Attributes listed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "calculatedValue": {
+                    "type": "string",
+                    "description": "Calculated value formula"
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "normal",
+                      "transactional",
+                      "category",
+                      "calculated",
+                      "global"
+                    ],
+                    "description": "Category of the attribute",
+                    "title": "ContactsAttributesGetResponsesContentApplicationJsonSchemaAttributesItemsCategory"
+                  },
+                  "enumeration": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "description": "Label of the \"category\" type attribute"
+                        },
+                        "value": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Numeric ID of the \"category\" type attribute value. Set to 0 when the raw value cannot be converted to an integer (for example non-numeric values such as \"en\" or \"fr\"). Refer to `valueStr` for the original string representation."
+                        },
+                        "valueStr": {
+                          "type": "string",
+                          "description": "String representation of the \"category\" type attribute value. Always contains the original value as stored. Use this field when the attribute value is non-numeric (e.g. \"en\", \"fr\") or when you need the exact string form alongside the numeric `value`."
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "value",
+                        "valueStr"
+                      ],
+                      "title": "ContactsAttributesGetResponsesContentApplicationJsonSchemaAttributesItemsEnumerationItems"
+                    },
+                    "description": "Parameter only available for \"category\" type attributes."
+                  },
+                  "multiCategoryOptions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Parameter only available for \"multiple-choice\" type attributes."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name of the attribute"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "text",
+                      "date",
+                      "float",
+                      "id",
+                      "boolean",
+                      "multiple-choice",
+                      "user"
+                    ],
+                    "description": "Type of the attribute",
+                    "title": "ContactsAttributesGetResponsesContentApplicationJsonSchemaAttributesItemsType"
+                  }
+                },
+                "required": [
+                  "category",
+                  "name"
+                ],
+                "title": "ContactsAttributesGetResponsesContentApplicationJsonSchemaAttributesItems"
+              },
+              "description": "Listing of available contact attributes in your account"
+            }
+          },
+          "required": [
+            "attributes"
+          ],
+          "title": "Contacts_getAttributes_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "ContactsAttributesGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetAttributesRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/contact-management.json",
+      "operation_id": "contacts_getAttributes"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

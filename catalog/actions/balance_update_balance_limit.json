@@ -1,0 +1,306 @@
+{
+  "id": "balance_update_balance_limit",
+  "name": "Updates balance limit",
+  "description": "Updates balance limit",
+  "category": "balance",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PUT",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/loyalty/balance/programs/{pid}/balance-definitions/{bdid}/limits/{blid}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "description": "Loyalty Program Id",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "bdid",
+      "in": "path",
+      "required": true,
+      "description": "Balance Definition Id",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "blid",
+      "in": "path",
+      "required": true,
+      "description": "Balance Limit Id",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "Balance Limits Payload",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "constraintType": {
+            "type": "string",
+            "enum": [
+              "transaction",
+              "amount"
+            ],
+            "description": "Defines whether the limit applies to transaction count or amount.",
+            "title": "LoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimitsBlidPutRequestBodyContentApplicationJsonSchemaConstraintType"
+          },
+          "durationUnit": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "description": "Unit of time for which the limit is applicable.",
+            "title": "LoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimitsBlidPutRequestBodyContentApplicationJsonSchemaDurationUnit"
+          },
+          "durationValue": {
+            "type": "integer",
+            "description": "Number of time units for the balance limit."
+          },
+          "slidingSchedule": {
+            "type": "boolean",
+            "description": "Determines if the limit resets on a rolling schedule."
+          },
+          "transactionType": {
+            "type": "string",
+            "enum": [
+              "credit",
+              "debit"
+            ],
+            "description": "Specifies whether the limit applies to credit or debit transactions.",
+            "title": "LoyaltyBalanceProgramsPidBalanceDefinitionsBdidLimitsBlidPutRequestBodyContentApplicationJsonSchemaTransactionType"
+          },
+          "value": {
+            "type": "integer",
+            "description": "Maximum allowed value for the specified constraint type."
+          }
+        },
+        "required": [
+          "constraintType",
+          "durationUnit",
+          "durationValue",
+          "transactionType",
+          "value"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Successful update of balance limit",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Unique identifier for the balance limit."
+            },
+            "balanceDefinitionId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Balance definition ID."
+            },
+            "transactionType": {
+              "type": "string",
+              "enum": [
+                "credit",
+                "debit"
+              ],
+              "description": "Specifies whether the limit applies to credit or debit transactions.",
+              "title": "BalanceLimitTransactionType"
+            },
+            "constraintType": {
+              "type": "string",
+              "enum": [
+                "transaction",
+                "amount"
+              ],
+              "description": "Defines the type of constraint (transaction count or amount).",
+              "title": "BalanceLimitConstraintType"
+            },
+            "durationValue": {
+              "type": "integer",
+              "description": "Number of time units the balance limit applies to."
+            },
+            "durationUnit": {
+              "type": "string",
+              "enum": [
+                "hour",
+                "day",
+                "week",
+                "month",
+                "year"
+              ],
+              "description": "Time unit for the balance limit.",
+              "title": "BalanceLimitDurationUnit"
+            },
+            "value": {
+              "type": "number",
+              "format": "double",
+              "description": "The maximum allowed value for the defined constraint."
+            },
+            "slidingSchedule": {
+              "type": "boolean",
+              "description": "Indicates if the limit resets periodically based on a sliding schedule."
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp of when the balance limit was created."
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp of the last update to the balance limit."
+            }
+          },
+          "title": "balanceLimit"
+        }
+      }
+    },
+    "401": {
+      "description": "Request Authentication Failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Cannot Authenticate Request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "422": {
+      "description": "Validation errors",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "500": {
+      "description": "Internal error occurred",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/loyalty.json",
+      "operation_id": "balance_updateBalanceLimit"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

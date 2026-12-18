@@ -1,0 +1,136 @@
+{
+  "id": "master_account_change_admin_user_permissions",
+  "name": "Change admin user permissions",
+  "description": "This endpoint will allow you to change the permissions of Admin users of\nyour Admin account",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PUT",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/user/{email}/permissions",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "email",
+      "in": "path",
+      "required": true,
+      "description": "Email address of Admin user",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "Values to update an admin user permissions",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "all_features_access": {
+            "type": "boolean",
+            "description": "All access to the features"
+          },
+          "privileges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature": {
+                  "type": "string",
+                  "enum": [
+                    "user_management",
+                    "api",
+                    "my_plan",
+                    "apps_management",
+                    "analytics",
+                    "sub_organization_groups",
+                    "create_sub_organizations",
+                    "manage_sub_organizations",
+                    "security"
+                  ],
+                  "description": "feature name",
+                  "title": "CorporateUserEmailPermissionsPutRequestBodyContentApplicationJsonSchemaPrivilegesItemsFeature"
+                },
+                "permissions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "none",
+                      "create",
+                      "edit_delete",
+                      "create_alerts",
+                      "download_data",
+                      "my_looks",
+                      "explore_create"
+                    ],
+                    "title": "CorporateUserEmailPermissionsPutRequestBodyContentApplicationJsonSchemaPrivilegesItemsPermissionsItems"
+                  },
+                  "description": "Permission for the feature"
+                }
+              },
+              "description": "Permission on features",
+              "title": "CorporateUserEmailPermissionsPutRequestBodyContentApplicationJsonSchemaPrivilegesItems"
+            }
+          }
+        },
+        "required": [
+          "all_features_access",
+          "privileges"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "User permissions has been modified",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_changeAdminUserPermissions"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

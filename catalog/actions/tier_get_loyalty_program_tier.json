@@ -1,0 +1,268 @@
+{
+  "id": "tier_get_loyalty_program_tier",
+  "name": "List tiers",
+  "description": "Returns the list of tiers defined within the loyalty program.",
+  "category": "tier",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/loyalty/tier/programs/{pid}/tiers",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "description": "Loyalty Program ID",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "version",
+      "in": "query",
+      "required": false,
+      "description": "Select 'active' to retrieve list of all tiers which are live for clients. Select draft to retrieve list of all non deleted tiers.",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "active",
+          "draft"
+        ],
+        "default": "draft",
+        "title": "LoyaltyTierProgramsPidTiersGetParametersVersion"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Tier list successfully retrieved",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "accessConditions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "balanceDefinitionId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "description": "Balance definition identifier"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "minimumValue": {
+                          "type": "integer",
+                          "description": "Minimum value required to access this tier"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "title": "TierAccessConditionsItems"
+                    },
+                    "description": "Conditions required to access this tier"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "groupId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Associated group Id"
+                  },
+                  "imageRef": {
+                    "type": "string",
+                    "description": "Tier image reference"
+                  },
+                  "loyaltyProgramId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Associated loyalty program Id"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Tier name"
+                  },
+                  "tierId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Tier id"
+                  },
+                  "tierRewards": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "rewardId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "description": "Reward to be attributed on tier assignment"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "title": "TierTierRewardsItems"
+                    },
+                    "description": "Rewards associated with this tier"
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "title": "tier"
+              }
+            }
+          },
+          "title": "Tier_getLoyaltyProgramTier_Response_200"
+        }
+      }
+    },
+    "401": {
+      "description": "Request Authentication Failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Cannot Authenticate Request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "Not Found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "422": {
+      "description": "Validation errors",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "500": {
+      "description": "Internal error occurred",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/loyalty.json",
+      "operation_id": "tier_getLoyaltyProgramTier"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

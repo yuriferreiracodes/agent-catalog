@@ -1,0 +1,261 @@
+{
+  "id": "tier_add_subscription_to_tier",
+  "name": "Assign a tier",
+  "description": "Manually assigns a tier to a specific membership.",
+  "category": "tier",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/loyalty/tier/programs/{pid}/contacts/{cid}/tiers/{tid}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "description": "Loyalty Program ID",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "description": "Contact ID",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "tid",
+      "in": "path",
+      "required": true,
+      "description": "Tier ID",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Tier successfully assigned to membership",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "contactId": {
+              "type": "integer",
+              "description": "Contact to which the tier is assigned"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "groupId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Group Id to which the tier is associated"
+            },
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Unique identifier for the assigned tier"
+            },
+            "loyaltyProgramId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Associated loyalty program Id"
+            },
+            "meta": {
+              "type": "object",
+              "additionalProperties": {
+                "description": "Any type"
+              },
+              "description": "object"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "title": "Tier_addSubscriptionToTier_Response_200"
+        }
+      }
+    },
+    "401": {
+      "description": "Request Authentication Failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Cannot Authenticate Request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "Not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "409": {
+      "description": "Conflict",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "422": {
+      "description": "Validation errors",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "424": {
+      "description": "Failed Dependency",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "500": {
+      "description": "Internal error occurred",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/loyalty.json",
+      "operation_id": "tier_addSubscriptionToTier"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

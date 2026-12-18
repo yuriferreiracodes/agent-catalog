@@ -1,0 +1,199 @@
+{
+  "id": "master_account_get_corporate_invited_users_list",
+  "name": "Get the list of all admin users",
+  "description": "This endpoint allows you to list all Admin users of your Admin account. You\ncan filter users by type (active or pending) and paginate results using\noffset and limit.",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/invited/users",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "type",
+      "in": "query",
+      "required": false,
+      "description": "User type (active | pending). This is required if offset is provided for\nlimited result.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Page number for the result set. This is optional, default value will be\nthe 1st page.",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of users to be displayed on each page. This is optional, the\ndefault limit is 20, but max allowed limit is 100.",
+      "schema": {
+        "type": "integer"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "list of all admin users",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "users": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "description": "Email address of the user."
+                  },
+                  "feature_access": {
+                    "type": "object",
+                    "properties": {
+                      "analytics": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Analytics dashboard accessibility"
+                      },
+                      "api_keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Api keys accessiblity."
+                      },
+                      "apps_management": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Apps management accessiblity | Not available in\nENTv2"
+                      },
+                      "create_sub_organizations": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Authorization to create sub-organization in the\nadmin account. If the user creating the\nsub-organization, belongs to a group, the user must\nchoose a group at the sub-organization creation."
+                      },
+                      "manage_sub_organizations": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Authorization to manage and access sub-organizations\nin the admin account."
+                      },
+                      "my_plan": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "My plan accessiblity."
+                      },
+                      "sub_organization_groups": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Group creation, modification or deletion\naccessibility"
+                      },
+                      "user_management": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "User management accessiblity."
+                      }
+                    },
+                    "description": "Feature accessiblity given to the user. (Required only\nif status is active)",
+                    "title": "CorporateInvitedUsersGetResponsesContentApplicationJsonSchemaUsersItemsFeatureAccess"
+                  },
+                  "groups": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "group id"
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "group name"
+                      }
+                    },
+                    "description": "Admin user groups list",
+                    "title": "CorporateInvitedUsersGetResponsesContentApplicationJsonSchemaUsersItemsGroups"
+                  },
+                  "is_owner": {
+                    "type": "string",
+                    "description": "Flag for indicating is user owner of the organization."
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Status of the invited user."
+                  }
+                },
+                "required": [
+                  "email",
+                  "feature_access",
+                  "groups",
+                  "is_owner",
+                  "status"
+                ],
+                "title": "CorporateInvitedUsersGetResponsesContentApplicationJsonSchemaUsersItems"
+              },
+              "description": "Get invited users list"
+            }
+          },
+          "title": "Master account_getCorporateInvitedUsersList_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_getCorporateInvitedUsersList"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "id": "ecommerce_remove_wishlist_item",
+  "name": "Remove a product from a wishlist",
+  "description": "Remove a product from a wishlist and generate a `wishlist_item_removed` event. The request is processed asynchronously; removing a product that is not in the wishlist has no effect.",
+  "category": "ecommerce",
+  "visibility": "public",
+  "effect": "delete",
+  "method": "DELETE",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/wishlists/{id}/items/{productId}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Wishlist ID as saved in the shop",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "productId",
+      "in": "path",
+      "required": true,
+      "description": "Product ID as saved in the shop",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "variantId",
+      "in": "query",
+      "required": false,
+      "description": "ID of the variant to remove. Required when the product was added with a `variantId`.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "storeId",
+      "in": "query",
+      "required": false,
+      "description": "ID of the store the wishlist belongs to",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "202": {
+      "description": "Product removal accepted for processing",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {},
+          "description": "Empty response body",
+          "title": "Ecommerce_removeWishlistItem_Response_202"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "WishlistsIdItemsProductIdDeleteResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "RemoveWishlistItemRequestBadRequestError"
+        }
+      }
+    },
+    "401": {
+      "description": "unauthorized",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Wishlists are not allowed for this account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/ecommerce.json",
+      "operation_id": "ecommerce_removeWishlistItem"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

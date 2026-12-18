@@ -1,0 +1,140 @@
+{
+  "id": "senders_get_ips",
+  "name": "Get all the dedicated IPs for your account",
+  "description": "Retrieves all dedicated IPs associated with your Brevo account.\n\nUse this to:\n- List all your dedicated IPs\n- Check the status of your dedicated IPs (active/inactive)\n- Find IP addresses and associated domains for configuration purposes\n- Monitor your IP reputation and deliverability\n- Verify available IPs for sender configuration\n\nKey information returned:\n- IP ID and address\n- Associated domain\n- Active status\n- IP configuration details",
+  "category": "senders",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/senders/ips",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "List of dedicated IPs retrieved successfully",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "ips": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the dedicated IP"
+                  },
+                  "active": {
+                    "type": "boolean",
+                    "description": "Status of the IP (true=active, false=inactive)"
+                  },
+                  "domain": {
+                    "type": "string",
+                    "description": "Domain associated to the IP"
+                  },
+                  "ip": {
+                    "type": "string",
+                    "description": "Dedicated IP address"
+                  }
+                },
+                "required": [
+                  "id",
+                  "active",
+                  "domain",
+                  "ip"
+                ],
+                "title": "SendersIpsGetResponsesContentApplicationJsonSchemaIpsItems"
+              },
+              "description": "Dedicated IP(s) available on your account. Returns empty array\nfor standard accounts without dedicated IPs."
+            }
+          },
+          "required": [
+            "ips"
+          ],
+          "title": "Senders_getIps_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "SendersIpsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetIpsRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "senders_getIps"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "id": "external_feeds_get_all_external_feeds",
+  "name": "Get all external feeds",
+  "description": "Retrieves all external feeds from your Brevo account with filtering and pagination.\n\n**Use this to:**\n- Get an overview of all external data feeds\n- Find feeds by name using search functionality\n- Filter feeds by creation date range\n- Browse feeds by authentication type\n- Monitor feed library organization and usage\n\n**Key information returned:**\n- Feed details (UUID, name, URL, authentication type)\n- Feed configuration and settings\n- Creation and modification timestamps\n- Feed status and error information\n- Authentication and header configurations\n\n**Important considerations:**\n- External feeds enable dynamic content in email campaigns\n- Feeds must be accessible from Brevo servers\n- Authentication credentials are securely stored\n- Feed performance affects campaign delivery\n- Use pagination for accounts with many feeds\n- Date range filtering limited to 30 days maximum\n- Search functionality works on feed name matching\n- Internal feeds are system-managed and cannot be modified\n",
+  "category": "externalFeeds",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/feeds",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "search",
+      "in": "query",
+      "required": false,
+      "description": "Can be used to filter records by search keyword on feed name",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "Mandatory if `endDate` is used. Starting date (YYYY-MM-DD) from which\nyou want to fetch the list. Can be maximum 30 days older than current\ndate.",
+      "schema": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "Mandatory if `startDate` is used. Ending date (YYYY-MM-DD) till which\nyou want to fetch the list. Maximum time period that can be selected is\none month.",
+      "schema": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order of record creation.\nDefault order is **descending** if `sort` is not passed.",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc",
+        "title": "FeedsGetParametersSort"
+      }
+    },
+    {
+      "name": "authType",
+      "in": "query",
+      "required": false,
+      "description": "Filter the records by `authType` of the feed.",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "basic",
+          "token",
+          "noAuth"
+        ],
+        "title": "FeedsGetParametersAuthType"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of documents returned per page.",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 50
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Index of the first document on the page.",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "default": 0
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "External feeds retrieved successfully",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "description": "Total number of feeds"
+            },
+            "feeds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuidv4",
+                    "description": "Unique identifier of the feed"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name of the feed"
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "url",
+                    "description": "URL of the external data source"
+                  },
+                  "authType": {
+                    "type": "string",
+                    "enum": [
+                      "basic",
+                      "token",
+                      "noAuth"
+                    ],
+                    "description": "Authentication type for accessing the feed",
+                    "title": "FeedsGetResponsesContentApplicationJsonSchemaFeedsItemsAuthType"
+                  },
+                  "username": {
+                    "type": "string",
+                    "description": "Username for basic authentication. Only returned when authType is 'basic'. Excluded when authType is 'token'."
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "Password for basic authentication. Only returned when authType is 'basic'. Excluded when authType is 'token'."
+                  },
+                  "token": {
+                    "type": "string",
+                    "description": "Token for token-based authentication. Only returned when authType is 'token'. Excluded when authType is 'basic' or 'noAuth'."
+                  },
+                  "maxRetries": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5,
+                    "description": "Maximum number of retry attempts for failed requests"
+                  },
+                  "cache": {
+                    "type": "boolean",
+                    "description": "Whether to cache the feed response"
+                  },
+                  "headers": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "Header name"
+                        },
+                        "value": {
+                          "type": "string",
+                          "description": "Header value"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "value"
+                      ],
+                      "title": "FeedsGetResponsesContentApplicationJsonSchemaFeedsItemsHeadersItems"
+                    },
+                    "description": "Custom HTTP headers for the feed request"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Feed creation timestamp"
+                  },
+                  "modifiedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Feed last modification timestamp"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "url",
+                  "authType",
+                  "maxRetries",
+                  "cache",
+                  "createdAt",
+                  "modifiedAt"
+                ],
+                "title": "FeedsGetResponsesContentApplicationJsonSchemaFeedsItems"
+              },
+              "description": "List of external feeds"
+            }
+          },
+          "required": [
+            "count",
+            "feeds"
+          ],
+          "title": "External Feeds_getAllExternalFeeds_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "FeedsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetAllExternalFeedsRequestBadRequestError"
+        }
+      }
+    },
+    "404": {
+      "description": "Record not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "externalFeeds_getAllExternalFeeds"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

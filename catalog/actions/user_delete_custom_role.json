@@ -1,0 +1,158 @@
+{
+  "id": "user_delete_custom_role",
+  "name": "Delete a custom role",
+  "description": "Deletes a custom role. A role assigned to users or pending invitations cannot be deleted. Available for enterprise sub-accounts only.",
+  "category": "user",
+  "visibility": "public",
+  "effect": "delete",
+  "method": "DELETE",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/organization/roles/{roleId}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "roleId",
+      "in": "path",
+      "required": true,
+      "description": "ID of the role.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "204": {
+      "description": "Role deleted",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "Error",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure."
+            },
+            "role_id": {
+              "type": "string",
+              "description": "Existing role with the same permissions (`role_duplicate_privileges` only)."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DeleteCustomRoleRequestBadRequestError"
+        }
+      }
+    },
+    "403": {
+      "description": "Error",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure."
+            },
+            "role_id": {
+              "type": "string",
+              "description": "Existing role with the same permissions (`role_duplicate_privileges` only)."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DeleteCustomRoleRequestForbiddenError"
+        }
+      }
+    },
+    "404": {
+      "description": "Error",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure."
+            },
+            "role_id": {
+              "type": "string",
+              "description": "Existing role with the same permissions (`role_duplicate_privileges` only)."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DeleteCustomRoleRequestNotFoundError"
+        }
+      }
+    },
+    "409": {
+      "description": "Error",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure."
+            },
+            "role_id": {
+              "type": "string",
+              "description": "Existing role with the same permissions (`role_duplicate_privileges` only)."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "DeleteCustomRoleRequestConflictError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "user_deleteCustomRole"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

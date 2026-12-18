@@ -1,0 +1,150 @@
+{
+  "id": "conversations_set_visitor_group_assignment",
+  "name": "Set visitor group assignment",
+  "description": "Assigns a visitor to a specific agent group or removes them from their current group.",
+  "category": "conversations",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PUT",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/conversations/visitorGroup",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "groupId": {
+            "description": "Group ID. It can be found on group’s page."
+          }
+        },
+        "required": [
+          "groupId"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Visitor assigned to group",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "groupId": {
+              "description": "group ID the visitor was assigned to"
+            },
+            "visitorId": {
+              "description": "visitor ID"
+            }
+          },
+          "title": "Conversations_setVisitorGroupAssignment_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "ConversationsVisitorGroupPutResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "SetVisitorGroupAssignmentRequestBadRequestError"
+        }
+      }
+    },
+    "404": {
+      "description": "Returned when the visitor is not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/conversations.json",
+      "operation_id": "conversations_setVisitorGroupAssignment"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

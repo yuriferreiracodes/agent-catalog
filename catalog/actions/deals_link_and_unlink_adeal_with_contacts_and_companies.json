@@ -1,0 +1,114 @@
+{
+  "id": "deals_link_and_unlink_adeal_with_contacts_and_companies",
+  "name": "Link and Unlink a deal with contacts and companies",
+  "description": "Link or unlink contacts and companies with a specific deal in a single request. You can simultaneously link new contacts/companies and unlink existing ones by providing the respective ID arrays in the request body.",
+  "category": "deals",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PATCH",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/crm/deals/link-unlink/{id}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "Linked / Unlinked contacts and companies ids.",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "linkCompanyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Company ids to be linked with deal"
+          },
+          "linkContactIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "Contact ids for contacts to be linked with deal"
+          },
+          "unlinkCompanyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Company ids to be unlinked from deal"
+          },
+          "unlinkContactIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "Contact ids for contacts to be unlinked from deal"
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "Successfully linked/unlinked contacts/companies with the deal.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "Returned when query params are invalid or invalid data provided in request.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/sales-crm.json",
+      "operation_id": "deals_linkAndUnlinkADealWithContactsAndCompanies"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

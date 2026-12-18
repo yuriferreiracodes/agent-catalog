@@ -1,0 +1,308 @@
+{
+  "id": "reward_complete_redeem_transaction",
+  "name": "Complete redeem voucher request",
+  "description": "Completes voucher redeem request.",
+  "category": "reward",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/loyalty/offer/programs/{pid}/rewards/redeem/{tid}/complete",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "description": "Loyalty Program ID",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "tid",
+      "in": "path",
+      "required": true,
+      "description": "Redeem transaction ID",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Voucher Redeem completed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "cancelledAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp when the redemption was cancelled"
+            },
+            "completedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp when the redemption was completed"
+            },
+            "contactId": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Unique identifier for the contact"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp when the redemption was created"
+            },
+            "debitTransactionId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Unique identifier for the debit transaction"
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp when the redemption expires"
+            },
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Unique identifier for the redemption"
+            },
+            "loyaltyProgramId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Unique identifier for the loyalty program"
+            },
+            "meta": {
+              "type": "object",
+              "additionalProperties": {
+                "description": "Any type"
+              },
+              "description": "Additional metadata associated with the redemption"
+            },
+            "rejectReason": {
+              "type": "string",
+              "description": "Reason for rejection if the redemption was rejected"
+            },
+            "rejectedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp when the redemption was rejected"
+            },
+            "rewardAttributionId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Unique identifier for the reward attribution"
+            },
+            "status": {
+              "type": "string",
+              "description": "Current status of the redemption"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp when the redemption was last updated"
+            }
+          },
+          "title": "redeem"
+        }
+      }
+    },
+    "400": {
+      "description": "Bad Request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "401": {
+      "description": "Request Authentication Failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Cannot Authenticate Request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "Not Found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "412": {
+      "description": "Precondition Failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "417": {
+      "description": "Expectation Failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "422": {
+      "description": "Validation errors",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "500": {
+      "description": "Internal error occurred",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/loyalty.json",
+      "operation_id": "reward_completeRedeemTransaction"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "id": "transactional_emails_get_scheduled_email_by_id",
+  "name": "Fetch scheduled emails by batchId or messageId",
+  "description": "Fetch scheduled batch of emails by batchId or single scheduled email by messageId (Can retrieve data upto 30 days old)",
+  "category": "transactionalEmails",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/smtp/emailStatus/{identifier}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "identifier",
+      "in": "path",
+      "required": true,
+      "description": "The `batchId` of scheduled emails batch (must be a valid UUIDv4) or the `messageId` of scheduled email (enclosed in angle brackets with @ sign, e.g. `<...@domain>`). When using `messageId`, the `limit`, `offset`, `sort`, and `status` query parameters are ignored.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "Mandatory if `endDate` is used. Starting date (YYYY-MM-DD) from which you want to fetch the list. Cannot be more than 30 days older than the current date.",
+      "schema": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "Mandatory if `startDate` is used. Ending date (YYYY-MM-DD) till which you want to fetch the list. Maximum time period that can be selected is one month.",
+      "schema": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed. Not valid when identifier is `messageId`.",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc",
+        "title": "SmtpEmailStatusIdentifierGetParametersSort"
+      }
+    },
+    {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "description": "Filter the records by `status` of the scheduled email batch or message. Not valid when identifier is `messageId`.",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "processed",
+          "inProgress",
+          "queued"
+        ],
+        "title": "SmtpEmailStatusIdentifierGetParametersStatus"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of documents returned per page. Not valid when identifier is `messageId`.",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 0,
+        "maximum": 500,
+        "default": 100
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Index of the first document on the page.  Not valid when identifier is `messageId`.",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "default": 0
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Scheduled email batches",
+      "content": {
+        "application/json": {
+          "oneOf": [
+            {
+              "description": "Reference to TransactionalEmailsGetScheduledEmailByIdResponse2000"
+            },
+            {
+              "description": "Reference to TransactionalEmailsGetScheduledEmailByIdResponse2001"
+            }
+          ],
+          "title": "Transactional emails_getScheduledEmailById_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "SmtpEmailStatusIdentifierGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetScheduledEmailByIdRequestBadRequestError"
+        }
+      }
+    },
+    "404": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "SmtpEmailStatusIdentifierGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetScheduledEmailByIdRequestNotFoundError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/email-api.json",
+      "operation_id": "transactionalEmails_getScheduledEmailById"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

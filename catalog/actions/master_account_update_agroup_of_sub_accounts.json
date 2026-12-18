@@ -1,0 +1,96 @@
+{
+  "id": "master_account_update_agroup_of_sub_accounts",
+  "name": "Update a group of sub-accounts",
+  "description": "This endpoint allows to update a group of sub-accounts",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PUT",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/group/{id}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Id of the group",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "Group details to be updated.",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "groupName": {
+            "type": "string",
+            "description": "The name of the group of sub-accounts"
+          },
+          "subAccountIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "Pass the list of sub-account Ids to be included in the group"
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "Group details updated",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_updateAGroupOfSubAccounts"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

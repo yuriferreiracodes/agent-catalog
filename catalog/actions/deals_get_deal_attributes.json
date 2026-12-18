@@ -1,0 +1,144 @@
+{
+  "id": "deals_get_deal_attributes",
+  "name": "Get deal attributes",
+  "description": "Retrieve the list of all attributes defined for deals, including both system-default and custom attributes. Each attribute includes its label, internal name, type, required status, and available options for select-type attributes.",
+  "category": "deals",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/crm/attributes/deals",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "Returns list of deal attributes",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "internalName": {
+                "type": "string",
+                "description": "Internal name of the attribute"
+              },
+              "attributeTypeName": {
+                "type": "string",
+                "description": "Type of the attribute"
+              },
+              "label": {
+                "type": "string",
+                "description": "Display label of the attribute"
+              },
+              "attributeOptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "title": "CrmAttributesDealsGetResponsesContentApplicationJsonSchemaItemsAttributeOptionsItems"
+                },
+                "description": "Options for single-select or multi-choice attributes"
+              },
+              "isRequired": {
+                "type": "boolean",
+                "description": "Whether this attribute is required"
+              },
+              "isValueReadonly": {
+                "type": "boolean",
+                "description": "Whether this attribute value is read-only"
+              }
+            },
+            "description": "Deal attribute details",
+            "title": "CrmAttributesDealsGetResponsesContentApplicationJsonSchemaItems"
+          }
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "CrmAttributesDealsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetDealAttributesRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/sales-crm.json",
+      "operation_id": "deals_getDealAttributes"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

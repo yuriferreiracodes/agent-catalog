@@ -1,0 +1,249 @@
+{
+  "id": "transactional_emails_get_transac_emails_list",
+  "name": "Get the list of transactional emails on the basis of allowed filters",
+  "description": "This endpoint will show the list of emails for past 30 days by default. To retrieve emails before that time, please pass startDate and endDate in query filters.",
+  "category": "transactionalEmails",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/smtp/emails",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "email",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if templateId and messageId are not passed in query filters.** Email address to which transactional email has been sent.\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "templateId",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if email and messageId are not passed in query filters.** Id of the template that was used to compose transactional email.\n",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    {
+      "name": "messageId",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if templateId and email are not passed in query filters.** Message ID of the transactional email sent.\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if endDate is used.** Starting date (YYYY-MM-DD) from which you want to fetch the list. **Maximum time period that can be selected is one month**.\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if startDate is used.** Ending date (YYYY-MM-DD) till which you want to fetch the list. **Maximum time period that can be selected is one month.**\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc",
+        "title": "SmtpEmailsGetParametersSort"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of documents returned per page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 0,
+        "maximum": 1000,
+        "default": 500
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Index of the first document in the page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "default": 0
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "List of transactional emails",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Total number of transactional emails available on your account according to the passed filter"
+            },
+            "transactionalEmails": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "description": "Date on which transactional email was sent"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "description": "Email address to which transactional email has been sent"
+                  },
+                  "from": {
+                    "type": "string",
+                    "format": "email",
+                    "description": "Email address of the sender from which the email was sent"
+                  },
+                  "messageId": {
+                    "type": "string",
+                    "description": "Message Id of the sent email"
+                  },
+                  "subject": {
+                    "type": "string",
+                    "description": "Subject of the sent email"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Tags used for your email"
+                  },
+                  "templateId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Id of the template"
+                  },
+                  "uuid": {
+                    "type": "string",
+                    "description": "Unique id of the email sent to a particular contact"
+                  }
+                },
+                "required": [
+                  "date",
+                  "email",
+                  "messageId",
+                  "subject",
+                  "uuid"
+                ],
+                "title": "SmtpEmailsGetResponsesContentApplicationJsonSchemaTransactionalEmailsItems"
+              }
+            }
+          },
+          "title": "Transactional emails_getTransacEmailsList_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "SmtpEmailsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetTransacEmailsListRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/email-api.json",
+      "operation_id": "transactionalEmails_getTransacEmailsList"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

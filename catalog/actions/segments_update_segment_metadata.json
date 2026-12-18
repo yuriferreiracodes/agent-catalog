@@ -1,0 +1,363 @@
+{
+  "id": "segments_update_segment_metadata",
+  "name": "Update segment name or folder",
+  "description": "Rename a segment, move it to another folder, or do both. Both `name` and `segmentFolderId` are optional, but at least one is required. This endpoint never changes the definition. To change the definition, use [Replace a segment](https://developers.brevo.com/reference/replace-segment).\n\nA request that changes nothing returns `204` and saves nothing.",
+  "category": "segments",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PATCH",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/segments/{segmentId}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "segmentId",
+      "in": "path",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 1
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "description": "The segment's name, 1 to 50 characters. It must be unique in the account, compared case-insensitively.",
+            "title": "SegmentName"
+          },
+          "segmentFolderId": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{24}$",
+            "description": "The id of a segment folder (24 hexadecimal characters), as returned by [Get all segment folders](https://developers.brevo.com/reference/list-segment-folders).",
+            "title": "SegmentFolderId"
+          }
+        },
+        "description": "Send `name`, `segmentFolderId`, or both. Both fields are optional, but at least one is required.",
+        "title": "SegmentPatch"
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "Segment updated.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "The request is invalid. The code is `invalid_parameter`, `missing_parameter`, or `duplicate_parameter`, and `errors` points at each problem with its JSON path.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    },
+    "401": {
+      "description": "The API key is missing or invalid. The code is `unauthorized`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    },
+    "404": {
+      "description": "The segment does not exist. The code is `document_not_found`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    },
+    "413": {
+      "description": "The request body is larger than 1 MiB. The code is `invalid_parameter`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    },
+    "429": {
+      "description": "Rate limit of the `/v3/contacts` tier exceeded (returned by the API gateway; see the `x-sib-ratelimit-*` headers).",
+      "content": {
+        "application/json": {
+          "description": "Any type"
+        }
+      }
+    },
+    "500": {
+      "description": "We could not process the request because of an internal error. The code is `internal_error`. Try again later, and contact support if it persists.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    },
+    "504": {
+      "description": "The request took too long, so its outcome is unknown. The code is `internal_error`. The change may or may not have been applied, so check the current state before you try again.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/segments-management.json",
+      "operation_id": "segments_updateSegmentMetadata"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

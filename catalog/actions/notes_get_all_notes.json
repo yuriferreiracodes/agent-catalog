@@ -1,0 +1,236 @@
+{
+  "id": "notes_get_all_notes",
+  "name": "Get all notes",
+  "description": "Retrieve a paginated list of CRM notes with optional filtering by entity type, entity IDs, and date range. Results are sorted by creation date in descending order by default, with a default limit of 50 notes per page.",
+  "category": "notes",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/crm/notes",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "entity",
+      "in": "query",
+      "required": false,
+      "description": "Filter by note entity type",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "companies",
+          "deals",
+          "contacts"
+        ],
+        "title": "CrmNotesGetParametersEntity"
+      }
+    },
+    {
+      "name": "entityIds",
+      "in": "query",
+      "required": false,
+      "description": "Filter by note entity IDs",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "dateFrom",
+      "in": "query",
+      "required": false,
+      "description": "dateFrom to date range filter type (timestamp in milliseconds)",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "dateTo",
+      "in": "query",
+      "required": false,
+      "description": "dateTo to date range filter type (timestamp in milliseconds)",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Index of the first document of the page",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of documents per page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "default": 50
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order. Default order is **descending** by creation if `sort` is not passed",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "title": "CrmNotesGetParametersSort"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Returns notes list with filters",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique note Id"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10000,
+                "description": "Content of the note. Supports HTML for rich text formatting. Supported tags include: `<p>` (paragraph), `<b>` / `<strong>` (bold), `<i>` / `<em>` (italic), `<u>` (underline), `<br>` (line break), `<a href=\"...\">` (labelled hyperlink). Example labelled link: `<a href=\"https://example.com\">Link text</a>`."
+              },
+              "contactIds": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "description": "Contact ids linked to a note"
+              },
+              "companyIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Company ids linked to a note"
+              },
+              "dealIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Deal ids linked to a note"
+              },
+              "authorId": {
+                "type": "object",
+                "properties": {},
+                "description": "Account details of user which created the note",
+                "title": "NoteAuthorId"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Note created date/time"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Note updated date/time"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "description": "Note Details",
+            "title": "Note"
+          }
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "CrmNotesGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetAllNotesRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/sales-crm.json",
+      "operation_id": "notes_getAllNotes"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

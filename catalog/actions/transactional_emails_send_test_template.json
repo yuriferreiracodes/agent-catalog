@@ -1,0 +1,138 @@
+{
+  "id": "transactional_emails_send_test_template",
+  "name": "Send a template to your test list",
+  "description": "Send a test email of the specified transactional template to one or more recipients. Provide an array of email addresses in the `emailTo` field; if left empty, the test mail is sent to your entire test list. You can send a maximum of 50 test emails per day, and all provided email addresses must be valid.",
+  "category": "transactionalEmails",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/smtp/templates/{templateId}/sendTest",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "templateId",
+      "in": "path",
+      "required": true,
+      "description": "Id of the template",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "emailTo": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email"
+            },
+            "description": "List of the email addresses of the recipients whom you wish to send the test mail. _If left empty, the test mail will be sent to your entire test list. You can not send more than 50 test emails per day_.\n"
+          }
+        },
+        "title": "sendTestEmail"
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "Test email has been sent successfully to all recipients",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "Test email could not be sent to the following email addresses",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "blackListedEmails": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "email"
+              }
+            },
+            "code": {
+              "type": "string",
+              "description": "Response code"
+            },
+            "message": {
+              "type": "string",
+              "description": "Response message"
+            },
+            "unexistingEmails": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "email"
+              }
+            },
+            "withoutListEmails": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "email"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "postSendFailed"
+        }
+      }
+    },
+    "404": {
+      "description": "Template ID not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/email-api.json",
+      "operation_id": "transactionalEmails_sendTestTemplate"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

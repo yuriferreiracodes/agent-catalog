@@ -1,0 +1,309 @@
+{
+  "id": "event_create_batch_events",
+  "name": "Create events in batch",
+  "description": "Create multiple events to track contacts' interactions in a single request. Events created with this endpoint are stored as custom events, including events named `cart_updated`, `cart_deleted` or `order_completed`, so they don't trigger ecommerce automations such as abandoned cart. To send ecommerce cart events, activate the ecommerce app and use the Brevo tracker or the [trackEvent endpoint](/docs/track-custom-events-rest).",
+  "category": "event",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/events/batch",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "contact_properties": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ],
+                    "title": "EventsBatchPostRequestBodyContentApplicationJsonSchemaEventsItemsContactProperties"
+                  },
+                  "description": "Properties defining the state of the contact associated to this event. Useful to update contact attributes defined in your contacts database while passing the event. For example: **\"FIRSTNAME\": \"Jane\" , \"AGE\": 37**"
+                },
+                "event_date": {
+                  "type": "string",
+                  "description": "Timestamp of when the event occurred (e.g. \"2024-01-24T17:39:57+01:00\"). If no value is passed, the timestamp of the event creation is used."
+                },
+                "event_name": {
+                  "type": "string",
+                  "description": "The name of the event that occurred. This is how you will find your event in Brevo. Limited to 255 characters, alphanumerical characters and - _ only."
+                },
+                "event_properties": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": {
+                          "description": "Any type"
+                        }
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "description": "Any type"
+                        }
+                      }
+                    ],
+                    "title": "EventsBatchPostRequestBodyContentApplicationJsonSchemaEventsItemsEventProperties"
+                  },
+                  "description": "Properties of the event. Top level properties and nested properties can be used to better segment contacts and personalise workflow conditions. The following field type are supported: string, number, boolean (true/false), date (Timestamp e.g. \"2024-01-24T17:39:57+01:00\"). Keys are limited to 255 characters, alphanumerical characters and - _ only. Size is limited to 50Kb."
+                },
+                "identifiers": {
+                  "type": "object",
+                  "properties": {
+                    "contact_id": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Internal unique contact ID. When present, this takes priority over all other identifiers for event attribution and contact resolution."
+                    },
+                    "email_id": {
+                      "type": "string",
+                      "description": "Email Id associated with the event"
+                    },
+                    "ext_id": {
+                      "type": "string",
+                      "description": "ext_id associated with the event"
+                    },
+                    "landline_number_id": {
+                      "type": "string",
+                      "description": "landline_number associated with the event"
+                    },
+                    "phone_id": {
+                      "type": "string",
+                      "description": "SMS associated with the event"
+                    },
+                    "whatsapp_id": {
+                      "type": "string",
+                      "description": "whatsapp associated with the event"
+                    }
+                  },
+                  "description": "Identifies the contact associated with the event. At least one identifier is required.",
+                  "title": "EventsBatchPostRequestBodyContentApplicationJsonSchemaEventsItemsIdentifiers"
+                },
+                "object": {
+                  "type": "object",
+                  "properties": {
+                    "identifiers": {
+                      "type": "object",
+                      "properties": {
+                        "ext_id": {
+                          "type": "string",
+                          "description": "External object ID"
+                        },
+                        "id": {
+                          "type": "string",
+                          "description": "Internal object ID"
+                        }
+                      },
+                      "description": "Identifiers for the object.",
+                      "title": "EventsBatchPostRequestBodyContentApplicationJsonSchemaEventsItemsObjectIdentifiers"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "Type of object (e.g., subscription, vehicle, etc.)"
+                    }
+                  },
+                  "description": "Identifiers of the object record associated with this event. Ignored if the object type or identifier for this record does not exist on the account.",
+                  "title": "EventsBatchPostRequestBodyContentApplicationJsonSchemaEventsItemsObject"
+                }
+              },
+              "required": [
+                "event_name",
+                "identifiers"
+              ],
+              "title": "EventsBatchPostRequestBodyContentApplicationJsonSchemaEventsItems"
+            }
+          }
+        },
+        "required": [
+          "events"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "202": {
+      "description": "Batch accepted - all events have been added to the processing queue",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string",
+              "description": "Confirmation message indicating the batch was accepted"
+            },
+            "count": {
+              "type": "integer",
+              "description": "Number of events queued for processing"
+            }
+          },
+          "required": [
+            "message",
+            "count"
+          ],
+          "description": "Response returned when all events in the batch are accepted for async processing",
+          "title": "batchAcceptedResponse"
+        }
+      }
+    },
+    "400": {
+      "description": "Bad request - all events in the batch failed validation",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "description": "Status of the batch request"
+            },
+            "total_events": {
+              "type": "integer",
+              "description": "Total number of events submitted in the batch"
+            },
+            "successful_events": {
+              "type": "integer",
+              "description": "Number of events that were successfully processed"
+            },
+            "failed_events": {
+              "type": "integer",
+              "description": "Number of events that failed to be processed"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "eventIndex": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Index positions (0-based) of the events that caused the error"
+                  },
+                  "message": {
+                    "type": "string",
+                    "description": "Description of the error"
+                  }
+                },
+                "title": "BatchEventsResponseErrorsItems"
+              },
+              "description": "List of errors for the failed events"
+            }
+          },
+          "required": [
+            "status",
+            "total_events",
+            "successful_events",
+            "failed_events",
+            "errors"
+          ],
+          "description": "Response returned when a batch of events is processed",
+          "title": "batchEventsResponse"
+        }
+      }
+    },
+    "401": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "EventsBatchPostResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "CreateBatchEventsRequestUnauthorizedError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/events.json",
+      "operation_id": "event_createBatchEvents"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

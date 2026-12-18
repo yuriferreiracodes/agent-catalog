@@ -1,0 +1,101 @@
+{
+  "id": "branding_upsert_social_icon",
+  "name": "Add or update a custom social icon",
+  "description": "Add a custom social icon to the account, or update one when `id` is given. To show it in emails, add a `custom-icon` social link with its `id` through `POST /branding/brand`.",
+  "category": "branding",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/branding/social-icons",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "The custom icon",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID of an existing custom icon to update. Leave it out to add a new icon."
+          },
+          "title": {
+            "type": "string",
+            "description": "Name of the icon. 1 to 50 letters, digits, spaces, `_` or `-`, starting with a letter or digit."
+          },
+          "thumbnailUrl": {
+            "type": "string",
+            "description": "URL of the icon image. It is shown in the account's emails."
+          }
+        },
+        "required": [
+          "title",
+          "thumbnailUrl"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "The saved icon, with its ID",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "thumbnailUrl": {
+              "type": "string"
+            }
+          },
+          "title": "Branding_upsertSocialIcon_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "The title or the image URL is invalid",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
+      "operation_id": "branding_upsertSocialIcon"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

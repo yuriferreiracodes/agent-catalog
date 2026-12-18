@@ -1,0 +1,274 @@
+{
+  "id": "contacts_update_contact",
+  "name": "Update a contact",
+  "description": "<Note>Follow this format when passing a \"SMS\" phone number as an attribute.\nAccepted Number Formats 91xxxxxxxxxx +91xxxxxxxxxx 0091xxxxxxxxxx <br><br> If a blocklisted contact's email address is updated, it is going to remove that blocklisting from the contact and they will be resubscribed.</Note>\nThere are 2 ways to update a contact <br><br> Option 1- https://api.brevo.com/v3/contacts/{identifier} <br><br> Option 2- https://api.brevo.com/v3/contacts/{identifier}?identifierType={} <br> <br> Option 1 only works if identifierType is email_id (for EMAIL) or contact_id (for ID of the contact),where you can directly pass the value of EMAIL and ID of the contact.   <br><br> Option 2 works for all identifierType, use email_id for EMAIL attribute, contact_id for ID of the contact, ext_id for EXT_ID attribute, phone_id for SMS attribute, whatsapp_id for WHATSAPP attribute, landline_number_id for LANDLINE attribute",
+  "category": "contacts",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PUT",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/contacts/{identifier}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "identifier",
+      "in": "path",
+      "required": true,
+      "description": "Email (urlencoded) OR ID of the contact OR EXT_ID attribute (urlencoded) OR its SMS attribute value OR its WHATSAPP attribute value OR its LANDLINE_NUMBER attribute value",
+      "schema": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          }
+        ],
+        "title": "ContactsIdentifierPutParametersIdentifier"
+      }
+    },
+    {
+      "name": "identifierType",
+      "in": "query",
+      "required": false,
+      "description": "email_id for Email, contact_id for ID of the contact, ext_id for EXT_ID attribute, phone_id for SMS attribute, whatsapp_id for WHATSAPP attribute, landline_number_id for LANDLINE_NUMBER attribute",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "email_id",
+          "contact_id",
+          "ext_id",
+          "phone_id",
+          "whatsapp_id",
+          "landline_number_id"
+        ],
+        "title": "ContactsIdentifierPutParametersIdentifierType"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "Values to update a contact",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "format": "double"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "title": "ContactsIdentifierPutRequestBodyContentApplicationJsonSchemaAttributes"
+            },
+            "description": "Pass the set of attributes to be updated. **These attributes must be present in your account**. To update existing email address of a contact with the new one please pass EMAIL in attributes. For example, **{ \"EMAIL\":\"newemail@domain.com\", \"FNAME\":\"Ellie\", \"LNAME\":\"Roger\", \"COUNTRIES\":[\"India\",\"China\"]}**. The attribute's parameter should be passed in capital letter while updating a contact. Values that don't match the attribute type (e.g. text or string in a date attribute) will be ignored .Keep in mind transactional attributes can be updated the same way as normal attributes. Mobile Number in **SMS** field should be passed with proper country code. For example: **{\"SMS\":\"+91xxxxxxxxxx\"} or {\"SMS\":\"0091xxxxxxxxxx\"}**\n"
+          },
+          "emailBlacklisted": {
+            "type": "boolean",
+            "description": "Set/unset this field to blacklist/allow the contact for emails (emailBlacklisted = true)"
+          },
+          "ext_id": {
+            "type": "string",
+            "description": "Pass your own Id to update ext_id of a contact."
+          },
+          "listIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "Ids of the lists to add the contact to"
+          },
+          "smsBlacklisted": {
+            "type": "boolean",
+            "description": "Set/unset this field to blacklist/allow the contact for SMS (smsBlacklisted = true)"
+          },
+          "smtpBlacklistSender": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email"
+            },
+            "description": "transactional email forbidden sender for contact. Use only for email Contact"
+          },
+          "unlinkListIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "Ids of the lists to remove the contact from"
+          },
+          "forceMerge": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, if the contact being updated shares an identifier (email, SMS, ext_id, whatsapp, landline) with an existing contact, the two contacts are force-merged. The contact with the most recent `last_modified` timestamp is retained; the other is deleted. When false (default), a 4xx error is returned on identifier conflict."
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "Contact updated",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "document_not_found",
+                "account_in_process",
+                "duplicate_parameter",
+                "method_not_allowed",
+                "out_of_range"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "ContactErrorModelCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            },
+            "metadata": {
+              "type": "object",
+              "properties": {},
+              "description": "Additional information about the error",
+              "title": "ContactErrorModelMetadata"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "contactErrorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "Contact not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "document_not_found",
+                "account_in_process",
+                "duplicate_parameter",
+                "method_not_allowed",
+                "out_of_range"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "ContactErrorModelCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            },
+            "metadata": {
+              "type": "object",
+              "properties": {},
+              "description": "Additional information about the error",
+              "title": "ContactErrorModelMetadata"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "contactErrorModel"
+        }
+      }
+    },
+    "425": {
+      "description": "Too Early",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "document_not_found",
+                "account_in_process",
+                "duplicate_parameter",
+                "method_not_allowed",
+                "out_of_range"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "ContactErrorModelCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            },
+            "metadata": {
+              "type": "object",
+              "properties": {},
+              "description": "Additional information about the error",
+              "title": "ContactErrorModelMetadata"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "contactErrorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/contact-management.json",
+      "operation_id": "contacts_updateContact"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

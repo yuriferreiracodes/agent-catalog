@@ -1,0 +1,333 @@
+{
+  "id": "segments_list_segments",
+  "name": "Get all segments",
+  "description": "Returns the segments in your account, newest first by default. This endpoint returns metadata only: ID, name, folder, creation date, and last update date. To get a segment’s contact count and definition, use [Get segment details](https://developers.brevo.com/reference/get-segment).",
+  "category": "segments",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/segments",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "",
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 10
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "",
+      "schema": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "desc",
+          "asc"
+        ],
+        "description": "Sort by creation order.\n\n| Value | Meaning |\n|---|---|\n| `desc` | Newest first (default) |\n| `asc` | Oldest first |",
+        "title": "SortOrder"
+      }
+    },
+    {
+      "name": "segmentFolderId",
+      "in": "query",
+      "required": false,
+      "description": "One folder id (24 hexadecimal characters). Returns only that folder's segments, and `count` is the filtered total. The default folder also returns segments without a folder or whose folder was deleted, as they are shown in it. An id that matches no folder returns 200 with an empty list; an empty or malformed value returns 400 invalid_parameter.",
+      "schema": {
+        "type": "string",
+        "pattern": "^[0-9a-fA-F]{24}$"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Segments returned.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "segments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "segmentName": {
+                    "type": "string"
+                  },
+                  "segmentFolderId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "description": "The id of a segment folder (24 hexadecimal characters), as returned by [Get all segment folders](https://developers.brevo.com/reference/list-segment-folders).",
+                    "title": "SegmentFolderId"
+                  },
+                  "categoryName": {
+                    "type": "string",
+                    "description": "Folder name"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "id",
+                  "segmentName",
+                  "segmentFolderId",
+                  "categoryName",
+                  "createdAt",
+                  "updatedAt"
+                ],
+                "title": "Segment"
+              }
+            }
+          },
+          "required": [
+            "count",
+            "segments"
+          ],
+          "title": "SegmentList"
+        }
+      }
+    },
+    "400": {
+      "description": "A query parameter is malformed or out of range. The code is `invalid_parameter`, or `out_of_range` for a `limit` above 50, and `errors` names the parameter.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    },
+    "401": {
+      "description": "The API key is missing or invalid. The code is `unauthorized`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    },
+    "429": {
+      "description": "Rate limit of the `/v3/contacts` tier exceeded (returned by the API gateway; see the `x-sib-ratelimit-*` headers).",
+      "content": {
+        "application/json": {
+          "description": "Any type"
+        }
+      }
+    },
+    "500": {
+      "description": "We could not process the request because of an internal error. The code is `internal_error`. Try again later, and contact support if it persists.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    },
+    "504": {
+      "description": "The request took too long, so its outcome is unknown. The code is `internal_error`. The change may or may not have been applied, so check the current state before you try again.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/segments-management.json",
+      "operation_id": "segments_listSegments"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

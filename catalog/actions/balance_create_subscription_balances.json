@@ -1,0 +1,237 @@
+{
+  "id": "balance_create_subscription_balances",
+  "name": "Create subscription balances",
+  "description": "Creates a balance for a contact",
+  "category": "balance",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/loyalty/balance/programs/{pid}/subscriptions/{cid}/balances",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "description": "Loyalty Program Id",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "description": "Contact Id",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "Create Balance Payload",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "balanceDefinitionId": {
+            "type": "string",
+            "description": "Unique identifier (UUID) of the balance definition associated with the new balance."
+          }
+        },
+        "required": [
+          "balanceDefinitionId"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Successful creation of balance",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Unique identifier for the balance."
+            },
+            "amount": {
+              "type": "string",
+              "title": "float",
+              "description": "The current amount available in the balance."
+            },
+            "loyaltyProgramId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Loyalty program ID."
+            },
+            "organizationId": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Organization ID."
+            },
+            "contactId": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Contact ID."
+            },
+            "balanceDefinitionId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Balance definition ID."
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp of when the balance was created."
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Expiration timestamp of the balance."
+            },
+            "consumedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp of when the balance was last consumed."
+            }
+          },
+          "title": "Balance_createSubscriptionBalances_Response_200"
+        }
+      }
+    },
+    "401": {
+      "description": "Request Authentication Failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Cannot Authenticate Request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "No content",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "422": {
+      "description": "Validation errors",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "500": {
+      "description": "Internal error occurred",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/loyalty.json",
+      "operation_id": "balance_createSubscriptionBalances"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "id": "account_get_account",
+  "name": "Get account details",
+  "description": "Retrieves details of your Brevo account.\n\n**Use this to:**\n- Get account information (email, name, company, address)\n- Check plan details (type, credits, expiration)\n- Get relay information (for transactional emails)\n- Check Marketing Automation status\n- Access organization and user identifiers\n\n**Key information returned:**\n- Complete account details (organization ID, user ID, company information)\n- Address and contact information\n- Plan configurations and credit allocations across different verticals\n- Marketing Automation settings and tracker key (when enabled)\n- SMTP relay configuration for transactional emails\n- Enterprise features availability status\n\n**Important considerations:**\n- Provides comprehensive account overview for billing and configuration management\n- Essential for understanding current plan limitations and feature availability\n- Marketing Automation key is only returned when Marketing Automation is enabled on the account\n- Plan verticals show detailed breakdown across Marketing, Chat, and CRM categories (only returned when plan verticals are available)\n- Relay configuration crucial for transactional email setup and deliverability\n- Enterprise status determines access to advanced features and sub-account management\n",
+  "category": "account",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/account",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "Account information retrieved successfully",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "organization_id": {
+              "type": "string",
+              "description": "Unique identifier for the organization"
+            },
+            "user_id": {
+              "type": "integer",
+              "description": "Unique identifier for the user"
+            },
+            "enterprise": {
+              "type": "boolean",
+              "description": "Indicates if the account has enterprise features"
+            },
+            "companyName": {
+              "type": "string",
+              "description": "Name of the company"
+            },
+            "email": {
+              "type": "string",
+              "format": "email",
+              "description": "Login Email"
+            },
+            "firstName": {
+              "type": "string",
+              "description": "First Name"
+            },
+            "lastName": {
+              "type": "string",
+              "description": "Last Name"
+            },
+            "address": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "description": "City information"
+                },
+                "country": {
+                  "type": "string",
+                  "description": "Country information"
+                },
+                "street": {
+                  "type": "string",
+                  "description": "Street information"
+                },
+                "zipCode": {
+                  "type": "string",
+                  "description": "Zip Code information"
+                }
+              },
+              "required": [
+                "city",
+                "country",
+                "street",
+                "zipCode"
+              ],
+              "description": "Address informations",
+              "title": "AccountGetResponsesContentApplicationJsonSchemaAddress"
+            },
+            "marketingAutomation": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "description": "Status of Marketing Automation Plateform activation\nfor your account (true=enabled, false=disabled)"
+                },
+                "key": {
+                  "type": "string",
+                  "description": "Marketing Automation Tracker ID"
+                }
+              },
+              "required": [
+                "enabled"
+              ],
+              "title": "AccountGetResponsesContentApplicationJsonSchemaMarketingAutomation"
+            },
+            "plan": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "credits": {
+                    "type": "string",
+                    "title": "float",
+                    "description": "Remaining credits of the user"
+                  },
+                  "creditsType": {
+                    "type": "string",
+                    "enum": [
+                      "sendLimit"
+                    ],
+                    "description": "This is the type of the credit, \"Send Limit\" is one\nof the possible types of credit of a user. \"Send\nLimit\" implies the total number of emails you can\nsend to the subscribers in your account.",
+                    "title": "AccountGetResponsesContentApplicationJsonSchemaPlanItemsCreditsType"
+                  },
+                  "endDate": {
+                    "type": "string",
+                    "description": "Date of the period from which the plan will end\n(Unix timestamp format)"
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "description": "Date of the period from which the plan will start\n(Unix timestamp format)"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "payAsYouGo",
+                      "free",
+                      "subscription",
+                      "sms"
+                    ],
+                    "description": "Displays the plan type of the user",
+                    "title": "AccountGetResponsesContentApplicationJsonSchemaPlanItemsType"
+                  }
+                },
+                "required": [
+                  "credits",
+                  "creditsType",
+                  "type"
+                ],
+                "title": "AccountGetResponsesContentApplicationJsonSchemaPlanItems"
+              },
+              "description": "Information about your plans and credits"
+            },
+            "planVerticals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "planCategory": {
+                    "type": "string",
+                    "enum": [
+                      "Marketing",
+                      "Chat",
+                      "CRM"
+                    ],
+                    "description": "Category of the plan",
+                    "title": "AccountGetResponsesContentApplicationJsonSchemaPlanVerticalsItemsPlanCategory"
+                  },
+                  "planType": {
+                    "type": "string",
+                    "description": "Type of plan within the category"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name of the plan"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "inactive"
+                    ],
+                    "description": "Current status of the plan",
+                    "title": "AccountGetResponsesContentApplicationJsonSchemaPlanVerticalsItemsStatus"
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "description": "Plan start date (Unix timestamp)"
+                  },
+                  "endDate": {
+                    "type": "string",
+                    "description": "Plan end date (Unix timestamp)"
+                  },
+                  "users": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "purchasedSeats": {
+                            "type": "string",
+                            "description": "Number of purchased user seats"
+                          },
+                          "usedSeats": {
+                            "type": "string",
+                            "description": "Number of used user seats"
+                          }
+                        },
+                        "required": [
+                          "purchasedSeats",
+                          "usedSeats"
+                        ],
+                        "description": "User seat information for the plan",
+                        "title": "AccountGetResponsesContentApplicationJsonSchemaPlanVerticalsItemsUsers"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "User seat information for the plan"
+                  },
+                  "credits": {
+                    "type": "string",
+                    "description": "Credits allocated for this plan category (optional, may not be present for all plan categories)"
+                  }
+                },
+                "required": [
+                  "planCategory",
+                  "planType",
+                  "name",
+                  "status"
+                ],
+                "title": "AccountGetResponsesContentApplicationJsonSchemaPlanVerticalsItems"
+              },
+              "description": "Detailed information about different plan categories"
+            },
+            "relay": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "port": {
+                      "type": "integer",
+                      "description": "Port used for SMTP Relay"
+                    },
+                    "relay": {
+                      "type": "string",
+                      "description": "URL of the SMTP Relay"
+                    },
+                    "userName": {
+                      "type": "string",
+                      "format": "email",
+                      "description": "Email to use as login on transactional platform"
+                    }
+                  },
+                  "required": [
+                    "port",
+                    "relay",
+                    "userName"
+                  ],
+                  "description": "Data regarding the transactional email account",
+                  "title": "AccountGetResponsesContentApplicationJsonSchemaRelayData"
+                },
+                "enabled": {
+                  "type": "boolean",
+                  "description": "Status of your transactional email Account\n(true=Enabled, false=Disabled)"
+                }
+              },
+              "required": [
+                "data",
+                "enabled"
+              ],
+              "description": "Information about your transactional email account",
+              "title": "AccountGetResponsesContentApplicationJsonSchemaRelay"
+            }
+          },
+          "required": [
+            "organization_id",
+            "user_id",
+            "enterprise",
+            "companyName",
+            "email",
+            "firstName",
+            "lastName",
+            "plan",
+            "relay"
+          ],
+          "title": "Account_getAccount_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "AccountGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetAccountRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "account_getAccount"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "id": "wallet_redeem_wallet_pass",
+  "name": "Redeem a wallet pass",
+  "description": "Record that a wallet pass installation was scanned or redeemed. This issues a `wallet_pass_scanned` event that can trigger automations and update contact segments (for example to track store visits, event attendance or loyalty check-ins). The request body is optional; any details supplied (location, amount spent, event tag, custom data) are carried on the event.",
+  "category": "wallet",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/wallet/passes/{installationId}/redeem",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "installationId",
+      "in": "path",
+      "required": true,
+      "description": "Installation ID. The unique identifier of the pass installation being redeemed (as issued when the contact added the pass to their wallet).",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "Optional details about the scan/redemption.",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "amountSpent": {
+            "type": "string",
+            "title": "float",
+            "description": "Amount spent during the visit or transaction. Useful for point-of-sale integrations and purchase tracking."
+          },
+          "customData": {
+            "type": "object",
+            "additionalProperties": {
+              "description": "Any type"
+            },
+            "description": "Arbitrary key/value pairs merged into the scan event's properties, for use in automations and segmentation (e.g. register id, cashier, department). Reserved keys take precedence over the same keys supplied here: `passId` is always set by the endpoint, and `location`, `amountSpent` and `eventTag` are replaced by the matching top-level fields when those are sent."
+          },
+          "eventTag": {
+            "type": "string",
+            "description": "Free-form tag identifying the event or context of the scan (e.g. an event name a contact attended). Useful to segment or route automations."
+          },
+          "location": {
+            "type": "string",
+            "description": "Location where the scan occurred. Can be a store name, address, or any identifier relevant to your use case."
+          }
+        },
+        "title": "walletPassRedeemRequest"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Redemption recorded successfully.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string",
+              "description": "Human-readable confirmation message."
+            },
+            "success": {
+              "type": "boolean",
+              "description": "Indicates whether the scan/redemption was recorded."
+            }
+          },
+          "required": [
+            "message",
+            "success"
+          ],
+          "title": "walletPassRedeemResponse"
+        }
+      }
+    },
+    "400": {
+      "description": "Malformed JSON request body.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "401": {
+      "description": "Request Authentication Failed.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "The installation does not belong to the authenticated account. The response `code` is `ORGANIZATION_MISMATCH`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "No installation matches `installationId`, including when the value is not a valid installation ID. The response `code` is `INSTALLATION_NOT_FOUND`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "422": {
+      "description": "Wallet is not enabled for this account. The response `code` is `WALLET_NOT_ENABLED`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "500": {
+      "description": "Internal error occurred.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/wallet.json",
+      "operation_id": "wallet_redeemWalletPass"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "id": "whats_app_campaigns_get_whats_app_templates",
+  "name": "Return all your created WhatsApp templates",
+  "description": "Retrieve a paginated list of all your WhatsApp templates with their status, category, language, and metadata. Results can be filtered by creation date range and optionally by source (Automation or Conversations), with a default limit of 50 and maximum of 100 per page. The sort order defaults to descending by modification date.",
+  "category": "whatsAppCampaigns",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/whatsappCampaigns/template-list",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if endDate is used**. Starting (urlencoded) UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ) to filter the templates created. **Prefer to pass your timezone in date-time format for accurate result**\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if startDate is used**. Ending (urlencoded) UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ) to filter the templates created. **Prefer to pass your timezone in date-time format for accurate result**\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of documents per page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 0,
+        "maximum": 100,
+        "default": 50
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Index of the first document in the page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "default": 0
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order of record modification. Default order is **descending** if `sort` is not passed",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc",
+        "title": "WhatsappCampaignsTemplateListGetParametersSort"
+      }
+    },
+    {
+      "name": "source",
+      "in": "query",
+      "required": false,
+      "description": "source of the template",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "Automation",
+          "Conversations"
+        ],
+        "title": "WhatsappCampaignsTemplateListGetParametersSource"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "WhatsApp templates informations",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Number of whatsApp templates retrieved"
+            },
+            "templates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "description": "category of the template"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "description": "Creation UTC date-time of the whatsApp template (YYYY-MM-DDTHH:mm:ss.SSSZ)"
+                  },
+                  "errorReason": {
+                    "type": "string",
+                    "description": "Error reason in the template creation"
+                  },
+                  "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the whatsApp template"
+                  },
+                  "language": {
+                    "type": "string",
+                    "description": "Language in which template exists"
+                  },
+                  "modifiedAt": {
+                    "type": "string",
+                    "description": "UTC date-time of last modification of the whatsApp template (YYYY-MM-DDTHH:mm:ss.SSSZ)"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name of the whatsApp template"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Status of the whatsApp template"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Type of the whatsApp template"
+                  }
+                },
+                "required": [
+                  "category",
+                  "createdAt",
+                  "id",
+                  "language",
+                  "modifiedAt",
+                  "name",
+                  "status",
+                  "type"
+                ],
+                "title": "WhatsappCampaignsTemplateListGetResponsesContentApplicationJsonSchemaTemplatesItems"
+              }
+            }
+          },
+          "title": "WhatsApp Campaigns_getWhatsAppTemplates_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "WhatsappCampaignsTemplateListGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetWhatsAppTemplatesRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
+      "operation_id": "whatsAppCampaigns_getWhatsAppTemplates"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

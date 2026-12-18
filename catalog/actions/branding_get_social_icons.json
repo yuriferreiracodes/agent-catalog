@@ -1,0 +1,60 @@
+{
+  "id": "branding_get_social_icons",
+  "name": "List custom social icons",
+  "description": "List the account's custom social icons. Their `id` is what a `custom-icon` social link in the brand kit refers to.",
+  "category": "branding",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/branding/social-icons",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "Custom social icons of the account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "socialMediaIcons": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "thumbnailUrl": {
+                    "type": "string"
+                  }
+                },
+                "title": "BrandingSocialIconsGetResponsesContentApplicationJsonSchemaSocialMediaIconsItems"
+              }
+            }
+          },
+          "title": "Branding_getSocialIcons_Response_200"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
+      "operation_id": "branding_getSocialIcons"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

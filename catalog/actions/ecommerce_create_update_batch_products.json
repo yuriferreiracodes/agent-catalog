@@ -1,0 +1,231 @@
+{
+  "id": "ecommerce_create_update_batch_products",
+  "name": "Create products in batch",
+  "description": "Create or update multiple ecommerce products in a single request. The `products` array accepts up to 100 product objects for creation (or up to 1000 when `updateEnabled` is `true` and the account has an increased limit). Each product requires a unique `id` and `name` (name is mandatory for creation only). When `updateEnabled` is `false`, all products are inserted as new; if any ID already exists, a `400` error is returned. When `updateEnabled` is `true`, existing products are updated and new ones are created via upsert. Duplicate IDs within the same request payload are rejected. The response returns the count of created and updated products.",
+  "category": "ecommerce",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/products/batch",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "Values to create a batch of products",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "brand": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "description": "Brand of the product"
+                },
+                "categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Category ID-s of the product"
+                },
+                "deletedAt": {
+                  "type": "string",
+                  "description": "UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ) of the product deleted from the shop's database"
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 3000,
+                  "description": "Description of the product"
+                },
+                "id": {
+                  "type": "string",
+                  "format": "string",
+                  "description": "Product ID for which you requested the details"
+                },
+                "imageUrl": {
+                  "type": "string",
+                  "format": "string",
+                  "description": "Absolute URL to the cover image of the product"
+                },
+                "isDeleted": {
+                  "type": "boolean",
+                  "description": "product deleted from the shop's database"
+                },
+                "metaInfo": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ],
+                    "title": "ProductsBatchPostRequestBodyContentApplicationJsonSchemaProductsItemsMetaInfo"
+                  },
+                  "description": "Meta data of product such as description, vendor, producer, stock level. The total characters of cumulative metaInfo shall not exceed **20000 characters**."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "**Mandatory in case of creation**. Name of the product, as displayed in the shop"
+                },
+                "parentId": {
+                  "type": "string",
+                  "format": "string",
+                  "description": "Parent product id of the product"
+                },
+                "price": {
+                  "type": "string",
+                  "title": "float",
+                  "description": "Price of the product"
+                },
+                "alternativePrice": {
+                  "type": "string",
+                  "title": "float",
+                  "description": "Alternative price of the product"
+                },
+                "sku": {
+                  "type": "string",
+                  "format": "string",
+                  "description": "Product identifier from the shop"
+                },
+                "stock": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "Current stock value of the product from the shop's database"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "string",
+                  "description": "URL to the product"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "title": "ProductsBatchPostRequestBodyContentApplicationJsonSchemaProductsItems"
+            },
+            "description": "array of products objects"
+          },
+          "updateEnabled": {
+            "type": "boolean",
+            "description": "Facilitate to update the existing products in the same request (updateEnabled = true)"
+          }
+        },
+        "required": [
+          "products"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "201": {
+      "description": "Products created and updated",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "createdCount": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Number of the new created products"
+            },
+            "updatedCount": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Number of the existing products updated"
+            }
+          },
+          "title": "Ecommerce_createUpdateBatchProducts_Response_201"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "ProductsBatchPostResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "CreateUpdateBatchProductsRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/ecommerce.json",
+      "operation_id": "ecommerce_createUpdateBatchProducts"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

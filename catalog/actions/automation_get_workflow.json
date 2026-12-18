@@ -1,0 +1,426 @@
+{
+  "id": "automation_get_workflow",
+  "name": "Get an automation workflow",
+  "description": "Returns how an automation workflow is built: its name, status, `editor_url` (the link that opens it in the Brevo automation editor), re-entry, and its triggers and steps in order, with their settings under the same names as `POST /automation/workflows` takes. It also returns `version`, which `PUT /automation/workflows/{workflowId}` needs.\n\nStep IDs are the ones Brevo assigned, not the labels sent at creation. Secrets are never returned: webhook `auth` and `headers` are left out, and a webhook `url` reads back as its origin only (`https://host`), because its path and query can hold a secret. Settings that are not stored are left out, and a trigger with `incomplete: true` (a custom event with no event picked, or a list trigger with no list) starts nothing. A `go_to_step` reads back with `next: null` and `go_to_step.step`; a `start_another_workflow` with the target's `workflow_name` and `step_name`; a `percentage_split` as `split.variants` and as `percentage_split`. Each email step's `message` has the `template_name` and `subject` of the email it sends.\n\nTo edit a workflow, call this with `format=request`: `request` is the body to edit and send to `PUT /automation/workflows/{workflowId}`, with the integer IDs of the existing triggers and steps.\n\nThe read view also returns steps set in the Brevo editor that the API cannot create, such as conditions and WhatsApp messages; their `type` is listed in the schema.\n",
+  "category": "automation",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/automation/workflows/{workflowId}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "workflowId",
+      "in": "path",
+      "required": true,
+      "description": "ID of the automation workflow",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 1
+      }
+    },
+    {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "description": "`request` returns the workflow as an editable body for `PUT /automation/workflows/{workflowId}` (`version`, `request`, `templates`, `unsupported`, `preserved`) instead of the read view.",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "request"
+        ],
+        "title": "AutomationWorkflowsWorkflowIdGetParametersFormat"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "The workflow; with `format=request`, as an editable body",
+      "content": {
+        "application/json": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "format": "int64",
+                  "description": "ID of the automation"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Name of the automation"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Internal description of the automation, when it has one"
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Identifies the current content of the automation; `PUT /automation/workflows/{workflowId}` needs it"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "pause",
+                    "inactive"
+                  ],
+                  "description": "active, pause, or inactive (a draft or a stopped automation)",
+                  "title": "AutomationWorkflowDefinitionStatus"
+                },
+                "editor": {
+                  "type": "string",
+                  "description": "Editor the automation was built with"
+                },
+                "editor_url": {
+                  "type": "string",
+                  "description": "Link that opens the automation in the Brevo automation editor; left out when not available"
+                },
+                "triggers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "description": "Trigger id. Send it back as the trigger's `id` in `PUT /automation/workflows/{workflowId}` to keep the trigger."
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "Trigger type; `custom_event` for a custom event, whatever editor made it"
+                      },
+                      "source": {
+                        "type": "string",
+                        "description": "Where the event comes from, for example custom"
+                      },
+                      "reentry": {
+                        "type": "object",
+                        "properties": {
+                          "allowed": {
+                            "type": "boolean",
+                            "description": "False: each contact runs the workflow at most once, ever"
+                          },
+                          "delay": {
+                            "type": "string",
+                            "description": "Minimum time before a contact can enter again, ISO 8601; left out when none"
+                          }
+                        },
+                        "description": "Whether a contact can enter the automation again. The same for every trigger of the workflow.",
+                        "title": "AutomationWorkflowDefinitionTriggersItemsReentry"
+                      },
+                      "event_name": {
+                        "type": "string",
+                        "description": "custom_event only. The custom event's name."
+                      },
+                      "lists": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "description": "Any type"
+                          }
+                        },
+                        "description": "Lists that start the automation, each `{\"id\", \"name\"}`"
+                      },
+                      "segment": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "description": "Any type"
+                        },
+                        "description": "The segment `{\"id\", \"name\"}`"
+                      },
+                      "schedule": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "description": "Any type"
+                        },
+                        "description": "When the trigger runs, as written to `POST /automation/workflows` (day_of_week is ISO, 1=Monday ... 7=Sunday)"
+                      },
+                      "attribute": {
+                        "type": "string",
+                        "description": "anniversary only. The date attribute."
+                      },
+                      "when": {
+                        "type": "string",
+                        "description": "anniversary only. same_day, before_the_date or after_the_date."
+                      },
+                      "offset": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "description": "Any type"
+                        },
+                        "description": "anniversary only. `{\"duration\", \"unit\"}`."
+                      },
+                      "incomplete": {
+                        "type": "boolean",
+                        "description": "True when the trigger was saved in the editor without its required choice (a custom event with no event, a list trigger with no list). It starts nothing, and the workflow cannot be edited through the API until it is completed in the editor."
+                      }
+                    },
+                    "title": "AutomationWorkflowDefinitionTriggersItems"
+                  },
+                  "description": "Entry triggers, each with `id`, `type`, `source` and `reentry` `{\"allowed\", \"delay\"}`, plus the trigger's settings with the same names as in `POST /automation/workflows`, when they are stored: `lists` [`{\"id\", \"name\"}`], `segment` `{\"id\", \"name\"}`, `schedule` `{\"time\", \"timezone\", \"interval\", \"day_of_week\", ...}`, `attribute`, `when` and `offset` `{\"duration\", \"unit\"}` for anniversary, `event_name` for a custom event. A custom event trigger has type `custom_event`, whatever editor made it. A setting that is not stored is left out.\n"
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "description": "Step id assigned by Brevo"
+                      },
+                      "type": {
+                        "type": "string",
+                        "description": "Step type. Besides the types `POST /automation/workflows` accepts, the read view returns the types set in the Brevo editor: wait_until_event, conditional_split, smart_split, send_whatsapp, send_push, notify_by_email, send_one_to_one_email, assign_user, update_company_attribute, create_task, create_deal, duplicate_deal, update_deal_attribute, and `other` for any other type. More types may be added."
+                      },
+                      "next": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "description": "Id of the step that runs after this one; null at the end of a path, and for a step that branches"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "next"
+                    ],
+                    "title": "AutomationWorkflowDefinitionStepsItems"
+                  },
+                  "description": "Steps in path order, each with `id`, `type` and `next` (the following step id, or null). A delay reads back as `wait` `{\"mode\", \"duration\"}`; an email, SMS, WhatsApp or push message as `message` `{\"channel\", \"template_id\"}`, and an email `message` also has `template_name` and `subject`, the name and subject of the template the step sends (its copy; left out when the template is missing), and `source_template_id` when known. Conditions and splits carry their branches, and their own `next` is null. A `percentage_split` reads back both as `split.variants` and as a `percentage_split` object, in the shape create and update take. The settings of a step are in the object named after its type, with the same names as in `POST /automation/workflows`, when they are stored: `add_to_list` and `remove_from_list` `{\"lists\"}`, `update_contact_attribute` `{\"attribute\", \"action\", \"type\", \"value\", \"index\", \"date_mode\", \"operation\"}`, `call_webhook` `{\"url\", \"include_contact_attributes\", \"include_event_data\"}`, `send_sms` `{\"sender\", \"content\" or \"template_id\", \"sms_type\", \"send_window\", \"event_data\", ...}`, `send_email` `{\"tags\", \"frequency_cap\", \"send_window\", \"cc\", \"bcc\", \"event_data\"}` next to its `message`, `blocklist_contact` `{\"scope\", \"senders\"}`, `delete_contact` `{}`, `start_another_workflow` `{\"workflow_id\", \"step_id\", \"workflow_name\", \"step_name\"}` and `go_to_step` `{\"step\"}`. Webhook auth and headers are never returned, and a webhook `url` reads back as its origin only (`https://host`): its path and query can hold a secret. A setting that is not stored is left out.\n"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "version",
+                "status",
+                "triggers",
+                "steps"
+              ],
+              "description": "An automation workflow as `GET /automation/workflows/{workflowId}` returns it",
+              "title": "automationWorkflowDefinition"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "string",
+                  "description": "The workflow's current version, also inside `request`"
+                },
+                "request": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "description": "Any type"
+                  },
+                  "description": "The body of `PUT /automation/workflows/{workflowId}`, with `version`, ready to edit. It keeps each send_email step's source `template_id`, so sending it back unchanged keeps the step's copy of the template."
+                },
+                "templates": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "template_id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "The template the step sends (its copy)"
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Left out when the template is missing"
+                      },
+                      "subject": {
+                        "type": "string",
+                        "description": "Left out when the template is missing"
+                      },
+                      "source_template_id": {
+                        "type": "integer",
+                        "description": "The template it was copied from, when known"
+                      }
+                    },
+                    "title": "AutomationWorkflowEditableTemplates"
+                  },
+                  "description": "For each send_email step, keyed by its id in `request`: the email it sends"
+                },
+                "unsupported": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "description": "trigger, step, condition or workflow"
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "type": "string"
+                      }
+                    },
+                    "title": "AutomationWorkflowEditableUnsupportedItems"
+                  },
+                  "description": "Parts of the workflow the API cannot express. When not empty, the workflow can only be edited in the Brevo automation editor."
+                },
+                "preserved": {
+                  "type": "object",
+                  "properties": {
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "exit",
+                              "reset"
+                            ],
+                            "title": "AutomationWorkflowEditablePreservedConditionsItemsKind"
+                          },
+                          "id": {
+                            "type": "integer"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "The condition's stored event name"
+                          }
+                        },
+                        "title": "AutomationWorkflowEditablePreservedConditionsItems"
+                      },
+                      "description": "Exit and reset conditions of the workflow"
+                    },
+                    "settings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "description": "Path of the trigger or step in `request`, for example steps[2]"
+                          },
+                          "id": {
+                            "type": "integer"
+                          },
+                          "fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "title": "AutomationWorkflowEditablePreservedSettingsItems"
+                      },
+                      "description": "For each trigger or step of `request`, the stored settings it does not show"
+                    }
+                  },
+                  "description": "Stored settings that `request` does not show and that an update keeps",
+                  "title": "AutomationWorkflowEditablePreserved"
+                }
+              },
+              "required": [
+                "version",
+                "request",
+                "templates",
+                "unsupported",
+                "preserved"
+              ],
+              "description": "An automation workflow as an editable body, returned with `format=request`",
+              "title": "automationWorkflowEditable"
+            }
+          ],
+          "title": "Automation_getWorkflow_Response_200"
+        }
+      }
+    },
+    "401": {
+      "description": "Authentication failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "No automation with this ID in the account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/automation.json",
+      "operation_id": "automation_getWorkflow"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

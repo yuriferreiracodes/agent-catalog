@@ -1,0 +1,18 @@
+# secrets & session data — never commit
+.env
+.env.*
+!.env.example
+.data/
+*.har
+*.key
+secrets*.json
+storage_state*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# raw (unredacted) captures stay local
+evidence/raw/

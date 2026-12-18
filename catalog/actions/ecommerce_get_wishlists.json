@@ -1,0 +1,246 @@
+{
+  "id": "ecommerce_get_wishlists",
+  "name": "Return the wishlists of a contact",
+  "description": "Return all the wishlists of a contact with their products, optionally limited to one store. Returns an empty list when the contact is unknown or has no wishlist.",
+  "category": "ecommerce",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/wishlists",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "email_id",
+      "in": "query",
+      "required": false,
+      "description": "Email address of the contact. At least one of `email_id`, `phone_id` or `ext_id` is required.",
+      "schema": {
+        "type": "string",
+        "format": "email"
+      }
+    },
+    {
+      "name": "phone_id",
+      "in": "query",
+      "required": false,
+      "description": "Phone number of the contact, with country code",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "ext_id",
+      "in": "query",
+      "required": false,
+      "description": "Contact ID in your system",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "storeId",
+      "in": "query",
+      "required": false,
+      "description": "Return only the wishlists of this store",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Wishlists of the contact",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Number of wishlists of the contact"
+            },
+            "wishlists": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Wishlist ID as saved in the shop"
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "addedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "UTC date-time (YYYY-MM-DDTHH:mm:ssZ) when the product was added to the wishlist. Defaults to the time of the request."
+                        },
+                        "productId": {
+                          "type": "string",
+                          "description": "Product ID as saved in the shop"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "format": "int64",
+                          "minimum": 1,
+                          "default": 1,
+                          "description": "Wished quantity"
+                        },
+                        "variantId": {
+                          "type": "string",
+                          "description": "ID of the wished variant, as saved in the shop. When set, the variant must exist as a product in your Brevo catalog."
+                        }
+                      },
+                      "required": [
+                        "productId"
+                      ],
+                      "title": "wishlistItem"
+                    }
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "storeId": {
+                    "type": "string"
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "title": "WishlistsGetResponsesContentApplicationJsonSchemaWishlistsItems"
+              }
+            }
+          },
+          "title": "Ecommerce_getWishlists_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "WishlistsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetWishlistsRequestBadRequestError"
+        }
+      }
+    },
+    "401": {
+      "description": "unauthorized",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Wishlists are not allowed for this account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/ecommerce.json",
+      "operation_id": "ecommerce_getWishlists"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

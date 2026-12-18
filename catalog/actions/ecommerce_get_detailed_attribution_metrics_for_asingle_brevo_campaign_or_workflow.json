@@ -1,0 +1,168 @@
+{
+  "id": "ecommerce_get_detailed_attribution_metrics_for_asingle_brevo_campaign_or_workflow",
+  "name": "Get detailed attribution metrics for a single Brevo campaign or workflow",
+  "description": "Retrieve detailed attribution metrics for a single Brevo campaign or automation workflow, identified by its conversion source type and ID. The response includes orders count, revenue, average basket value, and the number of new customers attributed to that specific campaign or workflow.",
+  "category": "ecommerce",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/ecommerce/attribution/metrics/{conversionSource}/{conversionSourceId}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "conversionSource",
+      "in": "path",
+      "required": true,
+      "description": "The Brevo campaign type or workflow type for which data will be retrieved",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "email_campaign",
+          "sms_campaign",
+          "automation_workflow_email",
+          "automation_workflow_sms"
+        ],
+        "title": "EcommerceAttributionMetricsConversionSourceConversionSourceIdGetParametersConversionSource"
+      }
+    },
+    {
+      "name": "conversionSourceId",
+      "in": "path",
+      "required": true,
+      "description": "The Brevo campaign or automation workflow id for which data will be retrieved",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "OK",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "averageBasket": {
+              "type": "string",
+              "title": "float"
+            },
+            "conversionSource": {
+              "type": "string",
+              "enum": [
+                "email_campaign",
+                "sms_campaign",
+                "automation_workflow_email",
+                "automation_workflow_sms"
+              ],
+              "title": "EcommerceAttributionMetricsConversionSourceConversionSourceIdGetResponsesContentApplicationJsonSchemaConversionSource"
+            },
+            "id": {
+              "type": "number",
+              "format": "double"
+            },
+            "ordersCount": {
+              "type": "number",
+              "format": "double"
+            },
+            "revenue": {
+              "type": "string",
+              "title": "float"
+            },
+            "newCustomersCount": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "averageBasket",
+            "conversionSource",
+            "id",
+            "ordersCount",
+            "revenue",
+            "newCustomersCount"
+          ],
+          "title": "Ecommerce_getDetailedAttributionMetricsForASingleBrevoCampaignOrWorkflow_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "EcommerceAttributionMetricsConversionSourceConversionSourceIdGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetDetailedAttributionMetricsForASingleBrevoCampaignOrWorkflowRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/ecommerce.json",
+      "operation_id": "ecommerce_getDetailedAttributionMetricsForASingleBrevoCampaignOrWorkflow"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

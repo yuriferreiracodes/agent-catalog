@@ -1,0 +1,212 @@
+{
+  "id": "balance_get_subscription_balances",
+  "name": "Get subscription balances",
+  "description": "Returns subscription balances",
+  "category": "balance",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/loyalty/balance/programs/{pid}/subscriptions/{cid}/balances",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "description": "Contact Id",
+      "schema": {
+        "type": "string",
+        "format": "int"
+      }
+    },
+    {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "description": "Loyalty Program Id",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "includeInternal",
+      "in": "query",
+      "required": false,
+      "description": "Include balances tied to internal definitions.",
+      "schema": {
+        "type": "boolean"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Successful retrieval of contact balance",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "loyaltyProgramId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Unique identifier of the loyalty program."
+            },
+            "contactId": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Unique identifier of the contact."
+            },
+            "balance": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "balanceDefinitionId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Balance definition ID."
+                  },
+                  "value": {
+                    "type": "string",
+                    "title": "float",
+                    "description": "Aggregate balance value for this definition."
+                  }
+                },
+                "title": "LoyaltyBalanceProgramsPidSubscriptionsCidBalancesGetResponsesContentApplicationJsonSchemaBalanceItems"
+              },
+              "description": "Aggregate balance per balance definition."
+            }
+          },
+          "title": "Balance_getSubscriptionBalances_Response_200"
+        }
+      }
+    },
+    "401": {
+      "description": "Request Authentication Failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Cannot Authenticate Request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "422": {
+      "description": "Validation errors",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "500": {
+      "description": "Internal error occurred",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/loyalty.json",
+      "operation_id": "balance_getSubscriptionBalances"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

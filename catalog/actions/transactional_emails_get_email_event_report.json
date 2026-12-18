@@ -1,0 +1,316 @@
+{
+  "id": "transactional_emails_get_email_event_report",
+  "name": "Get all your transactional email activity (unaggregated events)",
+  "description": "This endpoint will show the aggregated stats for past 30 days by default if `startDate` and `endDate` OR `days` is not passed. The date range can not exceed 90 days",
+  "category": "transactionalEmails",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/smtp/statistics/events",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number limitation for the result returned",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 0,
+        "maximum": 5000,
+        "default": 2500
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Beginning point in the list to retrieve from.",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "default": 0
+      }
+    },
+    {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if endDate is used.** Starting date of the report (YYYY-MM-DD). Must be lower than equal to endDate\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if startDate is used.** Ending date of the report (YYYY-MM-DD). Must be greater than equal to startDate\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "days",
+      "in": "query",
+      "required": false,
+      "description": "Number of days in the past including today (positive integer, maximum 90). _Not compatible with 'startDate' and 'endDate'_. Defaults to 30 if neither dates nor days are provided.\n",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "maximum": 90
+      }
+    },
+    {
+      "name": "email",
+      "in": "query",
+      "required": false,
+      "description": "Filter the report for a specific email addresses",
+      "schema": {
+        "type": "string",
+        "format": "email"
+      }
+    },
+    {
+      "name": "event",
+      "in": "query",
+      "required": false,
+      "description": "Filter the report for a specific event type",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "bounces",
+          "hardBounces",
+          "softBounces",
+          "delivered",
+          "spam",
+          "requests",
+          "opened",
+          "clicks",
+          "invalid",
+          "deferred",
+          "blocked",
+          "unsubscribed",
+          "error",
+          "loadedByProxy"
+        ],
+        "title": "SmtpStatisticsEventsGetParametersEvent"
+      }
+    },
+    {
+      "name": "tags",
+      "in": "query",
+      "required": false,
+      "description": "Filter the report for tags (serialized and urlencoded array)",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "messageId",
+      "in": "query",
+      "required": false,
+      "description": "Filter on a specific message id",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "templateId",
+      "in": "query",
+      "required": false,
+      "description": "Filter on a specific template id",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc",
+        "title": "SmtpStatisticsEventsGetParametersSort"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Email events report informations",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "description": "UTC date-time on which the event has been generated"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "description": "Email address which generates the event"
+                  },
+                  "event": {
+                    "type": "string",
+                    "enum": [
+                      "bounces",
+                      "hardBounces",
+                      "softBounces",
+                      "delivered",
+                      "spam",
+                      "requests",
+                      "opened",
+                      "clicks",
+                      "invalid",
+                      "deferred",
+                      "blocked",
+                      "unsubscribed",
+                      "error",
+                      "loadedByProxy"
+                    ],
+                    "description": "Event which occurred",
+                    "title": "SmtpStatisticsEventsGetResponsesContentApplicationJsonSchemaEventsItemsEvent"
+                  },
+                  "from": {
+                    "type": "string",
+                    "format": "email",
+                    "description": "Sender email from which the emails are sent"
+                  },
+                  "ip": {
+                    "type": "string",
+                    "description": "IP from which the user has opened the email or clicked on the link (only available if the event is opened or clicks)"
+                  },
+                  "link": {
+                    "type": "string",
+                    "description": "The link which is sent to the user (only available if the event is requests or opened or clicks)"
+                  },
+                  "messageId": {
+                    "type": "string",
+                    "description": "Message ID which generated the event"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "Reason of bounce (only available if the event is hardbounce or softbounce)"
+                  },
+                  "subject": {
+                    "type": "string",
+                    "description": "Subject of the event"
+                  },
+                  "tag": {
+                    "type": "string",
+                    "description": "Tag of the email which generated the event"
+                  },
+                  "templateId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the template (only available if the email is template based)"
+                  }
+                },
+                "required": [
+                  "date",
+                  "email",
+                  "event",
+                  "messageId"
+                ],
+                "title": "SmtpStatisticsEventsGetResponsesContentApplicationJsonSchemaEventsItems"
+              }
+            }
+          },
+          "title": "Transactional emails_getEmailEventReport_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "SmtpStatisticsEventsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetEmailEventReportRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/email-api.json",
+      "operation_id": "transactionalEmails_getEmailEventReport"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "id": "balance_get_transaction_history_api",
+  "name": "Get Transaction History API",
+  "description": "Returns transaction history",
+  "category": "balance",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/loyalty/balance/programs/{pid}/transaction-history",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "description": "Loyalty Program Id",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Limit the number of records returned",
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Page number to retrieve",
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    {
+      "name": "sortField",
+      "in": "query",
+      "required": false,
+      "description": "Field to sort by",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "createdAt"
+        ],
+        "default": "createdAt",
+        "title": "LoyaltyBalanceProgramsPidTransactionHistoryGetParametersSortField"
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort order",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "title": "LoyaltyBalanceProgramsPidTransactionHistoryGetParametersSort"
+      }
+    },
+    {
+      "name": "contactId",
+      "in": "query",
+      "required": true,
+      "description": "Contact ID",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 1
+      }
+    },
+    {
+      "name": "balanceDefinitionId",
+      "in": "query",
+      "required": true,
+      "description": "Balance Definition ID",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "description": "Transaction status filter",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "completed",
+          "rejected",
+          "cancelled",
+          "expired"
+        ],
+        "title": "LoyaltyBalanceProgramsPidTransactionHistoryGetParametersStatus"
+      }
+    },
+    {
+      "name": "transactionType",
+      "in": "query",
+      "required": false,
+      "description": "Transaction type filter",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "credit",
+          "debit"
+        ],
+        "title": "LoyaltyBalanceProgramsPidTransactionHistoryGetParametersTransactionType"
+      }
+    },
+    {
+      "name": "loyaltySubscriptionId",
+      "in": "query",
+      "required": false,
+      "description": "Loyalty Subscription ID filter",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Successful retrieval of transaction history",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "balanceDefinitionId": {
+              "type": "string",
+              "description": "Unique identifier of the associated balance definition."
+            },
+            "contactId": {
+              "type": "integer",
+              "description": "Unique identifier of the contact related to the transactions."
+            },
+            "count": {
+              "type": "integer",
+              "description": "Total number of transactions in the history."
+            },
+            "loyaltyProgramId": {
+              "type": "string",
+              "description": "Unique identifier of the associated loyalty program."
+            },
+            "transactionHistory": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "string",
+                    "title": "float",
+                    "description": "The transaction amount."
+                  },
+                  "transactionType": {
+                    "type": "string",
+                    "enum": [
+                      "credit",
+                      "debit"
+                    ],
+                    "description": "The type of the transaction.",
+                    "title": "LoyaltyBalanceProgramsPidTransactionHistoryGetResponsesContentApplicationJsonSchemaTransactionHistoryItemsTransactionType"
+                  },
+                  "balanceExpirationDate": {
+                    "type": "string",
+                    "description": "Expiration date of the balance associated with this transaction."
+                  },
+                  "cancelledAt": {
+                    "type": "string",
+                    "description": "Timestamp when the transaction was canceled, if applicable."
+                  },
+                  "completedAt": {
+                    "type": "string",
+                    "description": "Timestamp when the transaction was successfully completed."
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "description": "Timestamp when the transaction was initiated."
+                  },
+                  "id": {
+                    "type": "string",
+                    "description": "Unique identifier of the transaction."
+                  },
+                  "meta": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "description": "Any type"
+                    },
+                    "description": "Optional metadata associated with the transaction."
+                  },
+                  "rejectReason": {
+                    "type": "string",
+                    "description": "Reason for rejection, if the transaction was declined."
+                  },
+                  "rejectedAt": {
+                    "type": "string",
+                    "description": "Timestamp when the transaction was rejected."
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Current status of the transaction (e.g., pending, completed, rejected)."
+                  }
+                },
+                "description": "Represents a record of a past transaction, including status and key timestamps.",
+                "title": "LoyaltyBalanceProgramsPidTransactionHistoryGetResponsesContentApplicationJsonSchemaTransactionHistoryItems"
+              },
+              "description": "List of past transactions associated with the balance."
+            }
+          },
+          "description": "Response containing transaction history details for a specific balance and contact.",
+          "title": "Balance_getTransactionHistoryApi_Response_200"
+        }
+      }
+    },
+    "401": {
+      "description": "Request Authentication Failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Cannot Authenticate Request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "subscription not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "422": {
+      "description": "Validation errors",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "500": {
+      "description": "Internal error occurred",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/loyalty.json",
+      "operation_id": "balance_getTransactionHistoryApi"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

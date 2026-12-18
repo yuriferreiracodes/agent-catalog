@@ -1,0 +1,257 @@
+{
+  "id": "deals_get_all_deals",
+  "name": "Get all deals",
+  "description": "Retrieve a paginated list of deals with optional filtering, sorting, and search capabilities. Results can be filtered by attributes such as deal name or owner, linked companies, linked contacts, or modification/creation timestamps. Default sort order is descending by creation date.",
+  "category": "deals",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/crm/deals",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "filters[attributes.deal_name]",
+      "in": "query",
+      "required": false,
+      "description": "Filter by attributes. If you have a filter for the owner on your end, please send it as filters[attributes.deal_owner] and utilize the account email for the filtering.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "filters[attributes.deal_owner]",
+      "in": "query",
+      "required": false,
+      "description": "Filter by the deal owner. Pass the account email address of the deal owner.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "filters[attributes.deal_stage]",
+      "in": "query",
+      "required": false,
+      "description": "Filter by the deal stage. Pass the stage id, retrievable from GET /crm/pipeline/details/{pipelineID}.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "filters[attributes.pipeline]",
+      "in": "query",
+      "required": false,
+      "description": "Filter by the pipeline. Pass the pipeline id, retrievable from GET /crm/pipeline/details/{pipelineID}.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "filters[linkedCompaniesIds]",
+      "in": "query",
+      "required": false,
+      "description": "Filter by linked companies ids",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "filters[linkedContactsIds]",
+      "in": "query",
+      "required": false,
+      "description": "Filter by linked contacts ids",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "modifiedSince",
+      "in": "query",
+      "required": false,
+      "description": "Filter (urlencoded) the deals modified after a given UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ). Prefer to pass your timezone in date-time format for accurate result.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "createdSince",
+      "in": "query",
+      "required": false,
+      "description": "Filter (urlencoded) the deals created after a given UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ). Prefer to pass your timezone in date-time format for accurate result.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Index of the first document of the page",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of documents per page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "default": 50
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order. Default order is **descending** by creation if `sort` is not passed",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "title": "CrmDealsGetParametersSort"
+      }
+    },
+    {
+      "name": "sortBy",
+      "in": "query",
+      "required": false,
+      "description": "The field used to sort field names.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Returns deals list with filters",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Unique deal id"
+                  },
+                  "attributes": {
+                    "type": "object",
+                    "properties": {},
+                    "description": "Deal attributes with values",
+                    "title": "DealAttributes"
+                  },
+                  "linkedContactsIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Contact ids for contacts linked to this deal"
+                  },
+                  "linkedCompaniesIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Companies ids for companies linked to this deal"
+                  }
+                },
+                "description": "Deal Details",
+                "title": "Deal"
+              },
+              "description": "List of deals"
+            }
+          },
+          "description": "List of Deals",
+          "title": "Deals_getAllDeals_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "CrmDealsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetAllDealsRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/sales-crm.json",
+      "operation_id": "deals_getAllDeals"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "id": "contacts_get_contact_stats",
+  "name": "Get email campaigns' statistics for a contact",
+  "description": "Retrieve email campaign statistics for a specific contact identified by email address or numeric ID. Statistics include messages sent, opens, clicks, hard/soft bounces, deliveries, unsubscriptions, complaints, and transactional attributes. By default, data covers the last 90 days; use startDate and endDate parameters (YYYY-MM-DD) to specify a custom range with a maximum span of 90 days.",
+  "category": "contacts",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/contacts/{identifier}/campaignStats",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "identifier",
+      "in": "path",
+      "required": true,
+      "description": "Email (urlencoded) OR ID of the contact",
+      "schema": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          }
+        ],
+        "title": "ContactsIdentifierCampaignStatsGetParametersIdentifier"
+      }
+    },
+    {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if endDate is used.** Starting date (YYYY-MM-DD) of the statistic events specific to campaigns. Must be lower than equal to endDate. Must not be greater than the current date.\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if startDate is used.** Ending date (YYYY-MM-DD) of the statistic events specific to campaigns. Must be greater than equal to startDate. Must not be greater than the current date. Maximum difference between startDate and endDate should not be greater than 90 days.\n",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Contact campaign statistics informations",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "clicked": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "campaignId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the campaign which generated the event"
+                  },
+                  "links": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Number of clicks on this link for the campaign"
+                        },
+                        "eventTime": {
+                          "type": "string",
+                          "description": "UTC date-time of the event"
+                        },
+                        "ip": {
+                          "type": "string",
+                          "description": "IP from which the user has clicked on the link"
+                        },
+                        "url": {
+                          "type": "string",
+                          "description": "URL of the clicked link"
+                        }
+                      },
+                      "required": [
+                        "count",
+                        "eventTime",
+                        "ip",
+                        "url"
+                      ],
+                      "title": "ContactsIdentifierCampaignStatsGetResponsesContentApplicationJsonSchemaClickedItemsLinksItems"
+                    }
+                  }
+                },
+                "required": [
+                  "campaignId",
+                  "links"
+                ],
+                "title": "ContactsIdentifierCampaignStatsGetResponsesContentApplicationJsonSchemaClickedItems"
+              }
+            },
+            "complaints": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "campaignId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the campaign which generated the event"
+                  },
+                  "eventTime": {
+                    "type": "string",
+                    "description": "UTC date-time of the event"
+                  }
+                },
+                "required": [
+                  "campaignId",
+                  "eventTime"
+                ],
+                "title": "ContactsIdentifierCampaignStatsGetResponsesContentApplicationJsonSchemaComplaintsItems"
+              }
+            },
+            "delivered": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "campaignId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the campaign which generated the event"
+                  },
+                  "eventTime": {
+                    "type": "string",
+                    "description": "UTC date-time of the event"
+                  }
+                },
+                "required": [
+                  "campaignId",
+                  "eventTime"
+                ],
+                "title": "ContactsIdentifierCampaignStatsGetResponsesContentApplicationJsonSchemaDeliveredItems"
+              }
+            },
+            "hardBounces": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "campaignId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the campaign which generated the event"
+                  },
+                  "eventTime": {
+                    "type": "string",
+                    "description": "UTC date-time of the event"
+                  }
+                },
+                "required": [
+                  "campaignId",
+                  "eventTime"
+                ],
+                "title": "ContactsIdentifierCampaignStatsGetResponsesContentApplicationJsonSchemaHardBouncesItems"
+              }
+            },
+            "messagesSent": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "campaignId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the campaign which generated the event"
+                  },
+                  "eventTime": {
+                    "type": "string",
+                    "description": "UTC date-time of the event"
+                  }
+                },
+                "required": [
+                  "campaignId",
+                  "eventTime"
+                ],
+                "title": "ContactsIdentifierCampaignStatsGetResponsesContentApplicationJsonSchemaMessagesSentItems"
+              }
+            },
+            "opened": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "campaignId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the campaign which generated the event"
+                  },
+                  "count": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Number of openings of the campaign"
+                  },
+                  "eventTime": {
+                    "type": "string",
+                    "description": "UTC date-time of the event"
+                  },
+                  "ip": {
+                    "type": "string",
+                    "description": "IP from which the user has opened the campaign"
+                  }
+                },
+                "required": [
+                  "campaignId",
+                  "count",
+                  "eventTime",
+                  "ip"
+                ],
+                "title": "ContactsIdentifierCampaignStatsGetResponsesContentApplicationJsonSchemaOpenedItems"
+              }
+            },
+            "softBounces": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "campaignId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the campaign which generated the event"
+                  },
+                  "eventTime": {
+                    "type": "string",
+                    "description": "UTC date-time of the event"
+                  }
+                },
+                "required": [
+                  "campaignId",
+                  "eventTime"
+                ],
+                "title": "ContactsIdentifierCampaignStatsGetResponsesContentApplicationJsonSchemaSoftBouncesItems"
+              }
+            },
+            "transacAttributes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "orderDate": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Date of the order"
+                  },
+                  "orderId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the order"
+                  },
+                  "orderPrice": {
+                    "type": "string",
+                    "title": "float",
+                    "description": "Price of the order"
+                  }
+                },
+                "required": [
+                  "orderDate",
+                  "orderId",
+                  "orderPrice"
+                ],
+                "title": "ContactsIdentifierCampaignStatsGetResponsesContentApplicationJsonSchemaTransacAttributesItems"
+              }
+            },
+            "unsubscriptions": {
+              "type": "object",
+              "properties": {
+                "adminUnsubscription": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "eventTime": {
+                        "type": "string",
+                        "description": "UTC date-time of the event"
+                      },
+                      "ip": {
+                        "type": "string",
+                        "description": "IP from which the user has been unsubscribed"
+                      }
+                    },
+                    "required": [
+                      "eventTime"
+                    ],
+                    "title": "ContactsIdentifierCampaignStatsGetResponsesContentApplicationJsonSchemaUnsubscriptionsAdminUnsubscriptionItems"
+                  },
+                  "description": "Contact has been unsubscribed from the administrator"
+                },
+                "userUnsubscription": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "campaignId": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "format": "int64",
+                        "description": "ID of the campaign which generated the event"
+                      },
+                      "eventTime": {
+                        "type": "string",
+                        "description": "UTC date-time of the event"
+                      },
+                      "ip": {
+                        "type": "string",
+                        "description": "IP from which the user has unsubscribed"
+                      }
+                    },
+                    "required": [
+                      "campaignId",
+                      "eventTime"
+                    ],
+                    "title": "ContactsIdentifierCampaignStatsGetResponsesContentApplicationJsonSchemaUnsubscriptionsUserUnsubscriptionItems"
+                  },
+                  "description": "Contact has unsubscribed via the unsubscription link in the email"
+                }
+              },
+              "required": [
+                "adminUnsubscription",
+                "userUnsubscription"
+              ],
+              "title": "ContactsIdentifierCampaignStatsGetResponsesContentApplicationJsonSchemaUnsubscriptions"
+            }
+          },
+          "description": "Campaign Statistics for the contact",
+          "title": "Contacts_getContactStats_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "ContactsIdentifierCampaignStatsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetContactStatsRequestBadRequestError"
+        }
+      }
+    },
+    "404": {
+      "description": "Contact not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/contact-management.json",
+      "operation_id": "contacts_getContactStats"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

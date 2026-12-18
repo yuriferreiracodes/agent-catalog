@@ -1,0 +1,94 @@
+{
+  "id": "master_account_create_anew_group_of_sub_accounts",
+  "name": "Create a new group of sub-accounts",
+  "description": "This endpoint allows to create a group of sub-accounts",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/group",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "groupName": {
+            "type": "string",
+            "description": "The name of the group of sub-accounts"
+          },
+          "subAccountIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "Pass the list of sub-account Ids to be included in the group"
+          }
+        },
+        "required": [
+          "groupName"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "201": {
+      "description": "Group ID",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            }
+          },
+          "title": "Master account_createANewGroupOfSubAccounts_Response_201"
+        }
+      }
+    },
+    "400": {
+      "description": "Bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_createANewGroupOfSubAccounts"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

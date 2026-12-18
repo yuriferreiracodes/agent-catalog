@@ -1,0 +1,158 @@
+{
+  "id": "branding_get_brand",
+  "name": "Get the brand kit",
+  "description": "Get the account's brand kit (logo, colors, fonts and social links) and its website. Read it before building an email so the email uses the account's real logo, colors and fonts, and before changing the kit with `POST /branding/brand`.",
+  "category": "branding",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/branding/brand",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "The brand kit",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "website": {
+              "type": "string",
+              "description": "Website of the brand kit"
+            },
+            "branding": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "domain": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "logo": {
+                  "type": "string",
+                  "description": "URL of the logo"
+                },
+                "colors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Brand colors, as `#RRGGBB`"
+                },
+                "fonts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "paragraph",
+                          "headings"
+                        ],
+                        "title": "BrandingBrandGetResponsesContentApplicationJsonSchemaBrandingFontsItemsRole"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "standard",
+                          "webfont",
+                          "custom"
+                        ],
+                        "title": "BrandingBrandGetResponsesContentApplicationJsonSchemaBrandingFontsItemsType"
+                      },
+                      "fallback": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    },
+                    "title": "BrandingBrandGetResponsesContentApplicationJsonSchemaBrandingFontsItems"
+                  }
+                },
+                "socialMediaLinks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "thumbnailUrl": {
+                        "type": "string"
+                      }
+                    },
+                    "title": "BrandingBrandGetResponsesContentApplicationJsonSchemaBrandingSocialMediaLinksItems"
+                  }
+                },
+                "socialMediaIcons": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "thumbnailUrl": {
+                        "type": "string"
+                      }
+                    },
+                    "title": "BrandingBrandGetResponsesContentApplicationJsonSchemaBrandingSocialMediaIconsItems"
+                  }
+                },
+                "fetched": {
+                  "type": "boolean",
+                  "description": "The kit was filled from a website lookup"
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "description": "The brand kit",
+              "title": "BrandingBrandGetResponsesContentApplicationJsonSchemaBranding"
+            }
+          },
+          "title": "Branding_getBrand_Response_200"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
+      "operation_id": "branding_getBrand"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

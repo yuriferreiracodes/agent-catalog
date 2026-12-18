@@ -1,0 +1,320 @@
+{
+  "id": "tasks_get_all_tasks",
+  "name": "Get all tasks",
+  "description": "Retrieve a paginated list of CRM tasks with optional filtering by task type, status, date range, assignee, and linked entities (contacts, deals, companies). Results are sorted by creation date in descending order by default, with a default limit of 50 tasks per page.",
+  "category": "tasks",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/crm/tasks",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "filter[type]",
+      "in": "query",
+      "required": false,
+      "description": "Filter by task type (ID)",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "filter[status]",
+      "in": "query",
+      "required": false,
+      "description": "Filter by task status",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "done",
+          "undone"
+        ],
+        "title": "CrmTasksGetParametersFilterStatus"
+      }
+    },
+    {
+      "name": "filter[date]",
+      "in": "query",
+      "required": false,
+      "description": "Filter by date",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "overdue",
+          "today",
+          "tomorrow",
+          "week",
+          "range"
+        ],
+        "title": "CrmTasksGetParametersFilterDate"
+      }
+    },
+    {
+      "name": "filter[assignTo]",
+      "in": "query",
+      "required": false,
+      "description": "Filter by the \"assignTo\" ID. You can utilize account emails for the \"assignTo\" attribute.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "filter[contacts]",
+      "in": "query",
+      "required": false,
+      "description": "Filter by contact ids",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "filter[deals]",
+      "in": "query",
+      "required": false,
+      "description": "Filter by deals ids",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "filter[companies]",
+      "in": "query",
+      "required": false,
+      "description": "Filter by companies ids",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "dateFrom",
+      "in": "query",
+      "required": false,
+      "description": "dateFrom to date range filter type (timestamp in milliseconds)",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "dateTo",
+      "in": "query",
+      "required": false,
+      "description": "dateTo to date range filter type (timestamp in milliseconds)",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Index of the first document of the page",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of documents per page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "default": 50
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order. Default order is **descending** by creation if `sort` is not passed",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "title": "CrmTasksGetParametersSort"
+      }
+    },
+    {
+      "name": "sortBy",
+      "in": "query",
+      "required": false,
+      "description": "The field used to sort field names.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Returns task list with filters",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Unique task id"
+                  },
+                  "taskTypeId": {
+                    "type": "string",
+                    "description": "Id for type of task e.g Call / Email / Meeting etc."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name of task"
+                  },
+                  "companiesIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Companies ids for companies a task is linked to"
+                  },
+                  "dealsIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Deal ids for deals a task is linked to"
+                  },
+                  "contactsIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Contact ids for contacts linked to this task"
+                  },
+                  "assignToId": {
+                    "type": "string",
+                    "description": "Account id of the user assigned to this task"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Task due date and time"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes added to a task"
+                  },
+                  "done": {
+                    "type": "boolean",
+                    "description": "Whether the task is marked as done"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Task creation date/time"
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Task last update date/time"
+                  }
+                },
+                "required": [
+                  "taskTypeId",
+                  "name",
+                  "date"
+                ],
+                "description": "Task Details",
+                "title": "Task"
+              },
+              "description": "List of tasks"
+            }
+          },
+          "description": "List of tasks",
+          "title": "Tasks_getAllTasks_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "CrmTasksGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetAllTasksRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/sales-crm.json",
+      "operation_id": "tasks_getAllTasks"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

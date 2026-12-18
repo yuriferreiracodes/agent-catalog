@@ -1,0 +1,263 @@
+{
+  "id": "transactional_sms_get_sms_events",
+  "name": "Get all your SMS activity (unaggregated events)",
+  "description": "Retrieve a paginated list of individual SMS event records (unaggregated), including event type, phone number, message ID, timestamp, tag, and reason or reply content where applicable. Results default to 50 per page (max 100) and are sorted in descending order unless overridden. Filter by date range (`startDate`/`endDate`), past `days` (not compatible with date range), specific `event` type (e.g. delivered, bounces, replies), `phoneNumber`, or `tags`. Bounce events include the failure reason, and reply events include the reply content.",
+  "category": "transactionalSms",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/transactionalSMS/statistics/events",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of documents per page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 0,
+        "maximum": 100,
+        "default": 50
+      }
+    },
+    {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if endDate is used.** Starting date (YYYY-MM-DD) of the report\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if startDate is used.** Ending date (YYYY-MM-DD) of the report\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Index of the first document of the page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "default": 0
+      }
+    },
+    {
+      "name": "days",
+      "in": "query",
+      "required": false,
+      "description": "Number of days in the past including today (positive integer). **Not compatible with 'startDate' and 'endDate'**\n",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    {
+      "name": "phoneNumber",
+      "in": "query",
+      "required": false,
+      "description": "Filter the report for a specific phone number",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "event",
+      "in": "query",
+      "required": false,
+      "description": "Filter the report for specific events",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "bounces",
+          "hardBounces",
+          "softBounces",
+          "delivered",
+          "sent",
+          "accepted",
+          "unsubscription",
+          "replies",
+          "blocked",
+          "rejected",
+          "skipped"
+        ],
+        "title": "TransactionalSmsStatisticsEventsGetParametersEvent"
+      }
+    },
+    {
+      "name": "tags",
+      "in": "query",
+      "required": false,
+      "description": "Filter the report for specific tags passed as a serialized urlencoded array",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc",
+        "title": "TransactionalSmsStatisticsEventsGetParametersSort"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Sms events report informations",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "description": "UTC date-time on which the event has been generated"
+                  },
+                  "event": {
+                    "type": "string",
+                    "enum": [
+                      "bounces",
+                      "hardBounces",
+                      "softBounces",
+                      "delivered",
+                      "sent",
+                      "accepted",
+                      "unsubscription",
+                      "replies",
+                      "blocked",
+                      "rejected",
+                      "skipped"
+                    ],
+                    "description": "Event which occurred",
+                    "title": "TransactionalSmsStatisticsEventsGetResponsesContentApplicationJsonSchemaEventsItemsEvent"
+                  },
+                  "messageId": {
+                    "type": "string",
+                    "description": "Message ID which generated the event"
+                  },
+                  "phoneNumber": {
+                    "type": "string",
+                    "description": "Phone number which has generated the event"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "Reason of bounce (only available if the event is hardbounce or softbounce)"
+                  },
+                  "reply": {
+                    "type": "string"
+                  },
+                  "tag": {
+                    "type": "string",
+                    "description": "Tag of the SMS which generated the event"
+                  }
+                },
+                "title": "TransactionalSmsStatisticsEventsGetResponsesContentApplicationJsonSchemaEventsItems"
+              }
+            }
+          },
+          "title": "Transactional SMS_getSmsEvents_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "TransactionalSmsStatisticsEventsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetSmsEventsRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/transactional-sms.json",
+      "operation_id": "transactionalSms_getSmsEvents"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

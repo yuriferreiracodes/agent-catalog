@@ -1,0 +1,245 @@
+{
+  "id": "domains_create_domain",
+  "name": "Create a new sender domain",
+  "description": "Creates a new domain in Brevo.\n\nUse this to:\n- Add new domains for sending emails\n- Set up domain authentication for better deliverability\n- Configure DNS records for email authentication\n- Establish domain-based sender identities\n\nKey information returned:\n- Created domain ID and configuration\n- Required DNS records for authentication\n- Domain provider detection results\n- Setup instructions and next steps",
+  "category": "domains",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/senders/domains",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "Domain configuration",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "format": "hostname",
+            "description": "Domain name to be added"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Domain created successfully",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64",
+              "description": "ID of the Domain created"
+            },
+            "domain_name": {
+              "type": "string",
+              "description": "Domain name"
+            },
+            "domain_provider": {
+              "type": "string",
+              "description": "Detected domain provider"
+            },
+            "message": {
+              "type": "string",
+              "description": "Success message with next steps"
+            },
+            "dns_records": {
+              "type": "object",
+              "properties": {
+                "brevo_code": {
+                  "type": "object",
+                  "properties": {
+                    "host_name": {
+                      "type": "string",
+                      "description": "DNS record hostname"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "DNS record type"
+                    },
+                    "value": {
+                      "type": "string",
+                      "description": "DNS record value"
+                    },
+                    "status": {
+                      "type": "boolean",
+                      "description": "Whether the record is properly configured"
+                    }
+                  },
+                  "required": [
+                    "host_name",
+                    "type",
+                    "value",
+                    "status"
+                  ],
+                  "description": "Brevo verification code record",
+                  "title": "SendersDomainsPostResponsesContentApplicationJsonSchemaDnsRecordsBrevoCode"
+                },
+                "dkim_record": {
+                  "type": "object",
+                  "properties": {
+                    "host_name": {
+                      "type": "string",
+                      "description": "DNS record hostname"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "DNS record type"
+                    },
+                    "value": {
+                      "type": "string",
+                      "description": "DNS record value"
+                    },
+                    "status": {
+                      "type": "boolean",
+                      "description": "Whether the record is properly configured"
+                    }
+                  },
+                  "required": [
+                    "host_name",
+                    "type",
+                    "value",
+                    "status"
+                  ],
+                  "description": "DKIM authentication record",
+                  "title": "SendersDomainsPostResponsesContentApplicationJsonSchemaDnsRecordsDkimRecord"
+                },
+                "dmarc_record": {
+                  "type": "object",
+                  "properties": {
+                    "host_name": {
+                      "type": "string",
+                      "description": "DNS record hostname"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "DNS record type"
+                    },
+                    "value": {
+                      "type": "string",
+                      "description": "DNS record value"
+                    },
+                    "status": {
+                      "type": "boolean",
+                      "description": "Whether the record is properly configured"
+                    }
+                  },
+                  "required": [
+                    "host_name",
+                    "type",
+                    "value",
+                    "status"
+                  ],
+                  "description": "DMARC policy record",
+                  "title": "SendersDomainsPostResponsesContentApplicationJsonSchemaDnsRecordsDmarcRecord"
+                }
+              },
+              "required": [
+                "brevo_code",
+                "dkim_record",
+                "dmarc_record"
+              ],
+              "description": "DNS records required for domain authentication",
+              "title": "SendersDomainsPostResponsesContentApplicationJsonSchemaDnsRecords"
+            }
+          },
+          "required": [
+            "id",
+            "domain_name",
+            "message"
+          ],
+          "title": "Domains_createDomain_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "SendersDomainsPostResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "CreateDomainRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "domains_createDomain"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "id": "program_get_lplist",
+  "name": "Get loyalty program list",
+  "description": "Returns list of loyalty programs",
+  "category": "program",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/loyalty/config/programs",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of documents per page",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Index of the first document in the page",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "sort_field",
+      "in": "query",
+      "required": false,
+      "description": "Sort documents by field",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "name",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "LoyaltyConfigProgramsGetParametersSortField"
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort order",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "title": "LoyaltyConfigProgramsGetParametersSort"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Loyalty Program page",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Loyalty Program unique identifier."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Loyalty Program name."
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Loyalty Program description."
+                  },
+                  "meta": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "description": "Any type"
+                    },
+                    "description": "Loyalty Program metadata."
+                  },
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "inactive",
+                      "active",
+                      "draft"
+                    ],
+                    "description": "Current state of the loyalty program.",
+                    "title": "LoyaltyProgramState"
+                  },
+                  "subscriptionPoolId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Loyalty Program subscription pool ID."
+                  },
+                  "subscriptionGeneratorId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Loyalty Program subscription generator ID."
+                  },
+                  "pattern": {
+                    "type": "string",
+                    "description": "Subscription code pattern."
+                  },
+                  "codeCount": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Number of available subscription codes."
+                  },
+                  "documentId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Associated document identifier."
+                  },
+                  "birthdayAttribute": {
+                    "type": "string",
+                    "description": "Contact attribute name used for birthday tracking."
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Timestamp when the loyalty program was created."
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Timestamp when the loyalty program was last modified."
+                  }
+                },
+                "title": "loyaltyProgram"
+              },
+              "description": "Loyalty Program list"
+            }
+          },
+          "title": "Program_getLPList_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "Invalid `sort_field` parameter value.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "401": {
+      "description": "Request Authentication Failed.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Cannot Authenticate Request.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "Loyalty program not found.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "422": {
+      "description": "Validation errors.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "500": {
+      "description": "Internal error occurred.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/loyalty.json",
+      "operation_id": "program_getLPList"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,602 @@
+{
+  "id": "automation_get_workflow_metrics",
+  "name": "Get the metrics of an automation workflow",
+  "description": "Returns the performance of one automation workflow over a date range: how many contacts started, finished or were suspended, how many are in it now, its conversions, and its message metrics per channel (email, SMS, WhatsApp, push). With `include=steps`, it also returns the contact count of every step and the message metrics of each message step.\n\nGive either `date_range`, or `from_date` and `to_date` together, or neither for all the data since the workflow was created. A metric that a channel does not report is `null`, never 0. Rates are fractions between 0 and 1, rounded to 4 decimals, and `null` when their denominator is 0.\n",
+  "category": "automation",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/automation/workflows/{workflowId}/metrics",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "workflowId",
+      "in": "path",
+      "required": true,
+      "description": "ID of the automation workflow",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 1
+      }
+    },
+    {
+      "name": "date_range",
+      "in": "query",
+      "required": false,
+      "description": "A preset date range ending now. Cannot be combined with `from_date` or `to_date`.",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "last_7_days",
+          "last_30_days",
+          "last_90_days"
+        ],
+        "title": "AutomationWorkflowsWorkflowIdMetricsGetParametersDateRange"
+      }
+    },
+    {
+      "name": "from_date",
+      "in": "query",
+      "required": false,
+      "description": "Start of a custom date range, `YYYY-MM-DD` or `YYYY-MM-DDThh:mm:ssZ`. Required with `to_date`, and before it.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "to_date",
+      "in": "query",
+      "required": false,
+      "description": "End of a custom date range, `YYYY-MM-DD` or `YYYY-MM-DDThh:mm:ssZ`. Required with `from_date`.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "include",
+      "in": "query",
+      "required": false,
+      "description": "`steps` adds the `steps` array to the response.",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "steps"
+        ],
+        "title": "AutomationWorkflowsWorkflowIdMetricsGetParametersInclude"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "The workflow's metrics over the date range",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64",
+              "description": "ID of the automation workflow"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the automation workflow"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "active",
+                "pause",
+                "inactive"
+              ],
+              "description": "Current status of the workflow",
+              "title": "AutomationWorkflowMetricsStatus"
+            },
+            "date_range": {
+              "type": "object",
+              "properties": {
+                "period": {
+                  "type": "string",
+                  "description": "The `date_range` preset used, `custom` for `from_date` and `to_date`, or `all_time` when neither was given"
+                },
+                "from": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Start of the range, UTC (`YYYY-MM-DDThh:mm:ssZ`). For `all_time`, 15 minutes before the workflow was created."
+                },
+                "to": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "End of the range, UTC. For a preset or `all_time`, when the request was served; for a `to_date` given as a date, 23:59:59 that day."
+                }
+              },
+              "description": "The date range the metrics cover",
+              "title": "AutomationWorkflowMetricsDateRange"
+            },
+            "throughput": {
+              "type": "object",
+              "properties": {
+                "started": {
+                  "type": "integer",
+                  "description": "Contacts that started the workflow"
+                },
+                "finished": {
+                  "type": "integer",
+                  "description": "Contacts that reached the end of the workflow"
+                },
+                "suspended": {
+                  "type": "integer",
+                  "description": "Contacts that left the workflow before its end"
+                },
+                "active_now": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "as_of": {
+                      "type": "string",
+                      "description": "When the count was taken"
+                    }
+                  },
+                  "description": "Contacts in the workflow when the request was served",
+                  "title": "AutomationWorkflowMetricsThroughputActiveNow"
+                },
+                "entry_breakdown": {
+                  "type": "object",
+                  "properties": {
+                    "through_displayed_triggers": {
+                      "type": "integer"
+                    },
+                    "through_deleted_triggers": {
+                      "type": "integer"
+                    }
+                  },
+                  "description": "Contacts that started the workflow through the triggers it has now, and through triggers that were deleted since",
+                  "title": "AutomationWorkflowMetricsThroughputEntryBreakdown"
+                }
+              },
+              "description": "Contacts over the date range, except `active_now`, which is a snapshot",
+              "title": "AutomationWorkflowMetricsThroughput"
+            },
+            "conversions": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "currency": {
+                      "type": "string",
+                      "description": "Currency of `revenue`"
+                    },
+                    "events": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "description": "ID of the conversion event"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Name of the conversion event"
+                          },
+                          "count": {
+                            "type": "integer",
+                            "description": "Number of conversions"
+                          },
+                          "revenue": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "Revenue of the conversions"
+                          }
+                        },
+                        "title": "AutomationWorkflowMetricsConversionsEventsItems"
+                      }
+                    }
+                  },
+                  "description": "Conversion events attributed to the workflow's message steps, each summed over the steps. `null` when the workflow has no conversion data, or conversion tracking is not enabled for the account.",
+                  "title": "AutomationWorkflowMetricsConversions"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Conversion events attributed to the workflow's message steps, each summed over the steps. `null` when the workflow has no conversion data, or conversion tracking is not enabled for the account."
+            },
+            "channels": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "sent": {
+                    "type": "integer"
+                  },
+                  "delivered": {
+                    "type": "integer"
+                  },
+                  "deliverability_rate": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "format": "double"
+                  },
+                  "opens": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "unique_opens": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "open_rate": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "format": "double"
+                  },
+                  "clicks": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "unique_clicks": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "click_through_rate": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "format": "double"
+                  },
+                  "click_to_open_rate": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "format": "double"
+                  },
+                  "soft_bounces": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "hard_bounces": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "unsubscribes": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "unsubscribe_rate": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "format": "double"
+                  },
+                  "spam_complaints": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "spam_complaint_rate": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "format": "double"
+                  },
+                  "untrackable_contacts": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Contacts whose opens cannot be tracked (email only)"
+                  }
+                },
+                "description": "Message metrics of a channel or step. A metric the channel does not report is `null`: SMS reports clicks and unsubscribes, WhatsApp unsubscribes, push clicks and unique clicks, and email all of them. Rates are fractions between 0 and 1, `null` when their denominator is 0; open, click-through, unsubscribe and spam complaint rates are over delivered messages, click-to-open over unique opens.",
+                "title": "automationChannelMetrics"
+              },
+              "description": "Message metrics summed per channel, keyed by channel (`email`, `sms`, `whatsapp`, `push`). Only the channels the workflow sends through are present."
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "ID of the step"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Type of the step"
+                  },
+                  "channel": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Channel of a message step (`email`, `sms`, `whatsapp` or `push`), `null` otherwise"
+                  },
+                  "contacts": {
+                    "type": "integer",
+                    "description": "Contacts that went through the step over the date range"
+                  },
+                  "metrics": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "sent": {
+                            "type": "integer"
+                          },
+                          "delivered": {
+                            "type": "integer"
+                          },
+                          "deliverability_rate": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "format": "double"
+                          },
+                          "opens": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "unique_opens": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "open_rate": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "format": "double"
+                          },
+                          "clicks": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "unique_clicks": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "click_through_rate": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "format": "double"
+                          },
+                          "click_to_open_rate": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "format": "double"
+                          },
+                          "soft_bounces": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "hard_bounces": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "unsubscribes": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "unsubscribe_rate": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "format": "double"
+                          },
+                          "spam_complaints": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "spam_complaint_rate": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "format": "double"
+                          },
+                          "untrackable_contacts": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "description": "Contacts whose opens cannot be tracked (email only)"
+                          }
+                        },
+                        "description": "Message metrics of a channel or step. A metric the channel does not report is `null`: SMS reports clicks and unsubscribes, WhatsApp unsubscribes, push clicks and unique clicks, and email all of them. Rates are fractions between 0 and 1, `null` when their denominator is 0; open, click-through, unsubscribe and spam complaint rates are over delivered messages, click-to-open over unique opens.",
+                        "title": "automationChannelMetrics"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Message metrics of a message step, `null` otherwise"
+                  }
+                },
+                "title": "AutomationWorkflowMetricsStepsItems"
+              },
+              "description": "Only with `include=steps`. Every step of the workflow, in order."
+            }
+          },
+          "title": "automationWorkflowMetrics"
+        }
+      }
+    },
+    "400": {
+      "description": "A query parameter is unknown, given twice or invalid: `date_range` combined with `from_date` or `to_date`, only one of `from_date` and `to_date`, a date in another format, or `from_date` after `to_date`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "401": {
+      "description": "Authentication failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "No automation workflow with this ID in the account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "503": {
+      "description": "A metrics source is unavailable. Try again later.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/automation.json",
+      "operation_id": "automation_getWorkflowMetrics"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

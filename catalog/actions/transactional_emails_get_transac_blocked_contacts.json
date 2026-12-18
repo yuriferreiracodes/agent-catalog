@@ -1,0 +1,235 @@
+{
+  "id": "transactional_emails_get_transac_blocked_contacts",
+  "name": "Get the list of blocked or unsubscribed transactional contacts",
+  "description": "Retrieve a paginated list of transactional contacts that have been blocked or unsubscribed, along with the reason for blocking (e.g. hard bounce, admin blocked, spam complaint, or unsubscription via email/API/Marketing Automation). Both `startDate` and `endDate` must be provided together when filtering by date range, and neither date can be in the future. Results default to 50 per page (max 100) and are sorted in descending order of record creation unless overridden with the `sort` parameter.",
+  "category": "transactionalEmails",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/smtp/blockedContacts",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if endDate is used.** Starting date (YYYY-MM-DD) from which you want to fetch the blocked or unsubscribed contacts\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if startDate is used.** Ending date (YYYY-MM-DD) till which you want to fetch the blocked or unsubscribed contacts\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of documents returned per page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 0,
+        "maximum": 100,
+        "default": 50
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Index of the first document on the page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "default": 0
+      }
+    },
+    {
+      "name": "senders",
+      "in": "query",
+      "required": false,
+      "description": "Comma separated list of emails of the senders from which contacts are blocked or unsubscribed",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc",
+        "title": "SmtpBlockedContactsGetParametersSort"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "List of blocked or unsubscribed transactional contacts",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "contacts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "blockedAt": {
+                    "type": "string",
+                    "description": "Date when the contact was blocked or unsubscribed on"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "description": "Email address of the blocked or unsubscribed contact"
+                  },
+                  "reason": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "unsubscribedViaMA",
+                          "unsubscribedViaEmail",
+                          "adminBlocked",
+                          "unsubscribedViaApi",
+                          "hardBounce",
+                          "contactFlaggedAsSpam"
+                        ],
+                        "description": "Reason code for blocking / unsubscribing (This code is safe for comparison)",
+                        "title": "SmtpBlockedContactsGetResponsesContentApplicationJsonSchemaContactsItemsReasonCode"
+                      },
+                      "message": {
+                        "type": "string",
+                        "description": "Reason for blocking / unsubscribing (This string is not safe for comparison)"
+                      }
+                    },
+                    "description": "Reason for blocking / unsubscribing",
+                    "title": "SmtpBlockedContactsGetResponsesContentApplicationJsonSchemaContactsItemsReason"
+                  },
+                  "senderEmail": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "email",
+                    "description": "Sender email address of the blocked or unsubscribed contact"
+                  }
+                },
+                "required": [
+                  "blockedAt",
+                  "email",
+                  "reason",
+                  "senderEmail"
+                ],
+                "title": "SmtpBlockedContactsGetResponsesContentApplicationJsonSchemaContactsItems"
+              }
+            },
+            "count": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Count of blocked or unsubscribed contact"
+            }
+          },
+          "title": "Transactional emails_getTransacBlockedContacts_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "SmtpBlockedContactsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetTransacBlockedContactsRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/email-api.json",
+      "operation_id": "transactionalEmails_getTransacBlockedContacts"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

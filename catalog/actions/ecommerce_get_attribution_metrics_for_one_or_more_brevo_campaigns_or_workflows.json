@@ -1,0 +1,244 @@
+{
+  "id": "ecommerce_get_attribution_metrics_for_one_or_more_brevo_campaigns_or_workflows",
+  "name": "Get attribution metrics for one or more Brevo campaigns or workflows",
+  "description": "Retrieve aggregated ecommerce attribution metrics for one or more Brevo email campaigns, SMS campaigns, or automation workflows. You can optionally filter by a date range using `periodFrom` and `periodTo` in RFC3339 format. The response includes per-source metrics (orders count, revenue, and average basket) as well as aggregated totals across all requested sources.",
+  "category": "ecommerce",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/ecommerce/attribution/metrics",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "periodFrom",
+      "in": "query",
+      "required": false,
+      "description": "When getting metrics for a specific period, define the starting datetime in RFC3339 format",
+      "schema": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    {
+      "name": "periodTo",
+      "in": "query",
+      "required": false,
+      "description": "When getting metrics for a specific period, define the end datetime in RFC3339 format",
+      "schema": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    {
+      "name": "emailCampaignId[]",
+      "in": "query",
+      "required": false,
+      "description": "The email campaign ID(s) to get metrics for",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "smsCampaignId[]",
+      "in": "query",
+      "required": false,
+      "description": "The SMS campaign ID(s) to get metrics for",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "automationWorkflowEmailId[]",
+      "in": "query",
+      "required": false,
+      "description": "The automation workflow ID(s) to get email attribution metrics for",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "automationWorkflowSmsId[]",
+      "in": "query",
+      "required": false,
+      "description": "The automation workflow ID(s) to get SMS attribution metrics for",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "OK",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "averageBasket": {
+                    "type": "string",
+                    "title": "float"
+                  },
+                  "conversionSource": {
+                    "type": "string",
+                    "enum": [
+                      "email_campaign",
+                      "sms_campaign",
+                      "automation_workflow_email",
+                      "automation_workflow_sms"
+                    ],
+                    "title": "ConversionSourceMetricsConversionSource"
+                  },
+                  "id": {
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "ordersCount": {
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "revenue": {
+                    "type": "string",
+                    "title": "float"
+                  }
+                },
+                "required": [
+                  "averageBasket",
+                  "conversionSource",
+                  "id",
+                  "ordersCount",
+                  "revenue"
+                ],
+                "title": "ConversionSourceMetrics"
+              },
+              "description": "List of conversion attribution metrics"
+            },
+            "totals": {
+              "type": "object",
+              "properties": {
+                "averageBasket": {
+                  "type": "string",
+                  "title": "float"
+                },
+                "ordersCount": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "revenue": {
+                  "type": "string",
+                  "title": "float"
+                }
+              },
+              "required": [
+                "averageBasket",
+                "ordersCount",
+                "revenue"
+              ],
+              "description": "Attribution list aggregated totals",
+              "title": "EcommerceAttributionMetricsGetResponsesContentApplicationJsonSchemaTotals"
+            }
+          },
+          "required": [
+            "results",
+            "totals"
+          ],
+          "title": "Ecommerce_getAttributionMetricsForOneOrMoreBrevoCampaignsOrWorkflows_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "EcommerceAttributionMetricsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetAttributionMetricsForOneOrMoreBrevoCampaignsOrWorkflowsRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/ecommerce.json",
+      "operation_id": "ecommerce_getAttributionMetricsForOneOrMoreBrevoCampaignsOrWorkflows"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

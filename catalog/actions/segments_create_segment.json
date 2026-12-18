@@ -1,0 +1,2122 @@
+{
+  "id": "segments_create_segment",
+  "name": "Create a segment",
+  "description": "Create a segment from a definition, the rules that decide which contacts belong to it. The response returns the `id` of the new segment.\n\nBrevo counts the contacts in the background, so the response does not include the contact count or `countStatus`. To follow the count, use the new `id` with [Get segment details](https://developers.brevo.com/reference/get-segment). `countStatus` is `inProgress` right after creation, then `computed` once the count is ready.\n\nAfter a `504`, the segment may already exist, and a second create with the same name returns `duplicate_parameter`. Check [Get all segments](https://developers.brevo.com/reference/list-segments) before you try again.\n\nThe request body has these fields:\n\n| Field | Required | Description |\n|---|---|---|\n| `name` | Yes | Length: 1 to 50 characters. Must be unique in the account, ignoring case. |\n| `segmentFolderId` | No | The folder to create the segment in, from [Get all segment folders](https://developers.brevo.com/reference/list-segment-folders). Defaults to the default folder. |\n| `definition` | Yes | The rules that decide which contacts are in the segment: a list of groups (`matchAny`), each with a list of conditions (`matchAll`). |\n\nTo learn about the conditions, filters, and timeframes that a definition supports, with examples, see [Manage segments with the API](https://developers.brevo.com/docs/manage-segments-with-the-api).",
+  "category": "segments",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/segments",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "description": "The segment's name, 1 to 50 characters. It must be unique in the account, compared case-insensitively.",
+            "title": "SegmentName"
+          },
+          "segmentFolderId": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{24}$",
+            "description": "The id of a segment folder (24 hexadecimal characters), as returned by [Get all segment folders](https://developers.brevo.com/reference/list-segment-folders).",
+            "title": "SegmentFolderId"
+          },
+          "definition": {
+            "type": "object",
+            "properties": {
+              "matchAny": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "matchAll": {
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "contactAttribute"
+                                ],
+                                "title": "ContactAttributeConditionType"
+                              },
+                              "attribute": {
+                                "type": "string",
+                                "minLength": 1,
+                                "description": "Attribute name"
+                              },
+                              "filter": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "text"
+                                        ],
+                                        "description": "Discriminator value: text"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "Text filter variant"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "number"
+                                        ],
+                                        "description": "Discriminator value: number"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "Number filter variant"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "boolean"
+                                        ],
+                                        "description": "Discriminator value: boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "Boolean filter variant"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "category"
+                                        ],
+                                        "description": "Discriminator value: category"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "Category filter variant"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "multipleCategory"
+                                        ],
+                                        "description": "Discriminator value: multipleCategory"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "Multiple choice filter variant"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "date"
+                                        ],
+                                        "description": "Discriminator value: date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "Date filter variant"
+                                  }
+                                ],
+                                "discriminator": {
+                                  "propertyName": "type"
+                                },
+                                "description": "How to compare the value. Its `type` must match the type of the attribute it is applied to.\n\n| `type` | For attributes of type |\n|---|---|\n| `text` | Text |\n| `number` | Number |\n| `boolean` | Boolean (yes or no) |\n| `category` | Category with a single choice, compared by option id |\n| `multipleCategory` | Category with several choices, compared by option id |\n| `date` | Date, with a timeframe |",
+                                "title": "Filter"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "attribute",
+                              "filter"
+                            ],
+                            "description": "A contact attribute, such as `FIRSTNAME` or `COUNTRY`, and a filter on its value."
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "contactProperty"
+                                ],
+                                "description": "Discriminator value: contactProperty"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "description": "A built-in property of the contact: email address, creation date or last modification date."
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "listMembership"
+                                ],
+                                "description": "Discriminator value: listMembership"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "description": "Whether the contact is in some contact lists, by list id."
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "consentGroupMembership"
+                                ],
+                                "description": "Discriminator value: consentGroupMembership"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "description": "Requires consent groups to be enabled for the account."
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "subscriptionStatus"
+                                ],
+                                "title": "SubscriptionStatusConditionType"
+                              },
+                              "channel": {
+                                "type": "string",
+                                "enum": [
+                                  "email",
+                                  "sms",
+                                  "whatsapp"
+                                ],
+                                "description": "Messaging channel.\n\n| Value | Meaning |\n|---|---|\n| `email` | Email |\n| `sms` | SMS (requires an SMS number for `subscribed`) |\n| `whatsapp` | WhatsApp (requires a WhatsApp number for `subscribed`) |",
+                                "title": "Channel"
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "subscribed",
+                                  "unsubscribed"
+                                ],
+                                "description": "Marketing subscription state.\n\n| Value | Meaning |\n|---|---|\n| `subscribed` | Opted in to marketing on the channel |\n| `unsubscribed` | Opted out (blocklisted) on the channel |",
+                                "title": "SubscriptionStatus"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "channel",
+                              "status"
+                            ],
+                            "description": "Whether the contact is subscribed to marketing on email, SMS or WhatsApp."
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "emailActivity"
+                                ],
+                                "title": "EmailActivityConditionType"
+                              },
+                              "activity": {
+                                "type": "string",
+                                "enum": [
+                                  "sent",
+                                  "received",
+                                  "opened",
+                                  "clicked",
+                                  "unsubscribed",
+                                  "hardBounced",
+                                  "softBounced"
+                                ],
+                                "description": "Email activity. `performed: false` is allowed for sent, received, opened and clicked.\n\n| Value | Meaning |\n|---|---|\n| `sent` | Email was sent |\n| `received` | Email was delivered |\n| `opened` | Email was opened |\n| `clicked` | A link was clicked |\n| `unsubscribed` | Unsubscribed via the email |\n| `hardBounced` | Hard bounce |\n| `softBounced` | Soft bounce |",
+                                "title": "EmailActivity"
+                              },
+                              "campaignType": {
+                                "type": "string",
+                                "enum": [
+                                  "any",
+                                  "marketing",
+                                  "transactional"
+                                ],
+                                "description": "Which email campaigns count.\n\n| Value | Meaning |\n|---|---|\n| `any` | Marketing and transactional (default) |\n| `marketing` | Marketing campaigns only |\n| `transactional` | Transactional emails only |",
+                                "title": "CampaignType",
+                                "default": "any"
+                              },
+                              "performed": {
+                                "type": "boolean",
+                                "default": true,
+                                "description": "`false` = never did it in the timeframe."
+                              },
+                              "occurrence": {
+                                "type": "object",
+                                "properties": {
+                                  "operator": {
+                                    "type": "string",
+                                    "enum": [
+                                      "atLeast",
+                                      "moreThan",
+                                      "equals",
+                                      "atMost",
+                                      "lessThan",
+                                      "notEquals"
+                                    ],
+                                    "description": "How many times the activity happened in the timeframe.\n\n| Value | Meaning |\n|---|---|\n| `atLeast` | count ≥ N (default, N = 1) |\n| `moreThan` | count > N |\n| `equals` | count = N |\n| `atMost` | count ≤ N, also matches contacts who never did it |\n| `lessThan` | count < N, also matches contacts who never did it |\n| `notEquals` | count ≠ N, also matches contacts who never did it |",
+                                    "title": "OccurrenceOperator"
+                                  },
+                                  "count": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 9999
+                                  }
+                                },
+                                "required": [
+                                  "operator",
+                                  "count"
+                                ],
+                                "description": "Cannot be combined with `performed: false`. Defaults to atLeast 1.",
+                                "title": "Occurrence"
+                              },
+                              "timeframe": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "allTime"
+                                        ],
+                                        "title": "AllTimeTimeframeType"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "No date restriction. Activity and event conditions only."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "today"
+                                        ],
+                                        "title": "TodayTimeframeType"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "The current calendar day (account timezone)."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "yesterday"
+                                        ],
+                                        "title": "YesterdayTimeframeType"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "The previous calendar day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "inTheLast"
+                                        ],
+                                        "title": "InTheLastTimeframeType"
+                                      },
+                                      "quantity": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9999,
+                                        "title": "Quantity"
+                                      },
+                                      "unit": {
+                                        "type": "string",
+                                        "enum": [
+                                          "day",
+                                          "week",
+                                          "month"
+                                        ],
+                                        "description": "Unit of a relative timeframe.\n\n| Value | Meaning |\n|---|---|\n| `day` | Days |\n| `week` | Weeks of 7 days |\n| `month` | Calendar months |",
+                                        "title": "TimeUnit"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "quantity",
+                                      "unit"
+                                    ],
+                                    "description": "Rolling window from now minus N units until now."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "moreThanAgo"
+                                        ],
+                                        "title": "MoreThanAgoTimeframeType"
+                                      },
+                                      "quantity": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9999,
+                                        "title": "Quantity"
+                                      },
+                                      "unit": {
+                                        "type": "string",
+                                        "enum": [
+                                          "day",
+                                          "week",
+                                          "month"
+                                        ],
+                                        "description": "Unit of a relative timeframe.\n\n| Value | Meaning |\n|---|---|\n| `day` | Days |\n| `week` | Weeks of 7 days |\n| `month` | Calendar months |",
+                                        "title": "TimeUnit"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "quantity",
+                                      "unit"
+                                    ],
+                                    "description": "Earlier than now minus N units."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "onDate"
+                                        ],
+                                        "title": "OnDateTimeframeType"
+                                      },
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "date"
+                                    ],
+                                    "description": "That whole day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "before"
+                                        ],
+                                        "description": "Discriminator value: before"
+                                      },
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "date"
+                                    ],
+                                    "description": "Strictly before the given day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "after"
+                                        ],
+                                        "description": "Discriminator value: after"
+                                      },
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "date"
+                                    ],
+                                    "description": "Strictly after the given day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "between"
+                                        ],
+                                        "description": "Discriminator value: between"
+                                      },
+                                      "from": {
+                                        "type": "string",
+                                        "format": "date"
+                                      },
+                                      "to": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "from",
+                                      "to"
+                                    ],
+                                    "description": "Inclusive of both days; `from` must not be after `to`."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "betweenDaysAgo"
+                                        ],
+                                        "description": "Discriminator value: betweenDaysAgo"
+                                      },
+                                      "fromDaysAgo": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9999
+                                      },
+                                      "toDaysAgo": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9998
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "fromDaysAgo",
+                                      "toDaysAgo"
+                                    ],
+                                    "description": "`fromDaysAgo` must be greater than `toDaysAgo`."
+                                  }
+                                ],
+                                "discriminator": {
+                                  "propertyName": "type"
+                                },
+                                "description": "When an activity or event happened. Every type except `inTheNext`.",
+                                "title": "ActivityTimeframe"
+                              },
+                              "campaignIds": {
+                                "type": "object",
+                                "properties": {
+                                  "operator": {
+                                    "type": "string",
+                                    "enum": [
+                                      "in",
+                                      "notIn"
+                                    ],
+                                    "description": "Include or exclude ids.\n\n| Value | Meaning |\n|---|---|\n| `in` | Only these ids |\n| `notIn` | All except these ids |",
+                                    "title": "IdFilterOperator"
+                                  },
+                                  "values": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer",
+                                      "format": "int64",
+                                      "minimum": 1
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "operator",
+                                  "values"
+                                ],
+                                "title": "CampaignIdFilter"
+                              },
+                              "tags": {
+                                "type": "object",
+                                "properties": {
+                                  "operator": {
+                                    "type": "string",
+                                    "enum": [
+                                      "in",
+                                      "notIn"
+                                    ],
+                                    "description": "Include or exclude ids.\n\n| Value | Meaning |\n|---|---|\n| `in` | Only these ids |\n| `notIn` | All except these ids |",
+                                    "title": "IdFilterOperator"
+                                  },
+                                  "values": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "operator",
+                                  "values"
+                                ],
+                                "title": "TagFilter"
+                              },
+                              "linkUrl": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "text"
+                                        ],
+                                        "title": "TextValueFilterType"
+                                      },
+                                      "operator": {
+                                        "type": "string",
+                                        "enum": [
+                                          "equals",
+                                          "notEquals",
+                                          "contains",
+                                          "notContains",
+                                          "startsWith",
+                                          "notStartsWith",
+                                          "endsWith",
+                                          "notEndsWith"
+                                        ],
+                                        "description": "Text comparison. Case-insensitive.\n\n| Value | Meaning |\n|---|---|\n| `equals` | Equals any of the values |\n| `notEquals` | Equals none of the values |\n| `contains` | Contains any of the values |\n| `notContains` | Contains none of the values |\n| `startsWith` | Starts with any of the values |\n| `notStartsWith` | Starts with none of the values |\n| `endsWith` | Ends with any of the values |\n| `notEndsWith` | Ends with none of the values |",
+                                        "title": "TextValueOperator"
+                                      },
+                                      "values": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "operator",
+                                      "values"
+                                    ],
+                                    "title": "TextValueFilter"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "text"
+                                        ],
+                                        "title": "TextPresenceFilterType"
+                                      },
+                                      "operator": {
+                                        "type": "string",
+                                        "enum": [
+                                          "isSet",
+                                          "isNotSet"
+                                        ],
+                                        "description": "Presence test.\n\n| Value | Meaning |\n|---|---|\n| `isSet` | The field has a value |\n| `isNotSet` | The field is empty |",
+                                        "title": "PresenceOperator"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "operator"
+                                    ],
+                                    "title": "TextPresenceFilter"
+                                  }
+                                ],
+                                "title": "TextFilter",
+                                "description": "Only with activity `clicked`."
+                              },
+                              "includeAppleMpp": {
+                                "type": "boolean",
+                                "description": "Only with activity `opened`. Defaults to the account's Apple MPP setting."
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "activity",
+                              "timeframe"
+                            ],
+                            "description": "What the contact did with your email campaigns (received, opened, clicked and more), and when."
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "smsActivity"
+                                ],
+                                "title": "SmsActivityConditionType"
+                              },
+                              "activity": {
+                                "type": "string",
+                                "enum": [
+                                  "sent",
+                                  "received",
+                                  "clicked",
+                                  "unsubscribed",
+                                  "hardBounced",
+                                  "softBounced"
+                                ],
+                                "description": "Marketing SMS activity. `performed: false` is allowed for sent, received and clicked.\n\n| Value | Meaning |\n|---|---|\n| `sent` | SMS was sent |\n| `received` | SMS was delivered |\n| `clicked` | A link was clicked |\n| `unsubscribed` | Unsubscribed via the SMS |\n| `hardBounced` | Hard bounce |\n| `softBounced` | Soft bounce |",
+                                "title": "SmsActivity"
+                              },
+                              "performed": {
+                                "type": "boolean",
+                                "default": true,
+                                "description": "`false` = never did it in the timeframe."
+                              },
+                              "occurrence": {
+                                "type": "object",
+                                "properties": {
+                                  "operator": {
+                                    "type": "string",
+                                    "enum": [
+                                      "atLeast",
+                                      "moreThan",
+                                      "equals",
+                                      "atMost",
+                                      "lessThan",
+                                      "notEquals"
+                                    ],
+                                    "description": "How many times the activity happened in the timeframe.\n\n| Value | Meaning |\n|---|---|\n| `atLeast` | count ≥ N (default, N = 1) |\n| `moreThan` | count > N |\n| `equals` | count = N |\n| `atMost` | count ≤ N, also matches contacts who never did it |\n| `lessThan` | count < N, also matches contacts who never did it |\n| `notEquals` | count ≠ N, also matches contacts who never did it |",
+                                    "title": "OccurrenceOperator"
+                                  },
+                                  "count": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 9999
+                                  }
+                                },
+                                "required": [
+                                  "operator",
+                                  "count"
+                                ],
+                                "description": "Cannot be combined with `performed: false`. Defaults to atLeast 1.",
+                                "title": "Occurrence"
+                              },
+                              "timeframe": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "allTime"
+                                        ],
+                                        "title": "AllTimeTimeframeType"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "No date restriction. Activity and event conditions only."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "today"
+                                        ],
+                                        "title": "TodayTimeframeType"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "The current calendar day (account timezone)."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "yesterday"
+                                        ],
+                                        "title": "YesterdayTimeframeType"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "The previous calendar day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "inTheLast"
+                                        ],
+                                        "title": "InTheLastTimeframeType"
+                                      },
+                                      "quantity": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9999,
+                                        "title": "Quantity"
+                                      },
+                                      "unit": {
+                                        "type": "string",
+                                        "enum": [
+                                          "day",
+                                          "week",
+                                          "month"
+                                        ],
+                                        "description": "Unit of a relative timeframe.\n\n| Value | Meaning |\n|---|---|\n| `day` | Days |\n| `week` | Weeks of 7 days |\n| `month` | Calendar months |",
+                                        "title": "TimeUnit"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "quantity",
+                                      "unit"
+                                    ],
+                                    "description": "Rolling window from now minus N units until now."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "moreThanAgo"
+                                        ],
+                                        "title": "MoreThanAgoTimeframeType"
+                                      },
+                                      "quantity": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9999,
+                                        "title": "Quantity"
+                                      },
+                                      "unit": {
+                                        "type": "string",
+                                        "enum": [
+                                          "day",
+                                          "week",
+                                          "month"
+                                        ],
+                                        "description": "Unit of a relative timeframe.\n\n| Value | Meaning |\n|---|---|\n| `day` | Days |\n| `week` | Weeks of 7 days |\n| `month` | Calendar months |",
+                                        "title": "TimeUnit"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "quantity",
+                                      "unit"
+                                    ],
+                                    "description": "Earlier than now minus N units."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "onDate"
+                                        ],
+                                        "title": "OnDateTimeframeType"
+                                      },
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "date"
+                                    ],
+                                    "description": "That whole day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "before"
+                                        ],
+                                        "description": "Discriminator value: before"
+                                      },
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "date"
+                                    ],
+                                    "description": "Strictly before the given day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "after"
+                                        ],
+                                        "description": "Discriminator value: after"
+                                      },
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "date"
+                                    ],
+                                    "description": "Strictly after the given day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "between"
+                                        ],
+                                        "description": "Discriminator value: between"
+                                      },
+                                      "from": {
+                                        "type": "string",
+                                        "format": "date"
+                                      },
+                                      "to": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "from",
+                                      "to"
+                                    ],
+                                    "description": "Inclusive of both days; `from` must not be after `to`."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "betweenDaysAgo"
+                                        ],
+                                        "description": "Discriminator value: betweenDaysAgo"
+                                      },
+                                      "fromDaysAgo": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9999
+                                      },
+                                      "toDaysAgo": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9998
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "fromDaysAgo",
+                                      "toDaysAgo"
+                                    ],
+                                    "description": "`fromDaysAgo` must be greater than `toDaysAgo`."
+                                  }
+                                ],
+                                "discriminator": {
+                                  "propertyName": "type"
+                                },
+                                "description": "When an activity or event happened. Every type except `inTheNext`.",
+                                "title": "ActivityTimeframe"
+                              },
+                              "campaignIds": {
+                                "type": "object",
+                                "properties": {
+                                  "operator": {
+                                    "type": "string",
+                                    "enum": [
+                                      "in",
+                                      "notIn"
+                                    ],
+                                    "description": "Include or exclude ids.\n\n| Value | Meaning |\n|---|---|\n| `in` | Only these ids |\n| `notIn` | All except these ids |",
+                                    "title": "IdFilterOperator"
+                                  },
+                                  "values": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer",
+                                      "format": "int64",
+                                      "minimum": 1
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "operator",
+                                  "values"
+                                ],
+                                "title": "CampaignIdFilter"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "activity",
+                              "timeframe"
+                            ],
+                            "description": "What the contact did with your SMS campaigns, and when."
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "whatsappActivity"
+                                ],
+                                "title": "WhatsappActivityConditionType"
+                              },
+                              "activity": {
+                                "type": "string",
+                                "enum": [
+                                  "sent",
+                                  "received",
+                                  "opened",
+                                  "unsubscribed",
+                                  "replied"
+                                ],
+                                "description": "WhatsApp campaign activity. `performed: false` is allowed for sent, received and opened.\n\n| Value | Meaning |\n|---|---|\n| `sent` | Message was sent |\n| `received` | Message was delivered |\n| `opened` | Message was read |\n| `unsubscribed` | Unsubscribed via WhatsApp |\n| `replied` | Contact replied |",
+                                "title": "WhatsappActivity"
+                              },
+                              "performed": {
+                                "type": "boolean",
+                                "default": true,
+                                "description": "`false` = never did it in the timeframe."
+                              },
+                              "occurrence": {
+                                "type": "object",
+                                "properties": {
+                                  "operator": {
+                                    "type": "string",
+                                    "enum": [
+                                      "atLeast",
+                                      "moreThan",
+                                      "equals",
+                                      "atMost",
+                                      "lessThan",
+                                      "notEquals"
+                                    ],
+                                    "description": "How many times the activity happened in the timeframe.\n\n| Value | Meaning |\n|---|---|\n| `atLeast` | count ≥ N (default, N = 1) |\n| `moreThan` | count > N |\n| `equals` | count = N |\n| `atMost` | count ≤ N, also matches contacts who never did it |\n| `lessThan` | count < N, also matches contacts who never did it |\n| `notEquals` | count ≠ N, also matches contacts who never did it |",
+                                    "title": "OccurrenceOperator"
+                                  },
+                                  "count": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 9999
+                                  }
+                                },
+                                "required": [
+                                  "operator",
+                                  "count"
+                                ],
+                                "description": "Cannot be combined with `performed: false`. Defaults to atLeast 1.",
+                                "title": "Occurrence"
+                              },
+                              "timeframe": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "allTime"
+                                        ],
+                                        "title": "AllTimeTimeframeType"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "No date restriction. Activity and event conditions only."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "today"
+                                        ],
+                                        "title": "TodayTimeframeType"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "The current calendar day (account timezone)."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "yesterday"
+                                        ],
+                                        "title": "YesterdayTimeframeType"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "The previous calendar day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "inTheLast"
+                                        ],
+                                        "title": "InTheLastTimeframeType"
+                                      },
+                                      "quantity": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9999,
+                                        "title": "Quantity"
+                                      },
+                                      "unit": {
+                                        "type": "string",
+                                        "enum": [
+                                          "day",
+                                          "week",
+                                          "month"
+                                        ],
+                                        "description": "Unit of a relative timeframe.\n\n| Value | Meaning |\n|---|---|\n| `day` | Days |\n| `week` | Weeks of 7 days |\n| `month` | Calendar months |",
+                                        "title": "TimeUnit"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "quantity",
+                                      "unit"
+                                    ],
+                                    "description": "Rolling window from now minus N units until now."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "moreThanAgo"
+                                        ],
+                                        "title": "MoreThanAgoTimeframeType"
+                                      },
+                                      "quantity": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9999,
+                                        "title": "Quantity"
+                                      },
+                                      "unit": {
+                                        "type": "string",
+                                        "enum": [
+                                          "day",
+                                          "week",
+                                          "month"
+                                        ],
+                                        "description": "Unit of a relative timeframe.\n\n| Value | Meaning |\n|---|---|\n| `day` | Days |\n| `week` | Weeks of 7 days |\n| `month` | Calendar months |",
+                                        "title": "TimeUnit"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "quantity",
+                                      "unit"
+                                    ],
+                                    "description": "Earlier than now minus N units."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "onDate"
+                                        ],
+                                        "title": "OnDateTimeframeType"
+                                      },
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "date"
+                                    ],
+                                    "description": "That whole day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "before"
+                                        ],
+                                        "description": "Discriminator value: before"
+                                      },
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "date"
+                                    ],
+                                    "description": "Strictly before the given day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "after"
+                                        ],
+                                        "description": "Discriminator value: after"
+                                      },
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "date"
+                                    ],
+                                    "description": "Strictly after the given day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "between"
+                                        ],
+                                        "description": "Discriminator value: between"
+                                      },
+                                      "from": {
+                                        "type": "string",
+                                        "format": "date"
+                                      },
+                                      "to": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "from",
+                                      "to"
+                                    ],
+                                    "description": "Inclusive of both days; `from` must not be after `to`."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "betweenDaysAgo"
+                                        ],
+                                        "description": "Discriminator value: betweenDaysAgo"
+                                      },
+                                      "fromDaysAgo": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9999
+                                      },
+                                      "toDaysAgo": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9998
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "fromDaysAgo",
+                                      "toDaysAgo"
+                                    ],
+                                    "description": "`fromDaysAgo` must be greater than `toDaysAgo`."
+                                  }
+                                ],
+                                "discriminator": {
+                                  "propertyName": "type"
+                                },
+                                "description": "When an activity or event happened. Every type except `inTheNext`.",
+                                "title": "ActivityTimeframe"
+                              },
+                              "campaignIds": {
+                                "type": "object",
+                                "properties": {
+                                  "operator": {
+                                    "type": "string",
+                                    "enum": [
+                                      "in",
+                                      "notIn"
+                                    ],
+                                    "description": "Include or exclude ids.\n\n| Value | Meaning |\n|---|---|\n| `in` | Only these ids |\n| `notIn` | All except these ids |",
+                                    "title": "IdFilterOperator"
+                                  },
+                                  "values": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer",
+                                      "format": "int64",
+                                      "minimum": 1
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "operator",
+                                  "values"
+                                ],
+                                "title": "CampaignIdFilter"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "activity",
+                              "timeframe"
+                            ],
+                            "description": "What the contact did with your WhatsApp campaigns, and when."
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "event"
+                                ],
+                                "title": "EventConditionType"
+                              },
+                              "eventName": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "source": {
+                                "type": "string",
+                                "description": "Event source, for example `ecommerce` or `custom`. Required only when the name exists in several sources."
+                              },
+                              "performed": {
+                                "type": "boolean",
+                                "default": true,
+                                "description": "`false` = never did it in the timeframe."
+                              },
+                              "occurrence": {
+                                "type": "object",
+                                "properties": {
+                                  "operator": {
+                                    "type": "string",
+                                    "enum": [
+                                      "atLeast",
+                                      "moreThan",
+                                      "equals",
+                                      "atMost",
+                                      "lessThan",
+                                      "notEquals"
+                                    ],
+                                    "description": "How many times the activity happened in the timeframe.\n\n| Value | Meaning |\n|---|---|\n| `atLeast` | count ≥ N (default, N = 1) |\n| `moreThan` | count > N |\n| `equals` | count = N |\n| `atMost` | count ≤ N, also matches contacts who never did it |\n| `lessThan` | count < N, also matches contacts who never did it |\n| `notEquals` | count ≠ N, also matches contacts who never did it |",
+                                    "title": "OccurrenceOperator"
+                                  },
+                                  "count": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 9999
+                                  }
+                                },
+                                "required": [
+                                  "operator",
+                                  "count"
+                                ],
+                                "description": "Cannot be combined with `performed: false`. Defaults to atLeast 1.",
+                                "title": "Occurrence"
+                              },
+                              "timeframe": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "allTime"
+                                        ],
+                                        "title": "AllTimeTimeframeType"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "No date restriction. Activity and event conditions only."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "today"
+                                        ],
+                                        "title": "TodayTimeframeType"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "The current calendar day (account timezone)."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "yesterday"
+                                        ],
+                                        "title": "YesterdayTimeframeType"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "description": "The previous calendar day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "inTheLast"
+                                        ],
+                                        "title": "InTheLastTimeframeType"
+                                      },
+                                      "quantity": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9999,
+                                        "title": "Quantity"
+                                      },
+                                      "unit": {
+                                        "type": "string",
+                                        "enum": [
+                                          "day",
+                                          "week",
+                                          "month"
+                                        ],
+                                        "description": "Unit of a relative timeframe.\n\n| Value | Meaning |\n|---|---|\n| `day` | Days |\n| `week` | Weeks of 7 days |\n| `month` | Calendar months |",
+                                        "title": "TimeUnit"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "quantity",
+                                      "unit"
+                                    ],
+                                    "description": "Rolling window from now minus N units until now."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "moreThanAgo"
+                                        ],
+                                        "title": "MoreThanAgoTimeframeType"
+                                      },
+                                      "quantity": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9999,
+                                        "title": "Quantity"
+                                      },
+                                      "unit": {
+                                        "type": "string",
+                                        "enum": [
+                                          "day",
+                                          "week",
+                                          "month"
+                                        ],
+                                        "description": "Unit of a relative timeframe.\n\n| Value | Meaning |\n|---|---|\n| `day` | Days |\n| `week` | Weeks of 7 days |\n| `month` | Calendar months |",
+                                        "title": "TimeUnit"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "quantity",
+                                      "unit"
+                                    ],
+                                    "description": "Earlier than now minus N units."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "onDate"
+                                        ],
+                                        "title": "OnDateTimeframeType"
+                                      },
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "date"
+                                    ],
+                                    "description": "That whole day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "before"
+                                        ],
+                                        "description": "Discriminator value: before"
+                                      },
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "date"
+                                    ],
+                                    "description": "Strictly before the given day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "after"
+                                        ],
+                                        "description": "Discriminator value: after"
+                                      },
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "date"
+                                    ],
+                                    "description": "Strictly after the given day."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "between"
+                                        ],
+                                        "description": "Discriminator value: between"
+                                      },
+                                      "from": {
+                                        "type": "string",
+                                        "format": "date"
+                                      },
+                                      "to": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "from",
+                                      "to"
+                                    ],
+                                    "description": "Inclusive of both days; `from` must not be after `to`."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "betweenDaysAgo"
+                                        ],
+                                        "description": "Discriminator value: betweenDaysAgo"
+                                      },
+                                      "fromDaysAgo": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9999
+                                      },
+                                      "toDaysAgo": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9998
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "fromDaysAgo",
+                                      "toDaysAgo"
+                                    ],
+                                    "description": "`fromDaysAgo` must be greater than `toDaysAgo`."
+                                  }
+                                ],
+                                "discriminator": {
+                                  "propertyName": "type"
+                                },
+                                "description": "When an activity or event happened. Every type except `inTheNext`.",
+                                "title": "ActivityTimeframe"
+                              },
+                              "propertyFilters": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "property": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "filter": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string",
+                                              "enum": [
+                                                "text"
+                                              ],
+                                              "description": "Discriminator value: text"
+                                            }
+                                          },
+                                          "required": [
+                                            "type"
+                                          ],
+                                          "description": "Text filter variant"
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string",
+                                              "enum": [
+                                                "number"
+                                              ],
+                                              "description": "Discriminator value: number"
+                                            }
+                                          },
+                                          "required": [
+                                            "type"
+                                          ],
+                                          "description": "Number filter variant"
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string",
+                                              "enum": [
+                                                "boolean"
+                                              ],
+                                              "description": "Discriminator value: boolean"
+                                            }
+                                          },
+                                          "required": [
+                                            "type"
+                                          ],
+                                          "description": "Boolean filter variant"
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string",
+                                              "enum": [
+                                                "date"
+                                              ],
+                                              "description": "Discriminator value: date"
+                                            }
+                                          },
+                                          "required": [
+                                            "type"
+                                          ],
+                                          "description": "Date filter variant"
+                                        }
+                                      ],
+                                      "discriminator": {
+                                        "propertyName": "type"
+                                      },
+                                      "description": "Must match the property type in the event catalogue: string → text, number → number, bool → boolean, date → date.",
+                                      "title": "EventPropertyFilter"
+                                    }
+                                  },
+                                  "required": [
+                                    "property",
+                                    "filter"
+                                  ],
+                                  "title": "PropertyFilter"
+                                },
+                                "description": "All must match. Only for events with a typed property catalogue. An empty array is the same as omitting the field."
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "eventName",
+                              "timeframe"
+                            ],
+                            "description": "Whether the contact triggered a tracked event (ecommerce or custom), how many times, when, and with which event properties."
+                          }
+                        ],
+                        "discriminator": {
+                          "propertyName": "type"
+                        },
+                        "description": "One rule a contact must match. The `type` decides the other fields.",
+                        "title": "Condition"
+                      },
+                      "description": "A contact is in this group only if it matches every condition."
+                    }
+                  },
+                  "required": [
+                    "matchAll"
+                  ],
+                  "description": "A group of conditions. A contact matches the group only if it matches every condition in it.",
+                  "title": "MatchAllGroup"
+                },
+                "description": "A contact is in the segment if it matches at least one group."
+              }
+            },
+            "required": [
+              "matchAny"
+            ],
+            "description": "The rules that decide which contacts are in the segment. `matchAny` lists groups combined with OR, and the `matchAll` of each group lists conditions combined with AND.",
+            "title": "SegmentDefinition"
+          }
+        },
+        "required": [
+          "name",
+          "definition"
+        ],
+        "description": "The name, the folder and the definition of the new segment. Without `segmentFolderId`, the segment goes into the default folder.",
+        "title": "SegmentCreate"
+      }
+    }
+  },
+  "responses": {
+    "201": {
+      "description": "Segment created. The response contains its `id`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "title": "SegmentCreated"
+        }
+      }
+    },
+    "400": {
+      "description": "The request is invalid. The code is `invalid_parameter`, `missing_parameter`, or `duplicate_parameter`, and `errors` points at each problem with its JSON path.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    },
+    "401": {
+      "description": "The API key is missing or invalid. The code is `unauthorized`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    },
+    "413": {
+      "description": "The request body is larger than 1 MiB. The code is `invalid_parameter`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    },
+    "422": {
+      "description": "The account has its maximum number of segments (`segment_limit_reached`), or the definition passed the checks but we could not process it (`definition_rejected`).",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    },
+    "429": {
+      "description": "Rate limit of the `/v3/contacts` tier exceeded (returned by the API gateway; see the `x-sib-ratelimit-*` headers).",
+      "content": {
+        "application/json": {
+          "description": "Any type"
+        }
+      }
+    },
+    "500": {
+      "description": "We could not process the request because of an internal error. The code is `internal_error`. Try again later, and contact support if it persists.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    },
+    "504": {
+      "description": "The request took too long, so its outcome is unknown. The code is `internal_error`. The change may or may not have been applied, so check the current state before you try again.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "A short, machine-readable code. The description of each error response lists the codes this endpoint can return. We may add new codes over time, so handle codes that are not listed."
+            },
+            "message": {
+              "type": "string"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "We may add new codes over time, so handle codes that are not listed. Current values: `required`, `unknown_condition_type`, `unknown_field`, `out_of_range`, `invalid_value`, `invalid_operator_value`, `invalid_range`, `conflicting_fields`, `performed_not_allowed`, `field_not_allowed_for_activity`, `filter_type_mismatch`, `unknown_attribute`, `unknown_category_value`, `unknown_list`, `unknown_folder`, `unknown_consent_group`, `unknown_campaign`, `unknown_event`, `unknown_event_property`, `campaign_type_mismatch`, `ambiguous_event_source`, `property_filters_not_supported`, `feature_not_enabled`, `too_many_conditions`, `too_many_values`, `duplicate_name`."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ],
+                "title": "ErrorDetail"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/segments-management.json",
+      "operation_id": "segments_createSegment"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

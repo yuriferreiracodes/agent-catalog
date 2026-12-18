@@ -1,0 +1,179 @@
+{
+  "id": "master_account_get_the_list_of_all_the_sub_accounts_of_the_master_account",
+  "name": "Get the list of all the sub-accounts of the master account.",
+  "description": "This endpoint will provide the list all the sub-accounts of the master\naccount.",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/subAccount",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "offset",
+      "in": "query",
+      "required": true,
+      "description": "Index of the first sub-account in the page",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": true,
+      "description": "Number of sub-accounts to be displayed on each page",
+      "schema": {
+        "type": "integer"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Sub-accounts list",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "description": "Total number of subaccounts"
+            },
+            "subAccounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "active": {
+                    "type": "boolean",
+                    "description": "Whether the sub-account is active or not"
+                  },
+                  "companyName": {
+                    "type": "string",
+                    "description": "Name of the sub-account company"
+                  },
+                  "createdAt": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Timestamp when the sub-account was created"
+                  },
+                  "groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Group identifier"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "Name of the group"
+                        }
+                      },
+                      "title": "CorporateSubAccountGetResponsesContentApplicationJsonSchemaSubAccountsItemsGroupsItems"
+                    },
+                    "description": "Group details"
+                  },
+                  "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "id of the sub-account"
+                  }
+                },
+                "required": [
+                  "active",
+                  "companyName",
+                  "createdAt",
+                  "groups",
+                  "id"
+                ],
+                "title": "CorporateSubAccountGetResponsesContentApplicationJsonSchemaSubAccountsItems"
+              }
+            }
+          },
+          "title": "Master account_getTheListOfAllTheSubAccountsOfTheMasterAccount_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "CorporateSubAccountGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetTheListOfAllTheSubAccountsOfTheMasterAccountRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_getTheListOfAllTheSubAccountsOfTheMasterAccount"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "id": "master_account_update_sub_account_api_key",
+  "name": "Update a sub-account API key",
+  "description": "Updates the details and/or the status of an API v3 key of the sub-account, and returns the full key. Every field is optional but at least one is required; omitted or null fields are left unchanged, and an expiry cannot be cleared. To delete a key, use the delete endpoint. A change the key service rejects (a status equal to the current one, a key that is already deleted or read-only) is returned as a 400 with the reason in `message`. When both a status and details are sent, the status is saved first and the details second. The two steps are not atomic: if the details change fails, the new status stays saved.",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PUT",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/subAccount/{subAccountId}/key/{keyId}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "subAccountId",
+      "in": "path",
+      "required": true,
+      "description": "Id of the sub-account organization. It must belong to the calling master account and be neither locked nor archived.",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    {
+      "name": "keyId",
+      "in": "path",
+      "required": true,
+      "description": "Identifier of the API key, always exactly 6 alphanumeric characters (the last 6 characters of the key)",
+      "schema": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9]{6}$",
+        "minLength": 6,
+        "maxLength": 6
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "New name of the key, unique on the sub-account"
+          },
+          "expiry_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "New expiry timestamp, between 7 and 365 days from now"
+          },
+          "access_mode": {
+            "type": "string",
+            "enum": [
+              "full",
+              "restricted"
+            ],
+            "description": "Access mode of the key. Required for `privileges` to be applied.",
+            "title": "CorporateSubAccountSubAccountIdKeyKeyIdPutRequestBodyContentApplicationJsonSchemaAccessMode"
+          },
+          "privileges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "resource": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "read_write",
+                    "all",
+                    "none"
+                  ],
+                  "title": "CorporateSubAccountSubAccountIdKeyKeyIdPutRequestBodyContentApplicationJsonSchemaPrivilegesItemsAction"
+                }
+              },
+              "title": "CorporateSubAccountSubAccountIdKeyKeyIdPutRequestBodyContentApplicationJsonSchemaPrivilegesItems"
+            },
+            "description": "Privileges of the key, applied only when `access_mode` is sent"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "inactive"
+            ],
+            "description": "New status of the key. A `readonly` status is a suspension set by Brevo and cannot be set through this endpoint.",
+            "title": "CorporateSubAccountSubAccountIdKeyKeyIdPutRequestBodyContentApplicationJsonSchemaStatus"
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "API key updated",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "description": "API key value. Masked (ending with the 6-character identifier) everywhere except in the response to the create call, which is the only time the full key is returned."
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the API key"
+            },
+            "identifier": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "6-character alphanumeric key identifier, used as `keyId` in the key endpoints"
+            },
+            "status": {
+              "type": "string",
+              "description": "Status of the API key"
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "email",
+              "description": "Email of the account that created the key"
+            },
+            "is_mcp": {
+              "type": "boolean",
+              "description": "Whether this is an MCP key"
+            },
+            "mcp_key": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "MCP key value, only set for MCP keys"
+            },
+            "created_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "Creation timestamp"
+            },
+            "updated_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "Last update timestamp"
+            },
+            "last_used_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "Last usage timestamp"
+            },
+            "expiry_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "Expiry timestamp, null if the key never expires"
+            },
+            "access_mode": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "full",
+                    "restricted"
+                  ],
+                  "description": "Only set when the key has a privileges document configured",
+                  "title": "CorporateSubAccountApiKeyAccessMode"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only set when the key has a privileges document configured"
+            },
+            "privileges": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "resource": {
+                    "type": "string"
+                  },
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "read",
+                      "read_write",
+                      "all",
+                      "none"
+                    ],
+                    "title": "CorporateSubAccountApiKeyPrivilegesItemsAction"
+                  }
+                },
+                "title": "CorporateSubAccountApiKeyPrivilegesItems"
+              },
+              "description": "Only set when `access_mode` is `restricted`"
+            }
+          },
+          "title": "corporateSubAccountApiKey"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "The caller is not a master account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "The sub-account does not exist, is locked or archived, or does not belong to the master account, or a name or expiry update targets a key that does not exist on the sub-account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "409": {
+      "description": "A key with this name already exists on the sub-account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "503": {
+      "description": "The key service is temporarily unavailable",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_updateSubAccountApiKey"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

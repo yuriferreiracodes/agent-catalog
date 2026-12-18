@@ -1,0 +1,170 @@
+{
+  "id": "consent_groups_get_consent_group",
+  "name": "Get a consent group",
+  "description": "Returns a single consent group by ID for the account.\n\n<Note>This endpoint is only available when the Consent Groups feature is enabled for your account.</Note>",
+  "category": "consentGroups",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/contacts/consent-groups/{id}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "ID of the consent group",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Consent group details",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Unique identifier for the consent group"
+            },
+            "name": {
+              "type": "string",
+              "description": "Display name of the consent group"
+            },
+            "description": {
+              "type": "string",
+              "description": "Optional description of the consent group"
+            },
+            "signupMode": {
+              "type": "string",
+              "enum": [
+                "manual",
+                "automatic"
+              ],
+              "description": "Controls how contacts are added to the group. `manual` — contacts are added explicitly via the API. `automatic` — contacts are added automatically at signup.",
+              "title": "ConsentGroupSignupMode"
+            },
+            "contactsCount": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Number of contacts currently in this consent group"
+            },
+            "isDefault": {
+              "type": "boolean",
+              "description": "Whether this is a system-created default consent group"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "UTC date-time when the consent group was created (YYYY-MM-DDTHH:mm:ss.SSSZ)"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "UTC date-time when the consent group was last updated (YYYY-MM-DDTHH:mm:ss.SSSZ)"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "signupMode",
+            "contactsCount",
+            "isDefault",
+            "createdAt",
+            "updatedAt"
+          ],
+          "description": "A consent group representing a category of contact opt-in/opt-out preferences.",
+          "title": "ConsentGroup"
+        }
+      }
+    },
+    "400": {
+      "description": "Bad request. Error code: `INVALID_ID` (id must be a positive integer).",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Consent Groups feature not enabled for this account. Error code: `CONSENT_GROUP_NOT_ENABLED`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "Consent group not found. Error code: `CONSENT_GROUP_NOT_FOUND`.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/contact-management.json",
+      "operation_id": "consentGroups_getConsentGroup"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

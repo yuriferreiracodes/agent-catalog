@@ -1,0 +1,127 @@
+{
+  "id": "webhooks_export_webhooks_history",
+  "name": "Export webhook history",
+  "description": "<Note>\nThis is an enterprise feature. Contact us to activate it for your account.\n</Note>\n\nSubmits a request to export webhook event history as a CSV file. The download link is sent to the `notifyURL` you provide in the request body.\n\nUse this endpoint to:\n- Export webhook event history filtered by date range, event type, or email address\n- Generate reports for compliance, auditing, or performance analysis\n- Track delivery patterns and webhook reliability over time",
+  "category": "webhooks",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/webhooks/export",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "Values to submit for webhooks history",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "oneOf": [
+          {
+            "description": "Reference to WebhooksExportWebhooksHistoryRequest0"
+          }
+        ],
+        "title": "Webhooks_exportWebhooksHistory_Request"
+      }
+    }
+  },
+  "responses": {
+    "202": {
+      "description": "process id created",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "processId": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Id of the process created"
+            }
+          },
+          "required": [
+            "processId"
+          ],
+          "title": "Webhooks_exportWebhooksHistory_Response_202"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "WebhooksExportPostResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ExportWebhooksHistoryRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "webhooks_exportWebhooksHistory"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

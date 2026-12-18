@@ -1,0 +1,136 @@
+{
+  "id": "master_account_generate_sso_token_to_access_sub_account",
+  "name": "Generate SSO token to access sub-account",
+  "description": "This endpoint generates an sso token to authenticate and access a\nsub-account of the master using the account endpoint\nhttps://account-app.brevo.com/account/login/sub-account/sso/[token], where\n[token] will be replaced by the actual token.",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/subAccount/ssoToken",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "User email of sub-account organization"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Id of the sub-account organization"
+          },
+          "target": {
+            "type": "string",
+            "enum": [
+              "automation",
+              "email_campaign",
+              "contacts",
+              "landing_pages",
+              "email_transactional",
+              "senders",
+              "sms_campaign",
+              "sms_transactional"
+            ],
+            "description": "**Set target after login success** * **automation** - Redirect\nto Automation after login * **email_campaign** - Redirect to\nEmail Campaign after login * **contacts** - Redirect to Contacts\nafter login * **landing_pages** - Redirect to Landing Pages\nafter login * **email_transactional** - Redirect to Email\nTransactional after login * **senders** - Redirect to Senders\nafter login * **sms_campaign** - Redirect to Sms Campaign after\nlogin * **sms_transactional** - Redirect to Sms Transactional\nafter login",
+            "title": "CorporateSubAccountSsoTokenPostRequestBodyContentApplicationJsonSchemaTarget"
+          },
+          "url": {
+            "type": "string",
+            "description": "Set the full target URL after login success. The user will land\ndirectly on this target URL after login"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Session token",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "token": {
+              "type": "string",
+              "description": "Session token, it will remain valid for 15 days."
+            }
+          },
+          "required": [
+            "token"
+          ],
+          "title": "getSsoToken"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Current account is not a master account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_generateSsoTokenToAccessSubAccount"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

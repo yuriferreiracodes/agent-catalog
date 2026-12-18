@@ -1,0 +1,174 @@
+{
+  "id": "senders_create_sender",
+  "name": "Create email sender",
+  "description": "Creates a new email sender in your Brevo account.\n\n**Use this to:**\n- Add new senders for email campaigns\n- Configure sender identity (name and email)\n- Associate dedicated IPs with the sender (for dedicated IP accounts)\n- Set up domain-based sender configurations\n\n**Key information returned:**\n- Created sender ID\n- DKIM and SPF configuration status\n- Success confirmation\n\n**Important considerations:**\n- Verification email sent to specified sender address\n- DKIM and SPF configuration affects deliverability\n- Dedicated IP accounts require IP association during creation\n- IP weights must sum to 100 when specified\n- Sender must be verified before use in campaigns\n",
+  "category": "senders",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/senders",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "sender's configuration",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "From email to use for the sender. A verification email will be\nsent to this address."
+          },
+          "ips": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string",
+                  "description": "Domain of the IP"
+                },
+                "ip": {
+                  "type": "string",
+                  "description": "Dedicated IP available in your account"
+                },
+                "weight": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1,
+                  "maximum": 100,
+                  "description": "Weight to apply to the IP. Sum of all IP weights must be\n100. Should be passed for either ALL or NONE of the IPs.\nIf it's not passed, the sending will be equally balanced\non all IPs."
+                }
+              },
+              "required": [
+                "domain",
+                "ip"
+              ],
+              "title": "SendersPostRequestBodyContentApplicationJsonSchemaIpsItems"
+            },
+            "description": "**Mandatory in case of dedicated IP**. IPs to associate to the\nsender. Not required for standard accounts."
+          },
+          "name": {
+            "type": "string",
+            "description": "From Name to use for the sender"
+          }
+        },
+        "required": [
+          "email",
+          "name"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "201": {
+      "description": "Sender created successfully",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "dkimError": {
+              "type": "boolean",
+              "description": "Status of DKIM configuration for the sender (true = DKIM not\nwell configured, false = DKIM well configured)"
+            },
+            "id": {
+              "type": "integer",
+              "format": "int64",
+              "description": "ID of the Sender created"
+            },
+            "spfError": {
+              "type": "boolean",
+              "description": "Status of SPF configuration for the sender (true = SPF not\nwell configured, false = SPF well configured)"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "title": "Senders_createSender_Response_201"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "SendersPostResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "CreateSenderRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "senders_createSender"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

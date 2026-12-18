@@ -1,0 +1,90 @@
+{
+  "id": "master_account_dissociate_an_ip_to_sub_accounts",
+  "name": "Dissociate an IP to sub-accounts",
+  "description": "This endpoint allows to dissociate an IP from sub-accounts",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PUT",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/subAccount/ip/dissociate",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "Pass the list of sub-account Ids to be dissociated from the IP\naddress"
+          },
+          "ip": {
+            "type": "string",
+            "description": "IP address"
+          }
+        },
+        "required": [
+          "ids",
+          "ip"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "IP has been dissociated from sub-accounts successfully",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "Bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_dissociateAnIpToSubAccounts"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

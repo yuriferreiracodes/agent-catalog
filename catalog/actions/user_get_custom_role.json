@@ -1,0 +1,170 @@
+{
+  "id": "user_get_custom_role",
+  "name": "Get a custom role",
+  "description": "Returns a custom role and its permissions. Available for enterprise sub-accounts only.",
+  "category": "user",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/organization/roles/{roleId}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "roleId",
+      "in": "path",
+      "required": true,
+      "description": "ID of the role.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Custom role",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "users_count": {
+              "type": "integer"
+            },
+            "privileges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "feature": {
+                    "type": "string"
+                  },
+                  "permissions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "feature",
+                  "permissions"
+                ],
+                "title": "OrganizationRolesRoleIdGetResponsesContentApplicationJsonSchemaPrivilegesItems"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "users_count",
+            "privileges"
+          ],
+          "title": "User_getCustomRole_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "Error",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure."
+            },
+            "role_id": {
+              "type": "string",
+              "description": "Existing role with the same permissions (`role_duplicate_privileges` only)."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetCustomRoleRequestBadRequestError"
+        }
+      }
+    },
+    "403": {
+      "description": "Error",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure."
+            },
+            "role_id": {
+              "type": "string",
+              "description": "Existing role with the same permissions (`role_duplicate_privileges` only)."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetCustomRoleRequestForbiddenError"
+        }
+      }
+    },
+    "404": {
+      "description": "Error",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure."
+            },
+            "role_id": {
+              "type": "string",
+              "description": "Existing role with the same permissions (`role_duplicate_privileges` only)."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetCustomRoleRequestNotFoundError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "user_getCustomRole"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

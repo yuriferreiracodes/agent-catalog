@@ -1,0 +1,195 @@
+{
+  "id": "contacts_create_attribute",
+  "name": "Create contact attribute",
+  "description": "Create a new contact attribute under the specified category and name. The required body properties depend on the category: use \"type\" for normal, transactional, or category attributes; use \"value\" for calculated or global attributes; use \"enumeration\" for category attributes; and use \"multiCategoryOptions\" for normal multiple-choice attributes. None of the category or multicategory option values can exceed 200 characters.",
+  "category": "contacts",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/contacts/attributes/{attributeCategory}/{attributeName}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "attributeCategory",
+      "in": "path",
+      "required": true,
+      "description": "Category of the attribute",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "normal",
+          "transactional",
+          "category",
+          "calculated",
+          "global"
+        ],
+        "title": "ContactsAttributesAttributeCategoryAttributeNamePostParametersAttributeCategory"
+      }
+    },
+    {
+      "name": "attributeName",
+      "in": "path",
+      "required": true,
+      "description": "Name of the attribute",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "Values to create an attribute",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "enumeration": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "description": "Label of the value"
+                },
+                "value": {
+                  "type": "integer",
+                  "description": "Id of the value"
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ],
+              "title": "ContactsAttributesAttributeCategoryAttributeNamePostRequestBodyContentApplicationJsonSchemaEnumerationItems"
+            },
+            "description": "List of values and labels that the attribute can take. **Use only if the attribute's category is \"category\"**. None of the category options can exceed max 200 characters. For example: **[{\"value\":1, \"label\":\"male\"}, {\"value\":2, \"label\":\"female\"}]**\n"
+          },
+          "isRecurring": {
+            "type": "boolean",
+            "description": "Type of the attribute. **Use only if the attribute's category is 'calculated' or 'global'**\n"
+          },
+          "multiCategoryOptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of options you want to add for multiple-choice attribute. **Use only if the attribute's category is \"normal\" and attribute's type is \"multiple-choice\". None of the multicategory options can exceed max 200 characters.** For example: **[\"USA\",\"INDIA\"]**\n"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "date",
+              "float",
+              "boolean",
+              "id",
+              "category",
+              "multiple-choice",
+              "user"
+            ],
+            "description": "Type of the attribute. **Use only if the attribute's category is 'normal', 'category' or 'transactional'** Type **user and multiple-choice** is only available if the category is **normal** attribute Type **id** is only available if the category is **transactional** attribute Type **category** is only available if the category is **category** attribute\n",
+            "title": "ContactsAttributesAttributeCategoryAttributeNamePostRequestBodyContentApplicationJsonSchemaType"
+          },
+          "value": {
+            "type": "string",
+            "description": "Value of the attribute. **Use only if the attribute's category is 'calculated' or 'global'**\n"
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "201": {
+      "description": "Attribute created",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {},
+          "description": "Empty response body",
+          "title": "Contacts_createAttribute_Response_201"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "ContactsAttributesAttributeCategoryAttributeNamePostResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "CreateAttributeRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/contact-management.json",
+      "operation_id": "contacts_createAttribute"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

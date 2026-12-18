@@ -1,0 +1,262 @@
+{
+  "id": "transactional_whats_app_get_whatsapp_event_report",
+  "name": "Get all your WhatsApp activity (unaggregated events)",
+  "description": "This endpoint will show the unaggregated statistics for WhatsApp activity (30 days by default if `startDate` and `endDate` or `days` is not passed. The date range can not exceed 90 days)",
+  "category": "transactionalWhatsApp",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/whatsapp/statistics/events",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number limitation for the result returned",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 0,
+        "maximum": 10000,
+        "default": 2500
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Beginning point in the list to retrieve from",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "default": 0
+      }
+    },
+    {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if endDate is used.** Starting date of the report (YYYY-MM-DD). Must be lower than equal to endDate\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if startDate is used.** Ending date of the report (YYYY-MM-DD). Must be greater than equal to startDate\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "days",
+      "in": "query",
+      "required": false,
+      "description": "Number of days in the past including today (positive integer). _Not compatible with 'startDate' and 'endDate'_\n",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    {
+      "name": "contactNumber",
+      "in": "query",
+      "required": false,
+      "description": "Filter results for specific contact (WhatsApp Number with country code. Example, 85264318721)",
+      "schema": {
+        "type": "string",
+        "format": "mobile"
+      }
+    },
+    {
+      "name": "event",
+      "in": "query",
+      "required": false,
+      "description": "Filter the report for a specific event type",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "sent",
+          "delivered",
+          "read",
+          "error",
+          "unsubscribe",
+          "reply",
+          "soft-bounce"
+        ],
+        "title": "WhatsappStatisticsEventsGetParametersEvent"
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc",
+        "title": "WhatsappStatisticsEventsGetParametersSort"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "WhatsApp events report",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "description": "Text of the reply (will be there only in case of `reply` event with text)"
+                  },
+                  "contactNumber": {
+                    "type": "string",
+                    "format": "mobile",
+                    "description": "WhatsApp Number with country code. Example, 85264318721"
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "UTC date-time on which the event has been generated"
+                  },
+                  "event": {
+                    "type": "string",
+                    "enum": [
+                      "sent",
+                      "delivered",
+                      "read",
+                      "error",
+                      "unsubscribe",
+                      "reply",
+                      "soft-bounce"
+                    ],
+                    "description": "Event which occurred",
+                    "title": "WhatsappStatisticsEventsGetResponsesContentApplicationJsonSchemaEventsItemsEvent"
+                  },
+                  "mediaUrl": {
+                    "type": "string",
+                    "format": "url",
+                    "description": "Url of the media reply (will be there only in case of `reply` event with media)"
+                  },
+                  "messageId": {
+                    "type": "string",
+                    "description": "Message ID which generated the event"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "Reason for the event (will be there in case of `error` and `soft-bounce` events)"
+                  },
+                  "senderNumber": {
+                    "type": "string",
+                    "format": "mobile",
+                    "description": "WhatsApp Number with country code. Example, 85264318721"
+                  }
+                },
+                "required": [
+                  "contactNumber",
+                  "date",
+                  "event",
+                  "messageId",
+                  "senderNumber"
+                ],
+                "title": "WhatsappStatisticsEventsGetResponsesContentApplicationJsonSchemaEventsItems"
+              }
+            }
+          },
+          "title": "Transactional WhatsApp_getWhatsappEventReport_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "WhatsappStatisticsEventsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetWhatsappEventReportRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/transactional-whatsapp.json",
+      "operation_id": "transactionalWhatsApp_getWhatsappEventReport"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "id": "balance_create_balance_order",
+  "name": "Create balance order",
+  "description": "Returns created order",
+  "category": "balance",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/loyalty/balance/programs/{pid}/create-order",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "description": "Loyalty Program Id",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "Order Payload",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "format": "double",
+            "description": "Order amount (must be non-zero)."
+          },
+          "balanceDefinitionId": {
+            "type": "string",
+            "description": "Unique identifier (UUID) of the associated balance definition."
+          },
+          "contactId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Unique identifier of the contact placing the order (must be ≥ 1)."
+          },
+          "dueAt": {
+            "type": "string",
+            "description": "RFC3339 timestamp specifying when the order is due."
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "Optional RFC3339 timestamp defining order expiration."
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": {
+              "description": "Any type"
+            },
+            "description": "Optional metadata associated with the order."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "engine",
+              "user"
+            ],
+            "description": "Specifies the origin of the order.",
+            "title": "LoyaltyBalanceProgramsPidCreateOrderPostRequestBodyContentApplicationJsonSchemaSource"
+          }
+        },
+        "required": [
+          "amount",
+          "balanceDefinitionId",
+          "contactId",
+          "dueAt",
+          "source"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Successful creation of order",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "number",
+              "format": "double",
+              "description": "Order amount (must not be zero)."
+            },
+            "balanceDefinitionId": {
+              "type": "string",
+              "description": "Optional unique identifier (UUID) of the associated balance definition."
+            },
+            "contactId": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Unique identifier of the contact placing the order (must be ≥ 1)."
+            },
+            "createdAt": {
+              "type": "string",
+              "description": "RFC3339 timestamp indicating when the order was created."
+            },
+            "dueAt": {
+              "type": "string",
+              "description": "RFC3339 timestamp specifying when the order is due in the future."
+            },
+            "expiresAt": {
+              "type": "string",
+              "description": "Optional RFC3339 timestamp defining order expiration in the future."
+            },
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for the balance order."
+            },
+            "loyaltyProgramId": {
+              "type": "string",
+              "description": "Unique identifier of the loyalty program associated with the order."
+            },
+            "meta": {
+              "type": "object",
+              "additionalProperties": {
+                "description": "Any type"
+              },
+              "description": "Optional metadata associated with the order."
+            },
+            "processedAt": {
+              "type": "string",
+              "description": "Optional RFC3339 timestamp indicating when the order was processed."
+            },
+            "transactionid": {
+              "type": "string",
+              "description": "Optional reference to the associated transaction ID."
+            },
+            "updatedAt": {
+              "type": "string",
+              "description": "RFC3339 timestamp indicating the last update to the order."
+            }
+          },
+          "required": [
+            "amount",
+            "contactId",
+            "createdAt",
+            "dueAt",
+            "loyaltyProgramId",
+            "updatedAt"
+          ],
+          "description": "Represents an order linked to a balance definition, including amount, due date, and transaction details.",
+          "title": "Balance_createBalanceOrder_Response_200"
+        }
+      }
+    },
+    "401": {
+      "description": "Request Authentication Failed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "Cannot Authenticate Request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "422": {
+      "description": "Validation errors",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "500": {
+      "description": "Internal error occurred",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/loyalty.json",
+      "operation_id": "balance_createBalanceOrder"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "id": "email_campaigns_get_ab_test_campaign_result",
+  "name": "Get an A/B test email campaign results",
+  "description": "Obtain winning version of an A/B test email campaign",
+  "category": "emailCampaigns",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/emailCampaigns/{campaignId}/abTestCampaignResult",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "campaignId",
+      "in": "path",
+      "required": true,
+      "description": "Id of the A/B test campaign",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "A/B test email campaign Result",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "clickRate": {
+              "type": "string",
+              "description": "Click rate for current winning version"
+            },
+            "clickedLinks": {
+              "type": "object",
+              "properties": {
+                "Version A": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "clickRate": {
+                        "type": "string",
+                        "description": "Percentage of clicks of link with respect to total clicks"
+                      },
+                      "clicksCount": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Number of times a link is clicked"
+                      },
+                      "link": {
+                        "type": "string",
+                        "description": "URL of the link"
+                      }
+                    },
+                    "required": [
+                      "clickRate",
+                      "clicksCount",
+                      "link"
+                    ],
+                    "title": "AbTestVersionClicksItems"
+                  },
+                  "description": "Information on clicked links for a particular version",
+                  "title": "abTestVersionClicks"
+                },
+                "Version B": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "clickRate": {
+                        "type": "string",
+                        "description": "Percentage of clicks of link with respect to total clicks"
+                      },
+                      "clicksCount": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Number of times a link is clicked"
+                      },
+                      "link": {
+                        "type": "string",
+                        "description": "URL of the link"
+                      }
+                    },
+                    "required": [
+                      "clickRate",
+                      "clicksCount",
+                      "link"
+                    ],
+                    "title": "AbTestVersionClicksItems"
+                  },
+                  "description": "Information on clicked links for a particular version",
+                  "title": "abTestVersionClicks"
+                }
+              },
+              "required": [
+                "Version A",
+                "Version B"
+              ],
+              "title": "EmailCampaignsCampaignIdAbTestCampaignResultGetResponsesContentApplicationJsonSchemaClickedLinks"
+            },
+            "openRate": {
+              "type": "string",
+              "description": "Open rate for current winning version"
+            },
+            "statistics": {
+              "type": "object",
+              "properties": {
+                "clicks": {
+                  "type": "object",
+                  "properties": {
+                    "Version A": {
+                      "type": "string",
+                      "description": "percentage of an event for version A"
+                    },
+                    "Version B": {
+                      "type": "string",
+                      "description": "percentage of an event for version B"
+                    }
+                  },
+                  "required": [
+                    "Version A",
+                    "Version B"
+                  ],
+                  "description": "Percentage of a particular event for both versions",
+                  "title": "abTestVersionStats"
+                },
+                "complaints": {
+                  "type": "object",
+                  "properties": {
+                    "Version A": {
+                      "type": "string",
+                      "description": "percentage of an event for version A"
+                    },
+                    "Version B": {
+                      "type": "string",
+                      "description": "percentage of an event for version B"
+                    }
+                  },
+                  "required": [
+                    "Version A",
+                    "Version B"
+                  ],
+                  "description": "Percentage of a particular event for both versions",
+                  "title": "abTestVersionStats"
+                },
+                "hardBounces": {
+                  "type": "object",
+                  "properties": {
+                    "Version A": {
+                      "type": "string",
+                      "description": "percentage of an event for version A"
+                    },
+                    "Version B": {
+                      "type": "string",
+                      "description": "percentage of an event for version B"
+                    }
+                  },
+                  "required": [
+                    "Version A",
+                    "Version B"
+                  ],
+                  "description": "Percentage of a particular event for both versions",
+                  "title": "abTestVersionStats"
+                },
+                "openers": {
+                  "type": "object",
+                  "properties": {
+                    "Version A": {
+                      "type": "string",
+                      "description": "percentage of an event for version A"
+                    },
+                    "Version B": {
+                      "type": "string",
+                      "description": "percentage of an event for version B"
+                    }
+                  },
+                  "required": [
+                    "Version A",
+                    "Version B"
+                  ],
+                  "description": "Percentage of a particular event for both versions",
+                  "title": "abTestVersionStats"
+                },
+                "softBounces": {
+                  "type": "object",
+                  "properties": {
+                    "Version A": {
+                      "type": "string",
+                      "description": "percentage of an event for version A"
+                    },
+                    "Version B": {
+                      "type": "string",
+                      "description": "percentage of an event for version B"
+                    }
+                  },
+                  "required": [
+                    "Version A",
+                    "Version B"
+                  ],
+                  "description": "Percentage of a particular event for both versions",
+                  "title": "abTestVersionStats"
+                },
+                "unsubscribed": {
+                  "type": "object",
+                  "properties": {
+                    "Version A": {
+                      "type": "string",
+                      "description": "percentage of an event for version A"
+                    },
+                    "Version B": {
+                      "type": "string",
+                      "description": "percentage of an event for version B"
+                    }
+                  },
+                  "required": [
+                    "Version A",
+                    "Version B"
+                  ],
+                  "description": "Percentage of a particular event for both versions",
+                  "title": "abTestVersionStats"
+                }
+              },
+              "required": [
+                "clicks",
+                "complaints",
+                "hardBounces",
+                "openers",
+                "softBounces",
+                "unsubscribed"
+              ],
+              "title": "EmailCampaignsCampaignIdAbTestCampaignResultGetResponsesContentApplicationJsonSchemaStatistics"
+            },
+            "winningCriteria": {
+              "type": "string",
+              "enum": [
+                "Open",
+                "Click"
+              ],
+              "description": "Criteria chosen for winning version (Open/Click)",
+              "title": "EmailCampaignsCampaignIdAbTestCampaignResultGetResponsesContentApplicationJsonSchemaWinningCriteria"
+            },
+            "winningSubjectLine": {
+              "type": "string",
+              "description": "Subject Line of current winning version"
+            },
+            "winningVersion": {
+              "type": "string",
+              "enum": [
+                "notAvailable",
+                "pending",
+                "tie",
+                "A",
+                "B"
+              ],
+              "description": "Winning Campaign Info. pending = Campaign has been picked for sending and winning version is yet to be decided, tie = A tie happened between both the versions, notAvailable = Campaign has not yet been picked for sending.",
+              "title": "EmailCampaignsCampaignIdAbTestCampaignResultGetResponsesContentApplicationJsonSchemaWinningVersion"
+            },
+            "winningVersionRate": {
+              "type": "string",
+              "description": "Open/Click rate for the winner version"
+            }
+          },
+          "title": "Email Campaigns_getAbTestCampaignResult_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "EmailCampaignsCampaignIdAbTestCampaignResultGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetAbTestCampaignResultRequestBadRequestError"
+        }
+      }
+    },
+    "404": {
+      "description": "A/B test Email Campaign not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
+      "operation_id": "emailCampaigns_getAbTestCampaignResult"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "id": "user_inviteuser",
+  "name": "Send invitation to user",
+  "description": "`Feature` - A Feature represents a specific functionality like Email\ncampaign, Deals, Calls, Automations, etc. on Brevo. While inviting a user,\ndetermine which feature you want to manage access to. You must specify the\nfeature accurately to avoid errors. `Permission` - A Permission defines the\nlevel of access or control a user has over a specific feature. While\ninviting user, decide on the permission level required for the selected\nfeature. Make sure the chosen permission is related to the selected feature.\nFeatures and their respective permissions are as below: - `email_campaigns`:\n  - \"create_edit_delete\"\n  - \"send_schedule_suspend\"\n- `sms_campaigns`:\n  - \"create_edit_delete\"\n  - \"send_schedule_suspend\"\n- `contacts`:\n  - \"view\"\n  - \"create_edit_delete\"\n  - \"import\"\n  - \"export\"\n  - \"list_and_attributes\"\n  - \"forms\"\n- `templates`:\n  - \"create_edit_delete\"\n  - \"activate_deactivate\"\n- `workflows`:\n  - \"create_edit_delete\"\n  - \"activate_deactivate_pause\"\n  - \"settings\"\n- `landing_pages`:\n  - \"all\"\n- `transactional_emails`:\n  - \"settings\"\n  - \"logs\"\n- `smtp_api`:\n  - \"smtp\"\n  - \"api_keys\"\n  - \"authorized_ips\"\n- `user_management`:\n  - \"all\"\n- `sales_platform`:\n  - \"create_edit_deals\"\n  - \"delete_deals\"\n  - \"manage_others_deals_tasks\"\n  - \"reports\"\n  - \"settings\"\n- `phone`:\n  - \"all\"\n- `conversations`:\n  - \"access\"\n  - \"assign\"\n  - \"configure\"\n- `senders_domains_dedicated_ips`:\n  - \"senders_management\"\n  - \"domains_management\"\n  - \"dedicated_ips_management\"\n- `push_notifications`:\n  - \"view\"\n  - \"create_edit_delete\"\n  - \"send\"\n  - \"settings\"\n- `companies`:\n  - \"manage_owned_companies\"\n  - \"manage_other_companies\"\n  - \"settings\"\n**Note**: - If `all_features_access: false` then only privileges are\nrequired otherwise if `true` then it's assumed that all permissions will be\nthere for the invited user. - The availability of feature and its permission\ndepends on your current plan. Please select the features and permissions\naccordingly.",
+  "category": "user",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/organization/user/invitation/send",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "Values to create an invitation",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "all_features_access": {
+            "type": "boolean",
+            "description": "All access to the features"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email address for the organization"
+          },
+          "privileges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature": {
+                  "type": "string",
+                  "enum": [
+                    "email_campaigns",
+                    "sms_campaigns",
+                    "contacts",
+                    "templates",
+                    "workflows",
+                    "landing_pages",
+                    "transactional_emails",
+                    "smtp_api",
+                    "user_management",
+                    "sales_platform",
+                    "phone",
+                    "conversations",
+                    "senders_domains_dedicated_ips",
+                    "push_notifications",
+                    "companies"
+                  ],
+                  "description": "Feature name",
+                  "title": "InviteuserPrivilegesItemsFeature"
+                },
+                "permissions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "create_edit_delete",
+                      "send_schedule_suspend",
+                      "view",
+                      "import",
+                      "export",
+                      "list_and_attributes",
+                      "forms",
+                      "activate_deactivate",
+                      "activate_deactivate_pause",
+                      "settings",
+                      "schedule_pause",
+                      "all",
+                      "logs",
+                      "access",
+                      "assign",
+                      "configure",
+                      "create_edit_deals",
+                      "delete_deals",
+                      "manage_others_deals_tasks",
+                      "manage_owned_companies",
+                      "manage_others_companies",
+                      "reports",
+                      "senders_management",
+                      "domains_management",
+                      "dedicated_ips_management",
+                      "send",
+                      "smtp",
+                      "api_keys",
+                      "authorized_ips",
+                      "none"
+                    ],
+                    "title": "InviteuserPrivilegesItemsPermissionsItems"
+                  },
+                  "description": "Permissions for a given feature"
+                }
+              },
+              "description": "Privileges given to the user",
+              "title": "InviteuserPrivilegesItems"
+            }
+          }
+        },
+        "required": [
+          "all_features_access",
+          "email",
+          "privileges"
+        ],
+        "title": "inviteuser"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Success",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "invoice_id": {
+              "type": "string",
+              "description": "Invoice id"
+            },
+            "status": {
+              "type": "string",
+              "description": "Status of the API operation."
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "title": "User_inviteuser_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "OrganizationUserInvitationSendPostResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "InviteuserRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "user_inviteuser"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

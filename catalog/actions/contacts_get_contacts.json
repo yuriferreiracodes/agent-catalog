@@ -1,0 +1,337 @@
+{
+  "id": "contacts_get_contacts",
+  "name": "Get all the contacts",
+  "description": "Retrieve all contacts from your Brevo account with support for pagination, filtering, and sorting. Results default to 50 contacts per page (maximum 1000) sorted in descending order of creation, and can be filtered by modification date, creation date, contact IDs (up to 20), list IDs, segment ID, or contact attributes using the equals operator. Note that either listIds or segmentId can be passed but not both simultaneously.",
+  "category": "contacts",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/contacts",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of documents per page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 1,
+        "maximum": 1000,
+        "default": 50
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Index of the first document of the page",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "default": 0
+      }
+    },
+    {
+      "name": "modifiedSince",
+      "in": "query",
+      "required": false,
+      "description": "Filter (urlencoded) the contacts modified after a given UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ). **Prefer to pass your timezone in date-time format for accurate result.**\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "createdSince",
+      "in": "query",
+      "required": false,
+      "description": "Filter (urlencoded) the contacts created after a given UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ). **Prefer to pass your timezone in date-time format for accurate result.**\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc",
+        "title": "ContactsGetParametersSort"
+      }
+    },
+    {
+      "name": "ids",
+      "in": "query",
+      "required": false,
+      "description": "Filter by a list of contact IDs. You can pass a **maximum of 20 IDs**. All elements must be integers.",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    {
+      "name": "segmentId",
+      "in": "query",
+      "required": false,
+      "description": "Id of the segment. **Either listIds or segmentId can be passed.** Must be a positive integer (minimum value of 1).",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 1
+      }
+    },
+    {
+      "name": "listIds",
+      "in": "query",
+      "required": false,
+      "description": "Ids of the list. **Either listIds or segmentId can be passed.**",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    {
+      "name": "filter",
+      "in": "query",
+      "required": false,
+      "description": "Filter the contacts on the basis of attributes. **Allowed operator: equals. For multiple-choice options, the filter will apply an AND condition between the options. For category attributes, the filter will work with both id and value. (e.g. filter=equals(FIRSTNAME,\"Antoine\"), filter=equals(B1, true), filter=equals(DOB, \"1989-11-23\"), filter=equals(GENDER, \"1\"), filter=equals(GENDER, \"MALE\"), filter=equals(COUNTRY,\"USA, INDIA\")**\n",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "All contacts listed",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "contacts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "attributes": {
+                    "type": "object",
+                    "properties": {},
+                    "description": "Set of attributes of the contact",
+                    "title": "GetContactDetailsAttributes"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "description": "Creation UTC date-time of the contact (YYYY-MM-DDTHH:mm:ss.SSSZ)"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "description": "Email address of the contact for which you requested the details"
+                  },
+                  "emailBlacklisted": {
+                    "type": "boolean",
+                    "description": "Blacklist status for email campaigns (true=blacklisted, false=not blacklisted)"
+                  },
+                  "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the contact for which you requested the details"
+                  },
+                  "listIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  },
+                  "listUnsubscribed": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  },
+                  "modifiedAt": {
+                    "type": "string",
+                    "description": "Last modification UTC date-time of the contact (YYYY-MM-DDTHH:mm:ss.SSSZ)"
+                  },
+                  "smsBlacklisted": {
+                    "type": "boolean",
+                    "description": "Blacklist status for SMS campaigns (true=blacklisted, false=not blacklisted)"
+                  },
+                  "whatsappBlacklisted": {
+                    "type": "boolean",
+                    "description": "Blacklist status for WhatsApp campaigns (true=blacklisted, false=not blacklisted)"
+                  },
+                  "consentGroups": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "ID of the consent group"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "subscribed",
+                            "unsubscribed"
+                          ],
+                          "description": "The contact's subscription status within this consent group",
+                          "title": "ConsentGroupItemStatus"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "status"
+                      ],
+                      "description": "A contact's membership status in a single consent group.",
+                      "title": "ConsentGroupItem"
+                    },
+                    "description": "Consent groups the contact belongs to, with their subscription status. Only present when the Consent Groups feature is enabled for your account."
+                  }
+                },
+                "required": [
+                  "attributes",
+                  "createdAt",
+                  "emailBlacklisted",
+                  "id",
+                  "listIds",
+                  "modifiedAt",
+                  "smsBlacklisted",
+                  "whatsappBlacklisted"
+                ],
+                "title": "getContactDetails"
+              }
+            },
+            "count": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Number of contacts"
+            }
+          },
+          "required": [
+            "contacts",
+            "count"
+          ],
+          "title": "getContacts"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "ContactsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetContactsRequestBadRequestError"
+        }
+      }
+    },
+    "429": {
+      "description": "Too Many Requests",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/contact-management.json",
+      "operation_id": "contacts_getContacts"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

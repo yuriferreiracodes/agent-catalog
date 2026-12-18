@@ -1,0 +1,174 @@
+{
+  "id": "senders_get_ips_from_sender",
+  "name": "Get all the dedicated IPs for a specific sender",
+  "description": "Retrieves the dedicated IPs associated with a specific sender.\n\nUse this to:\n- Check IP configuration for a sender\n- Verify dedicated IP associations\n- Get IP details for troubleshooting\n- Monitor sender IP configuration\n\nKey information returned:\n- List of associated dedicated IPs\n- IP addresses and domain configurations\n- IP status and settings",
+  "category": "senders",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/senders/{senderId}/ips",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "senderId",
+      "in": "path",
+      "required": true,
+      "description": "Id of the sender",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "List of dedicated IPs retrieved successfully",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "ips": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "description": "Domain associated to the IP"
+                  },
+                  "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the dedicated IP"
+                  },
+                  "ip": {
+                    "type": "string",
+                    "description": "Dedicated IP address"
+                  },
+                  "weight": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Weight of the IP for this sender"
+                  }
+                },
+                "required": [
+                  "domain",
+                  "id",
+                  "ip",
+                  "weight"
+                ],
+                "title": "SendersSenderIdIpsGetResponsesContentApplicationJsonSchemaIpsItems"
+              },
+              "description": "Dedicated IP(s) linked to a sender. Returns empty array for standard accounts\nwithout dedicated IPs."
+            }
+          },
+          "required": [
+            "ips"
+          ],
+          "title": "Senders_getIpsFromSender_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "SendersSenderIdIpsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetIpsFromSenderRequestBadRequestError"
+        }
+      }
+    },
+    "404": {
+      "description": "Sender ID not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "senders_getIpsFromSender"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

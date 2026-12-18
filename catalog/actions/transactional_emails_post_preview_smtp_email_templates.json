@@ -1,0 +1,148 @@
+{
+  "id": "transactional_emails_post_preview_smtp_email_templates",
+  "name": "Generate the rendered preview of transactional template",
+  "description": "Generate a fully rendered preview of a transactional email template by resolving dynamic variables. Provide either an `email` address (to populate variables from the contact''s attributes) or a `params` object with key-value pairs for manual substitution; at least one of these is required alongside the mandatory `templateId`. The response includes the rendered HTML, subject, sender details, preview text, and any feed names used in the template.",
+  "category": "transactionalEmails",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/smtp/template/preview",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "Values to fetch Template preview",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "oneOf": [
+          {
+            "description": "Any type"
+          },
+          {
+            "description": "Any type"
+          }
+        ],
+        "title": "Transactional emails_postPreviewSmtpEmailTemplates_Request"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "successfully fetched template's preview fields",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "fromEmail": {
+              "type": "string",
+              "description": "Sender email address"
+            },
+            "fromName": {
+              "type": "string",
+              "description": "Sender Name"
+            },
+            "html": {
+              "type": "string",
+              "description": "Html content of the template"
+            },
+            "previewText": {
+              "type": "string",
+              "description": "Preview text of the template"
+            },
+            "subject": {
+              "type": "string",
+              "description": "subject of the template"
+            },
+            "usedFeedNames": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "title": "Transactional emails_postPreviewSmtpEmailTemplates_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "SmtpTemplatePreviewPostResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "PostPreviewSmtpEmailTemplatesRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/email-api.json",
+      "operation_id": "transactionalEmails_postPreviewSmtpEmailTemplates"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

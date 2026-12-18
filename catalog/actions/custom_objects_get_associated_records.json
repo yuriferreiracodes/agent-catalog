@@ -1,0 +1,281 @@
+{
+  "id": "custom_objects_get_associated_records",
+  "name": "Get the records associated with an object record",
+  "description": "<Note title=\"Enterprise access only\">Custom objects are only available to Enterprise plans.\nThis feature is in beta. These are subject to change.</Note>\nReturns the records associated with one source record, or with up to 50 source records of the same object type in a single call. Associations of every type are returned together in one paginated list, ordered by association creation time with the most recently created association first.\n\n**Identifying the source record**\nProvide exactly one of `id`, `ext_id`, `email` or `sms`. Passing none of them, or more than one, returns `400`. `email` and `sms` are only accepted when `object_type` is `contact`; using either with any other object type returns `400`.\n\n**Looking up several source records in one call**\nUse `identifier_type` with `identifier` instead of `id`, `ext_id`, `email` or `sms`. Repeat `identifier` once per source record, up to 50 values, for example `?identifier_type=ext_id&identifier=crm-4471&identifier=crm-4472`. Combining `identifier_type` or `identifier` with `id`, `ext_id`, `email` or `sms` returns `400`.\n- `identifier_type` for a custom object type: `object_id` or `ext_id`.\n- `identifier_type` for `contact`: `contact_id`, `ext_id`, `email_id`, `phone_id`, `whatsapp_id` or `landline_number_id`. `object_id` is also accepted, as an alias of `contact_id`.\n- The associated records of every source record come back together in one list, newest association first. Each item has a `source` naming the identifier it belongs to, exactly as you sent it.\n- An identifier that matches no record, or is not a valid value for `identifier_type`, does not fail the call. It is listed in `errors` with a `code` (`not_found`, `invalid_identifier` or `duplicate_identifier`) and the other identifiers are still answered. The response is `200` even when no identifier matches a record.\n- An identifier sent several times with the same spelling is used once. Two different spellings of the same record (for example `7` and `07` as `object_id`, or an email address in different letter case) return the record's associations under the first one; the next ones are listed in `errors` as `duplicate_identifier`.\n- Email addresses are matched without regard to letter case. Phone numbers must include the country code, with or without a leading `+` or `00`; spaces, dots, dashes and parentheses are ignored.\n- Percent-encode every `identifier` value. In particular, send a `+` as `%2B`: a literal `+` in a query string is read as a space, so `identifier=jane+news@example.com` looks up `jane news@example.com` and comes back `not_found`. Send `identifier=jane%2Bnews@example.com` instead.\n- This lookup is being rolled out progressively. Until it is enabled for your account, `identifier_type`, `identifier` and `limit` are ignored, so a request that relies on them returns `400`. Contact your account manager to have it enabled.\n\n**Object types**\nUse the object type exactly as it is defined in your account, for example `vehicle` for a custom object of that name, or `contact` for contacts. An object type that does not exist in your account returns `400`.\n\n**Filtering by associated object type**\nUse `type` to restrict the response to one or more associated object types, for example `?type=contact&type=garage`. Up to 5 types can be requested per call; more returns `400`. When `type` is omitted, associations of every type are returned.\n\n**Pagination**\nWith `id`, `ext_id`, `email` or `sms`, results are returned 20 per page. This page size is fixed and `limit` is ignored. Increase `offset` by 20 to walk through the pages until `has_more` is `false`.\nWith `identifier_type`, set the page size with `limit`, from 1 to 100 (default 20), and increase `offset` by `limit` to walk through the pages until `has_more` is `false`. `offset` can be at most 10000.\nIn both cases, an `offset` beyond the last record returns an empty `items` array with `has_more` set to `false`.\n\n**Working with contacts**\n- `contact` is supported both as the source `object_type` and as an associated object type.\n- An `id`, `ext_id`, `email` or `sms` that matches no contact returns `404`. With `identifier_type`, it is listed in `errors` as `not_found` instead.\n- If several contacts share the same `ext_id`, `email` or `sms`, identify the contact by `id` to be sure of which one is used.\n- Contacts returned in `items` carry all of the contact's attributes, with attribute keys in lowercase — `email`, `first_name`, `last_name`, `sms`, `ext_id`, and any other contact attribute lowercased.\n- For contacts, `ext_id`, `created_at` and `updated_at` are not returned on `object`. A contact's external ID is available as `attributes.ext_id` when it is set.",
+  "category": "customObjects",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/objects/{object_type}/associated-records",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "object_type",
+      "in": "path",
+      "required": true,
+      "description": "Object type of the source record, exactly as defined in your account. Accepts any object type defined in the account, for example a custom object type or `contact`.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "id",
+      "in": "query",
+      "required": false,
+      "description": "Internal Brevo ID of the source record. Must be a positive integer. Provide exactly one of `id`, `ext_id`, `email` or `sms`.",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 1
+      }
+    },
+    {
+      "name": "ext_id",
+      "in": "query",
+      "required": false,
+      "description": "External ID of the source record in your system. Provide exactly one of `id`, `ext_id`, `email` or `sms`.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "email",
+      "in": "query",
+      "required": false,
+      "description": "Email address of the source contact. Only accepted when `object_type` is `contact`. Provide exactly one of `id`, `ext_id`, `email` or `sms`.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "sms",
+      "in": "query",
+      "required": false,
+      "description": "Phone number of the source contact, including the country code. It may be given with or without a leading `+`; percent-encode the `+` as `%2B`, because a literal `+` in a query string is read as a space. Only accepted when `object_type` is `contact`. Provide exactly one of `id`, `ext_id`, `email` or `sms`.",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "identifier_type",
+      "in": "query",
+      "required": false,
+      "description": "How the values of `identifier` identify the source records. Use with `identifier`, instead of `id`, `ext_id`, `email` or `sms`. For a custom object type: `object_id` or `ext_id`. For `contact`: `contact_id`, `ext_id`, `email_id`, `phone_id`, `whatsapp_id` or `landline_number_id` (`object_id` is accepted as an alias of `contact_id`). Any other value for the `object_type` returns `400`.",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "object_id",
+          "ext_id",
+          "contact_id",
+          "email_id",
+          "phone_id",
+          "whatsapp_id",
+          "landline_number_id"
+        ],
+        "title": "ObjectsObjectTypeAssociatedRecordsGetParametersIdentifierType"
+      }
+    },
+    {
+      "name": "identifier",
+      "in": "query",
+      "required": false,
+      "description": "Source records to look up, as values of `identifier_type`. Repeat the parameter once per source record, for example `?identifier=crm-4471&identifier=crm-4472`. 1 to 50 values; more returns `400`. Required with `identifier_type`. Percent-encode each value, for example a `+` as `%2B`.",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "type",
+      "in": "query",
+      "required": false,
+      "description": "Restricts the response to the given associated object types. Repeat the parameter to request several types, for example `?type=contact&type=garage`. Maximum 5 types per call. Associations of every type are returned when omitted.",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of records per page, from 1 to 100. Defaults to 20. Only used with `identifier_type`; ignored with `id`, `ext_id`, `email` or `sms`, which always return 20 records per page.",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 20
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Number of records to skip before the first record of the page. Defaults to 0. Increase by the page size (20, or `limit` with `identifier_type`) to fetch the next page. With `identifier_type`, at most 10000.",
+      "schema": {
+        "type": "integer",
+        "format": "int64",
+        "minimum": 0,
+        "default": 0
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "A page of records associated with the source records.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "has_more": {
+              "type": "boolean",
+              "description": "`true` when at least one more associated record exists after this page."
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Internal Brevo ID of the source record."
+                      },
+                      "identifier": {
+                        "type": "string",
+                        "description": "The value of `identifier` that names the source record, exactly as it was sent."
+                      }
+                    },
+                    "description": "The source record this associated record belongs to. Only returned with `identifier_type`.",
+                    "title": "ObjectsObjectTypeAssociatedRecordsGetResponsesContentApplicationJsonSchemaItemsItemsSource"
+                  },
+                  "object": {
+                    "type": "object",
+                    "properties": {
+                      "attributes": {
+                        "type": "object",
+                        "properties": {},
+                        "description": "Key-value pairs of attribute data for the associated record. Each key is the attribute **key** (e.g., `company_name`, `engine_type`), not the attribute label (e.g., \"Company Name\", \"Engine Type\").\nFor `category` or `multiple_category` attributes, the value is the option **key** (not the option label or option ID).\nFor contacts, attribute keys are returned in lowercase, for example `email`, `first_name`, `last_name`, `sms` and `ext_id`.\n",
+                        "title": "ObjectsObjectTypeAssociatedRecordsGetResponsesContentApplicationJsonSchemaItemsItemsObjectAttributes"
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Timestamp when the associated record was created. Not returned for contacts."
+                      },
+                      "ext_id": {
+                        "type": "string",
+                        "description": "External ID of the associated record in your system. Not returned for contacts, whose external ID is available as `attributes.ext_id`."
+                      },
+                      "id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Internal ID of the associated record generated by Brevo."
+                      },
+                      "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Timestamp when the associated record was last updated. Not returned for contacts."
+                      }
+                    },
+                    "description": "The associated record. `ext_id`, `attributes`, `created_at` and `updated_at` are omitted when they are not available for the record.",
+                    "title": "ObjectsObjectTypeAssociatedRecordsGetResponsesContentApplicationJsonSchemaItemsItemsObject"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Object type of the associated record."
+                  }
+                },
+                "title": "ObjectsObjectTypeAssociatedRecordsGetResponsesContentApplicationJsonSchemaItemsItems"
+              },
+              "description": "Associated records for this page, up to 20 per page (up to `limit` with `identifier_type`). Fewer when the last page is reached, empty when the source records have no matching associations."
+            },
+            "offset": {
+              "type": "integer",
+              "format": "int64",
+              "description": "The offset that was requested."
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "identifier": {
+                    "type": "string",
+                    "description": "The value of `identifier` as it was sent."
+                  },
+                  "code": {
+                    "type": "string",
+                    "enum": [
+                      "not_found",
+                      "invalid_identifier",
+                      "duplicate_identifier"
+                    ],
+                    "description": "`not_found`: no record of `object_type` matches the identifier. `invalid_identifier`: the value is not valid for `identifier_type`, for example empty, or not a positive integer for `object_id` or `contact_id`. `duplicate_identifier`: the identifier names the same source record as an earlier identifier, so its associated records are returned only once, under the earlier identifier.",
+                    "title": "ObjectsObjectTypeAssociatedRecordsGetResponsesContentApplicationJsonSchemaErrorsItemsCode"
+                  },
+                  "message": {
+                    "type": "string",
+                    "description": "Human-readable explanation of the error."
+                  }
+                },
+                "title": "ObjectsObjectTypeAssociatedRecordsGetResponsesContentApplicationJsonSchemaErrorsItems"
+              },
+              "description": "Only returned with `identifier_type`, and then always present: the identifiers that return no records, in request order. Empty when every identifier matches a source record."
+            }
+          },
+          "title": "Custom Objects_getAssociatedRecords_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "Bad request. Returned when none or several of `id`, `ext_id`, `email` and `sms` are provided, when `email` or `sms` is used with an `object_type` other than `contact`, when `id` or `offset` is not a valid value, when more than 5 values are passed to `type`, or when `object_type` or a `type` value is not an object type defined in the account. With `identifier_type`, also returned when `identifier_type` is not valid for `object_type`, when `identifier` is missing or has more than 50 values, when `identifier` is sent without `identifier_type`, when they are combined with `id`, `ext_id`, `email` or `sms`, when `limit` is not between 1 and 100, or when `offset` is greater than 10000.",
+      "content": {
+        "application/json": {
+          "description": "Any type"
+        }
+      }
+    },
+    "404": {
+      "description": "No record matches the provided `id`, `ext_id`, `email` or `sms` for this object type. Not returned with `identifier_type`: identifiers that match no record are listed in `errors`.",
+      "content": {
+        "application/json": {
+          "description": "Any type"
+        }
+      }
+    },
+    "500": {
+      "description": "Internal server error",
+      "content": {
+        "application/json": {
+          "description": "Any type"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/object-management.json",
+      "operation_id": "customObjects_getAssociatedRecords"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

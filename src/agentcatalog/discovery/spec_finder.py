@@ -1,0 +1,210 @@
+"""Find machine-readable API descriptions (OpenAPI / Swagger) for an unfamiliar product.
+
+Nothing here is Brevo-specific. Starting from the product's marketing URL we:
+
+1. build candidate "developer roots": links on the homepage that look like API docs,
+   plus the usual subdomains (developers., developer., docs., api.);
+2. on each root, read `llms.txt` (more and more docs sites publish one), the root page,
+   and a short list of well-known spec paths;
+3. follow anything that looks like a spec. An HTML page that only lists specs (an
+   "API index") is followed one level deep;
+4. keep only documents that actually parse as OpenAPI 3.x / Swagger 2.0.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from typing import Any
+from urllib.parse import urljoin, urlparse
+
+import httpx
+import yaml
+
+Emit = Callable[..., None]
+
+USER_AGENT = "agentcatalog-discovery/0.1 (+api catalog builder)"
+DOC_SUBDOMAINS = ("developers", "developer", "docs", "api", "dev")
+WELL_KNOWN = (
+    "/openapi.json",
+    "/openapi.yaml",
+    "/swagger.json",
+    "/swagger.yaml",
+    "/api-docs",
+    "/v3/api-docs",
+    "/.well-known/openapi.json",
+)
+HTTP_METHODS = ("get", "post", "put", "patch", "delete", "head", "options")
+SPEC_HINT = re.compile(r"(openapi|swagger|api-docs)", re.I)
+DOC_HINT = re.compile(r"(developer|/docs?\b|/api\b|api[-.]reference|/reference)", re.I)
+URL_IN_TEXT = re.compile(r"https?://[^\s)\"'<>]+")
+HREF = re.compile(r"""href=["']([^"'#]+)["']""", re.I)
+
+
+@dataclass
+class FoundSpec:
+    url: str
+    document: dict[str, Any]
+    found_via: str
+
+    @property
+    def version(self) -> str:
+        return str(self.document.get("openapi") or self.document.get("swagger") or "?")
+
+    @property
+    def fingerprint(self) -> tuple:
+        """Same API served twice (e.g. .json and .yaml) -> same fingerprint."""
+        info = self.document.get("info", {})
+        ops = sorted(
+            (m, p) for p, item in self.document.get("paths", {}).items() for m in item if m in HTTP_METHODS
+        )
+        return (info.get("title"), info.get("version"), tuple(ops))
+
+    @property
+    def operation_count(self) -> int:
+        return sum(
+            1
+            for item in self.document.get("paths", {}).values()
+            for m in item
+            if m in HTTP_METHODS
+        )
+
+
+@dataclass
+class DiscoveryResult:
+    roots: list[str] = field(default_factory=list)
+    specs: list[FoundSpec] = field(default_factory=list)
+    llms_txt: dict[str, str] = field(default_factory=dict)
+
+
+def _noop(*_: Any, **__: Any) -> None:
+    pass
+
+
+def registrable_domain(url: str) -> str:
+    host = urlparse(url if "://" in url else f"https://{url}").hostname or url
+    parts = host.split(".")
+    return ".".join(parts[-2:]) if len(parts) >= 2 else host
+
+
+def parse_spec(text: str) -> dict[str, Any] | None:
+    try:
+        doc = json.loads(text)
+    except ValueError:
+        try:
+            doc = yaml.safe_load(text)
+        except yaml.YAMLError:
+            return None
+    if isinstance(doc, dict) and ("openapi" in doc or "swagger" in doc) and "paths" in doc:
+        return doc
+    return None
+
+
+class SpecFinder:
+    def __init__(self, client: httpx.Client | None = None, emit: Emit = _noop, max_fetches: int = 80):
+        self.client = client or httpx.Client(
+            headers={"User-Agent": USER_AGENT}, follow_redirects=True, timeout=30
+        )
+        self.emit = emit
+        self.max_fetches = max_fetches
+        self._fetched: dict[str, httpx.Response | None] = {}
+
+    def _get(self, url: str) -> httpx.Response | None:
+        if url in self._fetched:
+            return self._fetched[url]
+        if len(self._fetched) >= self.max_fetches:
+            return None
+        try:
+            resp = self.client.get(url)
+        except httpx.HTTPError as exc:
+            self.emit("fetch_error", f"{url}: {exc}")
+            resp = None
+        self._fetched[url] = resp
+        return resp
+
+    # -- step 1 ---------------------------------------------------------------
+    def candidate_roots(self, product_url: str) -> list[str]:
+        if "://" not in product_url:
+            product_url = f"https://{product_url}"
+        domain = registrable_domain(product_url)
+        roots: list[str] = []
+        home = self._get(product_url)
+        if home is not None and home.status_code < 400:
+            for href in HREF.findall(home.text):
+                absolute = urljoin(str(home.url), href)
+                host = urlparse(absolute).hostname or ""
+                if host.endswith(domain) and DOC_HINT.search(absolute):
+                    root = f"{urlparse(absolute).scheme}://{host}/"
+                    if root not in roots:
+                        roots.append(root)
+        for sub in DOC_SUBDOMAINS:
+            root = f"https://{sub}.{domain}/"
+            if root not in roots:
+                roots.append(root)
+        return roots
+
+    # -- step 2/3 -------------------------------------------------------------
+    def _spec_candidates_from_root(self, root: str, result: DiscoveryResult) -> list[tuple[str, str]]:
+        found: list[tuple[str, str]] = []
+        llms = self._get(urljoin(root, "/llms.txt"))
+        if llms is not None and llms.status_code == 200 and "text/html" not in llms.headers.get("content-type", ""):
+            result.llms_txt[root] = llms.text
+            for url in URL_IN_TEXT.findall(llms.text):
+                if SPEC_HINT.search(url):
+                    found.append((url.rstrip(".,"), f"llms.txt on {root}"))
+        page = self._get(root)
+        if page is not None and page.status_code < 400:
+            for href in HREF.findall(page.text):
+                if SPEC_HINT.search(href):
+                    found.append((urljoin(str(page.url), href), f"link on {root}"))
+        for path in WELL_KNOWN:
+            found.append((urljoin(root, path), f"well-known path on {root}"))
+        return found
+
+    def _resolve(self, url: str, via: str, depth: int = 0) -> list[FoundSpec]:
+        resp = self._get(url)
+        if resp is None or resp.status_code >= 400:
+            return []
+        doc = parse_spec(resp.text)
+        if doc is not None:
+            return [FoundSpec(url=str(resp.url), document=doc, found_via=via)]
+        # an HTML "API index" that links to several specs: follow one level
+        if depth == 0 and "html" in resp.headers.get("content-type", ""):
+            specs: list[FoundSpec] = []
+            for href in HREF.findall(resp.text):
+                if re.search(r"\.(json|ya?ml)$", href, re.I):
+                    specs += self._resolve(urljoin(str(resp.url), href), f"{via} -> index {url}", depth + 1)
+            return specs
+        return []
+
+    def discover(self, product_url: str) -> DiscoveryResult:
+        result = DiscoveryResult()
+        self.emit("roots", f"Looking for developer docs for {product_url}")
+        result.roots = self.candidate_roots(product_url)
+        self.emit("roots", f"Candidate doc roots: {', '.join(result.roots)}", roots=result.roots)
+
+        seen_specs: set[str] = set()
+        seen_fingerprints: set[tuple] = set()
+        for root in result.roots:
+            for url, via in self._spec_candidates_from_root(root, result):
+                for spec in self._resolve(url, via):
+                    if spec.url in seen_specs or spec.fingerprint in seen_fingerprints:
+                        continue
+                    seen_specs.add(spec.url)
+                    seen_fingerprints.add(spec.fingerprint)
+                    result.specs.append(spec)
+                    self.emit(
+                        "spec",
+                        f"Found OpenAPI {spec.version} spec with {spec.operation_count} operations: {spec.url}",
+                        url=spec.url,
+                        operations=spec.operation_count,
+                    )
+            # once a root yields specs we stop probing further roots: they are
+            # usually mirrors or the API host itself
+            if result.specs:
+                break
+        if not result.specs:
+            self.emit("spec", "No machine-readable spec found; fall back to docs crawling")
+        return result

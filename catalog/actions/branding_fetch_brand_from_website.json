@@ -1,0 +1,93 @@
+{
+  "id": "branding_fetch_brand_from_website",
+  "name": "Suggest a brand kit from a website",
+  "description": "Look up a website and suggest a brand kit (logo, colors, fonts, social links). Nothing is saved: save the suggestion you want to keep with `POST /branding/brand`. Each new domain uses one of the account's limited lookups (about 5 per 7 days), so do not retry or try variants of the domain.\n",
+  "category": "branding",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/branding/brand-fetch",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "Website to look up",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "website": {
+            "type": "string",
+            "description": "Website to look up, for example `acme.com`. It is reduced to a host name and must end in a real top-level domain.\n"
+          }
+        },
+        "required": [
+          "website"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Suggested brand kit",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "domain": {
+              "type": "string",
+              "description": "Domain that was looked up"
+            },
+            "branding": {
+              "type": "object",
+              "properties": {},
+              "description": "Suggested brand kit, in the same shape as `GET /branding/brand` returns. Not saved.",
+              "title": "BrandingBrandFetchPostResponsesContentApplicationJsonSchemaBranding"
+            }
+          },
+          "title": "Branding_fetchBrandFromWebsite_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "The website is not a valid domain, the domain is unknown, or the account has used up its lookups (`exceed_fetch_count`, at most 5 new lookups per 7 days)",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
+      "operation_id": "branding_fetchBrandFromWebsite"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "master_account_delete_sub_account_api_key",
+  "name": "Delete a sub-account API key",
+  "description": "Permanently deletes an API v3 key of the sub-account. This cannot be undone. Deleting a key that does not exist, or that is already deleted, returns a 404.",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "delete",
+  "method": "DELETE",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/subAccount/{subAccountId}/key/{keyId}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "subAccountId",
+      "in": "path",
+      "required": true,
+      "description": "Id of the sub-account organization. It must belong to the calling master account and be neither locked nor archived.",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    {
+      "name": "keyId",
+      "in": "path",
+      "required": true,
+      "description": "Identifier of the API key, always exactly 6 alphanumeric characters (the last 6 characters of the key)",
+      "schema": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9]{6}$",
+        "minLength": 6,
+        "maxLength": 6
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "API key deleted",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string"
+            }
+          },
+          "title": "Master account_deleteSubAccountApiKey_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "The caller is not a master account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "The sub-account does not exist, is locked or archived, or does not belong to the master account, or the key does not exist on the sub-account or is already deleted",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "503": {
+      "description": "The key service is temporarily unavailable",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_deleteSubAccountApiKey"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

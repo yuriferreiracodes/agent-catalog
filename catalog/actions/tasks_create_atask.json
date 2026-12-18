@@ -1,0 +1,166 @@
+{
+  "id": "tasks_create_atask",
+  "name": "Create a task",
+  "description": "Create a new CRM task with the specified name, type, due date, and optional associations to contacts, companies, or deals. A task requires a name, task type ID, and due date at minimum. You can also set a duration, notes, a reminder, and assign the task to a specific user.",
+  "category": "tasks",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/crm/tasks",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "Task name.",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "assignToId": {
+            "type": "string",
+            "description": "To assign a task to a user you can use either the account email or ID."
+          },
+          "companiesIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Companies ids for companies a task is linked to"
+          },
+          "contactsIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Contact ids for contacts linked to this task"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Task due date and time"
+          },
+          "dealsIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Deal ids for deals a task is linked to"
+          },
+          "done": {
+            "type": "boolean",
+            "description": "Task marked as done"
+          },
+          "duration": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Duration of task in milliseconds [1 minute = 60000 ms]"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of task"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Notes added to a task"
+          },
+          "reminder": {
+            "type": "object",
+            "properties": {
+              "types": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "email",
+                    "push"
+                  ],
+                  "title": "TaskReminderTypesItems"
+                },
+                "description": "Type of task reminder e.g email, push"
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "minutes",
+                  "hours",
+                  "weeks",
+                  "days"
+                ],
+                "description": "Unit of time before reminder is to be sent",
+                "title": "TaskReminderUnit"
+              },
+              "value": {
+                "type": "integer",
+                "description": "Value of time unit before reminder is to be sent"
+              }
+            },
+            "required": [
+              "types",
+              "unit",
+              "value"
+            ],
+            "description": "Task reminder date/time for a task",
+            "title": "TaskReminder"
+          },
+          "taskTypeId": {
+            "type": "string",
+            "description": "Id for type of task e.g Call / Email / Meeting etc."
+          }
+        },
+        "required": [
+          "date",
+          "name",
+          "taskTypeId"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "201": {
+      "description": "Created new task",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique task id"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "description": "Task Details",
+          "title": "Tasks_createATask_Response_201"
+        }
+      }
+    },
+    "400": {
+      "description": "Returned when invalid data posted",
+      "content": {
+        "application/json": {
+          "description": "Any type"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/sales-crm.json",
+      "operation_id": "tasks_createATask"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

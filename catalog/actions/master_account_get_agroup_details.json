@@ -1,0 +1,135 @@
+{
+  "id": "master_account_get_agroup_details",
+  "name": "GET a group details",
+  "description": "This endpoint allows you to retrieve a specific group’s information such as\nthe list of sub-organizations and the user associated with the group.",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/group/{id}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Id of the group of sub-organization",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Group details",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "group": {
+              "type": "object",
+              "properties": {
+                "createdAt": {
+                  "type": "string",
+                  "description": "Group creation date"
+                },
+                "groupName": {
+                  "type": "string",
+                  "description": "Name of the group"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Group id"
+                }
+              },
+              "title": "CorporateGroupIdGetResponsesContentApplicationJsonSchemaGroup"
+            },
+            "sub-accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "companyName": {
+                    "type": "string",
+                    "description": "Name of the sub-account organzation"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "description": "Creation date of the sub-account organzation"
+                  },
+                  "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Id of the sub-account organzation"
+                  }
+                },
+                "title": "CorporateGroupIdGetResponsesContentApplicationJsonSchemaSubAccountsItems"
+              }
+            },
+            "users": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "description": "Email address of the user"
+                  },
+                  "firstName": {
+                    "type": "string",
+                    "description": "First name of the user"
+                  },
+                  "lastName": {
+                    "type": "string",
+                    "description": "Last name of the user"
+                  }
+                },
+                "title": "CorporateGroupIdGetResponsesContentApplicationJsonSchemaUsersItems"
+              }
+            }
+          },
+          "title": "Master account_getAGroupDetails_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_getAGroupDetails"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

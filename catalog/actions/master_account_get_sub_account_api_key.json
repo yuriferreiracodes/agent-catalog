@@ -1,0 +1,266 @@
+{
+  "id": "master_account_get_sub_account_api_key",
+  "name": "Get a sub-account API key",
+  "description": "Returns a single API v3 key of the sub-account. Only the master account can call this endpoint, and the sub-account must belong to it.",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/subAccount/{subAccountId}/key/{keyId}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "subAccountId",
+      "in": "path",
+      "required": true,
+      "description": "Id of the sub-account organization. It must belong to the calling master account and be neither locked nor archived.",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    {
+      "name": "keyId",
+      "in": "path",
+      "required": true,
+      "description": "Identifier of the API key, always exactly 6 alphanumeric characters (the last 6 characters of the key)",
+      "schema": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9]{6}$",
+        "minLength": 6,
+        "maxLength": 6
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "API key of the sub-account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "description": "API key value. Masked (ending with the 6-character identifier) everywhere except in the response to the create call, which is the only time the full key is returned."
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the API key"
+            },
+            "identifier": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "6-character alphanumeric key identifier, used as `keyId` in the key endpoints"
+            },
+            "status": {
+              "type": "string",
+              "description": "Status of the API key"
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "email",
+              "description": "Email of the account that created the key"
+            },
+            "is_mcp": {
+              "type": "boolean",
+              "description": "Whether this is an MCP key"
+            },
+            "mcp_key": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "MCP key value, only set for MCP keys"
+            },
+            "created_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "Creation timestamp"
+            },
+            "updated_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "Last update timestamp"
+            },
+            "last_used_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "Last usage timestamp"
+            },
+            "expiry_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "Expiry timestamp, null if the key never expires"
+            },
+            "access_mode": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "full",
+                    "restricted"
+                  ],
+                  "description": "Only set when the key has a privileges document configured",
+                  "title": "CorporateSubAccountApiKeyAccessMode"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only set when the key has a privileges document configured"
+            },
+            "privileges": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "resource": {
+                    "type": "string"
+                  },
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "read",
+                      "read_write",
+                      "all",
+                      "none"
+                    ],
+                    "title": "CorporateSubAccountApiKeyPrivilegesItemsAction"
+                  }
+                },
+                "title": "CorporateSubAccountApiKeyPrivilegesItems"
+              },
+              "description": "Only set when `access_mode` is `restricted`"
+            }
+          },
+          "title": "corporateSubAccountApiKey"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "The caller is not a master account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "The sub-account does not exist, is locked or archived, or does not belong to the master account, or the key does not exist on the sub-account or has been deleted",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "503": {
+      "description": "The key service is temporarily unavailable",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_getSubAccountApiKey"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

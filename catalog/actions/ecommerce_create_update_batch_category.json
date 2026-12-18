@@ -1,0 +1,166 @@
+{
+  "id": "ecommerce_create_update_batch_category",
+  "name": "Create categories in batch",
+  "description": "Create or update multiple ecommerce categories in a single request. The `categories` array accepts up to 100 category objects, each requiring a unique `id`. When `updateEnabled` is `false` (the default), all categories are inserted as new; if any ID already exists, a `400` error is returned. When `updateEnabled` is `true`, existing categories are updated and new ones are created via upsert. Duplicate IDs within the same request payload are rejected. The response returns the count of created and updated categories.",
+  "category": "ecommerce",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/categories/batch",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "Values to create a batch of categories",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "deletedAt": {
+                  "type": "string",
+                  "description": "UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ) of the category deleted from the shop's database"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Unique Category ID as saved in the shop\n"
+                },
+                "isDeleted": {
+                  "type": "boolean",
+                  "description": "category deleted from the shop's database"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "**Mandatory in case of creation**. Name of the Category, as displayed in the shop\n"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "URL to the category"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "title": "CategoriesBatchPostRequestBodyContentApplicationJsonSchemaCategoriesItems"
+            },
+            "description": "array of categories objects"
+          },
+          "updateEnabled": {
+            "type": "boolean",
+            "description": "Facilitate to update the existing categories in the same request (updateEnabled = true)"
+          }
+        },
+        "required": [
+          "categories"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "201": {
+      "description": "Category created and updated",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "createdCount": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Number of the new created categories"
+            },
+            "updatedCount": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Number of the existing categories updated"
+            }
+          },
+          "title": "Ecommerce_createUpdateBatchCategory_Response_201"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "CategoriesBatchPostResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "CreateUpdateBatchCategoryRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/ecommerce.json",
+      "operation_id": "ecommerce_createUpdateBatchCategory"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

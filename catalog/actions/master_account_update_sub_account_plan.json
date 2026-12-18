@@ -1,0 +1,206 @@
+{
+  "id": "master_account_update_sub_account_plan",
+  "name": "Update sub-account plan",
+  "description": "This endpoint will update the sub-account plan. On the Corporate solution\nnew version v2, you can set an unlimited number of credits in your\nsub-organization. Please pass the value “-1\" to set the consumable in\nunlimited mode.",
+  "category": "masterAccount",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PUT",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/corporate/subAccount/{id}/plan",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Id of the sub-account organization",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "Values to update a sub-account plan",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "credits": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Number of email credits | Pass the value -1 for unlimited\nemails in ENTv2 only"
+              },
+              "externalFeeds": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Number of externalFeeds credits, possible values are 0 or 1\n|available in ENTv2 only"
+              },
+              "sms": {
+                "type": "string",
+                "title": "float",
+                "description": "Number of SMS credits | Pass the value -1 for unlimited SMS\nin ENTv2 only"
+              },
+              "whatsapp": {
+                "type": "string",
+                "title": "float",
+                "description": "Number of whatsapp credits | Pass the value -1 for unlimited\nwhatsapp in ENTv2 only"
+              },
+              "wpSubscribers": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Number of Push credits, possible value is 0 and -1 |\navailable in ENT-v2 only"
+              }
+            },
+            "description": "Credit details to update",
+            "title": "CorporateSubAccountIdPlanPutRequestBodyContentApplicationJsonSchemaCredits"
+          },
+          "features": {
+            "type": "object",
+            "properties": {
+              "inbox": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Number of inboxes / Not required on ENTv2"
+              },
+              "landingPage": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Number of landing pages"
+              },
+              "salesUsers": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Number of sales and service users | only available in ENT-V2"
+              },
+              "users": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Number of multi-users"
+              }
+            },
+            "description": "Features details to update",
+            "title": "CorporateSubAccountIdPlanPutRequestBodyContentApplicationJsonSchemaFeatures"
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "Sub account plan updated",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "CorporateSubAccountIdPlanPutResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "UpdateSubAccountPlanRequestBadRequestError"
+        }
+      }
+    },
+    "403": {
+      "description": "Current account is not a master account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "masterAccount_updateSubAccountPlan"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

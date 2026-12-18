@@ -1,0 +1,205 @@
+{
+  "id": "user_update_custom_role",
+  "name": "Update a custom role",
+  "description": "Replaces the name and permissions of a custom role. Available for enterprise sub-accounts only. Permissions on product areas the organization cannot use are rejected with `invalid_privileges`.",
+  "category": "user",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PUT",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/organization/roles/{roleId}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "roleId",
+      "in": "path",
+      "required": true,
+      "description": "ID of the role.",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Name of the role. Must be unique in the organization."
+          },
+          "all_features_access": {
+            "type": "boolean",
+            "description": "Grant every feature available to the organization. When `true`, `privileges` is ignored."
+          },
+          "privileges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature": {
+                  "type": "string"
+                },
+                "permissions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "feature",
+                "permissions"
+              ],
+              "title": "OrganizationRolesRoleIdPutRequestBodyContentApplicationJsonSchemaPrivilegesItems"
+            },
+            "description": "Feature permissions of the role. Required when `all_features_access` is `false`. Features and permissions are the same as for inviting a user."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "Role updated",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "Error",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure."
+            },
+            "role_id": {
+              "type": "string",
+              "description": "Existing role with the same permissions (`role_duplicate_privileges` only)."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "UpdateCustomRoleRequestBadRequestError"
+        }
+      }
+    },
+    "403": {
+      "description": "Error",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure."
+            },
+            "role_id": {
+              "type": "string",
+              "description": "Existing role with the same permissions (`role_duplicate_privileges` only)."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "UpdateCustomRoleRequestForbiddenError"
+        }
+      }
+    },
+    "404": {
+      "description": "Error",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure."
+            },
+            "role_id": {
+              "type": "string",
+              "description": "Existing role with the same permissions (`role_duplicate_privileges` only)."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "UpdateCustomRoleRequestNotFoundError"
+        }
+      }
+    },
+    "409": {
+      "description": "Error",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code."
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure."
+            },
+            "role_id": {
+              "type": "string",
+              "description": "Existing role with the same permissions (`role_duplicate_privileges` only)."
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "UpdateCustomRoleRequestConflictError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "user_updateCustomRole"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

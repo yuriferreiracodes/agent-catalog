@@ -1,0 +1,99 @@
+{
+  "id": "deals_create_adeal",
+  "name": "Create a deal",
+  "description": "Create a new deal in the CRM with the specified name, attributes, and optional associations to contacts and companies. You can assign the deal to a specific pipeline and stage by providing `pipeline` and `deal_stage` attribute IDs, which can be retrieved from the pipeline details endpoint.",
+  "category": "deals",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/crm/deals",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "Deal create data.",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "type": "object",
+            "properties": {},
+            "description": "Attributes for deal creation To assign owner of a Deal you can send attributes.deal_owner and utilize the account email or ID. If you want to create a deal on a specific pipeline and stage you can use the following attributes `pipeline` and `deal_stage`. Pipeline and deal_stage are ids you can fetch using this endpoint `/crm/pipeline/details/{pipelineID}`\n",
+            "title": "CrmDealsPostRequestBodyContentApplicationJsonSchemaAttributes"
+          },
+          "linkedCompaniesIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "objectID"
+            },
+            "description": "Company ids to be linked with deal"
+          },
+          "linkedContactsIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "Contact ids to be linked with deal"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of deal"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "201": {
+      "description": "Created new Deal",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique deal id"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "description": "Created deal id",
+          "title": "Deals_createADeal_Response_201"
+        }
+      }
+    },
+    "400": {
+      "description": "Returned when invalid data posted",
+      "content": {
+        "application/json": {
+          "description": "Any type"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/sales-crm.json",
+      "operation_id": "deals_createADeal"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

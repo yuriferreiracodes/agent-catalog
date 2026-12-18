@@ -1,0 +1,126 @@
+{
+  "id": "companies_create_acompany_deal_attribute",
+  "name": "Create a company/deal attribute",
+  "description": "Create a new custom attribute for companies or deals. The attribute label must be unique within the object type, cannot exceed 50 characters, and cannot use reserved names. For `single-select` or `multi-choice` attribute types, you must also provide the `optionsLabels` array.",
+  "category": "companies",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/crm/attributes",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "Attribute creation data for a company/deal.",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "attributeType": {
+            "type": "string",
+            "enum": [
+              "text",
+              "user",
+              "number",
+              "single-select",
+              "date",
+              "boolean",
+              "multi-choice"
+            ],
+            "description": "The type of attribute (must be one of the defined enums)",
+            "title": "CrmAttributesPostRequestBodyContentApplicationJsonSchemaAttributeType"
+          },
+          "description": {
+            "type": "string",
+            "description": "A description of the attribute"
+          },
+          "label": {
+            "type": "string",
+            "description": "The label for the attribute (max 50 characters, cannot be empty)"
+          },
+          "objectType": {
+            "type": "string",
+            "enum": [
+              "companies",
+              "deals"
+            ],
+            "description": "The type of object the attribute belongs to. Must be either `companies` or `deals`.",
+            "title": "CrmAttributesPostRequestBodyContentApplicationJsonSchemaObjectType"
+          },
+          "optionsLabels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Options for multi-choice or single-select attributes"
+          }
+        },
+        "required": [
+          "attributeType",
+          "label",
+          "objectType"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Created new attribute",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique ID of the created attribute"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "title": "Companies_createACompanyDealAttribute_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "Returned when invalid data is posted",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/sales-crm.json",
+      "operation_id": "companies_createACompanyDealAttribute"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

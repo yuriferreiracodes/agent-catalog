@@ -1,0 +1,459 @@
+{
+  "id": "email_editor_update_template",
+  "name": "Update a drag-and-drop email template",
+  "description": "Update an existing drag-and-drop email template, for example one created with `POST /smtp/template/user-templates`. Only the fields sent are changed. To replace the design with email HTML, send the HTML in `html`; it is converted to a drag-and-drop design in the same call, exactly like `POST /smtp/template/convert-html`. There is no need to convert it first and copy the design back, which can cut off or alter a long design. Alternatively, send a design returned by the HTML conversion, unmodified, in `newsletterContent`. Send `html` or `newsletterContent`, not both. Either one replaces the whole design, the HTML is rebuilt from it, and it only works for drag-and-drop templates without an A/B test or multiple languages. When `html` was sent, the reply has `conversion` (`lost`, `normalizer`, `notKept`). Check it before relying on the template: simplify any part listed in `lost` (a URL that only gained `https://` is fine), close an unclosed brace named in `notKept.styleRules.warning`, move an image dropped from a button (`normalizer.dropped`) to its own row, and set `notKept.hidden` text as `previewText`, then update the template again with `html`. Mobile or dark-mode styles are not supported yet, and Outlook-only content is not kept. Hover effects and font imports are expected to be dropped. Use this to fix or iterate on a saved template instead of creating a new one each time; for a code-only template made with `POST /smtp/templates`, use `PUT /smtp/templates/{templateId}` instead.",
+  "category": "emailEditor",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PUT",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/smtp/template/user-templates/{templateId}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "templateId",
+      "in": "path",
+      "required": true,
+      "description": "ID of the drag-and-drop template to update, as returned by `POST /smtp/template/user-templates`",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "Values to update in the template",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "New name of the template, as shown in the templates list. Up to 100 characters, no HTML. Cannot be empty."
+          },
+          "subject": {
+            "type": "string",
+            "description": "New subject line of the template"
+          },
+          "previewText": {
+            "type": "string",
+            "description": "New preview text (pre-header) shown next to the subject in the inbox"
+          },
+          "senderId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of a sender of the account (see `GET /senders`)"
+          },
+          "senderName": {
+            "type": "string",
+            "description": "New name shown as the sender. An empty value resets it to the account's default sender name."
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "fr",
+              "de",
+              "it",
+              "pt"
+            ],
+            "description": "Locale of the editor for this template",
+            "title": "SmtpTemplateUserTemplatesTemplateIdPutRequestBodyContentApplicationJsonSchemaLocale"
+          },
+          "newsletterContent": {
+            "type": "object",
+            "additionalProperties": {
+              "description": "Any type"
+            },
+            "description": "New design of the template in the drag-and-drop editor format, as returned by the HTML conversion. It replaces the whole design, so send the complete design, not only the changed blocks. Pass it unmodified: the design is not validated or repaired. Only for drag-and-drop templates without an A/B test or multiple languages. Cannot be sent with `html`; to save email HTML, send it in `html` instead.\n"
+          },
+          "html": {
+            "type": "string",
+            "description": "Email HTML to save as the template design. It is converted to a drag-and-drop design exactly like the HTML conversion (`POST /smtp/template/convert-html`), and that design replaces the whole design exactly like `newsletterContent`, with the same restrictions. At most 2 MiB, and not only whitespace. Cannot be sent with `newsletterContent`. The reply then has `conversion`.\n"
+          },
+          "normalize": {
+            "type": "boolean",
+            "default": true,
+            "description": "Only used with `html`. Rewrite the HTML into shapes the converter understands before converting it, as the HTML conversion does. Defaults to `true`; leave it on unless the HTML must be converted as written.\n"
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Template updated",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "ID of the updated template. It opens in the editor at `https://app.brevo.com/templates/email/edit/{id}`"
+            },
+            "thumbnailUrl": {
+              "type": "string",
+              "description": "URL of the template thumbnail. Only returned for `automation_template`. When the design changed, the new thumbnail can take a minute to appear."
+            },
+            "sender": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "description": "ID of the sender"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Name shown as the sender, as stored on the template"
+                },
+                "email": {
+                  "type": "string",
+                  "description": "Email address of the sender"
+                }
+              },
+              "description": "Sender stored on the template. Only returned when the template has a sender.",
+              "title": "SmtpTemplateUserTemplatesTemplateIdPutResponsesContentApplicationJsonSchemaSender"
+            },
+            "conversion": {
+              "type": "object",
+              "properties": {
+                "normalizer": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "applied": {
+                          "type": "boolean",
+                          "description": "The HTML was rewritten"
+                        },
+                        "changes": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "rule": {
+                                "type": "string"
+                              },
+                              "where": {
+                                "type": "string",
+                                "description": "Path to the element in the HTML"
+                              },
+                              "what": {
+                                "type": "string"
+                              },
+                              "dropped": {
+                                "type": "boolean",
+                                "description": "Present and true when the rewrite removed content"
+                              }
+                            },
+                            "title": "SmtpTemplateUserTemplatesTemplateIdPutResponsesContentApplicationJsonSchemaConversionNormalizerChangesItems"
+                          },
+                          "description": "Every rewrite, in order"
+                        },
+                        "dropped": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "rule": {
+                                "type": "string"
+                              },
+                              "where": {
+                                "type": "string"
+                              },
+                              "what": {
+                                "type": "string"
+                              }
+                            },
+                            "title": "SmtpTemplateUserTemplatesTemplateIdPutResponsesContentApplicationJsonSchemaConversionNormalizerDroppedItems"
+                          },
+                          "description": "Content the normalizer removed while rewriting the HTML, such as an image or a second link inside a button. Only present when `normalize` is `true`. Change that part of the HTML, for example put the image in its own row next to the button, and update the template with `html` again. What the editor cannot hold at all is in `notKept`; anything missing from the saved template is in `lost`."
+                        },
+                        "remaining": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "rule": {
+                                "type": "string"
+                              },
+                              "where": {
+                                "type": "string"
+                              },
+                              "problem": {
+                                "type": "string"
+                              }
+                            },
+                            "title": "SmtpTemplateUserTemplatesTemplateIdPutResponsesContentApplicationJsonSchemaConversionNormalizerRemainingItems"
+                          },
+                          "description": "Problems still found after rewriting"
+                        },
+                        "warning": {
+                          "type": "string",
+                          "description": "Why the original HTML was used (larger than 128 KiB, or the normalizer failed)"
+                        }
+                      },
+                      "description": "What the normalizer did, as in the HTML conversion. Null when `normalize` was `false`.",
+                      "title": "SmtpTemplateUserTemplatesTemplateIdPutResponsesContentApplicationJsonSchemaConversionNormalizer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "What the normalizer did, as in the HTML conversion. Null when `normalize` was `false`."
+                },
+                "lost": {
+                  "type": "object",
+                  "properties": {
+                    "texts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Visible text, with whitespace collapsed. Text of one character or only punctuation is not checked."
+                    },
+                    "links": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Link addresses (`href`)"
+                    },
+                    "images": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Image addresses (`src`)"
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Template tags such as `{{ params.NAME }}` or `{% if ... %}`, with inner whitespace collapsed"
+                    }
+                  },
+                  "description": "Safety net: what the HTML sent has and the HTML saved does not, found by comparing the two. Fix that part of the HTML and update the template with `html`. A rewritten URL (`www.x.com` saved as `https://www.x.com`) can be a false alarm. Content the editor adds, such as the unsubscribe link, is never listed. Losses explained elsewhere are usually also in `notKept` or `normalizer.dropped`. Each list holds at most 20 items and is empty when nothing was lost.",
+                  "title": "SmtpTemplateUserTemplatesTemplateIdPutResponsesContentApplicationJsonSchemaConversionLost"
+                },
+                "notKept": {
+                  "type": "object",
+                  "properties": {
+                    "styleRules": {
+                      "type": "object",
+                      "properties": {
+                        "notCopied": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "reason": {
+                                "type": "string",
+                                "enum": [
+                                  "mobile",
+                                  "dark-mode",
+                                  "pseudo-class",
+                                  "font",
+                                  "other-at-rule"
+                                ],
+                                "description": "- `mobile`: an `@media` rule for a screen size or device (`max-width`, `orientation`, ...). Not supported yet: the mobile layout is not kept.\n- `dark-mode`: an `@media (prefers-color-scheme: dark)` rule, or an Outlook.com dark mode selector (`[data-ogsc]`, `[data-ogsb]`). Not supported yet: the dark mode colours are not kept.\n- `pseudo-class`: a rule for a state or a part of an element (`:hover`, `:focus`, `::before`, ...). Usually nothing to do.\n- `font`: an `@font-face` or `@import` rule. Usually nothing to do: the design uses the editor's fonts.\n- `other-at-rule`: any other `@` rule (`@keyframes`, `@supports`, `@page`, an `@media` for print or every screen).\n",
+                                "title": "SmtpTemplateUserTemplatesTemplateIdPutResponsesContentApplicationJsonSchemaConversionNotKeptStyleRulesNotCopiedItemsReason"
+                              },
+                              "count": {
+                                "type": "integer",
+                                "description": "Number of distinct rules. An at-rule counts once for all the rules inside it; each selector of a list counts on its own."
+                              },
+                              "examples": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "The first two rules seen, a selector (`.btn:hover`) or an at-rule with its condition (`@media (max-width:600px)`). An example longer than 80 characters is cut and ends with `…`."
+                              }
+                            },
+                            "required": [
+                              "reason",
+                              "count",
+                              "examples"
+                            ],
+                            "title": "SmtpTemplateUserTemplatesTemplateIdPutResponsesContentApplicationJsonSchemaConversionNotKeptStyleRulesNotCopiedItems"
+                          },
+                          "description": "One group per reason, in the order of `reason`. A reason with no rule is left out."
+                        },
+                        "warning": {
+                          "type": "string",
+                          "description": "Why no rule at all was copied, a fixed sentence; absent when rules were copied. \"A <style> block has an unclosed brace, so its rules were not copied onto the elements.\" (`notCopied` is then empty): close the brace and send the HTML again. The other values say the HTML is larger than 128 KiB, or that the rules could not be copied."
+                        }
+                      },
+                      "required": [
+                        "notCopied"
+                      ],
+                      "description": "`<style>` rules that could not be copied onto the elements, when the reader can notice it. The converter reads only `style` attributes, so the rules of a `<style>` block are first copied onto the elements they match. Rules whose loss is not visible are never listed: resets (`*`), `:link`, `:visited` and `:root` rules, email client workarounds, and rules that style no element.",
+                      "title": "SmtpTemplateUserTemplatesTemplateIdPutResponsesContentApplicationJsonSchemaConversionNotKeptStyleRules"
+                    },
+                    "hidden": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Hidden text, usually the inbox preview line (preheader); the converter removes elements hidden with `display:none`. Set it as the template's `previewText` instead. Whitespace is collapsed and template tags are kept as written. Elements without text, such as a tracking pixel, are not listed."
+                    },
+                    "outlookOnly": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Content shown only in Outlook, in conditional comments such as `<!--[if mso]>...<![endif]-->`; the converter removes every comment. If it matters, move it into the normal HTML and send it again. Content shown to other clients (`<!--[if !mso]><!-->...<!--<![endif]-->`) is kept. Blocks that hold only layout or repeat kept content (the VML copy of a button) are not listed; a block with images but no text is listed as `Outlook-only image: <src>`."
+                    }
+                  },
+                  "required": [
+                    "styleRules",
+                    "hidden",
+                    "outlookOnly"
+                  ],
+                  "description": "What the drag-and-drop editor cannot hold, so the design leaves it out on purpose. Always returned, even when `normalize` is `false`. Content the normalizer removed while rewriting is in `normalizer.dropped`; anything missing from the saved template is in `lost`. Each list is empty when there is nothing to report and holds at most 20 items, without duplicates, in the order they appear in the HTML.",
+                  "title": "SmtpTemplateUserTemplatesTemplateIdPutResponsesContentApplicationJsonSchemaConversionNotKept"
+                }
+              },
+              "description": "How `html` was converted. Only returned when `html` was sent. `normalizer.dropped` and `notKept` explain most of what was left out; `lost` is the safety net that catches anything else.",
+              "title": "SmtpTemplateUserTemplatesTemplateIdPutResponsesContentApplicationJsonSchemaConversion"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "title": "Email editor_updateTemplate_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "Bad request. Possible causes include no field to update, an empty or invalid name, an unknown locale, HTML in a text field, a senderId that doesn't belong to the account, a design or `html` sent for a template that was not built in the drag-and-drop editor, both `html` and `newsletterContent` sent, or `html` that is only whitespace.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "403": {
+      "description": "The template is a campaign that is being sent or was already sent, so it cannot be changed.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "No template with this ID in the account",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "413": {
+      "description": "Too large. `html` is larger than 2 MiB.",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "422": {
+      "description": "`html` could not be converted to a drag-and-drop design, for example when none of its content would be kept",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/email-api.json",
+      "operation_id": "emailEditor_updateTemplate"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

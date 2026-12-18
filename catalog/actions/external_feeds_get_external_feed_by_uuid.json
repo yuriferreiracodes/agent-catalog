@@ -1,0 +1,277 @@
+{
+  "id": "external_feeds_get_external_feed_by_uuid",
+  "name": "Get external feed details",
+  "description": "Retrieves details of a specific external feed by its UUID.\n\n**Use this to:**\n- Get complete configuration of an external feed\n- Check feed authentication settings\n- Review feed personalization options\n- Verify feed URL and parameters\n- Monitor feed modification history\n\n**Key information returned:**\n- Complete feed configuration and settings\n- Authentication credentials and headers\n- Personalization and fallback settings\n- Creation and modification timestamps\n- Cache and retry configurations\n\n**Important considerations:**\n- UUID must exist in your account\n- Provides complete feed information for troubleshooting\n- Essential before making modifications\n- Shows current feed health status\n- Useful for debugging feed issues\n",
+  "category": "externalFeeds",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/feeds/{uuid}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "UUID of the feed to fetch",
+      "schema": {
+        "type": "string",
+        "format": "uuidv4"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "External feed details retrieved successfully",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuidv4",
+              "description": "Unique identifier of the feed"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the feed"
+            },
+            "url": {
+              "type": "string",
+              "format": "url",
+              "description": "URL of the external data source"
+            },
+            "authType": {
+              "type": "string",
+              "enum": [
+                "basic",
+                "token",
+                "noAuth"
+              ],
+              "description": "Authentication type for accessing the feed",
+              "title": "FeedsUuidGetResponsesContentApplicationJsonSchemaAuthType"
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Username for basic authentication. Only returned when authType is 'basic'. Excluded from response when authType is 'token'."
+            },
+            "password": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Password for basic authentication. Only returned when authType is 'basic'. Excluded from response when authType is 'token'."
+            },
+            "token": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Token for token-based authentication. Only returned when authType is 'token'. Excluded from response when authType is 'basic' or 'noAuth'."
+            },
+            "headers": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Header name"
+                  },
+                  "value": {
+                    "type": "string",
+                    "description": "Header value"
+                  }
+                },
+                "required": [
+                  "name",
+                  "value"
+                ],
+                "title": "FeedsUuidGetResponsesContentApplicationJsonSchemaHeadersItems"
+              },
+              "description": "Custom HTTP headers for the feed request"
+            },
+            "maxRetries": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5,
+              "description": "Maximum number of retry attempts for failed requests"
+            },
+            "cache": {
+              "type": "boolean",
+              "description": "Whether to cache the feed response"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Feed creation timestamp"
+            },
+            "modifiedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Feed last modification timestamp"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "url",
+            "authType",
+            "maxRetries",
+            "cache",
+            "createdAt",
+            "modifiedAt"
+          ],
+          "title": "External Feeds_getExternalFeedByUUID_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "FeedsUuidGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetExternalFeedByUUIDRequestBadRequestError"
+        }
+      }
+    },
+    "404": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "FeedsUuidGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetExternalFeedByUUIDRequestNotFoundError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
+      "operation_id": "externalFeeds_getExternalFeedByUUID"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

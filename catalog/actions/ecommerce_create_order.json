@@ -1,0 +1,315 @@
+{
+  "id": "ecommerce_create_order",
+  "name": "Managing the status of the order",
+  "description": "Creates an order or records a change to an existing order, identified by `id`. Each call is stored as a new entry for the order rather than replacing the previous one, so [Get order details](/reference/get-orders) can return several entries with the same `id` (one per status change or other update). Orders sent to this endpoint are processed as live data and can trigger automation workflows. To import past orders without triggering workflows, use [Create orders in batch](/reference/create-batch-order) with `historical: true`.",
+  "category": "ecommerce",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/orders/status",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "format": "double",
+            "description": "Total amount of the order, including all shipping expenses, tax and the price of items."
+          },
+          "billing": {
+            "type": "object",
+            "properties": {
+              "address": {
+                "type": "string",
+                "description": "Full billing address."
+              },
+              "city": {
+                "type": "string",
+                "description": "Exact city of the address."
+              },
+              "country": {
+                "type": "string",
+                "description": "Billing country name."
+              },
+              "countryCode": {
+                "type": "string",
+                "description": "Billing country 2-letter ISO code."
+              },
+              "paymentMethod": {
+                "type": "string",
+                "description": "How the visitor will pay for the item(s), e.g. paypal, check, etc."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Billing phone number."
+              },
+              "postCode": {
+                "type": "string",
+                "description": "Billing postcode."
+              },
+              "region": {
+                "type": "string",
+                "description": "Exact region (state/province) for billing."
+              }
+            },
+            "description": "Billing details of an order.",
+            "title": "OrderBilling"
+          },
+          "coupons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Coupons applied to the order. Stored case insensitive."
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "UTC date-time when the order was created, in ISO 8601 format ending in `Z` (for example `2021-07-29T20:59:23Z`). Fractional seconds are accepted (`2021-07-29T20:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first."
+          },
+          "id": {
+            "type": "string",
+            "description": "Unique ID of the order."
+          },
+          "identifiers": {
+            "type": "object",
+            "properties": {
+              "email_id": {
+                "type": "string",
+                "description": "Email of the contact associated with the order"
+              },
+              "ext_id": {
+                "type": "string",
+                "description": "ext_id associated with the order"
+              },
+              "loyalty_subscription_id": {
+                "type": "string",
+                "description": "loyalty_subscription_id associated with the order"
+              },
+              "phone_id": {
+                "type": "string",
+                "description": "Phone number of the contact associated with the order"
+              }
+            },
+            "description": "Identifies the contact associated with the order.",
+            "title": "OrderIdentifiers"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "price": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "The price of a unit of product"
+                },
+                "productId": {
+                  "type": "string",
+                  "description": "ID of the product."
+                },
+                "sku": {
+                  "type": "string",
+                  "description": "Stock Keeping Unit identifier for the product line item. Stored as sent: it is not matched against the product catalog."
+                },
+                "variantId": {
+                  "type": "string",
+                  "description": "Product ID of the red color shirts."
+                },
+                "quantity": {
+                  "type": "integer",
+                  "description": "**Required if quantityFloat is empty.**\n\nNumber of product units added to the cart (whole numbers only, e.g., 10)\n"
+                },
+                "quantityFloat": {
+                  "type": "number",
+                  "format": "double",
+                  "description": "**Required if quantity is empty.**\n\nNumber of product units added to the cart(supports decimals, e.g., 20.52)\n"
+                }
+              },
+              "required": [
+                "price",
+                "productId"
+              ],
+              "description": "Details for the Products in an order.",
+              "title": "OrderProductsItems"
+            }
+          },
+          "shipping": {
+            "type": "object",
+            "properties": {
+              "address": {
+                "type": "string",
+                "description": "Full shipping address."
+              },
+              "city": {
+                "type": "string",
+                "description": "Exact city of the address."
+              },
+              "country": {
+                "type": "string",
+                "description": "Shipping country name."
+              },
+              "countryCode": {
+                "type": "string",
+                "description": "Shipping country 2-letter ISO code."
+              },
+              "name": {
+                "type": "string",
+                "description": "Name of the shipping recipient."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Phone number to contact for shipping questions. If invalid, it is dropped and the order is still accepted. Unlike `billing.phone`, it is never used to identify the contact."
+              },
+              "postCode": {
+                "type": "string",
+                "description": "Shipping postcode."
+              },
+              "region": {
+                "type": "string",
+                "description": "Exact region (state/province) for shipping."
+              }
+            },
+            "description": "Shipping details of an order, when the recipient or ship-to address differs from billing.",
+            "title": "OrderShipping"
+          },
+          "status": {
+            "type": "string",
+            "description": "State of the order."
+          },
+          "storeId": {
+            "type": "string",
+            "description": "ID of store where the order is placed"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "UTC date-time when the order status was last changed, in ISO 8601 format ending in `Z` (for example `2021-07-30T10:59:23Z`). Fractional seconds are accepted (`2021-07-30T10:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first."
+          },
+          "metaInfo": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number",
+                  "format": "double"
+                },
+                {
+                  "type": "boolean"
+                }
+              ],
+              "title": "OrderMetaInfo"
+            },
+            "description": "Additional order details such as a custom message, customer type or source. Values can be strings, numbers or booleans. Strings in RFC 3339 format (for example `2021-07-29T20:59:23Z`) are stored as dates."
+          }
+        },
+        "required": [
+          "amount",
+          "createdAt",
+          "id",
+          "products",
+          "status",
+          "updatedAt"
+        ],
+        "title": "order"
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "Order Event posted",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "OrdersStatusPostResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "CreateOrderRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/ecommerce.json",
+      "operation_id": "ecommerce_createOrder"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

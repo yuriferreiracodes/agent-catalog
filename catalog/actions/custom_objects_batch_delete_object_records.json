@@ -1,0 +1,108 @@
+{
+  "id": "custom_objects_batch_delete_object_records",
+  "name": "Delete multiple object records (up to 1000) asynchronously",
+  "description": "Use this endpoint to delete multiple object records of the same object-type in one request.\nThe request is accepted and processed asynchronously. You can track the status of the deletion process using the returned **processId**.\n**Limitations:** - Each request can contain up to **1000** object record identifiers - Either `ids` or `ext_ids` must be provided, but **not both** in the same request - Deletion of Brevo standard object records is not supported via this endpoint - If more records must be deleted, send multiple batch requests\n",
+  "category": "customObjects",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/objects/{object_type}/batch/delete",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "object_type",
+      "in": "path",
+      "required": true,
+      "description": "Object type for the records to delete",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "List of object record identifiers to delete",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "identifiers": {
+            "oneOf": [
+              {
+                "description": "Reference to ObjectsObjectTypeBatchDeletePostRequestBodyContentApplicationJsonSchemaIdentifiers0"
+              },
+              {
+                "description": "Reference to ObjectsObjectTypeBatchDeletePostRequestBodyContentApplicationJsonSchemaIdentifiers1"
+              }
+            ],
+            "description": "Either `ids` or `ext_ids` must be provided, but not both in the same request.",
+            "title": "ObjectsObjectTypeBatchDeletePostRequestBodyContentApplicationJsonSchemaIdentifiers"
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "202": {
+      "description": "Batch request accepted for deletion - process started",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "processId": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Identifier for batch process tracking"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "title": "Custom Objects_batchDeleteObjectRecords_Response_202"
+        }
+      }
+    },
+    "400": {
+      "description": "Invalid request (e.g., invalid object_type, invalid request body, both ids and ext_ids provided, or exceeds 1000 identifiers limit)",
+      "content": {
+        "application/json": {
+          "description": "Any type"
+        }
+      }
+    },
+    "403": {
+      "description": "Deletion of Brevo standard object records is not supported via this endpoint",
+      "content": {
+        "application/json": {
+          "description": "Any type"
+        }
+      }
+    },
+    "500": {
+      "description": "Internal server error",
+      "content": {
+        "application/json": {
+          "description": "Any type"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/object-management.json",
+      "operation_id": "customObjects_batchDeleteObjectRecords"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

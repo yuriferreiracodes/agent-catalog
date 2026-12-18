@@ -1,0 +1,121 @@
+{
+  "id": "deals_get_adeal",
+  "name": "Get a deal",
+  "description": "Retrieve the full details of a single deal by its identifier, including its attributes, pipeline stage, linked contacts, and linked companies. Returns a 404 error if the deal does not exist.",
+  "category": "deals",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/crm/deals/{id}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Returns the deal by id",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique deal id"
+            },
+            "attributes": {
+              "type": "object",
+              "properties": {},
+              "description": "Deal attributes with values",
+              "title": "DealAttributes"
+            },
+            "linkedContactsIds": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "description": "Contact ids for contacts linked to this deal"
+            },
+            "linkedCompaniesIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Companies ids for companies linked to this deal"
+            }
+          },
+          "description": "Deal Details",
+          "title": "Deal"
+        }
+      }
+    },
+    "400": {
+      "description": "Returned when deal id is invalid",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    },
+    "404": {
+      "description": "Returned when item not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/sales-crm.json",
+      "operation_id": "deals_getADeal"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

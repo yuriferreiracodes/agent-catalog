@@ -1,0 +1,107 @@
+{
+  "id": "deals_get_apipeline",
+  "name": "Get a pipeline",
+  "description": "Retrieve the details of a specific deal pipeline by its identifier, including its stages, stage ordering, and configuration. Use this endpoint to obtain the pipeline and stage IDs needed when creating or updating deals.",
+  "category": "deals",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/crm/pipeline/details/{pipelineID}",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "pipelineID",
+      "in": "path",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Returns pipeline and its details",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "pipeline": {
+                "type": "string",
+                "description": "Pipeline id"
+              },
+              "pipeline_name": {
+                "type": "string",
+                "description": "Pipeline Name"
+              },
+              "stages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Stage id"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Stage name"
+                    }
+                  },
+                  "description": "Stage details",
+                  "title": "PipelineStagesItems"
+                },
+                "description": "List of pipeline stages"
+              }
+            },
+            "description": "Pipeline details with stages",
+            "title": "Pipeline"
+          },
+          "description": "List of pipeline",
+          "title": "Pipelines"
+        }
+      }
+    },
+    "400": {
+      "description": "Returned when pipeline id is invalid or does not exist",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code displayed in case of a failure"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "title": "errorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/sales-crm.json",
+      "operation_id": "deals_getAPipeline"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

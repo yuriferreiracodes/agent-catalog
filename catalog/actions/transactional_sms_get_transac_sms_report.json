@@ -1,0 +1,221 @@
+{
+  "id": "transactional_sms_get_transac_sms_report",
+  "name": "Get your SMS activity aggregated per day",
+  "description": "Retrieve a day-by-day breakdown of your transactional SMS activity, with each entry containing the date and counts for requests, delivered, hard bounces, soft bounces, blocked, unsubscribed, replied, accepted, rejected, and skipped messages. Filter by date range using `startDate` and `endDate` (both required together, YYYY-MM-DD format), by a number of past `days` (not compatible with date range), or by `tag`. Results are sorted in descending order by default unless overridden with the `sort` parameter.",
+  "category": "transactionalSms",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/transactionalSMS/statistics/reports",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if endDate is used.** Starting date (YYYY-MM-DD) of the report\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "**Mandatory if startDate is used.** Ending date (YYYY-MM-DD) of the report\n",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "days",
+      "in": "query",
+      "required": false,
+      "description": "Number of days in the past including today (positive integer). **Not compatible with 'startDate' and 'endDate'**\n",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    },
+    {
+      "name": "tag",
+      "in": "query",
+      "required": false,
+      "description": "Filter on a tag",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc",
+        "title": "TransactionalSmsStatisticsReportsGetParametersSort"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Aggregated SMS report informations",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "reports": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "accepted": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Number of accepted SMS for the date"
+                  },
+                  "blocked": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Number of blocked contact for the date"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Date for which statistics are retrieved"
+                  },
+                  "delivered": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Number of delivered SMS for the date"
+                  },
+                  "hardBounces": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Number of hardbounces for the date"
+                  },
+                  "rejected": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Number of rejected SMS for the date"
+                  },
+                  "replied": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Number of answered SMS for the date"
+                  },
+                  "requests": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Number of requests for the date"
+                  },
+                  "skipped": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Number of skipped SMS for the date"
+                  },
+                  "softBounces": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Number of softbounces for the date"
+                  },
+                  "unsubscribed": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Number of unsubscription for the date"
+                  }
+                },
+                "title": "TransactionalSmsStatisticsReportsGetResponsesContentApplicationJsonSchemaReportsItems"
+              }
+            }
+          },
+          "title": "Transactional SMS_getTransacSmsReport_Response_200"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "TransactionalSmsStatisticsReportsGetResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "GetTransacSmsReportRequestBadRequestError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/transactional-sms.json",
+      "operation_id": "transactionalSms_getTransacSmsReport"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

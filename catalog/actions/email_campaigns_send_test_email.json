@@ -1,0 +1,160 @@
+{
+  "id": "email_campaigns_send_test_email",
+  "name": "Send an email campaign to your test list",
+  "description": "Send a test version of an email campaign to specified email addresses or your entire test list. If the emailTo array is left empty, the test mail will be sent to all addresses in your test list. You can send a maximum of 50 test emails per day.",
+  "category": "emailCampaigns",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/emailCampaigns/{campaignId}/sendTest",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [
+    {
+      "name": "campaignId",
+      "in": "path",
+      "required": true,
+      "description": "Id of the campaign",
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      }
+    }
+  ],
+  "request_body": {
+    "required": false,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "emailTo": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email"
+            },
+            "description": "List of the email addresses of the recipients whom you wish to send the test mail. _If left empty, the test mail will be sent to your entire test list. You can not send more than 50 test emails per day_.\n"
+          }
+        },
+        "title": "sendTestEmail"
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "Test email has been sent successfully to all recipients",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "Test email could not be sent to the following email addresses",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "blackListedEmails": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "email"
+              }
+            },
+            "code": {
+              "type": "string",
+              "description": "Response code"
+            },
+            "message": {
+              "type": "string",
+              "description": "Response message"
+            },
+            "unexistingEmails": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "email"
+              }
+            },
+            "withoutListEmails": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "email"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "postSendFailed"
+        }
+      }
+    },
+    "404": {
+      "description": "Campaign ID not found",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "blackListedEmails": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "email"
+              }
+            },
+            "code": {
+              "type": "string",
+              "description": "Response code"
+            },
+            "message": {
+              "type": "string",
+              "description": "Response message"
+            },
+            "unexistingEmails": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "email"
+              }
+            },
+            "withoutListEmails": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "email"
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "postSendFailed"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
+      "operation_id": "emailCampaigns_sendTestEmail"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

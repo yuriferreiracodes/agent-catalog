@@ -1,0 +1,213 @@
+{
+  "id": "contacts_create_contact",
+  "name": "Create a contact",
+  "description": "<Note>Follow this format when passing a \"SMS\" phone number as an attribute.\nAccepted Number Formats 91xxxxxxxxxx +91xxxxxxxxxx 0091xxxxxxxxxx</Note>\nCreates new contacts on Brevo. Contacts can be created by passing either - <br><br> 1. email address of the contact (email_id),  <br> 2. phone number of the contact (to be passed as \"SMS\" field in \"attributes\" along with proper country code), For example- {\"SMS\":\"+91xxxxxxxxxx\"} or {\"SMS\":\"0091xxxxxxxxxx\"} <br> 3. ext_id <br>",
+  "category": "contacts",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/contacts",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "Values to create a contact",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "format": "double"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "title": "ContactsPostRequestBodyContentApplicationJsonSchemaAttributes"
+            },
+            "description": "Pass the set of attributes and their values. The attribute's parameter should be passed in capital letter while creating a contact. Values that don't match the attribute type (e.g. text or string in a date attribute) will be ignored. **These attributes must be present in your Brevo account**. For eg: **{\"FNAME\":\"Elly\", \"LNAME\":\"Roger\", \"COUNTRIES\": [\"India\",\"China\"]}**\n"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email address of the user. **Mandatory if \"ext_id\"  & \"SMS\" field is not passed.**\n"
+          },
+          "emailBlacklisted": {
+            "type": "boolean",
+            "description": "Set this field to blacklist the contact for emails (emailBlacklisted = true)"
+          },
+          "ext_id": {
+            "type": "string",
+            "description": "Pass your own Id to create a contact."
+          },
+          "listIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "Ids of the lists to add the contact to"
+          },
+          "smsBlacklisted": {
+            "type": "boolean",
+            "description": "Set this field to blacklist the contact for SMS (smsBlacklisted = true)"
+          },
+          "smtpBlacklistSender": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email"
+            },
+            "description": "transactional email forbidden sender for contact. Use only for email Contact ( only available if updateEnabled = true )"
+          },
+          "updateEnabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "Facilitate to update the existing contact in the same request (updateEnabled = true)"
+          },
+          "forceMerge": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, if the contact being created shares an identifier (email, SMS, ext_id, whatsapp, landline) with an existing contact, the two contacts are force-merged. The contact with the most recent `last_modified` timestamp is retained; the other is deleted. When false (default), a 4xx error is returned on identifier conflict."
+          },
+          "getId": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, the response returns the `id` of the surviving contact after merge."
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "201": {
+      "description": "Contact created",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64",
+              "description": "ID of the contact when a new contact is created"
+            }
+          },
+          "title": "Contacts_createContact_Response_201"
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "document_not_found",
+                "account_in_process",
+                "duplicate_parameter",
+                "method_not_allowed",
+                "out_of_range"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "ContactErrorModelCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            },
+            "metadata": {
+              "type": "object",
+              "properties": {},
+              "description": "Additional information about the error",
+              "title": "ContactErrorModelMetadata"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "contactErrorModel"
+        }
+      }
+    },
+    "425": {
+      "description": "Too Early",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "document_not_found",
+                "account_in_process",
+                "duplicate_parameter",
+                "method_not_allowed",
+                "out_of_range"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "ContactErrorModelCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            },
+            "metadata": {
+              "type": "object",
+              "properties": {},
+              "description": "Additional information about the error",
+              "title": "ContactErrorModelMetadata"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "contactErrorModel"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/contact-management.json",
+      "operation_id": "contacts_createContact"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "id": "event_create_event",
+  "name": "Create an event",
+  "description": "Create an event to track a contact's interaction. Events created with this endpoint are stored as custom events, including events named `cart_updated`, `cart_deleted` or `order_completed`, so they don't trigger ecommerce automations such as abandoned cart. To send ecommerce cart events, activate the ecommerce app and use the Brevo tracker or the [trackEvent endpoint](/docs/track-custom-events-rest).",
+  "category": "event",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/events",
+  "auth": [
+    "api-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": false,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "contact_properties": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                }
+              ],
+              "title": "EventsPostRequestBodyContentApplicationJsonSchemaContactProperties"
+            },
+            "description": "Properties defining the state of the contact associated to this event. Useful to update contact attributes defined in your contacts database while passing the event. For example: **\"FIRSTNAME\": \"Jane\" , \"AGE\": 37**"
+          },
+          "event_date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO 8601 timestamp of when the event occurred (e.g. \"2024-01-24T17:39:57+01:00\"). If no value is passed, the timestamp of the event creation is used."
+          },
+          "event_name": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "The name of the event that occurred. This is how you will find your event in Brevo. Limited to 255 characters; only alphanumeric characters, hyphens (-), and underscores (_) are allowed."
+          },
+          "event_properties": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "description": "Any type"
+                  }
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "description": "Any type"
+                  }
+                }
+              ],
+              "title": "EventsPostRequestBodyContentApplicationJsonSchemaEventProperties"
+            },
+            "description": "Properties of the event. Top level properties and nested properties can be used to better segment contacts and personalise workflow conditions. The following field types are supported: string, number, boolean (true/false), date (Timestamp e.g. \"2024-01-24T17:39:57+01:00\"). Keys are limited to 255 characters, alphanumerical characters and - _ only. Size is limited to 50KB."
+          },
+          "identifiers": {
+            "type": "object",
+            "properties": {
+              "contact_id": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Internal unique contact ID. When present, this takes priority over all other identifiers for event attribution and contact resolution."
+              },
+              "email_id": {
+                "type": "string",
+                "description": "Email Id associated with the event"
+              },
+              "ext_id": {
+                "type": "string",
+                "description": "ext_id associated with the event"
+              },
+              "landline_number_id": {
+                "type": "string",
+                "description": "landline_number associated with the event"
+              },
+              "phone_id": {
+                "type": "string",
+                "description": "SMS associated with the event"
+              },
+              "whatsapp_id": {
+                "type": "string",
+                "description": "whatsapp associated with the event"
+              }
+            },
+            "description": "Identifies the contact associated with the event. At least one identifier is required.",
+            "title": "EventsPostRequestBodyContentApplicationJsonSchemaIdentifiers"
+          },
+          "object": {
+            "type": "object",
+            "properties": {
+              "identifiers": {
+                "type": "object",
+                "properties": {
+                  "ext_id": {
+                    "type": "string",
+                    "description": "External object ID"
+                  },
+                  "id": {
+                    "type": "string",
+                    "description": "Internal object ID"
+                  }
+                },
+                "description": "Identifiers for the object.",
+                "title": "EventsPostRequestBodyContentApplicationJsonSchemaObjectIdentifiers"
+              },
+              "type": {
+                "type": "string",
+                "description": "Type of object (e.g., subscription, vehicle, etc.)"
+              }
+            },
+            "description": "Identifiers of the object record associated with this event. Ignored if the object type or identifier for this record does not exist on the account.",
+            "title": "EventsPostRequestBodyContentApplicationJsonSchemaObject"
+          }
+        },
+        "required": [
+          "event_name",
+          "identifiers"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "Event posted",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "EventsPostResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "CreateEventRequestBadRequestError"
+        }
+      }
+    },
+    "401": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "description": "Error code displayed in case of a failure",
+              "title": "EventsPostResponsesContentApplicationJsonSchemaCode"
+            },
+            "message": {
+              "type": "string",
+              "description": "Readable message associated to the failure"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "CreateEventRequestUnauthorizedError"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://developers.brevo.com/openapi/events.json",
+      "operation_id": "event_createEvent"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}
