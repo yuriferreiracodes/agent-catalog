@@ -1,18 +1,32 @@
-# secrets & session data — never commit
+# --- secrets & session data: never commit ---
 .env
 .env.*
 !.env.example
+*.local
 .data/
 *.har
+*.pem
 *.key
 secrets*.json
 storage_state*.json
+auth*.json
 
-# python
+# raw (not redacted) captures stay on the machine
+evidence/raw/
+
+# --- python ---
 __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
+.ruff_cache/
 
-# raw (unredacted) captures stay local
-evidence/raw/
+# --- node ---
+node_modules/
+dist/
+*.tsbuildinfo
+
+# --- editors / OS ---
+.vscode/
+.idea/
+.DS_Store

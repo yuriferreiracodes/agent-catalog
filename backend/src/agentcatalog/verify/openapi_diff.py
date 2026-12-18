@@ -127,8 +127,14 @@ class Walker:
         return node
 
 
-def _compare_operation(action: Action, op: dict[str, Any], path_item: dict[str, Any], walker: Walker,
-                       document: dict[str, Any], report: Report) -> None:
+def _compare_operation(
+    action: Action,
+    op: dict[str, Any],
+    path_item: dict[str, Any],
+    walker: Walker,
+    document: dict[str, Any],
+    report: Report,
+) -> None:
     def bad(where: str, detail: str) -> None:
         report.mismatches.append(Mismatch(action.id, where, detail))
 
@@ -193,8 +199,9 @@ def _compare_operation(action: Action, op: dict[str, Any], path_item: dict[str, 
             bad("requestBody.content", f"media types {sorted(rb.content)} != {sorted(official_content)}")
         for media in set(rb.content) & set(official_content):
             count("request_schemas")
-            for problem in walker.compare(rb.content[media], official_content[media].get("schema", {}),
-                                          f"requestBody[{media}]"):
+            for problem in walker.compare(
+                rb.content[media], official_content[media].get("schema", {}), f"requestBody[{media}]"
+            ):
                 bad("schema", problem)
 
     # responses
@@ -211,8 +218,9 @@ def _compare_operation(action: Action, op: dict[str, Any], path_item: dict[str, 
             bad(f"responses.{status}.content", f"{sorted(mine.content)} != {sorted(official_content)}")
         for media in set(mine.content) & set(official_content):
             count("response_schemas")
-            for problem in walker.compare(mine.content[media], official_content[media].get("schema", {}),
-                                          f"responses.{status}[{media}]"):
+            for problem in walker.compare(
+                mine.content[media], official_content[media].get("schema", {}), f"responses.{status}[{media}]"
+            ):
                 bad("schema", problem)
 
 

@@ -18,15 +18,45 @@ Current result for Brevo: 324/324 documented operations, 0 mismatches ([report](
 - `catalog/catalog.json`: metadata (auth methods, spec sources) + one summary line per action. This is what an agent searches.
 - `catalog/actions/<id>.json`: one full action (method, path, parameters, request body schema, response schemas per status, visibility `public` / `private` / `both`, sources, replay status). An agent loads only the action it is about to execute.
 
-## Run it
+## Project layout
 
-Requires [uv](https://docs.astral.sh/uv/).
-
-```bash
-uv sync
-uv run agentcatalog discover https://www.brevo.com
-uv run agentcatalog verify
-uv run pytest
+```
+backend/    Python 3.12 + FastAPI + uv (discovery, verification, API)
+frontend/   React + TypeScript + Vite
+catalog/    the generated catalog (JSON) and the verification report
+evidence/   redacted captures and replay results
 ```
 
-Configuration lives in `.env` (git-ignored); see `.env.example`. No API keys, passwords or session data are stored in this repository.
+## Run it
+
+### With Docker (recommended)
+
+```bash
+cp .env.example .env        # fill in your keys; .env is git-ignored
+docker compose up --build
+```
+
+- UI: http://localhost:5173
+- API health: http://localhost:8000/api/health (MongoDB + catalog status)
+
+### Without Docker
+
+Requires [uv](https://docs.astral.sh/uv/), Node 22 and a MongoDB on `localhost:27017`.
+
+```bash
+cd backend
+uv sync
+uv run uvicorn agentcatalog.api.app:app --reload   # API on :8000
+uv run agentcatalog discover https://www.brevo.com  # rebuild the public catalog
+uv run agentcatalog verify                          # compare with the official spec
+uv run pytest -q
+
+cd ../frontend
+npm ci
+npm run dev                                         # UI on :5173
+```
+
+## Configuration
+
+All config comes from environment variables; see `.env.example`.
+No API keys, passwords or session data are stored in this repository.
