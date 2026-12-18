@@ -8,10 +8,17 @@ from urllib.parse import urlparse
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from pydantic import BaseModel, Field, field_validator
 
-from agentcatalog.api.deps import get_catalog_repo, get_discover, get_run_repo
+from agentcatalog.api.deps import (
+    get_catalog_repo,
+    get_discover,
+    get_fetch_official,
+    get_run_repo,
+    get_verification_repo,
+)
 from agentcatalog.catalog.repository import CatalogRepository
 from agentcatalog.discovery.runs import DiscoveryRun, DiscoveryRunRepository, RunNotFound
 from agentcatalog.discovery.service import DiscoverFn, run_public_discovery
+from agentcatalog.verify.service import FetchFn, VerificationRepository
 
 router = APIRouter(prefix="/api/discoveries", tags=["discovery"])
 
@@ -49,9 +56,11 @@ async def start_discovery(
     runs: Annotated[DiscoveryRunRepository, Depends(get_run_repo)],
     catalog: Annotated[CatalogRepository, Depends(get_catalog_repo)],
     discover: Annotated[DiscoverFn, Depends(get_discover)],
+    verifications: Annotated[VerificationRepository, Depends(get_verification_repo)],
+    fetch: Annotated[FetchFn, Depends(get_fetch_official)],
 ) -> DiscoveryRun:
     run = await runs.create(body.product_url, body.spec_urls)
-    background.add_task(run_public_discovery, run.id, runs, catalog, discover)
+    background.add_task(run_public_discovery, run.id, runs, catalog, discover, verifications, fetch)
     return run
 
 

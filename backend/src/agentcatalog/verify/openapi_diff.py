@@ -22,6 +22,8 @@ import httpx
 
 from agentcatalog.catalog.model import Action
 from agentcatalog.discovery.spec_finder import USER_AGENT, parse_spec
+from agentcatalog.discovery.url_guard import guarded_client
+from agentcatalog.verify.duplicates import Duplicate, find_duplicates
 
 HTTP_METHODS = ("get", "post", "put", "patch", "delete")
 MAX_DEPTH = 40
@@ -35,6 +37,16 @@ class Mismatch:
 
 
 @dataclass
+class CategoryCoverage:
+    """Coverage of one area of the API (the first OpenAPI tag of each operation)."""
+
+    official: int = 0
+    matched: int = 0
+    exact: int = 0  # matched with no field or schema difference
+    missing: int = 0
+
+
+@dataclass
 class Report:
     official_ops: int = 0
     catalog_public_ops: int = 0
@@ -43,16 +55,34 @@ class Report:
     extra: list[str] = field(default_factory=list)  # public in catalog, not in spec
     mismatches: list[Mismatch] = field(default_factory=list)
     checked: dict[str, int] = field(default_factory=dict)  # what was compared, for the write-up
+    duplicates: list[Duplicate] = field(default_factory=list)
+    # the same operation declared in two official documents (info, not an error)
+    official_repeats: list[str] = field(default_factory=list)
+    by_category: dict[str, CategoryCoverage] = field(default_factory=dict)
+
+    @property
+    def duplicate_errors(self) -> list[Duplicate]:
+        return [d for d in self.duplicates if d.is_error]
+
+    @property
+    def exact_ops(self) -> int:
+        return sum(c.exact for c in self.by_category.values())
+
+    @property
+    def coverage(self) -> float:
+        """Share of official operations that are in the catalog with no difference."""
+        return self.exact_ops / self.official_ops if self.official_ops else 0.0
 
     @property
     def ok(self) -> bool:
-        return not (self.missing or self.extra or self.mismatches)
+        return not (self.missing or self.extra or self.mismatches or self.duplicate_errors)
 
 
-def fetch_official(urls: list[str]) -> list[tuple[str, dict[str, Any]]]:
-    """Fetch spec documents. A URL that serves an HTML index of specs is expanded."""
+def fetch_official(urls: list[str], client: httpx.Client | None = None) -> list[tuple[str, dict[str, Any]]]:
+    """Fetch spec documents. A URL that serves an HTML index of specs is expanded.
+    The URLs may come from users (catalog metadata), so the client only calls public addresses."""
     out: list[tuple[str, dict[str, Any]]] = []
-    with httpx.Client(headers={"User-Agent": USER_AGENT}, follow_redirects=True, timeout=60) as client:
+    with client or guarded_client(USER_AGENT, timeout=60) as client:
         for url in urls:
             resp = client.get(url)
             resp.raise_for_status()
@@ -240,7 +270,7 @@ class OperationCheck:
 
 
 def verify(actions: list[Action], official: list[tuple[str, dict[str, Any]]]) -> Report:
-    report = Report()
+    report = Report(duplicates=find_duplicates(actions))
     public = {(a.method, a.path): a for a in actions if a.visibility in ("public", "both")}
     report.catalog_public_ops = len(public)
     seen: set[tuple[str, str]] = set()
@@ -253,44 +283,22 @@ def verify(actions: list[Action], official: list[tuple[str, dict[str, Any]]]) ->
                     continue
                 key = (method.upper(), path)
                 if key in seen:
+                    report.official_repeats.append(f"{key[0]} {key[1]}")
                     continue
                 seen.add(key)
+                op = path_item[method]
+                category = report.by_category.setdefault((op.get("tags") or ["general"])[0], CategoryCoverage())
+                category.official += 1
                 report.official_ops += 1
                 action = public.get(key)
                 if action is None:
                     report.missing.append(f"{key[0]} {key[1]}")
+                    category.missing += 1
                     continue
                 report.matched_ops += 1
-                OperationCheck(action, path_item[method], path_item, walker, document, report).run()
+                category.matched += 1
+                before = len(report.mismatches)
+                OperationCheck(action, op, path_item, walker, document, report).run()
+                category.exact += len(report.mismatches) == before
     report.extra = sorted(f"{m} {p}" for (m, p) in public.keys() - seen)
     return report
-
-
-def render_markdown(report: Report, sources: list[str]) -> str:
-    lines = [
-        "# Public catalog vs official OpenAPI",
-        "",
-        f"- Official specs: {len(sources)} documents, {report.official_ops} operations",
-        f"- Catalog public/both actions: {report.catalog_public_ops}",
-        f"- Matched operations: {report.matched_ops}",
-        f"- Missing from catalog: {len(report.missing)}",
-        f"- Extra in catalog (not in official spec): {len(report.extra)}",
-        f"- Field/schema mismatches: {len(report.mismatches)}",
-        f"- **Result: {'PASS' if report.ok else 'FAIL'}**",
-        "",
-        "## What was compared",
-        "",
-        *[f"- {k}: {v}" for k, v in sorted(report.checked.items())],
-        "",
-        "## Sources",
-        "",
-        *[f"- {s}" for s in sources],
-    ]
-    if report.missing:
-        lines += ["", "## Missing", "", *[f"- {m}" for m in report.missing]]
-    if report.extra:
-        lines += ["", "## Extra", "", *[f"- {m}" for m in report.extra]]
-    if report.mismatches:
-        lines += ["", "## Mismatches (first 200)", ""]
-        lines += [f"- `{m.action}` {m.where}: {m.detail}" for m in report.mismatches[:200]]
-    return "\n".join(lines) + "\n"

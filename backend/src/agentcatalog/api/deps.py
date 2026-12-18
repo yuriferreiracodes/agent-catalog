@@ -8,6 +8,8 @@ from agentcatalog.catalog.repository import CatalogRepository
 from agentcatalog.discovery.public import discover_public
 from agentcatalog.discovery.runs import DiscoveryRunRepository
 from agentcatalog.discovery.service import DiscoverFn
+from agentcatalog.verify.openapi_diff import fetch_official
+from agentcatalog.verify.service import FetchFn, VerificationRepository
 
 
 def get_catalog_repo(request: Request) -> CatalogRepository:
@@ -20,3 +22,11 @@ def get_run_repo(request: Request) -> DiscoveryRunRepository:
 
 def get_discover() -> DiscoverFn:
     return discover_public
+
+
+def get_verification_repo(request: Request) -> VerificationRepository:
+    return request.app.state.verifications
+
+
+def get_fetch_official() -> FetchFn:
+    return fetch_official

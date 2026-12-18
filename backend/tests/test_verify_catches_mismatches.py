@@ -181,6 +181,13 @@ def _wrong_method(acts):
     by_id(acts, "delete_contact").method = "POST"
 
 
+def _duplicate_endpoint(acts):
+    copy_ = by_id(acts, "get_contacts").model_copy(
+        deep=True, update={"id": "web_list_contacts", "visibility": "private"}
+    )
+    acts.append(copy_)
+
+
 @pytest.mark.parametrize(
     "mutate",
     [
@@ -197,6 +204,7 @@ def _wrong_method(acts):
         _wrong_auth,
         _drop_action,
         _wrong_method,
+        _duplicate_endpoint,
     ],
 )
 def test_each_mutation_is_reported(mutate):

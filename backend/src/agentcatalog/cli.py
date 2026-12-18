@@ -15,7 +15,6 @@ import asyncio
 import json
 import sys
 from collections.abc import Awaitable, Callable
-from dataclasses import asdict
 
 from agentcatalog.api.db import Mongo
 from agentcatalog.catalog.classify import classify
@@ -25,7 +24,8 @@ from agentcatalog.catalog.sync import export_catalog, import_catalog
 from agentcatalog.discovery.public import discover_public
 from agentcatalog.discovery.service import known_private_actions
 from agentcatalog.settings import get_settings
-from agentcatalog.verify.openapi_diff import fetch_official, render_markdown, verify
+from agentcatalog.verify.report import render_markdown
+from agentcatalog.verify.service import verify_actions
 
 
 class CliError(Exception):
@@ -76,31 +76,23 @@ def cmd_verify(args: argparse.Namespace) -> int:
     store = _store(args.product)
     if not store.exists():
         raise CliError(f"no catalog in {store.dir}: run `agentcatalog discover <url>` first")
-    urls = args.spec or store.meta().spec_sources
-    official = fetch_official(urls)
-    report = verify(store.load_all(), official)
+    actions = store.load_all()
+    data = verify_actions(actions, args.spec or store.meta().spec_sources)
     report_dir = store.dir / "verification"
     report_dir.mkdir(parents=True, exist_ok=True)
-    sources = [u for u, _ in official]
-    (report_dir / "public-vs-openapi.md").write_text(render_markdown(report, sources))
-    summary = {
-        "ok": report.ok,
-        "official_ops": report.official_ops,
-        "matched_ops": report.matched_ops,
-        "checked": report.checked,
-        "missing": report.missing,
-        "extra": report.extra,
-        "mismatches": [asdict(m) for m in report.mismatches],
-        "sources": sources,
-    }
-    (report_dir / "public-vs-openapi.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (report_dir / "report.md").write_text(render_markdown(data))
+    (report_dir / "report.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    s = data["summary"]
     print(
-        f"official={report.official_ops} matched={report.matched_ops} missing={len(report.missing)} "
-        f"extra={len(report.extra)} mismatches={len(report.mismatches)} -> {'PASS' if report.ok else 'FAIL'}"
+        f"official={s['official_operations']} matched={s['matched']} exact={s['exact']} missing={s['missing']} "
+        f"extra={s['extra']} mismatches={s['mismatches']} duplicates={s['duplicate_errors']} "
+        f"coverage={s['coverage_percent']}% -> {'PASS' if data['ok'] else 'FAIL'}"
     )
-    for m in report.mismatches[:15]:
-        print(f"  {m.action} {m.where}: {m.detail}")
-    return 0 if report.ok else 1
+    for m in data["mismatches"][:15]:
+        print(f"  {m['action']} {m['where']}: {m['detail']}")
+    for d in data["duplicates"][:15]:
+        print(f"  {'duplicate' if d['error'] else 'warning'} {d['kind']} {d['key']}: {', '.join(d['action_ids'])}")
+    return 0 if data["ok"] else 1
 
 
 async def _with_repo(work: Callable[[CatalogRepository], Awaitable[int]]) -> int:

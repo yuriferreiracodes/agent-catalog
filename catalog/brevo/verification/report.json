@@ -1,0 +1,314 @@
+{
+  "ok": true,
+  "summary": {
+    "official_operations": 324,
+    "catalog_public_actions": 324,
+    "matched": 324,
+    "exact": 324,
+    "missing": 0,
+    "extra": 0,
+    "mismatches": 0,
+    "duplicate_errors": 0,
+    "coverage_percent": 100.0
+  },
+  "by_category": {
+    "account": {
+      "official": 2,
+      "matched": 2,
+      "exact": 2,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "automation": {
+      "official": 3,
+      "matched": 3,
+      "exact": 3,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "balance": {
+      "official": 18,
+      "matched": 18,
+      "exact": 18,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "branding": {
+      "official": 6,
+      "matched": 6,
+      "exact": 6,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "companies": {
+      "official": 9,
+      "matched": 9,
+      "exact": 9,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "consentGroups": {
+      "official": 5,
+      "matched": 5,
+      "exact": 5,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "contacts": {
+      "official": 29,
+      "matched": 29,
+      "exact": 29,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "conversations": {
+      "official": 10,
+      "matched": 10,
+      "exact": 10,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "coupons": {
+      "official": 5,
+      "matched": 5,
+      "exact": 5,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "customObjects": {
+      "official": 4,
+      "matched": 4,
+      "exact": 4,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "deals": {
+      "official": 11,
+      "matched": 11,
+      "exact": 11,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "domains": {
+      "official": 5,
+      "matched": 5,
+      "exact": 5,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "ecommerce": {
+      "official": 26,
+      "matched": 26,
+      "exact": 26,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "emailCampaigns": {
+      "official": 13,
+      "matched": 13,
+      "exact": 13,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "emailEditor": {
+      "official": 3,
+      "matched": 3,
+      "exact": 3,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "event": {
+      "official": 3,
+      "matched": 3,
+      "exact": 3,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "externalFeeds": {
+      "official": 5,
+      "matched": 5,
+      "exact": 5,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "files": {
+      "official": 5,
+      "matched": 5,
+      "exact": 5,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "inboundParsing": {
+      "official": 3,
+      "matched": 3,
+      "exact": 3,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "masterAccount": {
+      "official": 31,
+      "matched": 31,
+      "exact": 31,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "notes": {
+      "official": 5,
+      "matched": 5,
+      "exact": 5,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "payments": {
+      "official": 3,
+      "matched": 3,
+      "exact": 3,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "process": {
+      "official": 2,
+      "matched": 2,
+      "exact": 2,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "program": {
+      "official": 12,
+      "matched": 12,
+      "exact": 12,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "reward": {
+      "official": 10,
+      "matched": 10,
+      "exact": 10,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "segments": {
+      "official": 7,
+      "matched": 7,
+      "exact": 7,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "senders": {
+      "official": 7,
+      "matched": 7,
+      "exact": 7,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "smsCampaigns": {
+      "official": 10,
+      "matched": 10,
+      "exact": 10,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "tasks": {
+      "official": 6,
+      "matched": 6,
+      "exact": 6,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "tier": {
+      "official": 10,
+      "matched": 10,
+      "exact": 10,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "transactionalEmails": {
+      "official": 22,
+      "matched": 22,
+      "exact": 22,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "transactionalSms": {
+      "official": 4,
+      "matched": 4,
+      "exact": 4,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "transactionalWhatsApp": {
+      "official": 2,
+      "matched": 2,
+      "exact": 2,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "user": {
+      "official": 11,
+      "matched": 11,
+      "exact": 11,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "wallet": {
+      "official": 2,
+      "matched": 2,
+      "exact": 2,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "webhooks": {
+      "official": 6,
+      "matched": 6,
+      "exact": 6,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "whatsAppCampaigns": {
+      "official": 9,
+      "matched": 9,
+      "exact": 9,
+      "missing": 0,
+      "coverage_percent": 100.0
+    }
+  },
+  "catalog": {
+    "actions": 324,
+    "by_visibility": {
+      "public": 324
+    },
+    "by_replay_status": {
+      "not_run": 324
+    }
+  },
+  "checked": {
+    "operations": 324,
+    "request_bodies": 139,
+    "request_schemas": 139,
+    "responses": 1124,
+    "response_schemas": 1124,
+    "parameters": 607
+  },
+  "missing": [],
+  "extra": [],
+  "mismatches": [],
+  "duplicates": [],
+  "official_repeats": [],
+  "sources": [
+    "https://developers.brevo.com/openapi/email-api.json",
+    "https://developers.brevo.com/openapi/transactional-sms.json",
+    "https://developers.brevo.com/openapi/transactional-whatsapp.json",
+    "https://developers.brevo.com/openapi/marketing-campaigns.json",
+    "https://developers.brevo.com/openapi/contact-management.json",
+    "https://developers.brevo.com/openapi/segments-management.json",
+    "https://developers.brevo.com/openapi/events.json",
+    "https://developers.brevo.com/openapi/object-management.json",
+    "https://developers.brevo.com/openapi/accounts-and-settings.json",
+    "https://developers.brevo.com/openapi/sales-crm.json",
+    "https://developers.brevo.com/openapi/conversations.json",
+    "https://developers.brevo.com/openapi/ecommerce.json",
+    "https://developers.brevo.com/openapi/loyalty.json",
+    "https://developers.brevo.com/openapi/wallet.json",
+    "https://developers.brevo.com/openapi/automation.json"
+  ]
+}

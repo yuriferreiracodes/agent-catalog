@@ -19,6 +19,8 @@ from agentcatalog.catalog.model import Action, CatalogMeta
 from agentcatalog.catalog.repository import CatalogRepository, NotFound
 from agentcatalog.discovery.public import discover_public
 from agentcatalog.discovery.runs import DiscoveryRunRepository, RunResult
+from agentcatalog.verify.openapi_diff import fetch_official
+from agentcatalog.verify.service import FetchFn, VerificationRepository, verify_actions
 
 log = logging.getLogger(__name__)
 
@@ -38,11 +40,25 @@ async def known_private_actions(catalog: CatalogRepository, product: str) -> lis
     return [a for a in actions if a.visibility == "private"]
 
 
+async def verify_version(
+    product: str,
+    version: int,
+    actions: list[Action],
+    spec_urls: list[str],
+    verifications: VerificationRepository,
+    fetch: FetchFn = fetch_official,
+) -> dict[str, Any]:
+    data = await asyncio.to_thread(verify_actions, actions, spec_urls, fetch)
+    return await verifications.save(product, version, data)
+
+
 async def run_public_discovery(
     run_id: str,
     runs: DiscoveryRunRepository,
     catalog: CatalogRepository,
     discover: DiscoverFn = discover_public,
+    verifications: VerificationRepository | None = None,
+    fetch: FetchFn = fetch_official,
 ) -> None:
     loop = asyncio.get_running_loop()
     run = await runs.mark_running(run_id)
@@ -62,17 +78,45 @@ async def run_public_discovery(
         version, created = await catalog.save(meta, actions, source="discover")
         state = f"saved as version {version.version}" if created else f"no changes, kept version {version.version}"
         await runs.add_event(run_id, "saved", f"{len(actions)} actions {state}", {"version": version.version})
-        await runs.succeed(
-            run_id,
-            RunResult(
-                product=version.product,
-                version=version.version,
-                new_version=created,
-                counts=version.counts,
-                skipped_operations=skipped,
-            ),
+        result = RunResult(
+            product=version.product,
+            version=version.version,
+            new_version=created,
+            counts=version.counts,
+            skipped_operations=skipped,
         )
+        if verifications is not None:
+            await _verify_after_discovery(run_id, runs, verifications, result, actions, meta.spec_sources, fetch)
+        await runs.succeed(run_id, result)
     except Exception as exc:  # background task boundary: every failure must end up on the run
         log.exception("discovery run %s failed", run_id)
         await runs.add_event(run_id, "error", str(exc))
         await runs.fail(run_id, f"{exc.__class__.__name__}: {exc}")
+
+
+async def _verify_after_discovery(
+    run_id: str,
+    runs: DiscoveryRunRepository,
+    verifications: VerificationRepository,
+    result: RunResult,
+    actions: list[Action],
+    spec_urls: list[str],
+    fetch: FetchFn,
+) -> None:
+    """Check the new version against the official spec. A failed check is reported on
+    the run but does not fail it: the catalog was saved."""
+    await runs.add_event(run_id, "verify", "Comparing the catalog with the official spec")
+    try:
+        data = await verify_version(result.product, result.version, actions, spec_urls, verifications, fetch)
+    except Exception as exc:  # network or spec problems: report, keep the run
+        await runs.add_event(run_id, "verify", f"Verification could not run: {exc}")
+        return
+    s = data["summary"]
+    result.verification_ok, result.coverage_percent = data["ok"], s["coverage_percent"]
+    await runs.add_event(
+        run_id,
+        "verified",
+        f"{'PASS' if data['ok'] else 'FAIL'}: coverage {s['coverage_percent']}%, missing {s['missing']}, "
+        f"mismatches {s['mismatches']}, duplicates {s['duplicate_errors']}",
+        {"ok": data["ok"], "coverage_percent": s["coverage_percent"]},
+    )
