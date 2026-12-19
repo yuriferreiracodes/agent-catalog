@@ -211,6 +211,8 @@ docker compose up --build
 
 Ports busy? Set other host ports: `API_PORT=8100 UI_PORT=5273 docker compose up --build`.
 
+**Dev mode** (for changing the code): `docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build`. It mounts `backend/src` and `frontend/src`: the API reloads when a Python file changes and Vite updates the UI, with no rebuild. A plain rebuild after a code change is also fast (about 3 s): the Dockerfile installs Chromium before it copies the code, so the browser stays in the build cache.
+
 ### Without Docker
 
 Requires [uv](https://docs.astral.sh/uv/), Node 22 and a MongoDB on `localhost:27017`.
@@ -232,6 +234,7 @@ uv run agentcatalog record https://app.brevo.com --url https://www.brevo.com --a
 uv run agentcatalog run get_account_permissions        # run one action with the connected account
 uv run agentcatalog e2e --api http://localhost:8000    # end-to-end check on a real account, then export
 uv run pytest -q                                    # MongoDB tests are skipped if no MongoDB is running
+uv run pytest -q -m "not slow"                      # skip the 8 real-browser tests (~25 s instead of ~65 s); CI runs all
 
 cd ../frontend
 npm ci
