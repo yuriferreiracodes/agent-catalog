@@ -1,0 +1,52 @@
+{
+  "id": "20261219-220046.a42673.consent_groups_get_consent_groups",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "consent_groups_get_consent_groups",
+  "action_name": "List all consent groups",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/contacts/consent-groups",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T22:00:46+00:00",
+  "duration_ms": 609,
+  "outcome": "auth_failed",
+  "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "limit": 1,
+      "offset": 0
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/contacts/consent-groups?limit=1&offset=0",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "CONSENT_GROUP_NOT_ENABLED",
+          "message": "consent group is not enabled for this client"
+        }
+      }
+    }
+  ]
+}

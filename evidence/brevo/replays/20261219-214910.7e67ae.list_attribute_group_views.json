@@ -1,0 +1,68 @@
+{
+  "id": "20261219-214910.7e67ae.list_attribute_group_views",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "list_attribute_group_views",
+  "action_name": "List attribute group views",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/object-config/attribute-group-view",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:49:10+00:00",
+  "duration_ms": 639,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "object_type": "companies"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://crm-backend-api.brevo.com/crm/backend/object-config/attribute-group-view?object_type=companies",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "id": "***",
+            "accountId": "***",
+            "groupName": "Informações",
+            "description": "Attributes group for companies",
+            "component": "details",
+            "objectType": "companies",
+            "attributes": [
+              "owner",
+              "name",
+              "domain",
+              "... 2 more"
+            ],
+            "createdAt": "2026-12-19T01:58:02.261Z",
+            "updatedAt": "0001-01-01T00:00:00Z"
+          }
+        ]
+      }
+    }
+  ]
+}

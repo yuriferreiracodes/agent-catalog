@@ -129,8 +129,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-185116.825cfd.tasks_delete_atask.json",
-    "verified_at": "2026-12-19T18:51:16+00:00",
+    "evidence": "evidence/brevo/replays/20261219-221324.7ceb52.tasks_delete_atask.json",
+    "verified_at": "2026-12-19T22:13:24+00:00",
     "note": "checked with tasks_get_atask: the item is gone"
   }
 }

@@ -137,6 +137,10 @@
     {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_deal_attributes.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_deal_attributes.json"
     }
   ],
   "replay_hints": {

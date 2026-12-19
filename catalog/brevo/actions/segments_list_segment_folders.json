@@ -3,7 +3,7 @@
   "name": "Get all segment folders",
   "description": "Get the folders of your account, with the number of segments in each. Use a folder `id` as `segmentFolderId` to create a segment in it, move a segment to it, or list its segments.\n\nIf the account has no default folder yet, this request creates it, named `My Segments`, as the Brevo app does. Folders cannot be created, renamed, or deleted through the API yet.",
   "category": "segments",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -305,14 +305,27 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/segments-management.json",
       "operation_id": "segments_listSegmentFolders"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_segment_folders.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "segments_list_segment_folders",
+    "private_endpoint": {
+      "base_url": "https://segments-api.brevo.com",
+      "path": "/segment/folder/listing"
+    }
+  },
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-182627.5144cb.segments_list_segment_folders.json",
-    "verified_at": "2026-12-19T18:26:27+00:00",
+    "evidence": "evidence/brevo/replays/20261219-215705.e182a9.segments_list_segment_folders.json",
+    "verified_at": "2026-12-19T21:57:05+00:00",
     "note": "HTTP 200"
   }
 }

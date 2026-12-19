@@ -1,0 +1,64 @@
+{
+  "id": "20261219-214902.2c86ec.get_validation_info",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "get_validation_info",
+  "action_name": "Get compliance validation information",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://onboarding-backend-api.brevo.com/compliance/validation-info",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:49:02+00:00",
+  "duration_ms": 724,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://onboarding-backend-api.brevo.com/compliance/validation-info",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "isActive": true,
+          "profileCompleted": true,
+          "phoneValidated": false,
+          "isAccessible": true,
+          "data": [
+            {
+              "client_id": 13202883,
+              "action": "account_validate",
+              "timestamp": "2026-12-18 21:30:24",
+              "source": "Onboarding",
+              "allow_auto_revalidation": true,
+              "account_statement": "account_validate_ws",
+              "status": "never_invalidated"
+            }
+          ],
+          "hideDomainVerification": false
+        }
+      }
+    }
+  ]
+}

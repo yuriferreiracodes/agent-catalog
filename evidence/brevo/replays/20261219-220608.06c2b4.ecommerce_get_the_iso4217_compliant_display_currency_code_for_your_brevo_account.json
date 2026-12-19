@@ -1,0 +1,46 @@
+{
+  "id": "20261219-220608.06c2b4.ecommerce_get_the_iso4217_compliant_display_currency_code_for_your_brevo_account",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "ecommerce_get_the_iso4217_compliant_display_currency_code_for_your_brevo_account",
+  "action_name": "Get the ISO 4217 compliant display currency code for your Brevo account",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/ecommerce/config/displayCurrency",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T22:06:08+00:00",
+  "duration_ms": 601,
+  "outcome": "auth_failed",
+  "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/ecommerce/config/displayCurrency",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "Forbidden"
+        }
+      }
+    }
+  ]
+}

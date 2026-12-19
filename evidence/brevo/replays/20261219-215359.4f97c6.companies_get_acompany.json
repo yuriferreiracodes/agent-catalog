@@ -1,0 +1,64 @@
+{
+  "id": "20261219-215359.4f97c6.companies_get_acompany",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "companies_get_acompany",
+  "action_name": "Get a company",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/companies/6b26fcf48ac7d908d3c840c0",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:53:59+00:00",
+  "duration_ms": 593,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "id": "***"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/companies/***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "***",
+          "attributes": {
+            "created_at": "***",
+            "last_updated_at": "***",
+            "name": "***",
+            "number_of_contacts": 0,
+            "owner": "***",
+            "owner_assign_date": "***"
+          },
+          "linkedContactsIds": [],
+          "createdBy": "***",
+          "linkedDealsIds": [],
+          "refs": {
+            "linkedContacts": null
+          }
+        }
+      }
+    }
+  ]
+}

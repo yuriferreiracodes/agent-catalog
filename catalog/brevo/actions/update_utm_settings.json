@@ -46,8 +46,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-185431.887197.update_utm_settings.json",
-    "verified_at": "2026-12-19T18:54:31+00:00",
-    "note": "checked with get_utm_settings: the item shows the new values"
+    "evidence": "evidence/brevo/replays/20261219-215332.adfdbd.update_utm_settings.json",
+    "verified_at": "2026-12-19T21:53:32+00:00",
+    "note": "checked with get_utm_settings: the item shows the 1 new value(s)"
   }
 }

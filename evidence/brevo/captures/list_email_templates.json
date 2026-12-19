@@ -1,0 +1,122 @@
+{
+  "action_id": "list_email_templates",
+  "endpoint": "GET https://email-campaigns-backend.brevo.com/email-template/api/templates",
+  "captured_at": "2026-12-19T21:26:42+00:00",
+  "origin": "ai-explore-submit",
+  "calls_seen": 2,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates?page_number=***&current_status=***&paging_limit=***",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "templates": [
+            {
+              "template_id": 4,
+              "name": "Modelo padrão - Acompanhamento de cancelamento de assinatura",
+              "status": "active",
+              "last_modified": "2026-12-19 17:37:00",
+              "is_content_available": true,
+              "shared_by_name": "",
+              "tag": "",
+              "created_at": "2026-12-19 17:37:00",
+              "shared_update_available": false
+            },
+            {
+              "template_id": 3,
+              "name": "Modelo padrão – Confirmação final",
+              "status": "active",
+              "last_modified": "2026-12-19 17:37:00",
+              "is_content_available": true,
+              "shared_by_name": "",
+              "tag": "",
+              "created_at": "2026-12-19 17:37:00",
+              "shared_update_available": false
+            },
+            {
+              "template_id": 2,
+              "name": "Confirmação Simples do Modelo Padrão",
+              "status": "active",
+              "last_modified": "2026-12-19 17:37:00",
+              "is_content_available": true,
+              "shared_by_name": "",
+              "tag": "",
+              "created_at": "2026-12-19 17:37:00",
+              "shared_update_available": false
+            },
+            "... 1 more"
+          ],
+          "total_records": 4,
+          "total_pages": 1
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates?page_number=***&paging_limit=***&sort_by=id&sort_order=desc&thumblink=true&editor_types=***",
+        "headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "templates": [
+            {
+              "template_id": 4,
+              "name": "Modelo padrão - Acompanhamento de cancelamento de assinatura",
+              "editor_type": 4,
+              "thumblink": ""
+            },
+            {
+              "template_id": 3,
+              "name": "Modelo padrão – Confirmação final",
+              "editor_type": 4,
+              "thumblink": ""
+            },
+            {
+              "template_id": 2,
+              "name": "Confirmação Simples do Modelo Padrão",
+              "editor_type": 4,
+              "thumblink": ""
+            },
+            "... 1 more"
+          ],
+          "total_records": 4,
+          "total_pages": 1
+        }
+      }
+    }
+  ]
+}

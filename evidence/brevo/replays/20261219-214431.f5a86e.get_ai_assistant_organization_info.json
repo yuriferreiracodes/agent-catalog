@@ -1,0 +1,57 @@
+{
+  "id": "20261219-214431.f5a86e.get_ai_assistant_organization_info",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "get_ai_assistant_organization_info",
+  "action_name": "Get AI assistant organization information",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://ai-assistant-backend.brevo.com/organization",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:44:31+00:00",
+  "duration_ms": 667,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://ai-assistant-backend.brevo.com/organization",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "***",
+          "client_id": 13202883,
+          "organization_type": "***",
+          "is_archived": false,
+          "is_locked": false,
+          "pricing_version": "v5",
+          "is_enterprise": false,
+          "mission_onboarding_done": false,
+          "ukb_onboarding_done": false
+        }
+      }
+    }
+  ]
+}

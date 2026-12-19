@@ -1,8 +1,8 @@
 {
   "id": "get_email_campaign_config",
-  "name": "Get email campaign configuration",
-  "description": "Fetch configuration settings related to email campaigns, including branding and limits.",
-  "category": "settings",
+  "name": "Get email campaign config",
+  "description": "Retrieve email campaign account configuration including branding, default sender settings, tracking options, plan information, and authorized actions.",
+  "category": "campaigns",
   "visibility": "private",
   "effect": "read",
   "method": "GET",
@@ -335,15 +335,15 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 4,
+    "calls_seen": 2,
     "sent_during_capture": true,
     "headers_seen": []
   },
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-182246.7f8e67.get_email_campaign_config.json",
-    "verified_at": "2026-12-19T18:22:46+00:00",
+    "evidence": "evidence/brevo/replays/20261219-214522.9bb33d.get_email_campaign_config.json",
+    "verified_at": "2026-12-19T21:45:22+00:00",
     "note": "HTTP 200"
   }
 }

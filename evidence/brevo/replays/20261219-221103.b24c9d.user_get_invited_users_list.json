@@ -1,0 +1,64 @@
+{
+  "id": "20261219-221103.b24c9d.user_get_invited_users_list",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "user_get_invited_users_list",
+  "action_name": "Get the list of all your users",
+  "visibility": "both",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/organization/invited/users",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T22:11:03+00:00",
+  "duration_ms": 656,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [
+    "users/0/is_***: True is not of type 'string'"
+  ],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/organization/invited/users",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "users": [
+            {
+              "id": "***",
+              "email": "***",
+              "name": "***",
+              "is_***": true,
+              "status": "active",
+              "feature_access": {
+                "marketing": "***",
+                "conversations": "***",
+                "crm": "***",
+                "transactional": "***",
+                "phone": "***"
+              },
+              "locale": "pt_BR"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

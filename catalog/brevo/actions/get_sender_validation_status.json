@@ -1,0 +1,79 @@
+{
+  "id": "get_sender_validation_status",
+  "name": "Get sender validation status",
+  "description": "Returns validation results for a specific sender-related resource, including validation status, misconfigured IPs, and success. The main inputs are senderId and id from the URL path.",
+  "category": "senders",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://marketing-campaign-api.brevo.com",
+  "path": "/marketing-campaign/api/senders/{senderId}/{id}/validate",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "senderId",
+      "in": "path",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "sender_validation_status": {
+              "type": "string"
+            },
+            "sender_misconfigured_ips": {
+              "type": "string"
+            },
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "sender_misconfigured_ips",
+            "sender_validation_status",
+            "success"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_sender_validation_status.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214808.cc9d0e.get_sender_validation_status.json",
+    "verified_at": "2026-12-19T21:48:08+00:00",
+    "note": "HTTP 200"
+  }
+}

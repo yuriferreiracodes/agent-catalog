@@ -1,0 +1,61 @@
+{
+  "id": "20261219-215102.ed9568.get_plan_info",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "get_plan_info",
+  "action_name": "Get plan information",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://phone-management-api.brevo.com/plan",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:51:02+00:00",
+  "duration_ms": 737,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://phone-management-api.brevo.com/plan",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "has_no_plan": false,
+          "plan": "no_plan",
+          "features": {
+            "can_use_phone": false,
+            "call_report": false,
+            "phone_line_advanced_settings": false,
+            "geo_permission": false,
+            "call_transfer": false
+          },
+          "is_pro_trial": false,
+          "is_ent": false,
+          "pricing_version": "v5",
+          "nb_available_free_slots_phone_lines": "***"
+        }
+      }
+    }
+  ]
+}

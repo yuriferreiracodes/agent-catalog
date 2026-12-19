@@ -1,6 +1,6 @@
 {
   "product": "brevo",
-  "started_at": "2026-12-19T18:59:06+00:00",
+  "started_at": "2026-12-19T21:50:29+00:00",
   "ok": true,
   "redacted": true,
   "steps": [
@@ -35,19 +35,23 @@
     {
       "name": "fresh agent: public actions",
       "ok": true,
-      "summary": "2 public action(s) passed by a fresh agent (contacts_get_contacts, contacts_get_lists)",
+      "summary": "4 public action(s) passed by a fresh agent (contacts_get_contacts, contacts_get_lists, contacts_get_contacts, contacts_get_lists)",
       "details": {
         "question": "How many contacts and how many contact lists does my account have?",
         "steps": [
           "user: How many contacts and how many contact lists does my account have?",
-          "search: contacts list all contacts count -> 10 actions",
-          "search: contact lists list all lists count -> 10 actions",
+          "search: contacts lists count -> 10 actions",
+          "search: get contacts lists -> 10 actions",
+          "search: contacts -> 10 actions",
+          "search: lists -> 10 actions",
           "load: contacts_get_contacts, contacts_get_lists",
           "action contacts_get_contacts via public: HTTP 200 -> passed",
           "action contacts_get_lists via public: HTTP 200 -> passed",
-          "assistant: Your account has 2 contacts and 2 contact lists. I checked this by reading the contacts collection and the lists collection directly in Brevo with `limit=1`, then using the `count` returned by each endpoint rather than estimating from the page results."
+          "action contacts_get_contacts via public: HTTP 200 -> passed",
+          "action contacts_get_lists via public: HTTP 200 -> passed",
+          "assistant: Your account has 1 contact and 2 contact lists. I checked this by reading the contacts endpoint and the lists endpoint directly; the lists endpoint returned `count: 2`, and for contacts I verified `count: 1` and confirmed there were no additional contacts at the next offset."
         ],
-        "answer": "Your account has 2 contacts and 2 contact lists. I checked this by reading the contacts collection and the lists collection directly in Brevo with `limit=1`, then using the `count` returned by each endpoint rather than estimating from the page results.",
+        "answer": "Your account has 1 contact and 2 contact lists. I checked this by reading the contacts endpoint and the lists endpoint directly; the lists endpoint returned `count: 2`, and for contacts I verified `count: 1` and confirmed there were no additional contacts at the next offset.",
         "runs": [
           {
             "action": "contacts_get_contacts",
@@ -56,7 +60,7 @@
             "endpoint": "GET https://api.brevo.com/v3/contacts",
             "status": "passed",
             "by_fresh_agent": true,
-            "evidence": "replays/20261219-185920.d5efb8.contacts_get_contacts.json"
+            "evidence": "replays/20261219-215043.4d4ad4.contacts_get_contacts.json"
           },
           {
             "action": "contacts_get_lists",
@@ -65,7 +69,25 @@
             "endpoint": "GET https://api.brevo.com/v3/contacts/lists",
             "status": "passed",
             "by_fresh_agent": true,
-            "evidence": "replays/20261219-185921.4c2691.contacts_get_lists.json"
+            "evidence": "replays/20261219-215044.6ae4da.contacts_get_lists.json"
+          },
+          {
+            "action": "contacts_get_contacts",
+            "visibility": "both",
+            "route": "public",
+            "endpoint": "GET https://api.brevo.com/v3/contacts",
+            "status": "passed",
+            "by_fresh_agent": true,
+            "evidence": "replays/20261219-215049.2ac390.contacts_get_contacts.json"
+          },
+          {
+            "action": "contacts_get_lists",
+            "visibility": "both",
+            "route": "public",
+            "endpoint": "GET https://api.brevo.com/v3/contacts/lists",
+            "status": "passed",
+            "by_fresh_agent": true,
+            "evidence": "replays/20261219-215049.00c244.contacts_get_lists.json"
           }
         ]
       }
@@ -73,26 +95,27 @@
     {
       "name": "fresh agent: private actions",
       "ok": true,
-      "summary": "7 private action(s) passed by a fresh agent (get_account_permissions, get_plan_info, get_plan_manager_info, get_client_info, get_profile_information, get_invitation_limit, get_user_permissions)",
+      "summary": "8 private action(s) passed by a fresh agent (get_account_permissions, get_plan_info, get_user_privileges, get_client_info, get_invitation_limit, get_profile_information, get_account_apps_information, get_credit_and_plan_info)",
       "details": {
         "question": "Use only the web app's private actions (visibility private), not the public API: what permissions and limits does my account have?",
         "steps": [
           "user: Use only the web app's private actions (visibility private), not the public API: what permissions and limits does my account have?",
-          "search: account permissions -> 10 actions",
-          "search: account limits -> 10 actions",
-          "search: plan details -> 10 actions",
-          "search: profile account -> 10 actions",
-          "load: get_account_permissions, get_plan_info, get_plan_manager_info, get_client_info, get_profile_information, get_invitation_limit, get_user_permissions",
+          "search: permissions user roles account private -> 10 actions",
+          "search: plan limits credits quotas private -> 10 actions",
+          "search: account settings organization private -> 10 actions",
+          "search: profile current user private -> 10 actions",
+          "load: get_account_permissions, get_credit_and_plan_info, get_plan_info, get_user_privileges, get_client_info, get_invitation_limit, get_profile_information, get_account_apps_information",
           "action get_account_permissions via private: HTTP 200 -> passed",
           "action get_plan_info via private: HTTP 200 -> passed",
-          "action get_plan_manager_info via private: HTTP 200 -> passed",
+          "action get_user_privileges via private: HTTP 200 -> passed",
           "action get_client_info via private: HTTP 200 -> passed",
-          "action get_profile_information via private: HTTP 200 -> passed",
           "action get_invitation_limit via private: HTTP 200 -> passed",
-          "action get_user_permissions via private: HTTP 200 -> passed",
-          "assistant: I checked your account only with private web-app reads: `get_account_permissions`, `get_plan_info`, `get_plan_manager_info`, `get_invitation_limit`, `get_profile_information`, `get_user_permissions`, and `get_client_info`. Your account is owner-controlled and non-enterprise/free, with account permissions showing `template`, `email`, and `sender_ip_domain` = `any`; sender IP enabled; dedicated IP disabled; transactional sending by shared IP enabled; branded domains enabled; DKIM/domain-auth features partly enabled; and current-user permissions including `manage_program`, `publish_program`, `manage_balance`, `manage_tier`, `manage_rewards`, and `manage_rules`.\n\nYour main limits are: invitation limit `1`, phone-line free slots `0`, phone/call features disabled, CRM pipeline addon enabled with max `1` and used `1`, and CRM deals enabled with max `50` and used `0`; I checked these by cross-reading the permissions endpoint with the plan and plan-manager endpoints, which also showed the account as active on a free plan through `2027-01-18` (while `/plan` returned `plan: no_plan`, so I relied on `/crm/backend/plan-manager-info` for the concrete plan state)."
+          "action get_profile_information via private: HTTP 200 -> passed",
+          "action get_account_apps_information via private: HTTP 200 -> passed",
+          "action get_credit_and_plan_info via private: HTTP 200 -> passed",
+          "assistant: Using only private web-app actions, I checked your account with `get_account_permissions`, `get_user_privileges`, `get_credit_and_plan_info`, `get_plan_info`, `get_invitation_limit`, `get_client_info`, `get_profile_information`, and `get_account_apps_information`: you are the account owner, on a self-serve non-enterprise account, with activated apps for automation, email campaigns, transactional email, CRM, phone, meetings, and WhatsApp; your user privileges are enabled for API access, contacts CRUD/view/import/export/lists/forms, templates CRUD/send, campaigns/email/facebook CRUD/send, SMS CRUD/send, workflows CRUD/activate/settings, organization members, and CRM/companies management and reports. Account-level feature permissions show `template`, `email`, and `sender_ip_domain` set to `any`, sender IP enabled, transactional email over shared IP enabled, branded domains and domain/DKIM auth enabled, but dedicated IP is not enabled, custom objects are unavailable, and phone-plan features are off with 0 free phone-line slots.\n\nYour current limits/quotas are: Free email plan, 300 emails/day remaining out of 300, 100 emails/hour quota, 100,000 marketing contacts limit with 0 used, 0 SMS credits, 0 WhatsApp credits, 0 impressions, sales deals left 0, and invitation limit 1; I verified each of these directly from the private read responses above rather than the public API."
         ],
-        "answer": "I checked your account only with private web-app reads: `get_account_permissions`, `get_plan_info`, `get_plan_manager_info`, `get_invitation_limit`, `get_profile_information`, `get_user_permissions`, and `get_client_info`. Your account is owner-controlled and non-enterprise/free, with account permissions showing `template`, `email`, and `sender_ip_domain` = `any`; sender IP enabled; dedicated IP disabled; transactional sending by shared IP enabled; branded domains enabled; DKIM/domain-auth features partly enabled; and current-user permissions including `manage_program`, `publish_program`, `manage_balance`, `manage_tier`, `manage_rewards`, and `manage_rules`.\n\nYour main limits are: invitation limit `1`, phone-line free slots `0`, phone/call features disabled, CRM pipeline addon enabled with max `1` and used `1`, and CRM deals enabled with max `50` and used `0`; I checked these by cross-reading the permissions endpoint with the plan and plan-manager endpoints, which also showed the account as active on a free plan through `2027-01-18` (while `/plan` returned `plan: no_plan`, so I relied on `/crm/backend/plan-manager-info` for the concrete plan state).",
+        "answer": "Using only private web-app actions, I checked your account with `get_account_permissions`, `get_user_privileges`, `get_credit_and_plan_info`, `get_plan_info`, `get_invitation_limit`, `get_client_info`, `get_profile_information`, and `get_account_apps_information`: you are the account owner, on a self-serve non-enterprise account, with activated apps for automation, email campaigns, transactional email, CRM, phone, meetings, and WhatsApp; your user privileges are enabled for API access, contacts CRUD/view/import/export/lists/forms, templates CRUD/send, campaigns/email/facebook CRUD/send, SMS CRUD/send, workflows CRUD/activate/settings, organization members, and CRM/companies management and reports. Account-level feature permissions show `template`, `email`, and `sender_ip_domain` set to `any`, sender IP enabled, transactional email over shared IP enabled, branded domains and domain/DKIM auth enabled, but dedicated IP is not enabled, custom objects are unavailable, and phone-plan features are off with 0 free phone-line slots.\n\nYour current limits/quotas are: Free email plan, 300 emails/day remaining out of 300, 100 emails/hour quota, 100,000 marketing contacts limit with 0 used, 0 SMS credits, 0 WhatsApp credits, 0 impressions, sales deals left 0, and invitation limit 1; I verified each of these directly from the private read responses above rather than the public API.",
         "runs": [
           {
             "action": "get_account_permissions",
@@ -101,7 +124,7 @@
             "endpoint": "GET https://ip-management-api.brevo.com/api/account/permissions",
             "status": "passed",
             "by_fresh_agent": true,
-            "evidence": "replays/20261219-185931.2addde.get_account_permissions.json"
+            "evidence": "replays/20261219-215101.9b7df4.get_account_permissions.json"
           },
           {
             "action": "get_plan_info",
@@ -110,16 +133,16 @@
             "endpoint": "GET https://phone-management-api.brevo.com/plan",
             "status": "passed",
             "by_fresh_agent": true,
-            "evidence": "replays/20261219-185932.0f20e0.get_plan_info.json"
+            "evidence": "replays/20261219-215102.ed9568.get_plan_info.json"
           },
           {
-            "action": "get_plan_manager_info",
+            "action": "get_user_privileges",
             "visibility": "private",
             "route": "private",
-            "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/plan-manager-info",
+            "endpoint": "GET https://marketing-notification.brevo.com/marketing/user-privilege",
             "status": "passed",
             "by_fresh_agent": true,
-            "evidence": "replays/20261219-185935.896ba6.get_plan_manager_info.json"
+            "evidence": "replays/20261219-215103.174cf7.get_user_privileges.json"
           },
           {
             "action": "get_client_info",
@@ -128,16 +151,7 @@
             "endpoint": "GET https://marketing-common-api.brevo.com/client/info",
             "status": "passed",
             "by_fresh_agent": true,
-            "evidence": "replays/20261219-185936.472700.get_client_info.json"
-          },
-          {
-            "action": "get_profile_information",
-            "visibility": "private",
-            "route": "private",
-            "endpoint": "GET https://onboarding-backend-api.brevo.com/profile/information",
-            "status": "passed",
-            "by_fresh_agent": true,
-            "evidence": "replays/20261219-185937.7973cb.get_profile_information.json"
+            "evidence": "replays/20261219-215103.9ed76f.get_client_info.json"
           },
           {
             "action": "get_invitation_limit",
@@ -146,16 +160,34 @@
             "endpoint": "GET https://user-management-api.brevo.com/user/invitation/limit",
             "status": "passed",
             "by_fresh_agent": true,
-            "evidence": "replays/20261219-185937.92ced0.get_invitation_limit.json"
+            "evidence": "replays/20261219-215104.ab1538.get_invitation_limit.json"
           },
           {
-            "action": "get_user_permissions",
+            "action": "get_profile_information",
             "visibility": "private",
             "route": "private",
-            "endpoint": "GET https://loyalty-api.brevo.com/loyalty/get-user-permissions",
+            "endpoint": "GET https://onboarding-backend-api.brevo.com/profile/information",
             "status": "passed",
             "by_fresh_agent": true,
-            "evidence": "replays/20261219-185938.25074d.get_user_permissions.json"
+            "evidence": "replays/20261219-215105.a3eed3.get_profile_information.json"
+          },
+          {
+            "action": "get_account_apps_information",
+            "visibility": "private",
+            "route": "private",
+            "endpoint": "GET https://account-app.brevo.com/account/apps/information",
+            "status": "passed",
+            "by_fresh_agent": true,
+            "evidence": "replays/20261219-215105.574eea.get_account_apps_information.json"
+          },
+          {
+            "action": "get_credit_and_plan_info",
+            "visibility": "private",
+            "route": "private",
+            "endpoint": "GET https://sidebar-backend.brevo.com/sidebar/api/v2/credit",
+            "status": "passed",
+            "by_fresh_agent": true,
+            "evidence": "replays/20261219-215106.02a086.get_credit_and_plan_info.json"
           }
         ],
         "without_credentials": [
@@ -170,7 +202,7 @@
             "note": "without credentials: HTTP 403"
           },
           {
-            "action": "get_plan_manager_info",
+            "action": "get_user_privileges",
             "refused": true,
             "note": "without credentials: HTTP 403"
           },
@@ -180,17 +212,22 @@
             "note": "without credentials: HTTP 403"
           },
           {
-            "action": "get_profile_information",
-            "refused": true,
-            "note": "without credentials: HTTP 403"
-          },
-          {
             "action": "get_invitation_limit",
             "refused": true,
             "note": "without credentials: HTTP 403"
           },
           {
-            "action": "get_user_permissions",
+            "action": "get_profile_information",
+            "refused": true,
+            "note": "without credentials: HTTP 403"
+          },
+          {
+            "action": "get_account_apps_information",
+            "refused": true,
+            "note": "without credentials: HTTP 302"
+          },
+          {
+            "action": "get_credit_and_plan_info",
             "refused": true,
             "note": "without credentials: HTTP 403"
           }
@@ -200,67 +237,97 @@
     {
       "name": "fresh agent: Eduardo (writes)",
       "ok": true,
-      "summary": "2 write(s) approved and passed (contacts_create_list, contacts_create_contact); contact found in Brevo, in lists [17]",
+      "summary": "2 write(s) approved and passed (contacts_create_list, contacts_create_contact); contact found in the product, in Newsletter ([18])",
       "details": {
         "request": "Create a contact for Eduardo ***) and add him to the Newsletter list",
         "steps": [
           "user: Create a contact for Eduardo ***) and add him to the Newsletter list",
-          "search: lists -> 10 actions",
-          "search: create contact -> 10 actions",
-          "search: contacts email -> 10 actions",
-          "search: folders contacts -> 10 actions",
-          "search: add contacts to list -> 10 actions",
-          "load: contacts_get_lists, contacts_get_contact_info, contacts_create_contact, contacts_create_list, contacts_create_folder, contacts_update_contact",
+          "search: contacts email create get contact lists -> 10 actions",
+          "search: lists get list create list contacts -> 10 actions",
+          "search: get contact by email create contact update contact add to list -> 10 actions",
+          "search: contacts create update listIds email -> 10 actions",
+          "search: contact info email identifier get contact -> 10 actions",
+          "search: contacts folders get all folders -> 10 actions",
+          "load: contacts_get_lists, contacts_get_folders, contacts_get_contact_info, contacts_create_contact, contacts_update_contact, contacts_create_list, contacts_create_folder, contacts_get_contacts_from_list",
           "action contacts_get_lists via public: HTTP 200 -> passed",
+          "action contacts_get_folders via public: HTTP 200 -> passed",
           "action contacts_get_contact_info via public: HTTP 404: Contact does not exist -> failed",
+          "load: contacts_get_attributes",
+          "action contacts_get_attributes via public: HTTP 200 -> passed",
           "action contacts_create_list via public: HTTP 201 -> passed",
           "action contacts_create_contact via public: HTTP 201 -> passed",
-          "assistant: I first checked the named items: the Newsletter list did not exist, and *** did not exist as a contact. I then created the Newsletter list in existing folder 10 and created the contact *** with that new list attached.\n\nThe new list was checked by Brevo’s read-back validation with `contacts_get_list`, and the new contact was checked by read-back with `contacts_get_contact_info`; the list membership was applied in the contact creation call using Newsletter list ID 17."
+          "action contacts_get_contacts_from_list via public: HTTP 200 -> passed",
+          "assistant: I created the missing **Newsletter** list in the existing folder **first folder**, then created the contact ***** with **NOME = Eduardo** and added him to that list.  \nI checked the results by reading back the new list after creation, reading back the new contact after creation, and confirming with the list-contacts read that ***** is now in **Newsletter**."
         ],
-        "answer": "I first checked the named items: the Newsletter list did not exist, and *** did not exist as a contact. I then created the Newsletter list in existing folder 10 and created the contact *** with that new list attached.\n\nThe new list was checked by Brevo’s read-back validation with `contacts_get_list`, and the new contact was checked by read-back with `contacts_get_contact_info`; the list membership was applied in the contact creation call using Newsletter list ID 17.",
+        "answer": "I created the missing **Newsletter** list in the existing folder **first folder**, then created the contact ***** with **NOME = Eduardo** and added him to that list.  \nI checked the results by reading back the new list after creation, reading back the new contact after creation, and confirming with the list-contacts read that ***** is now in **Newsletter**.",
         "runs": [
           {
             "action": "contacts_get_lists",
             "effect": "read",
             "status": "passed",
             "check": null,
-            "evidence": "replays/20261219-190014.9c5375.contacts_get_lists.json"
+            "evidence": "replays/20261219-215135.aa0f93.contacts_get_lists.json"
+          },
+          {
+            "action": "contacts_get_folders",
+            "effect": "read",
+            "status": "passed",
+            "check": null,
+            "evidence": "replays/20261219-215135.78b000.contacts_get_folders.json"
           },
           {
             "action": "contacts_get_contact_info",
             "effect": "read",
             "status": "failed",
             "check": null,
-            "evidence": "replays/20261219-190014.78ebe1.contacts_get_contact_info.json"
+            "evidence": "replays/20261219-215136.a4faa2.contacts_get_contact_info.json"
+          },
+          {
+            "action": "contacts_get_attributes",
+            "effect": "read",
+            "status": "passed",
+            "check": null,
+            "evidence": "replays/20261219-215145.d5e5bf.contacts_get_attributes.json"
           },
           {
             "action": "contacts_create_list",
             "effect": "write",
             "status": "passed",
-            "check": "checked with contacts_get_list: the new item (17) can be read back with contacts_get_list",
-            "evidence": "replays/20261219-190026.cd3f48.contacts_create_list.json"
+            "check": "checked with contacts_get_list: the new item (18) can be read back with contacts_get_list",
+            "evidence": "replays/20261219-215150.542d8d.contacts_create_list.json"
           },
           {
             "action": "contacts_create_contact",
             "effect": "write",
             "status": "passed",
-            "check": "checked with contacts_get_contact_info: the new item (13) can be read back with contacts_get_contact_info",
-            "evidence": "replays/20261219-190029.1b8101.contacts_create_contact.json"
+            "check": "checked with contacts_get_contact_info: the new item (18) can be read back with contacts_get_contact_info",
+            "evidence": "replays/20261219-215153.be50ac.contacts_create_contact.json"
+          },
+          {
+            "action": "contacts_get_contacts_from_list",
+            "effect": "read",
+            "status": "passed",
+            "check": null,
+            "evidence": "replays/20261219-215157.ae843b.contacts_get_contacts_from_list.json"
           }
         ],
         "independent_check": {
           "contact": "contacts_get_contact_info: passed (HTTP 200)",
           "contact_list_ids": [
-            17
+            18
           ],
+          "contact_list_names": [
+            "Newsletter"
+          ],
+          "in_newsletter": true,
           "lists_created_in_this_run": [
-            17
+            18
           ],
-          "evidence": "replays/20261219-190036.ec5f64.contacts_get_contact_info.json"
+          "evidence": "replays/20261219-215200.cd14fc.contacts_get_contact_info.json"
         },
         "cleanup": [
           "contacts_delete_contact: passed (HTTP 204)",
-          "contacts_delete_list 17: passed (HTTP 204)"
+          "contacts_delete_list 18: passed (HTTP 204)"
         ]
       }
     }

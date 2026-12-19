@@ -1,0 +1,86 @@
+{
+  "id": "list_ai_agents_settings",
+  "name": "List AI agents settings",
+  "description": "Returns AI agent settings or agent entries under settings, including agent, parent, and status fields. No inputs are shown.",
+  "category": "settings",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://onboarding-backend-api.brevo.com",
+  "path": "/settings/ai/agents",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "parent": {
+                "type": "string"
+              },
+              "status": {
+                "type": "boolean"
+              },
+              "agents": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "badge_name": {
+                      "type": "string"
+                    },
+                    "app_enabled": {
+                      "type": "boolean"
+                    },
+                    "status": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "app_enabled",
+                    "badge_name",
+                    "name",
+                    "status"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "agents",
+              "parent",
+              "status"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_ai_agents_settings.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 5,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214905.56e425.list_ai_agents_settings.json",
+    "verified_at": "2026-12-19T21:49:05+00:00",
+    "note": "HTTP 200"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "20261219-220532.782e2e.ecommerce_get_attribution_metrics_for_one_or_more_brevo_campaigns_or_workflows",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "ecommerce_get_attribution_metrics_for_one_or_more_brevo_campaigns_or_workflows",
+  "action_name": "Get attribution metrics for one or more Brevo campaigns or workflows",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/ecommerce/attribution/metrics",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T22:05:32+00:00",
+  "duration_ms": 636,
+  "outcome": "auth_failed",
+  "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "emailCampaignId[]": [
+        "***"
+      ]
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/ecommerce/attribution/metrics?emailCampaignId%5B%5D=***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "Forbidden"
+        }
+      }
+    }
+  ]
+}

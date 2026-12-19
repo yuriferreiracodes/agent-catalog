@@ -1,0 +1,207 @@
+{
+  "id": "get_crm_account_settings",
+  "name": "Get CRM account settings",
+  "description": "Returns CRM account settings and UI configuration, including notification settings, attribute views, and onboarding state. No inputs are required.",
+  "category": "settings",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://crm-backend-api.brevo.com",
+  "path": "/crm/backend/account-settings",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "ID": {
+              "type": "string"
+            },
+            "attributes": {
+              "type": "array",
+              "items": {}
+            },
+            "account": {
+              "type": "string"
+            },
+            "LastAssignedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "NotificationSettings": {
+              "type": "object",
+              "properties": {
+                "ContactAssignedNotification": {
+                  "type": "boolean"
+                },
+                "TaskAssignedNotification": {
+                  "type": "boolean"
+                },
+                "TaskEmailNotification": {
+                  "type": "boolean"
+                },
+                "TaskPushNotification": {
+                  "type": "boolean"
+                },
+                "WeeklyTasksReport": {
+                  "type": "boolean"
+                },
+                "DailyTasksReport": {
+                  "type": "boolean"
+                },
+                "WeeklyTasksReportTimeShift": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "ContactAssignedNotification",
+                "DailyTasksReport",
+                "TaskAssignedNotification",
+                "TaskEmailNotification",
+                "TaskPushNotification",
+                "WeeklyTasksReport",
+                "WeeklyTasksReportTimeShift"
+              ]
+            },
+            "welcomeDone": {
+              "type": "boolean"
+            },
+            "companyAttributesListView": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "companyAttributesPageView": {
+              "type": "null"
+            },
+            "dealCardView": {
+              "type": "null"
+            },
+            "dealAttributesPageView": {
+              "type": "null"
+            },
+            "dealAttributesListView": {
+              "type": "null"
+            },
+            "taskAttributesListView": {
+              "type": "null"
+            },
+            "salesStepper": {
+              "type": "object",
+              "properties": {
+                "watchVideo": {
+                  "type": "boolean"
+                },
+                "adaptPipeline": {
+                  "type": "boolean"
+                },
+                "dealCreate": {
+                  "type": "boolean"
+                },
+                "taskCreate": {
+                  "type": "boolean"
+                },
+                "salesAutomation": {
+                  "type": "boolean"
+                },
+                "reports": {
+                  "type": "boolean"
+                },
+                "inviteUsers": {
+                  "type": "boolean"
+                },
+                "doNotShow": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "adaptPipeline",
+                "dealCreate",
+                "doNotShow",
+                "inviteUsers",
+                "reports",
+                "salesAutomation",
+                "taskCreate",
+                "watchVideo"
+              ]
+            },
+            "dealAttributesNewPageView": {
+              "type": "null"
+            },
+            "companyAttributesNewPageView": {
+              "type": "null"
+            },
+            "importHubDone": {
+              "type": "boolean"
+            },
+            "componentGroupOrder": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "objectType": {
+                    "type": "string"
+                  },
+                  "groupOrder": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "groupOrder",
+                  "objectType"
+                ]
+              }
+            }
+          },
+          "required": [
+            "ID",
+            "LastAssignedAt",
+            "NotificationSettings",
+            "account",
+            "attributes",
+            "companyAttributesListView",
+            "companyAttributesNewPageView",
+            "companyAttributesPageView",
+            "componentGroupOrder",
+            "dealAttributesListView",
+            "dealAttributesNewPageView",
+            "dealAttributesPageView",
+            "dealCardView",
+            "importHubDone",
+            "salesStepper",
+            "taskAttributesListView",
+            "welcomeDone"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_crm_account_settings.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214519.ee4680.get_crm_account_settings.json",
+    "verified_at": "2026-12-19T21:45:19+00:00",
+    "note": "HTTP 200"
+  }
+}

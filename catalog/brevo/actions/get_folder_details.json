@@ -1,0 +1,79 @@
+{
+  "id": "get_folder_details",
+  "name": "Get folder details",
+  "description": "Retrieve details for one or more folders by IDs, with service and type used to scope the lookup.",
+  "category": "folders",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://folder-engine.brevo.com",
+  "path": "/folders/get-details",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "ids",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "service",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "email"
+        ]
+      }
+    },
+    {
+      "name": "type",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "template"
+        ]
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {}
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_folder_details.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214716.711530.get_folder_details.json",
+    "verified_at": "2026-12-19T21:47:16+00:00",
+    "note": "HTTP 400: invalid service: contacts"
+  }
+}

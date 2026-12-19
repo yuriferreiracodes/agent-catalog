@@ -1,0 +1,120 @@
+{
+  "action_id": "list_lists_and_segments",
+  "endpoint": "GET https://contacts-api.brevo.com/contact/backend/contacts/lists_and_segments",
+  "captured_at": "2026-12-19T21:26:42+00:00",
+  "origin": "ai-explore-submit",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://contacts-api.brevo.com/contact/backend/contacts/lists_and_segments",
+        "headers": {
+          "accept": "*/*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "folder": [
+            {
+              "_id": {
+                "timestamp": 1797705839
+              },
+              "id": 13,
+              "name": "first folder",
+              "entered": "2026-12-19 18:43:59",
+              "listorder": 1,
+              "list_parent": 0,
+              "clientid": 13202883,
+              "is_folder": 1,
+              "blacklisted": 0,
+              "count": 0
+            },
+            {
+              "_id": {
+                "timestamp": 1797700634
+              },
+              "id": 10,
+              "name": "Partners",
+              "entered": "2026-12-19 17:17:14",
+              "listorder": 1,
+              "list_parent": 0,
+              "clientid": 13202883,
+              "is_folder": 1,
+              "blacklisted": 0,
+              "count": 0
+            },
+            {
+              "_id": {
+                "timestamp": 1797629064
+              },
+              "id": 1,
+              "name": "Your First Folder",
+              "entered": "2026-12-18 21:24:24",
+              "listorder": 1,
+              "list_parent": 0,
+              "clientid": 0,
+              "is_folder": 1,
+              "blacklisted": 0,
+              "count": 0,
+              "is_default_folder": true
+            }
+          ],
+          "list": [
+            {
+              "_id": {
+                "timestamp": 1797700637
+              },
+              "id": 11,
+              "name": "VIP Customers",
+              "entered": "2026-12-19 18:17:17",
+              "listorder": 1,
+              "list_parent": 10,
+              "parent_name": "Partners",
+              "clientid": 13202883,
+              "is_folder": 0,
+              "blacklisted": 0,
+              "count": 0
+            },
+            {
+              "_id": {
+                "timestamp": 1797629064
+              },
+              "id": 2,
+              "name": "Sua primeira lista",
+              "entered": "2026-12-18 21:24:24",
+              "listorder": 1,
+              "list_parent": 1,
+              "parent_name": "Client_Folder",
+              "clientid": 0,
+              "is_folder": 0,
+              "blacklisted": 0,
+              "count": 1
+            }
+          ],
+          "segment": [],
+          "category": [
+            {
+              "id": "***",
+              "name": "My segments",
+              "default": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

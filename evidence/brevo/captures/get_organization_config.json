@@ -1,9 +1,9 @@
 {
   "action_id": "get_organization_config",
   "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/organization/config",
-  "captured_at": "2026-12-19T03:50:11+00:00",
-  "origin": "ai-explore",
-  "calls_seen": 9,
+  "captured_at": "2026-12-19T21:26:42+00:00",
+  "origin": "ai-explore-submit",
+  "calls_seen": 5,
   "redacted": true,
   "samples": [
     {

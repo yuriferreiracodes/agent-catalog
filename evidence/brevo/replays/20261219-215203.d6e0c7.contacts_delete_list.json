@@ -1,0 +1,80 @@
+{
+  "id": "20261219-215203.d6e0c7.contacts_delete_list",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "contacts_delete_list",
+  "action_name": "Delete a list",
+  "visibility": "public",
+  "effect": "delete",
+  "route": "public",
+  "endpoint": "DELETE https://api.brevo.com/v3/contacts/lists/18",
+  "by_fresh_agent": false,
+  "started_at": "2026-12-19T21:52:03+00:00",
+  "duration_ms": 1317,
+  "outcome": "ok",
+  "message": "HTTP 204",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": {
+    "action_id": "contacts_get_list",
+    "reason": "the item is gone",
+    "expected_status": 404,
+    "expected_values": 0,
+    "passed": true,
+    "message": "checked with contacts_get_list: the item is gone",
+    "problems": [],
+    "attempts": 1
+  },
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "listId": 18
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.brevo.com/v3/contacts/lists/18",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": ""
+        },
+        "body": null
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/contacts/lists/18",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "document_not_found",
+          "message": "List ID does not exist"
+        }
+      }
+    }
+  ]
+}

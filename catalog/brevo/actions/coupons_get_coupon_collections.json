@@ -267,8 +267,8 @@
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-181621.31ec15.coupons_get_coupon_collections.json",
-    "verified_at": "2026-12-19T18:16:21+00:00",
+    "evidence": "evidence/brevo/replays/20261219-220138.fb3525.coupons_get_coupon_collections.json",
+    "verified_at": "2026-12-19T22:01:38+00:00",
     "note": "the product refused the credential (HTTP 403): check that it is valid and not expired"
   }
 }

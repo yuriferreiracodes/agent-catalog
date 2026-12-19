@@ -1,0 +1,83 @@
+{
+  "id": "list_contact_folders",
+  "name": "List contact folders",
+  "description": "Gets contact folders along with total list and dynamic list counts. No inputs are required.",
+  "category": "contacts",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://contacts-api-v2.brevo.com",
+  "path": "/lists/get-folders",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "folders_data": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "folder_id": {
+                    "type": "integer"
+                  },
+                  "folder_name": {
+                    "type": "string"
+                  },
+                  "list_count": {
+                    "type": "integer"
+                  },
+                  "is_default": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "folder_id",
+                  "folder_name",
+                  "is_default",
+                  "list_count"
+                ]
+              }
+            },
+            "total_list_count": {
+              "type": "integer"
+            },
+            "total_dynamic_list_count": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "folders_data",
+            "total_dynamic_list_count",
+            "total_list_count"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_contact_folders.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214929.00395f.list_contact_folders.json",
+    "verified_at": "2026-12-19T21:49:29+00:00",
+    "note": "HTTP 200"
+  }
+}

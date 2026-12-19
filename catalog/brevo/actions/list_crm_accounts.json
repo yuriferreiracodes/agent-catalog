@@ -1,0 +1,111 @@
+{
+  "id": "list_crm_accounts",
+  "name": "List CRM accounts",
+  "description": "Returns CRM account users with details such as email, locale, login status, memberships, and timezone. No inputs are required.",
+  "category": "settings",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://crm-backend-api.brevo.com",
+  "path": "/crm/backend/accounts",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "_id": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "format": "email"
+              },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "familyName": {
+                    "type": "string"
+                  },
+                  "givenName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "familyName",
+                  "givenName"
+                ]
+              },
+              "timezone": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "string"
+              },
+              "memberships": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "organization": {
+                      "type": "string"
+                    },
+                    "rank": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "organization",
+                    "rank"
+                  ]
+                }
+              },
+              "loginStatus": {
+                "type": "boolean"
+              },
+              "inactive": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "_id",
+              "email",
+              "inactive",
+              "locale",
+              "loginStatus",
+              "memberships",
+              "name",
+              "timezone"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_crm_accounts.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 3,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214930.896046.list_crm_accounts.json",
+    "verified_at": "2026-12-19T21:49:30+00:00",
+    "note": "HTTP 200"
+  }
+}

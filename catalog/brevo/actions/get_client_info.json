@@ -1,8 +1,8 @@
 {
   "id": "get_client_info",
-  "name": "Get client account information",
-  "description": "Retrieve details about the client's account, including account ID, name, and email. No inputs are required.",
-  "category": "settings",
+  "name": "Get client account info",
+  "description": "Returns basic account and user information for the current client, including account IDs, email, name, phone number, and activated applications. It takes no inputs.",
+  "category": "account",
   "visibility": "private",
   "effect": "read",
   "method": "GET",
@@ -81,15 +81,15 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 2,
+    "calls_seen": 1,
     "sent_during_capture": true,
     "headers_seen": []
   },
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-185936.472700.get_client_info.json",
-    "verified_at": "2026-12-19T18:59:36+00:00",
+    "evidence": "evidence/brevo/replays/20261219-215637.5ba230.get_client_info.json",
+    "verified_at": "2026-12-19T21:56:37+00:00",
     "note": "HTTP 200"
   }
 }

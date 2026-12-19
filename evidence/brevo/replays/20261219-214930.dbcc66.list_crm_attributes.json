@@ -1,0 +1,94 @@
+{
+  "id": "20261219-214930.dbcc66.list_crm_attributes",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "list_crm_attributes",
+  "action_name": "List CRM attributes",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/attributes",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:49:30+00:00",
+  "duration_ms": 623,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://crm-backend-api.brevo.com/crm/backend/attributes",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "id": "***",
+            "internalName": "website",
+            "group": "***",
+            "description": "Site da empresa.",
+            "attributeTypeName": "text",
+            "isEditable": false,
+            "label": "Site",
+            "objectType": "companies",
+            "createdAt": "2025-07-24T08:33:25.282926Z",
+            "createdBy": "***",
+            "attributeOptions": null,
+            "isValueReadonly": false,
+            "oldInternalName": ""
+          },
+          {
+            "id": "***",
+            "internalName": "linkedin",
+            "group": "***",
+            "description": "LinkedIn profile of the company.",
+            "attributeTypeName": "text",
+            "isEditable": false,
+            "label": "LinkedIn",
+            "objectType": "companies",
+            "createdAt": "2025-07-24T08:33:25.282926Z",
+            "createdBy": "***",
+            "attributeOptions": null,
+            "isValueReadonly": false,
+            "oldInternalName": ""
+          },
+          {
+            "id": "***",
+            "internalName": "last_updated_at",
+            "group": "***",
+            "description": "A última vem em que uma empresa foi atualizada.",
+            "attributeTypeName": "date",
+            "isEditable": false,
+            "label": "Última atualização em",
+            "objectType": "companies",
+            "createdAt": "2024-10-16T15:35:35.700649Z",
+            "createdBy": "***",
+            "attributeOptions": null,
+            "isValueReadonly": true,
+            "oldInternalName": ""
+          },
+          "... 13 more"
+        ]
+      }
+    }
+  ]
+}

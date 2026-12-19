@@ -1,0 +1,160 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-19T22:11:37+00:00",
+  "model": "openai:gpt-5.4",
+  "redacted": true,
+  "counts": {
+    "passed": 7
+  },
+  "extra_runs": 0,
+  "usage": {
+    "calls": 56,
+    "input_tokens": 266506,
+    "cached_input_tokens": 155776,
+    "output_tokens": 7311,
+    "reasoning_tokens": 4183
+  },
+  "results": [
+    {
+      "action_id": "webhooks_delete_webhook",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with webhooks_get_webhook: the item is gone",
+      "evidence": "replays/20261219-221218.3d2908.webhooks_delete_webhook.json",
+      "chat": "29b90f41",
+      "effect": "delete"
+    },
+    {
+      "action_id": "sms_campaigns_delete_sms_campaign",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with sms_campaigns_get_sms_campaign: the item is gone",
+      "evidence": "replays/20261219-221248.ae41b9.sms_campaigns_delete_sms_campaign.json",
+      "chat": "f0605f4a",
+      "effect": "delete"
+    },
+    {
+      "action_id": "email_campaigns_delete_email_campaign",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with email_campaigns_get_email_campaign: the item is gone",
+      "evidence": "replays/20261219-221305.1810ad.email_campaigns_delete_email_campaign.json",
+      "chat": "2934bca7",
+      "effect": "delete"
+    },
+    {
+      "action_id": "tasks_delete_atask",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with tasks_get_atask: the item is gone",
+      "evidence": "replays/20261219-221324.7ceb52.tasks_delete_atask.json",
+      "chat": "189e21ad",
+      "effect": "delete"
+    },
+    {
+      "action_id": "deals_delete_adeal",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with deals_get_adeal: the item is gone",
+      "evidence": "replays/20261219-221345.c17138.deals_delete_adeal.json",
+      "chat": "cf68babf",
+      "effect": "delete"
+    },
+    {
+      "action_id": "notes_delete_anote",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with notes_get_anote: the item is gone",
+      "evidence": "replays/20261219-221406.dc0e84.notes_delete_anote.json",
+      "chat": "9ba1aa6e",
+      "effect": "delete"
+    },
+    {
+      "action_id": "companies_delete_acompany",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with companies_get_acompany: the item is gone",
+      "evidence": "replays/20261219-221409.8c8bba.companies_delete_acompany.json",
+      "chat": "9ba1aa6e",
+      "effect": "delete"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "loyalty program",
+      "request": "Delete the loyalty program named sample1219-loyalty (with its balance definitions, tier groups and rewards if they must go first). Delete nothing whose name does not start with sample1219.",
+      "writes": {},
+      "cleanup": "nothing to clean: only changes, no item was created",
+      "chat": "13b92a1d"
+    },
+    {
+      "name": "webhook",
+      "request": "Delete the webhook whose description is sample1219-webhook.",
+      "writes": {
+        "webhooks_delete_webhook": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "29b90f41"
+    },
+    {
+      "name": "segment",
+      "request": "Delete the contact segment named sample1219-segment.",
+      "writes": {},
+      "cleanup": "nothing to clean: only changes, no item was created",
+      "chat": "6b9e53fd"
+    },
+    {
+      "name": "sms campaign",
+      "request": "Delete the SMS campaign named sample1219-sms.",
+      "writes": {
+        "sms_campaigns_delete_sms_campaign": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "f0605f4a"
+    },
+    {
+      "name": "email campaign",
+      "request": "Delete the email campaign named sample1219-campaign.",
+      "writes": {
+        "email_campaigns_delete_email_campaign": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "2934bca7"
+    },
+    {
+      "name": "task",
+      "request": "Delete the task named sample1219-task.",
+      "writes": {
+        "tasks_delete_atask": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "189e21ad"
+    },
+    {
+      "name": "deal",
+      "request": "Delete the deal named sample1219-deal.",
+      "writes": {
+        "deals_delete_adeal": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "cf68babf"
+    },
+    {
+      "name": "note and company",
+      "request": "Delete the notes of the company named sample1219-company, then delete that company.",
+      "writes": {
+        "notes_delete_anote": "passed",
+        "companies_delete_acompany": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "9ba1aa6e"
+    }
+  ]
+}

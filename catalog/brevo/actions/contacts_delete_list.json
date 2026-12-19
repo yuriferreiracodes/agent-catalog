@@ -130,8 +130,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": false,
-    "evidence": "evidence/brevo/replays/20261219-190038.0b0bd3.contacts_delete_list.json",
-    "verified_at": "2026-12-19T19:00:38+00:00",
+    "evidence": "evidence/brevo/replays/20261219-215203.d6e0c7.contacts_delete_list.json",
+    "verified_at": "2026-12-19T21:52:03+00:00",
     "note": "checked with contacts_get_list: the item is gone"
   }
 }

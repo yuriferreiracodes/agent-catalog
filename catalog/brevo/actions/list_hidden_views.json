@@ -1,0 +1,101 @@
+{
+  "id": "list_hidden_views",
+  "name": "List hidden views",
+  "description": "Returns hidden saved views for a given object type. The main input is the objectType query parameter.",
+  "category": "views",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://views-manager-service.brevo.com",
+  "path": "/view/listing/hidden",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "objectType",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "company",
+          "contact"
+        ]
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "integer"
+                  },
+                  "account": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  },
+                  "isSystemView": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "account",
+                  "id",
+                  "isSystemView",
+                  "name"
+                ]
+              }
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_hidden_views.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214933.2766c9.list_hidden_views.json",
+    "verified_at": "2026-12-19T21:49:33+00:00",
+    "note": "HTTP 200"
+  }
+}

@@ -1,9 +1,9 @@
 {
   "action_id": "get_user_privileges",
   "endpoint": "GET https://marketing-notification.brevo.com/marketing/user-privilege",
-  "captured_at": "2026-12-19T03:50:11+00:00",
-  "origin": "ai-explore",
-  "calls_seen": 20,
+  "captured_at": "2026-12-19T21:26:42+00:00",
+  "origin": "ai-explore-submit",
+  "calls_seen": 9,
   "redacted": true,
   "samples": [
     {
@@ -65,7 +65,7 @@
             "crm_crud": true
           },
           "account": {
-            "is***": true
+            "isOwner": true
           }
         }
       }
@@ -129,7 +129,7 @@
             "crm_crud": true
           },
           "account": {
-            "is***": true
+            "isOwner": true
           }
         }
       }

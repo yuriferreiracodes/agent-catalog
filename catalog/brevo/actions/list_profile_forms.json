@@ -1,0 +1,45 @@
+{
+  "id": "list_profile_forms",
+  "name": "List profile forms",
+  "description": "Retrieve available profile forms from the editor service.",
+  "category": "forms",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://editor-api.brevo.com",
+  "path": "/editor-api/profile-forms",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {}
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_profile_forms.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214956.c24bef.list_profile_forms.json",
+    "verified_at": "2026-12-19T21:49:56+00:00",
+    "note": "HTTP 200"
+  }
+}

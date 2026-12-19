@@ -1,0 +1,106 @@
+{
+  "id": "list_attribute_group_views",
+  "name": "List attribute group views",
+  "description": "Returns configured attribute group views for an object type, including grouped attributes, component, and descriptions. The main input is the object_type query parameter.",
+  "category": "settings",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://crm-backend-api.brevo.com",
+  "path": "/crm/backend/object-config/attribute-group-view",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "object_type",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "companies",
+          "deal"
+        ]
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "accountId": {
+                "type": "string"
+              },
+              "groupName": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "component": {
+                "type": "string"
+              },
+              "objectType": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "accountId",
+              "attributes",
+              "component",
+              "createdAt",
+              "description",
+              "groupName",
+              "id",
+              "objectType",
+              "updatedAt"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_attribute_group_views.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214910.7e67ae.list_attribute_group_views.json",
+    "verified_at": "2026-12-19T21:49:10+00:00",
+    "note": "HTTP 200"
+  }
+}

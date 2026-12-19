@@ -1,0 +1,55 @@
+{
+  "action_id": "update_contacts_by_bulk_action",
+  "endpoint": "POST https://contacts-api.brevo.com/contact/backend/actions",
+  "captured_at": "2026-12-19T20:31:11+00:00",
+  "origin": "har",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://contacts-api.brevo.com/contact/backend/actions",
+        "headers": {
+          "accept": "*/*",
+          "accept-encoding": "gzip, deflate, br, zstd",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "connection": "keep-alive",
+          "content-length": "220",
+          "content-type": "application/json",
+          "host": "contacts-api.brevo.com",
+          "origin": "https://app.brevo.com",
+          "priority": "u=0",
+          "referer": "https://app.brevo.com/",
+          "sec-fetch-dest": "empty",
+          "sec-fetch-mode": "cors",
+          "sec-fetch-site": "same-site",
+          "te": "trailers",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": {
+          "action": "CONTACT_DELETE",
+          "is_all_selected": false,
+          "is_anonymous_selected": false,
+          "is_wonderpush_anonymous_contact_selected": false,
+          "is_conversation_anonymous_contact_selected": false,
+          "ids": [
+            16
+          ],
+          "fe_query": {},
+          "searchBy": ""
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "Process dispachted successfully"
+        }
+      }
+    }
+  ]
+}

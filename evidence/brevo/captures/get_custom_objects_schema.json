@@ -1,0 +1,140 @@
+{
+  "action_id": "get_custom_objects_schema",
+  "endpoint": "GET https://unified-objects.brevo.com/app/objects/schema",
+  "captured_at": "2026-12-19T21:09:13+00:00",
+  "origin": "ai-explore-submit",
+  "calls_seen": 3,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://unified-objects.brevo.com/app/objects/schema",
+        "headers": {
+          "accept": "*/*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "objects": [
+            {
+              "id": 12828,
+              "object_type": "call",
+              "is_system": true,
+              "singular_label": "Call",
+              "plural_label": "Calls",
+              "attributes_config": {
+                "primary_attribute": "title"
+              },
+              "description": "Phone call activity",
+              "application_name": "phone"
+            },
+            {
+              "id": 7219,
+              "object_type": "chat",
+              "is_system": true,
+              "singular_label": "Chat",
+              "plural_label": "Chats",
+              "attributes_config": {
+                "primary_attribute": "ext_id"
+              },
+              "description": "Chat associated to customer support and service ticket"
+            },
+            {
+              "id": 37,
+              "object_type": "company",
+              "is_system": true,
+              "singular_label": "Company",
+              "plural_label": "Companies",
+              "attributes_config": {
+                "primary_attribute": "name"
+              },
+              "description": null
+            },
+            "... 11 more"
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://unified-objects.brevo.com/app/objects/schema?attribute_count=true&include_associations_count=true",
+        "headers": {
+          "accept": "*/*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "objects": [
+            {
+              "id": 12828,
+              "object_type": "call",
+              "is_system": true,
+              "singular_label": "Call",
+              "plural_label": "Calls",
+              "attribute_count": 28,
+              "attributes_config": {
+                "primary_attribute": "title"
+              },
+              "associations_count": 1,
+              "description": "Phone call activity",
+              "application_name": "phone"
+            },
+            {
+              "id": 7219,
+              "object_type": "chat",
+              "is_system": true,
+              "singular_label": "Chat",
+              "plural_label": "Chats",
+              "attribute_count": 2,
+              "attributes_config": {
+                "primary_attribute": "ext_id"
+              },
+              "associations_count": 1,
+              "description": "Chat associated to customer support and service ticket"
+            },
+            {
+              "id": 37,
+              "object_type": "company",
+              "is_system": true,
+              "singular_label": "Company",
+              "plural_label": "Companies",
+              "attribute_count": 12,
+              "attributes_config": {
+                "primary_attribute": "name"
+              },
+              "associations_count": 2,
+              "description": null
+            },
+            "... 11 more"
+          ]
+        }
+      }
+    }
+  ]
+}

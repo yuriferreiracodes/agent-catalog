@@ -1,0 +1,9 @@
+{
+  "about": "Private writes (the web app's own API, with the browser session) for a fresh agent, each checked in the product by the app. A settings change creates nothing, so there is nothing to clean. More private writes come from HARs made on purpose.",
+  "scenarios": [
+    {
+      "name": "utm settings",
+      "request": "Use only the web app's private actions (visibility private). Turn UTM tracking off in my settings, then turn it back on."
+    }
+  ]
+}

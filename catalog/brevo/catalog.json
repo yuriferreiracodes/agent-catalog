@@ -2,7 +2,7 @@
   "meta": {
     "product": "Brevo",
     "product_url": "https://brevo.com",
-    "generated_at": "2026-12-19T18:48:03+00:00",
+    "generated_at": "2026-12-19T21:27:34+00:00",
     "spec_sources": [
       "https://developers.brevo.com/openapi.json"
     ],
@@ -33,13 +33,13 @@
       }
     ],
     "counts": {
-      "total": 370,
-      "both": 17,
-      "public": 307,
-      "private": 46
+      "total": 395,
+      "both": 19,
+      "public": 305,
+      "private": 71
     },
-    "version": 13,
-    "content_hash": "35bd939c0ebaa7f79c898c8eac1e763d714de1a23bcdd756a7e2cb18a3d4aa6c"
+    "version": 19,
+    "content_hash": "960f8bf0e8685e33c5fd7aa45bbd2c04d7873f9b551028e92d5c7c24c0827b8c"
   },
   "actions": [
     {
@@ -370,7 +370,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/companies/{id}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "companies_get_all_companies",
@@ -940,7 +940,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/objects/{object_type}/records",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "custom_objects_upsertrecords",
@@ -980,7 +980,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/deals/{id}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "deals_get_all_deals",
@@ -1026,7 +1026,7 @@
       "id": "deals_get_pipeline_stages",
       "name": "Get pipeline stages",
       "category": "deals",
-      "visibility": "public",
+      "visibility": "both",
       "effect": "read",
       "method": "GET",
       "path": "/crm/pipeline/details",
@@ -1260,7 +1260,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/ecommerce/attribution/products/{conversionSource}/{conversionSourceId}",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "ecommerce_get_attribution_metrics_for_one_or_more_brevo_campaigns_or_workflows",
@@ -1300,7 +1300,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/ecommerce/attribution/metrics/{conversionSource}/{conversionSourceId}",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "ecommerce_get_orders",
@@ -1380,7 +1380,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/emailCampaigns",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "email_campaigns_delete_email_campaign",
@@ -1390,7 +1390,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/emailCampaigns/{campaignId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "email_campaigns_email_export_recipients",
@@ -1410,7 +1410,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/emailCampaigns/{campaignId}/abTestCampaignResult",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "email_campaigns_get_email_campaign",
@@ -1420,7 +1420,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/emailCampaigns/{campaignId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "email_campaigns_get_email_campaigns",
@@ -1703,29 +1703,9 @@
       "replay": "passed"
     },
     {
-      "id": "get_account_settings_crm_backend_api",
-      "name": "Get account settings",
+      "id": "get_agent_organization",
+      "name": "Get agent organization info",
       "category": "settings",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/backend/account-settings",
-      "replay": "passed"
-    },
-    {
-      "id": "get_agent_chats",
-      "name": "Get agent chats",
-      "category": "conversations",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/api/agent/chats",
-      "replay": "passed"
-    },
-    {
-      "id": "get_agent_organization_info",
-      "name": "Get agent organization information",
-      "category": "organization",
       "visibility": "private",
       "effect": "read",
       "method": "GET",
@@ -1743,56 +1723,6 @@
       "replay": "passed"
     },
     {
-      "id": "get_all_accounts",
-      "name": "Get all accounts",
-      "category": "accounts",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/backend/accounts",
-      "replay": "passed"
-    },
-    {
-      "id": "get_all_attributes",
-      "name": "Get all attributes",
-      "category": "attributes",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/backend/attributes",
-      "replay": "passed"
-    },
-    {
-      "id": "get_all_task_types",
-      "name": "Get all task types",
-      "category": "tasks",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/backend/tasktypes",
-      "replay": "passed"
-    },
-    {
-      "id": "get_attribute_group_view",
-      "name": "Get attribute group view",
-      "category": "attributes",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/backend/object-config/attribute-group-view",
-      "replay": "passed"
-    },
-    {
-      "id": "get_attribute_rules",
-      "name": "Get attribute rules",
-      "category": "attributes",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/backend/attributes/rules",
-      "replay": "failed"
-    },
-    {
       "id": "get_auth_info",
       "name": "Get authentication information",
       "category": "auth",
@@ -1803,23 +1733,53 @@
       "replay": "passed"
     },
     {
-      "id": "get_billing_organization_currency",
-      "name": "Get billing organization currency",
-      "category": "billing",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/billing/api/organization/currency",
-      "replay": "passed"
-    },
-    {
       "id": "get_client_info",
-      "name": "Get client account information",
-      "category": "settings",
+      "name": "Get client account info",
+      "category": "account",
       "visibility": "private",
       "effect": "read",
       "method": "GET",
       "path": "/client/info",
+      "replay": "passed"
+    },
+    {
+      "id": "get_consent_groups_status",
+      "name": "Get consent groups status",
+      "category": "contacts",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/v1/consent-groups/status",
+      "replay": "passed"
+    },
+    {
+      "id": "get_contact_association_paths",
+      "name": "Get contact association paths",
+      "category": "segments",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/segment/unified_object/paths/contact/associations",
+      "replay": "passed"
+    },
+    {
+      "id": "get_contact_attributes_for_crm",
+      "name": "Get contact attributes for CRM",
+      "category": "contacts",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/contact-attributes",
+      "replay": "passed"
+    },
+    {
+      "id": "get_contacts_settings",
+      "name": "Get contacts settings",
+      "category": "settings",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contact/backend/settings",
       "replay": "passed"
     },
     {
@@ -1830,6 +1790,46 @@
       "effect": "read",
       "method": "GET",
       "path": "/conversions-goals/config",
+      "replay": "passed"
+    },
+    {
+      "id": "get_credit_and_plan_info",
+      "name": "Get credit and plan info",
+      "category": "billing",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/sidebar/api/v2/credit",
+      "replay": "passed"
+    },
+    {
+      "id": "get_crm_account_settings",
+      "name": "Get CRM account settings",
+      "category": "settings",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/account-settings",
+      "replay": "passed"
+    },
+    {
+      "id": "get_custom_objects_plan",
+      "name": "Get custom objects plan",
+      "category": "custom_objects",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/app/objects/plan",
+      "replay": "passed"
+    },
+    {
+      "id": "get_custom_objects_schema",
+      "name": "Get custom objects schema",
+      "category": "custom_objects",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/app/objects/schema",
       "replay": "passed"
     },
     {
@@ -1844,23 +1844,13 @@
     },
     {
       "id": "get_email_campaign_config",
-      "name": "Get email campaign configuration",
-      "category": "settings",
+      "name": "Get email campaign config",
+      "category": "campaigns",
       "visibility": "private",
       "effect": "read",
       "method": "GET",
       "path": "/email-campaign/api/config",
       "replay": "passed"
-    },
-    {
-      "id": "get_email_templates",
-      "name": "Get all email templates",
-      "category": "templates",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/email-template/api/templates",
-      "replay": "failed"
     },
     {
       "id": "get_expert_users",
@@ -1870,6 +1860,16 @@
       "effect": "read",
       "method": "GET",
       "path": "/users/expert/",
+      "replay": "failed"
+    },
+    {
+      "id": "get_folder_details",
+      "name": "Get folder details",
+      "category": "folders",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/folders/get-details",
       "replay": "failed"
     },
     {
@@ -1919,6 +1919,16 @@
       "visibility": "private",
       "effect": "read",
       "method": "GET",
+      "path": "/billing/api/organization/currency",
+      "replay": "passed"
+    },
+    {
+      "id": "get_organization_currency_2",
+      "name": "Get organization currency",
+      "category": "billing",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
       "path": "/billing/api/v2/organization/currency",
       "replay": "passed"
     },
@@ -1933,14 +1943,14 @@
       "replay": "passed"
     },
     {
-      "id": "get_pipeline_templates",
-      "name": "Get pipeline templates",
-      "category": "pipelines",
+      "id": "get_paginated_segment_count",
+      "name": "Get paginated segment count",
+      "category": "segments",
       "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/backend/pipeline/pipeline-template",
-      "replay": "passed"
+      "effect": "write",
+      "method": "POST",
+      "path": "/segment/paginated_count",
+      "replay": "not_run"
     },
     {
       "id": "get_plan_info",
@@ -1954,8 +1964,8 @@
     },
     {
       "id": "get_plan_manager_info",
-      "name": "Get plan manager information",
-      "category": "settings",
+      "name": "Get plan manager info",
+      "category": "billing",
       "visibility": "private",
       "effect": "read",
       "method": "GET",
@@ -1970,6 +1980,36 @@
       "effect": "read",
       "method": "GET",
       "path": "/profile/information",
+      "replay": "passed"
+    },
+    {
+      "id": "get_segment_count",
+      "name": "Get segment count",
+      "category": "segments",
+      "visibility": "private",
+      "effect": "write",
+      "method": "POST",
+      "path": "/segment/count",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_segment_properties",
+      "name": "Get segment properties",
+      "category": "contacts",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contact/backend/segment/properties",
+      "replay": "passed"
+    },
+    {
+      "id": "get_sender_validation_status",
+      "name": "Get sender validation status",
+      "category": "senders",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/marketing-campaign/api/senders/{senderId}/{id}/validate",
       "replay": "passed"
     },
     {
@@ -2003,6 +2043,16 @@
       "replay": "passed"
     },
     {
+      "id": "get_ticketing_user_info",
+      "name": "Get ticketing user info",
+      "category": "support",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/v1/userInfo",
+      "replay": "passed"
+    },
+    {
       "id": "get_two_factor_authentication_setup",
       "name": "Get two-factor authentication setup",
       "category": "account",
@@ -2013,13 +2063,13 @@
       "replay": "passed"
     },
     {
-      "id": "get_user_info_ai_support_saas_api_tickets",
-      "name": "Get user information",
-      "category": "user",
+      "id": "get_unified_segment_events",
+      "name": "Get unified segment events",
+      "category": "segments",
       "visibility": "private",
       "effect": "read",
       "method": "GET",
-      "path": "/api/v1/userInfo",
+      "path": "/segment/events/unified",
       "replay": "passed"
     },
     {
@@ -2030,16 +2080,6 @@
       "effect": "read",
       "method": "GET",
       "path": "/api/email/user/info",
-      "replay": "passed"
-    },
-    {
-      "id": "get_user_info_unified_objects",
-      "name": "Get user information",
-      "category": "user_management",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/app/objects/user/info",
       "replay": "passed"
     },
     {
@@ -2055,7 +2095,7 @@
     {
       "id": "get_user_privileges",
       "name": "Get user privileges",
-      "category": "settings",
+      "category": "users",
       "visibility": "private",
       "effect": "read",
       "method": "GET",
@@ -2113,9 +2153,29 @@
       "replay": "not_run"
     },
     {
-      "id": "list_ai_agents",
-      "name": "List AI agents",
-      "category": "ai",
+      "id": "list_active_senders",
+      "name": "List active senders",
+      "category": "senders",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/marketing-campaign/api/senders/active",
+      "replay": "passed"
+    },
+    {
+      "id": "list_agent_chats",
+      "name": "List agent chats",
+      "category": "conversations",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/agent/chats",
+      "replay": "passed"
+    },
+    {
+      "id": "list_ai_agents_settings",
+      "name": "List AI agents settings",
+      "category": "settings",
       "visibility": "private",
       "effect": "read",
       "method": "GET",
@@ -2123,13 +2183,173 @@
       "replay": "passed"
     },
     {
-      "id": "list_widgets",
-      "name": "List available widgets",
-      "category": "homepage",
+      "id": "list_all_contact_owners",
+      "name": "List all contact owners",
+      "category": "segments",
       "visibility": "private",
       "effect": "read",
       "method": "GET",
-      "path": "/homepage/widget/list",
+      "path": "/segment/all-contact-owners",
+      "replay": "passed"
+    },
+    {
+      "id": "list_attribute_group_views",
+      "name": "List attribute group views",
+      "category": "settings",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/object-config/attribute-group-view",
+      "replay": "passed"
+    },
+    {
+      "id": "list_attribute_rules",
+      "name": "List attribute rules",
+      "category": "settings",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/attributes/rules",
+      "replay": "passed"
+    },
+    {
+      "id": "list_contact_attributes_contacts_api_v2",
+      "name": "List contact attributes",
+      "category": "contacts",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/v3/app/objects/contact/attributes",
+      "replay": "passed"
+    },
+    {
+      "id": "list_contact_folders",
+      "name": "List contact folders",
+      "category": "contacts",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/lists/get-folders",
+      "replay": "passed"
+    },
+    {
+      "id": "list_crm_accounts",
+      "name": "List CRM accounts",
+      "category": "settings",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/accounts",
+      "replay": "passed"
+    },
+    {
+      "id": "list_crm_attributes",
+      "name": "List CRM attributes",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/attributes",
+      "replay": "passed"
+    },
+    {
+      "id": "list_email_templates",
+      "name": "List email templates",
+      "category": "templates",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/email-template/api/templates",
+      "replay": "failed"
+    },
+    {
+      "id": "list_event_dates",
+      "name": "List event dates",
+      "category": "events",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/events/dates",
+      "replay": "passed"
+    },
+    {
+      "id": "list_events",
+      "name": "List events",
+      "category": "events",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/events/list",
+      "replay": "passed"
+    },
+    {
+      "id": "list_hidden_views",
+      "name": "List hidden views",
+      "category": "views",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/view/listing/hidden",
+      "replay": "passed"
+    },
+    {
+      "id": "list_lists_and_segments",
+      "name": "List lists and segments",
+      "category": "contacts",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contact/backend/contacts/lists_and_segments",
+      "replay": "passed"
+    },
+    {
+      "id": "list_pipeline_templates",
+      "name": "List pipeline templates",
+      "category": "deals",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/pipeline/pipeline-template",
+      "replay": "passed"
+    },
+    {
+      "id": "list_profile_forms",
+      "name": "List profile forms",
+      "category": "forms",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/editor-api/profile-forms",
+      "replay": "passed"
+    },
+    {
+      "id": "list_segment_lists",
+      "name": "List lists for segmentation",
+      "category": "segments",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/segment/lists",
+      "replay": "passed"
+    },
+    {
+      "id": "list_tags",
+      "name": "List tags",
+      "category": "tags",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/tags",
+      "replay": "passed"
+    },
+    {
+      "id": "list_visible_views",
+      "name": "List visible views",
+      "category": "views",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/view/listing/visible",
       "replay": "passed"
     },
     {
@@ -2310,7 +2530,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/corporate/user/{email}/permissions",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "master_account_get_sub_account_api_key",
@@ -2490,7 +2710,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/notes/{id}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "notes_update_anote",
@@ -2560,7 +2780,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/loyalty/config/programs",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "program_delete_contact_members",
@@ -2773,6 +2993,26 @@
       "replay": "not_run"
     },
     {
+      "id": "search_contacts_preview",
+      "name": "Search contact previews",
+      "category": "contacts",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/contacts/preview",
+      "replay": "passed"
+    },
+    {
+      "id": "search_segment_query_results",
+      "name": "Search segment query results",
+      "category": "segments",
+      "visibility": "private",
+      "effect": "write",
+      "method": "POST",
+      "path": "/segment/query",
+      "replay": "not_run"
+    },
+    {
       "id": "segments_create_segment",
       "name": "Create a segment",
       "category": "segments",
@@ -2806,7 +3046,7 @@
       "id": "segments_list_segment_folders",
       "name": "Get all segment folders",
       "category": "segments",
-      "visibility": "public",
+      "visibility": "both",
       "effect": "read",
       "method": "GET",
       "path": "/segments/folders",
@@ -2920,7 +3160,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/smsCampaigns",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "sms_campaigns_delete_sms_campaign",
@@ -2930,7 +3170,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/smsCampaigns/{campaignId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "sms_campaigns_get_sms_campaign",
@@ -2940,7 +3180,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/smsCampaigns/{campaignId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "sms_campaigns_get_sms_campaigns",
@@ -3060,7 +3300,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/tasks/{id}",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "tasks_update_atask",
@@ -3453,6 +3693,16 @@
       "replay": "not_run"
     },
     {
+      "id": "update_contacts_by_bulk_action",
+      "name": "Run bulk action on contacts",
+      "category": "contacts",
+      "visibility": "private",
+      "effect": "write",
+      "method": "POST",
+      "path": "/contact/backend/actions",
+      "replay": "passed"
+    },
+    {
       "id": "update_utm_settings",
       "name": "Update UTM settings",
       "category": "settings",
@@ -3640,7 +3890,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/webhooks",
-      "replay": "passed"
+      "replay": "failed"
     },
     {
       "id": "webhooks_update_webhook",

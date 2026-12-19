@@ -273,16 +273,16 @@
     }
   },
   "catalog": {
-    "actions": 370,
+    "actions": 395,
     "by_visibility": {
-      "both": 17,
-      "public": 307,
-      "private": 46
+      "both": 19,
+      "public": 305,
+      "private": 71
     },
     "by_replay_status": {
-      "passed": 122,
-      "failed": 24,
-      "not_run": 221,
+      "passed": 153,
+      "failed": 31,
+      "not_run": 208,
       "unverified": 3
     }
   },
@@ -300,29 +300,10 @@
   "duplicates": [
     {
       "kind": "same_name",
-      "key": "get account settings",
+      "key": "get organization currency",
       "action_ids": [
-        "get_account_settings_account_management_backend",
-        "get_account_settings_crm_backend_api"
-      ],
-      "error": false
-    },
-    {
-      "kind": "same_name",
-      "key": "get all task types",
-      "action_ids": [
-        "get_all_task_types",
-        "tasks_get_all_task_types"
-      ],
-      "error": false
-    },
-    {
-      "kind": "same_name",
-      "key": "get user information",
-      "action_ids": [
-        "get_user_info_ai_support_saas_api_tickets",
-        "get_user_info_transactional_app_backend",
-        "get_user_info_unified_objects"
+        "get_organization_currency",
+        "get_organization_currency_2"
       ],
       "error": false
     }

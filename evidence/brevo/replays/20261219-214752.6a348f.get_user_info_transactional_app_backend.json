@@ -1,0 +1,80 @@
+{
+  "id": "20261219-214752.6a348f.get_user_info_transactional_app_backend",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "get_user_info_transactional_app_backend",
+  "action_name": "Get user information",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://transactional-app-backend.brevo.com/api/email/user/info",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:47:52+00:00",
+  "duration_ms": 645,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://transactional-app-backend.brevo.com/api/email/user/info",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "account": {
+            "id": "***",
+            "email": "***",
+            "isOwner": true,
+            "locale": "pt_BR"
+          },
+          "organization": {
+            "language": "***",
+            "isReseller": false,
+            "id": "***",
+            "pricingVersion": "***",
+            "isEnterprise": false,
+            "countryCode": "***",
+            "tfnStatus": false
+          },
+          "activatedApplications": [
+            "transactional-emails"
+          ],
+          "anonymisation": false,
+          "config": {
+            "timeFormat": "24",
+            "isNewUIEnabled": true,
+            "allowResendBlockedEvents": false,
+            "dateFormat": "dd-mm-yyyy",
+            "isTransarchiveEnabled": true,
+            "transSMSReply": "***",
+            "timezone": "America/Sao_Paulo",
+            "isTransactionalPermissionsRevampEnabled": true
+          },
+          "privileges": {
+            "transactional_emails": []
+          }
+        }
+      }
+    }
+  ]
+}

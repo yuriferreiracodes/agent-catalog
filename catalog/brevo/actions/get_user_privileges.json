@@ -1,8 +1,8 @@
 {
   "id": "get_user_privileges",
   "name": "Get user privileges",
-  "description": "Fetch the privileges associated with the user's account. No inputs are required.",
-  "category": "settings",
+  "description": "Returns the current account context and user privileges for the marketing area. It takes no inputs.",
+  "category": "users",
   "visibility": "private",
   "effect": "read",
   "method": "GET",
@@ -186,15 +186,15 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 20,
+    "calls_seen": 9,
     "sent_during_capture": true,
     "headers_seen": []
   },
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-182343.6ff426.get_user_privileges.json",
-    "verified_at": "2026-12-19T18:23:43+00:00",
+    "evidence": "evidence/brevo/replays/20261219-215103.174cf7.get_user_privileges.json",
+    "verified_at": "2026-12-19T21:51:03+00:00",
     "note": "HTTP 200"
   }
 }
