@@ -6,6 +6,8 @@ we read it back with another catalog action:
 - create  `POST /things`           -> `GET /things/{id}` shows the values we sent
 - update  `PUT|PATCH /things/{id}` -> `GET /things/{id}` shows the values we sent
 - delete  `DELETE /things/{id}`    -> `GET /things/{id}` answers 404
+- add     `POST /groups/{id}/members/add`    -> `GET /groups/{id}/members` shows the values we sent
+- remove  `POST /groups/{id}/members/remove` -> `GET /groups/{id}/members` no longer shows them
 
 The pairs are found from the REST shape of the paths, so this works in any product.
 When there is no such read action, the caller (the agent) can give its own `Check`.
@@ -27,6 +29,8 @@ from agentcatalog.replay.executor import Executor, Result, Route
 ID_KEYS = ("id", "uuid", "key", "identifier")
 MIN_CONTAINS = 3
 MAX_CONTAINS = 5
+ADD_VERBS = {"add", "attach", "assign", "subscribe", "link", "include"}
+REMOVE_VERBS = {"remove", "detach", "unassign", "unsubscribe", "unlink", "exclude"}
 ATTEMPTS = 3  # some products show a change a moment later
 WAIT_SECONDS = 1.0
 
@@ -40,6 +44,7 @@ class Check(BaseModel):
     route: Route | None = None
     status: int | None = None
     contains: list[Any] = Field(default_factory=list)
+    absent: list[Any] = Field(default_factory=list)  # values that must NOT be in the answer (after a remove)
     reason: str = ""
 
 
@@ -86,6 +91,45 @@ def _sent_values(inputs: dict[str, Any]) -> list[Any]:
     return values[:MAX_CONTAINS]
 
 
+def _sent_members(inputs: dict[str, Any]) -> list[Any]:
+    """Values in the body's lists (`{"emails": ["a@b.co"]}`, `{"ids": [5]}`): what an add or remove is about."""
+    body = inputs.get("body")
+    if not isinstance(body, dict):
+        return []
+    found = [
+        v
+        for value in body.values()
+        if isinstance(value, list)
+        for v in value
+        if (isinstance(v, str) and len(v) >= MIN_CONTAINS) or (isinstance(v, int | float) and not isinstance(v, bool))
+    ]
+    return found[:MAX_CONTAINS]
+
+
+def _membership_check(
+    action: Action, inputs: dict[str, Any], result: Result, actions: list[Action], path_values: list[Any]
+) -> Check | None:
+    """`POST .../members/add|remove`: read the collection without the verb."""
+    parts = action.path.rstrip("/").split("/")
+    verb = parts[-1].lower()
+    if verb not in ADD_VERBS | REMOVE_VERBS or None in path_values:
+        return None
+    target = _read_back(action, actions, _shape("/".join(parts[:-1])))
+    members = _sent_members(inputs)
+    if target is None or not members:
+        return None
+    added = verb in ADD_VERBS
+    return Check(
+        action_id=target.id,
+        inputs={"path": _rename(target, path_values, _path_params(target.path))},
+        route=result.route,
+        contains=members if added else [],
+        absent=[] if added else members,
+        # no values in the reason: it goes to the evidence, and the values may be emails
+        reason=f"{target.id} {'shows' if added else 'no longer shows'} the {len(members)} sent value(s)",
+    )
+
+
 def _read_back(action: Action, actions: list[Action], shape: str) -> Action | None:
     for candidate in actions:
         if (
@@ -121,6 +165,8 @@ def suggest_check(action: Action, inputs: dict[str, Any], result: Result, action
         return None
     shape = _shape(action.path)
     path_values = [inputs.get("path", {}).get(n) for n in _path_params(action.path)]
+    if action.method == "POST" and (membership := _membership_check(action, inputs, result, actions, path_values)):
+        return membership
     if action.method == "POST":
         new_id = _new_id(result.call.body)
         target = _read_back(action, actions, shape + "/{}")
@@ -170,7 +216,8 @@ def _judge(check: Check, result: Result) -> list[str]:
         return [] if call.status == check.status else [f"expected HTTP {check.status}, got {call.status}"]
     if not result.ok:
         return [result.message]
-    return [f"value {v!r} not found in the answer" for v in check.contains if not _contains(call.body, v)]
+    missing = [f"value {v!r} not found in the answer" for v in check.contains if not _contains(call.body, v)]
+    return missing + [f"value {v!r} is still in the answer" for v in check.absent if _contains(call.body, v)]
 
 
 def run_check(
