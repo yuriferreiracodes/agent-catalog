@@ -37,6 +37,7 @@ ID_FIELD = re.compile(r"(^id$|^ids$|_ids?$|[a-z0-9](Id|Ids|ID|IDs)$)")
 SUFFIX = re.compile(r"(_ids?|Ids?|IDs?)$")
 MAX_WALK = 2_000
 MAX_VALUE = 200
+MAX_VALUES = 5_000  # texts kept per chat
 MIN_NAME = 3  # shorter item names are not looked for inside a step's text
 
 
@@ -94,9 +95,30 @@ class ChatItems:
         self.values: set[str] = set()  # every short text a result showed (names, emails...), case-folded
         self.kinds: dict[str, str] = {}  # item name (case-folded) -> its kind, from the key it came under
 
+    def dump(self) -> dict[str, Any]:
+        """What the chat keeps between turns (stored with the chat)."""
+        return {
+            "names": self.names,
+            "seen": sorted(self.seen),
+            "values": sorted(self.values)[:MAX_VALUES],
+            "kinds": self.kinds,
+        }
+
     @classmethod
-    def from_messages(cls, messages: list[dict[str, Any]]) -> ChatItems:
+    def load(cls, data: dict[str, Any] | None) -> ChatItems:
         items = cls()
+        data = data or {}
+        items.names = dict(data.get("names") or {})
+        items.seen = set(data.get("seen") or [])
+        items.values = set(data.get("values") or [])
+        items.kinds = dict(data.get("kinds") or {})
+        return items
+
+    @classmethod
+    def from_messages(cls, messages: list[dict[str, Any]], base: ChatItems | None = None) -> ChatItems:
+        """`base`: what the chat kept from the full results; the messages hold results cut for the LLM
+        (a cut result is not valid JSON), so they only add what `base` may miss in an old chat."""
+        items = cls.load(base.dump()) if base else cls()
         args: dict[str, dict[str, Any]] = {}
         for message in messages:
             for call in message.get("tool_calls") or []:
@@ -231,6 +253,37 @@ def plan_steps(raw: Any) -> list[PlanStep]:
     return steps
 
 
+def user_named(text: str, kinds: set[str]) -> list[tuple[str, str]]:
+    """(kind, name) the user named with a kind the chat knows: "the Newsletter list" -> (list, Newsletter),
+    "a list called VIP Customers" -> (list, VIP Customers), "in the 'Partners' folder" -> (folder, Partners).
+
+    A name is a run of capitalized words right before the kind word (after a lowercase word, so the
+    first word of a sentence is not taken), or right after it (after an optional "called"/"named").
+    Lowercase names are not found: then nothing is checked."""
+    tokens = re.findall(r"[A-Za-z0-9][\w'’-]*", text.replace('"', " ").replace("'", " "))
+    found: list[tuple[str, str]] = []
+    for i, token in enumerate(tokens):
+        kind = _kind(token)
+        if kind not in kinds or not token[0].islower():
+            continue
+        before: list[str] = []
+        j = i - 1
+        while j >= 0 and tokens[j][0].isupper():
+            before.insert(0, tokens[j])
+            j -= 1
+        after: list[str] = []
+        k = i + 1
+        if k < len(tokens) and tokens[k].lower() in ("called", "named"):
+            k += 1
+        while k < len(tokens) and tokens[k][0].isupper():
+            after.append(tokens[k])
+            k += 1
+        name = before if before and j >= 0 else after
+        if name:
+            found.append((kind, " ".join(name)))
+    return found
+
+
 def _named_in(text: str, items: ChatItems) -> list[str]:
     """Names of read items that appear, as whole words, in a step's text (case-folded)."""
     low = text.casefold()
@@ -277,4 +330,12 @@ def check_plan(steps: list[PlanStep], items: ChatItems, effects: dict[str, str],
                 )
         if step.creates:
             created.add(step.creates.strip().casefold())
+    # the whole request: each item the user named (with its kind) shows up in some step
+    covered = " ".join(f"{s.text} {' '.join(s.needs)} {s.creates or ''}" for s in steps).casefold()
+    for kind, name in user_named(user_text, set(items.kinds.values())):
+        if name.casefold() not in covered:
+            found.append(
+                f"the plan leaves out the {kind} '{name}' the user asked for. Cover the whole request: "
+                f"if the {kind} does not exist, add a step that creates it first, then use it"
+            )
     return found

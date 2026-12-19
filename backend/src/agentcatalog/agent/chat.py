@@ -113,6 +113,7 @@ class Chat(BaseModel):
     blocked: list[str] = Field(default_factory=list)  # writes sent back once for bad ids
     plan_approved: bool = False  # the user approved this request's plan: its writes run without a new click
     plan_actions: list[str] = Field(default_factory=list)  # the actions of that plan
+    facts: dict[str, Any] = Field(default_factory=dict)  # ChatItems from the FULL results (the LLM gets them cut)
 
 
 class ChatView(BaseModel):
@@ -225,6 +226,10 @@ class Agent:
         self, chat: Chat, action: Action, inputs: dict[str, Any], confirmed: bool, refs: list[Ref] | None = None
     ) -> str:
         record, result = await self.run(action.id, inputs, confirmed)
+        if result.call is not None and result.call.body is not None:
+            facts = ChatItems.load(chat.facts)
+            facts.add_result({"response": result.call.body}, inputs)
+            chat.facts = facts.dump()
         chat.steps.append(
             Step(
                 kind="action",
@@ -341,7 +346,7 @@ class Agent:
     def _items(chat: Chat, waiting: Waiting) -> ChatItems:
         """Everything read so far, this round's reads included."""
         this_round = [{"role": "tool", "tool_call_id": k, "content": v} for k, v in waiting.results.items()]
-        return ChatItems.from_messages(chat.messages + this_round)
+        return ChatItems.from_messages(chat.messages + this_round, base=ChatItems.load(chat.facts))
 
     @classmethod
     def _refs(cls, chat: Chat, waiting: Waiting, args: dict[str, Any]) -> list[Ref]:

@@ -10,7 +10,16 @@ import httpx
 import pytest
 
 from agentcatalog.agent.chat import NUDGE, NUDGE_NO_PLAN, new_chat
-from agentcatalog.agent.grounding import ChatItems, check, check_plan, plan_steps, problems, references, summarize
+from agentcatalog.agent.grounding import (
+    ChatItems,
+    check,
+    check_plan,
+    plan_steps,
+    problems,
+    references,
+    summarize,
+    user_named,
+)
 from agentcatalog.catalog.model import RequestBody
 
 from .factories import action
@@ -558,3 +567,64 @@ def test_a_swapped_list_is_caught_from_the_step_text_too():
     assert "uses the list 'sua primeira lista'" in check_plan(plan(step), seen, EFFECTS, ASK)[0]
     fine = {"action_id": "contacts_create_list", "text": "Create list Newsletter", "creates": "Newsletter"}
     assert check_plan(plan(fine), seen, EFFECTS, ASK) == []
+
+
+# -- the whole request, and long results ----------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("text", "named"),
+    [
+        (ASK, [("list", "Newsletter")]),
+        (
+            "Create a list called VIP Customers in the Partners folder.",
+            [("list", "VIP Customers"), ("folder", "Partners")],
+        ),
+        ('Create the VIP list in the "Partners" folder', [("list", "VIP"), ("folder", "Partners")]),
+        ("Create list Newsletter", [("list", "Newsletter")]),
+        ("add him to the newsletter list", []),  # lowercase: not checked
+        ("List my folders", []),  # the first word of a sentence is not a name
+    ],
+)
+def test_what_the_user_named(text, named):
+    assert user_named(text, {"list", "folder"}) == named
+
+
+def test_a_plan_that_drops_the_list_is_sent_back():
+    """Live: after a block, the model sent a plan with only "Create the contact" and no Newsletter."""
+    seen = items(read("a", {"lists": [{"id": 2, "name": "Sua primeira lista"}]}))
+    shrunk = plan({"action_id": "contacts_create", "text": "Create the contact eduardo@example.com", "creates": "x"})
+    found = check_plan(shrunk, seen, EFFECTS, ASK)
+    assert found == [
+        "the plan leaves out the list 'Newsletter' the user asked for. Cover the whole request: "
+        "if the list does not exist, add a step that creates it first, then use it"
+    ]
+    whole = plan(
+        {"action_id": "contacts_create_list", "text": "Create the list Newsletter", "creates": "Newsletter"},
+        {"action_id": "contacts_create", "text": "Create eduardo@example.com in Newsletter", "needs": ["Newsletter"]},
+    )
+    assert check_plan(whole, seen, EFFECTS, ASK) == []
+
+
+def test_facts_come_from_the_full_result_not_the_cut_text():
+    """Live: a long attributes answer was cut for the LLM (no longer JSON), so NOME looked unread."""
+    attributes = {"attributes": [{"name": f"ATTR_{i}", "category": "normal", "type": "text"} for i in range(400)]}
+    attributes["attributes"].append({"name": "NOME", "category": "normal", "type": "text"})
+    cut = json.dumps({"outcome": "ok", "response": attributes})[:6000] + "... (cut)"
+    assert "nome" not in ChatItems.from_messages([tool("a", {})]).values
+    assert "nome" not in ChatItems.from_messages([{"role": "tool", "tool_call_id": "a", "content": cut}]).values
+    facts = ChatItems()
+    facts.add_result({"response": attributes}, {})
+    kept = ChatItems.load(facts.dump())  # stored with the chat
+    assert "nome" in ChatItems.from_messages([], base=kept).values
+
+
+@pytest.mark.anyio
+async def test_the_agent_keeps_facts_from_full_results():
+    product = Lists()
+    actions = with_create_list()
+    llm = ScriptedLLM(say(call("contacts_get_lists", {})), say(text="One list."))
+    bot = agent(llm, product, actions)
+    chat = new_chat("Acme", actions, llm.name)
+    await bot.send(chat, "Which lists do I have?")
+    assert chat.facts["names"] == {"2": "Sua primeira lista"} and chat.facts["kinds"] == {"sua primeira lista": "list"}
