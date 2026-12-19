@@ -13,8 +13,11 @@ COPY src ./src
 RUN uv sync --frozen --no-dev
 
 # do not run as root
-RUN useradd --create-home --uid 10001 app
+RUN useradd --create-home --uid 10001 app \
+  && mkdir /data && chown app /data
 USER app
+# connected-account secrets (encrypted); mounted as a volume in Compose
+ENV DATA_DIR=/data
 
 ENV PATH="/app/.venv/bin:$PATH"
 EXPOSE 8000

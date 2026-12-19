@@ -23,7 +23,7 @@ from agentcatalog.verify.service import FetchFn, VerificationRepository
 router = APIRouter(prefix="/api/discoveries", tags=["discovery"])
 
 
-def _normalize_url(value: str) -> str:
+def normalize_url(value: str) -> str:
     value = value.strip()
     if "://" not in value:
         value = f"https://{value}"
@@ -41,12 +41,12 @@ class StartDiscovery(BaseModel):
     @field_validator("product_url")
     @classmethod
     def _product_url(cls, value: str) -> str:
-        return _normalize_url(value)
+        return normalize_url(value)
 
     @field_validator("spec_urls")
     @classmethod
     def _spec_urls(cls, values: list[str]) -> list[str]:
-        return [_normalize_url(v) for v in values if v.strip()]
+        return [normalize_url(v) for v in values if v.strip()]
 
 
 @router.post("", status_code=status.HTTP_202_ACCEPTED)

@@ -14,6 +14,16 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 
 Current result for Brevo: 324/324 documented operations, 100% exact, 0 mismatches, 0 duplicates ([report](catalog/brevo/verification/report.md)).
 
+## Connect your account
+
+The app shows how a product lets users sign in, then connects your own account. Open the UI and use **Connect your account**.
+
+- **Login methods**: API methods come from the spec's `securitySchemes` (with a link to the docs page about authentication, from `llms.txt`). The browser login page is found from the "Log in" / "Sign in" link on the product's homepage.
+- **API key**: paste it, or use `<PRODUCT>_API_KEY` from the server's `.env` (for example `BREVO_API_KEY`). The app tests it with one read-only call from the catalog (it prefers "who am I" endpoints such as `GET /account`) and saves it only if the call works.
+- **Browser session**: sign in to the web app yourself, then in DevTools > Network copy one Fetch/XHR GET request as cURL and paste it. The app keeps only the cookies and auth headers. It accepts the session only if the request returns data with them **and fails without them**: an HTML page or a request that works logged out proves nothing. Sessions expire after 1, 8 or 24 hours. No clicks in the product are automated.
+- **Secrets**: stored encrypted (Fernet) in `DATA_DIR` (`./.data`, git-ignored; a Docker volume in Compose), never in MongoDB, the catalog, evidence, logs or API answers. MongoDB keeps only the method, a masked hint (`xkey…a1b2`), cookie names, expiry and the last test result. Every loaded secret is replaced with `***` in all logs. **Disconnect** deletes them.
+
+
 ## Catalog format
 
 One folder per product, so the same tool can hold catalogs of several products:
@@ -94,6 +104,12 @@ npm run dev                                         # UI on :5173
 | `GET` | `/api/catalogs/{product}/actions/{id}` | One full action with its schemas. |
 | `POST` | `/api/catalogs/{product}/verifications?version=` | Compare a version with the official spec now; saves and returns the report. |
 | `GET` | `/api/catalogs/{product}/verifications/latest` | Latest report (also made at the end of every discovery run). |
+| `GET` | `/api/connections/options?product_url=` | Login methods for a product: API methods and the browser login page. |
+| `GET` | `/api/connections/{product}` | Connection status (no secrets: masked hint, cookie names, expiry, last test). |
+| `PUT` | `/api/connections/{product}/api-key` | `{method_id, api_key}` or `{method_id, use_env: true}`: test, then save encrypted. |
+| `PUT` | `/api/connections/{product}/session` | `{curl, hours}`: a GET request copied from the signed-in app; test, then save encrypted. |
+| `POST` | `/api/connections/{product}/test` | Test the saved credentials again. |
+| `DELETE` | `/api/connections/{product}` | Disconnect: delete the saved secrets. |
 | `GET` | `/api/health` | MongoDB and catalog status. |
 
 Interactive docs: http://localhost:8000/docs
