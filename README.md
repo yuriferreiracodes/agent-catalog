@@ -108,7 +108,7 @@ Finds what a signed-in user can do in the web app that the public API does not o
    - **AI-guided** (`mode: "ai"`, default): an LLM looks at each screen (visible links, buttons, tabs, menus) and picks the next step with a structured output (`open` / `click` / `back` / `done` + element id), like a curious user. It also finds features that appear only after a click (tabs, "show more", "create" forms, opened but never submitted). Without an LLM key, a rule-based explorer does the same loop (new pages first, then tabs and buttons).
    - **Follow links** (`mode: "links"`): visits the app's own links, page after page. No LLM.
 
-   Every request passes the public-address check, and every write call (POST/PUT/PATCH/DELETE) to the product is **recorded but not sent**, so no data changes.
+   Every request passes the public-address check, and every write call (POST/PUT/PATCH/DELETE), **to any domain** and of any kind (fetch, form post, beacon), is **not sent**: the product's own ones are recorded, so no data changes. WebSockets never connect while writes are held (a real-browser test showed `context.route` does not see them: the handshake reached the server), and service workers are blocked.
 2. **Upload a HAR file** (UI, `POST /api/discoveries/private/har`, or `agentcatalog discover-private FILE.har --url URL`): use the app with DevTools open, then Network > Save all as HAR. Use this to capture writes on purpose (create a test contact...). The file is read in memory and never stored.
 3. **Record in a visible browser** (`agentcatalog record https://app.brevo.com --url https://www.brevo.com --ai-steps 40`, or `--explore 30` for links): sign in, watch the LLM explore (or follow links), then click around yourself; press Enter to finish. `--cdp http://localhost:9222` uses your own Chrome instead (needed when you sign in with Google, which blocks automated browsers).
 
@@ -320,6 +320,8 @@ Discovery only calls public internet addresses. Every request, redirects include
 - **Spec quirks are kept**: an empty `oneOf` in the Brevo spec is ignored only when inputs are validated; the catalog keeps the spec as it is.
 
 ## What I would do with more time
+
+- **Auto-discovery of private writes ("submit, but hold back")**: tried and not merged (PR #23, closed). The explorer filled forms with test values, clicked save / create, and the network guard held the write and answered a fake `200 {}`. Two real runs on Brevo: **80 writes held, nothing reached the account** (counts of lists, contacts, companies, campaigns, segments and templates unchanged), and +24 private reads found. But no new private *write*: in Brevo's side-panel forms the LLM clicked something else ("Dismiss", an autocomplete suggestion) instead of "Criar lista". The safety part of that work is kept (writes held for any domain, WebSockets and service workers blocked). Next: find the submit button from the form's own DOM (the footer of the dialog that holds the filled fields) instead of letting the LLM pick it, and never type in comboboxes.
 
 - **Private writes at scale**: today one private write is captured from a HAR made on purpose. Next: a "record one change" flow in the UI (start, do the change in the product, stop), CSRF token handling for products that need one, and a check that the captured write is the one the user meant.
 - **Sessions without copying cURL**: a sign-in flow in a browser the app controls, with refresh before the session expires, and OAuth where the product offers it.

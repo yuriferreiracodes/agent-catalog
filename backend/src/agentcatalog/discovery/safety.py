@@ -12,8 +12,8 @@ Three layers, from the screen to the network:
 2. **Limits** (`Limits`): steps, pages, LLM calls, time, and stopping after many
    useless steps in a row.
 3. **Network guard** (`recorder.Recorder.hold_writes`): even if a click slips
-   through, every write call to the product is recorded but **not sent**, and calls to
-   private addresses are blocked.
+   through, every write call (to any domain) is **not sent**, the product's own ones are
+   recorded, WebSockets never connect, and calls to private addresses are blocked.
 """
 
 from __future__ import annotations
