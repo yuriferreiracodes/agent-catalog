@@ -11,8 +11,12 @@ Two ways, both produce HAR entries for `private.discover_private`:
 Safety rules (the user's real account):
 * Only navigation: it opens links, it never clicks buttons or fills forms.
 * Links that look dangerous (logout, delete, unsubscribe...) are skipped.
-* During auto-explore every write call (POST/PUT/PATCH/DELETE) to the product is
-  **held back**: recorded (so the action is found) but not sent, so no data changes.
+* During auto-explore every write call (POST/PUT/PATCH/DELETE) is **held back**, to any
+  domain and of any kind (fetch, a form post, a beacon): the product's own API calls are
+  recorded (so the action is found), and nothing is sent, so no data changes anywhere.
+  WebSockets are not HTTP requests and `context.route` does not see them: while writes are
+  held, a WebSocket never connects to the server (the page gets a socket that goes nowhere).
+  Service workers are blocked too, so no background script can act on its own.
 * Every request goes through the public-address check (no calls to private networks).
 * Images, fonts and media are not loaded (faster, and not needed).
 
@@ -63,12 +67,22 @@ class Recorder:
         self.entries: list[dict[str, Any]] = []
         self.hold_writes = False
         self.held = 0
+        self.sockets_held = 0  # WebSockets that never reached the server
         self._check = resolve
         self._hosts: dict[str, bool] = {}
 
     def attach(self, context: Any) -> None:
         context.route("**/*", self._route)
+        context.route_web_socket(re.compile(".*"), self._socket)
         context.on("requestfinished", self._finished)
+
+    def _socket(self, socket: Any) -> None:
+        """A WebSocket can send anything (a chat message, a command): while writes are held it is never
+        connected to the server. Not calling `connect_to_server` keeps every message inside the browser."""
+        if self.hold_writes or not self._public(socket.url):
+            self.sockets_held += 1
+            return
+        socket.connect_to_server()
 
     def _public(self, url: str) -> bool:
         parts = urlsplit(url)
@@ -87,13 +101,19 @@ class Recorder:
         if request.resource_type in SKIP_RESOURCES or not self._public(request.url):
             route.abort("blockedbyclient")
             return
-        is_write = request.method not in READ_METHODS and request.resource_type in API_RESOURCES
-        if self.hold_writes and is_write and in_domain(request.url, self.domain):
-            self.held += 1
-            self.entries.append(_entry(request, None, None, not_sent=True))
-            route.abort("blockedbyclient")
+        if self.hold_writes and request.method not in READ_METHODS:
+            self._hold(route, request)
             return
         route.continue_()
+
+    def _hold(self, route: Any, request: Any) -> None:
+        """Never sent, whatever the domain or kind (fetch, a form post, a beacon): only the
+        product's own API calls are kept, they are what a catalog action is made of."""
+        api = request.resource_type in API_RESOURCES
+        if api and in_domain(request.url, self.domain):
+            self.held += 1
+            self.entries.append(_entry(request, None, None, not_sent=True))
+        route.abort("blockedbyclient")
 
     def _finished(self, request: Any) -> None:
         if request.resource_type not in API_RESOURCES or not in_domain(request.url, self.domain):
@@ -232,7 +252,10 @@ def session_browser(
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         try:
-            context = browser.new_context(user_agent=user_agent or None, accept_downloads=False)
+            # no service workers: a background script must not act outside the explorer's control
+            context = browser.new_context(
+                user_agent=user_agent or None, accept_downloads=False, service_workers="block"
+            )
             for cookie in browser_cookies(cookies, start_url):
                 try:
                     context.add_cookies([cookie])
