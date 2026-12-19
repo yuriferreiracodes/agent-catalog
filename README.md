@@ -158,7 +158,7 @@ In the UI, **Agent Chat > New chat**. A new chat knows only the catalog: no disc
 - Each action goes through the executor (HTTP only, checks, read-back check, replay evidence), and the agent reports the `check` result at the end. The chat links each run to its evidence.
 - The LLM gets the real answers (cut to 6,000 characters, with known secrets removed), because it needs ids and names. Chats are stored in MongoDB (`chats`, local only, never exported).
 
-Model: `LLM_MODEL` (default `gpt-5.4`). In my tests `gpt-4o-mini` looped (reading the same list again and again) and used the wrong list. `gpt-4.1-mini` worked, but it missed easy facts: asked "How many contacts do I have?", it saw `count: 1` in the answer and still said it could not tell the total. `gpt-5.4` answers "You have 1 contact" and explains that the number comes from `count`.
+Model: `LLM_MODEL` (default `gpt-4.1-mini`). In my tests `gpt-4o-mini` looped (reading the same list again and again) and used the wrong list. `gpt-4.1-mini` read the lists, saw there is no "Newsletter" list, and asked before creating one.
 
 Example (live, my account): *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*: the agent searched (`create contact`, `add contact to list`), loaded `contacts_create_contact`, `contacts_get_lists` and `contacts_add_contact_to_list`, read the lists, and said that there is only "Sua primeira lista", then asked whether to create "Newsletter".
 
@@ -280,7 +280,7 @@ Discovery only calls public internet addresses. Every request, redirects include
 - **Sessions** come from a copied cURL and expire (1 to 24 hours); apps that keep their token in browser storage instead of cookies need the HAR or the recorder. No automated login (2FA, captchas).
 - **Exploration** finds what pages load and what clicks reveal; deep flows (wizards, pages behind a form) need a recording. The safety policy is word- and URL-based in several languages: it is a strong filter, and the network guard (writes held back) is the last layer.
 - **Redaction is conservative**: it hides more than needed (every value inside an `address` or `organization` object, a cookie value used as a word), so some evidence is harder to read. A few replay records made before a fix show `email-***-backend` in a host name.
-- **LLM**: OpenAI only (`gpt-5.4` by default; smaller models were too weak for the agent; `gpt-5.5` needs the default temperature, and the client sends `temperature: 0`). Without a key, exploration and naming use rules and the chat agent is off.
+- **LLM**: OpenAI only (`gpt-4.1-mini` by default; `gpt-4o-mini` was too weak for the agent). Without a key, exploration and naming use rules and the chat agent is off.
 - **One product at a time** in the UI (the backend and the CLI are multi-product).
 - **Spec quirks are kept**: an empty `oneOf` in the Brevo spec is ignored only when inputs are validated; the catalog keeps the spec as it is.
 
