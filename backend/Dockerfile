@@ -5,14 +5,14 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-# dependencies first, for layer cache
+# Layers that change least come first, so a code change rebuilds only the last layers.
+
+# dependencies (change only with uv.lock)
 COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --frozen --no-dev --no-install-project
 
-COPY src ./src
-RUN uv sync --frozen --no-dev
-
-# headless Chromium for private discovery (auto-explore with the connected session)
+# headless Chromium for private discovery (auto-explore with the connected session).
+# Before `COPY src`: the browser is big and slow to download, and code changes must not download it again.
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
   && /app/.venv/bin/playwright install --with-deps --only-shell chromium \
@@ -21,6 +21,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
 # do not run as root
 RUN useradd --create-home --uid 10001 app \
   && mkdir /data && chown app /data
+
+# the project code (changes often): only these layers rebuild after a code change
+COPY src ./src
+RUN uv sync --frozen --no-dev
+
 USER app
 # connected-account secrets (encrypted); mounted as a volume in Compose
 ENV DATA_DIR=/data
