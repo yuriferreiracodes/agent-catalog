@@ -58,9 +58,18 @@ class BatchReport:
         return dict(Counter(r.status for r in self.results))
 
 
-def pick_reads(actions: Iterable[dict[str, Any]], visibility: str | None, offset: int, limit: int | None) -> list:
-    """Read actions only (no data change), in a stable order; `visibility` filters like the catalog page."""
+def pick_reads(
+    actions: Iterable[dict[str, Any]],
+    visibility: str | None,
+    offset: int,
+    limit: int | None,
+    ids: list[str] | None = None,
+) -> list:
+    """Read actions only (no data change), in a stable order; `visibility` filters like the catalog page,
+    `ids` picks some actions again (for example after a fix)."""
     reads = sorted((a for a in actions if a["effect"] == "read"), key=lambda a: a["id"])
+    if ids:
+        reads = [a for a in reads if a["id"] in ids]
     if visibility:
         reads = [a for a in reads if a["visibility"] == visibility]
     end = offset + limit if limit else None
@@ -143,10 +152,11 @@ def run_batches(
     batch_size: int = 10,
     log: Log = print,
     app: App | None = None,
+    ids: list[str] | None = None,
 ) -> BatchReport:
     app = app or App(base_url)
     actions = app.call("GET", f"/api/catalogs/{product}/actions?limit=500")
-    chosen = pick_reads(actions, visibility, offset, limit)
+    chosen = pick_reads(actions, visibility, offset, limit, ids)
     report = BatchReport(product, datetime.now(UTC).isoformat(timespec="seconds"))
     log(f"{len(chosen)} read actions, batches of {batch_size}")
     for start in range(0, len(chosen), batch_size):
@@ -170,6 +180,9 @@ def write_report(directory: Path, report: BatchReport) -> Path:
             "results": [r.__dict__ for r in report.results],
         }
     )
+    for row, result in zip(data["results"], report.results, strict=True):
+        # catalog ids (and the evidence file names made from them) are not secrets; a long one looks like a token
+        row["action_id"], row["evidence"] = result.action_id, result.evidence
     (directory / f"{stamp}.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     usage = data["usage"]
     lines = [
@@ -194,5 +207,56 @@ def write_report(directory: Path, report: BatchReport) -> Path:
         for r in data["results"]
     ]
     path = directory / f"{stamp}.md"
+    path.write_text("\n".join(lines) + "\n")
+    return path
+
+
+def write_summary(directory: Path) -> Path:
+    """All runs together: the latest result of each action (a run after a fix replaces the old result)."""
+    latest: dict[str, dict[str, Any]] = {}
+    usage: Counter = Counter()
+    runs = sorted(p for p in directory.glob("*.json") if p.name != "summary.json")
+    for path in runs:
+        data = json.loads(path.read_text())
+        usage.update(data.get("usage") or {})
+        for row in data["results"]:
+            latest[row["action_id"]] = {**row, "run": path.stem}
+    rows = sorted(latest.values(), key=lambda r: r["action_id"])
+    by_visibility: dict[str, Counter] = {}
+    for row in rows:
+        by_visibility.setdefault(row["visibility"], Counter())[row["status"]] += 1
+    statuses = ["passed", "unverified", "failed", "not_run"]
+    lines = [
+        "# Batch replay by fresh agents: summary",
+        "",
+        f"{len(rows)} read actions, latest result of each over {len(runs)} run(s) "
+        f"({', '.join(p.stem for p in runs)}). `passed` means a fresh agent ran it on a real account and the "
+        "product answered with data; `not_run` gives the agent's reason (most often: the account has no such item, "
+        "so there is no real id to use).",
+        "",
+        "| Visibility | " + " | ".join(statuses) + " | total |",
+        "| --- | " + " | ".join("---" for _ in statuses) + " | --- |",
+    ]
+    for visibility in sorted(by_visibility):
+        counts = by_visibility[visibility]
+        lines.append(
+            f"| {visibility} | " + " | ".join(str(counts[s]) for s in statuses) + f" | {sum(counts.values())} |"
+        )
+    total = Counter(r["status"] for r in rows)
+    lines.append("| **all** | " + " | ".join(f"**{total[s]}**" for s in statuses) + f" | **{len(rows)}** |")
+    lines += [
+        "",
+        f"LLM use over all runs: {usage.get('calls', 0)} calls, {usage.get('input_tokens', 0)} input tokens "
+        f"({usage.get('cached_input_tokens', 0)} cached), {usage.get('output_tokens', 0)} output tokens.",
+        "",
+        "| Action | Visibility | Result | Route | Reason / check | Evidence | Run |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    lines += [
+        f"| {r['action_id']} | {r['visibility']} | {r['status']} | {r['route']} | {_md(r['message'])} | "
+        f"{r['evidence']} | {r['run']} |"
+        for r in rows
+    ]
+    path = directory / "summary.md"
     path.write_text("\n".join(lines) + "\n")
     return path

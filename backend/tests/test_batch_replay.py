@@ -1,5 +1,7 @@
 """Batch replay through the real app (TestClient), a scripted LLM and a fake product."""
 
+import json
+
 from agentcatalog import batch_replay, e2e
 from agentcatalog.api.deps import get_chat_llm
 from agentcatalog.verify.evidence_scan import scan_evidence
@@ -29,6 +31,22 @@ def test_pick_reads_keeps_reads_in_a_stable_order():
     assert [a["id"] for a in batch_replay.pick_reads(actions, None, 0, None)] == ["a", "b"]
     assert [a["id"] for a in batch_replay.pick_reads(actions, "private", 0, None)] == ["b"]
     assert [a["id"] for a in batch_replay.pick_reads(actions, None, 1, 1)] == ["b"]
+    assert [a["id"] for a in batch_replay.pick_reads(actions, None, 0, None, ["b", "c"])] == ["b"]  # reads only
+
+
+def test_the_summary_keeps_the_latest_result_of_each_action(tmp_path):
+    def run(name, rows):
+        results = [
+            {"action_id": a, "visibility": "public", "status": st, "route": "", "message": m, "evidence": ""}
+            for a, st, m in rows
+        ]
+        (tmp_path / f"{name}.json").write_text(json.dumps({"results": results, "usage": {"calls": 2}}))
+
+    run("20260101T000000", [("a", "passed", ""), ("b", "not_run", "unknown tool")])
+    run("20260102T000000", [("b", "passed", "")])  # b again, after a fix
+    text = batch_replay.write_summary(tmp_path).read_text()
+    assert "| **all** | **2** | **0** | **0** | **0** | **2** |" in text
+    assert "unknown tool" not in text and "LLM use over all runs: 4 calls" in text
 
 
 def test_a_fresh_agent_runs_the_reads_and_the_report_says_what_did_not_run(client, tmp_path):  # noqa: F811

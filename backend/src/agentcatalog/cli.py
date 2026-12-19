@@ -296,14 +296,17 @@ def cmd_e2e(args: argparse.Namespace) -> int:
 
 def cmd_replay_batch(args: argparse.Namespace) -> int:
     """Fresh agents re-run read actions on a real account through the running app, then the evidence export."""
-    from agentcatalog.batch_replay import run_batches, write_report
+    from agentcatalog.batch_replay import run_batches, write_report, write_summary
 
     product = _store(args.product).dir.name
+    ids = [i.strip() for i in args.ids.split(",") if i.strip()] if args.ids else None
     try:
-        report = run_batches(args.api, product, args.visibility, args.offset, args.limit, args.batch_size)
+        report = run_batches(args.api, product, args.visibility, args.offset, args.limit, args.batch_size, ids=ids)
     except (RuntimeError, OSError) as exc:
         raise CliError(f"batch replay stopped: {exc}") from None
-    path = write_report(get_settings().evidence_dir / product / "replay-batch", report)
+    directory = get_settings().evidence_dir / product / "replay-batch"
+    path = write_report(directory, report)
+    write_summary(directory)
 
     async def work(repo: CatalogRepository) -> int:
         await _export(repo, product, _store(product))
@@ -407,6 +410,7 @@ def main() -> None:
     rb.add_argument("--offset", type=int, default=0, help="skip the first N read actions (sorted by id)")
     rb.add_argument("--limit", type=int, help="run at most N read actions (start small to measure the cost)")
     rb.add_argument("--batch-size", type=int, default=10, help="actions per fresh chat")
+    rb.add_argument("--ids", help="only these action ids, comma separated (for example to run some again)")
     rb.set_defaults(func=cmd_replay_batch)
 
     dp = sub.add_parser("discover-private", help="find private actions in a HAR file from DevTools")
