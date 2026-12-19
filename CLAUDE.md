@@ -39,7 +39,7 @@ backend/   Python 3.12, FastAPI, uv
     replay/       executor.py (action + inputs -> one HTTP call, safety checks, errors), checks.py (read the
                   result back in the product), service.py (replay records in MongoDB -> evidence files)
     agent/        tools.py (search_actions, use_actions, actions as LLM tools), chat.py (agent loop, approvals,
-                  chats in MongoDB)
+                  chats in MongoDB), grounding.py (every id of a write must come from the chat and match what the user named)
     settings.py   all config from env vars
     llm.py        LLM client: structured outputs and tool calling (OpenAI), `default_llm()`
     e2e.py        end-to-end check on a real account through the running app's API -> evidence/<product>/e2e/
