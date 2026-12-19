@@ -19,7 +19,7 @@ from agentcatalog.connections.secrets import redactor
 from agentcatalog.settings import get_settings
 
 OPENAI_URL = "https://api.openai.com/v1/chat/completions"
-DEFAULT_MODEL = "gpt-4.1-mini"
+DEFAULT_MODEL = "gpt-5.4"
 
 
 class LLMError(RuntimeError):
