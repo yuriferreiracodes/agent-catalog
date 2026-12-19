@@ -12,7 +12,7 @@ from agentcatalog.discovery.describe import Description, candidates, describe_wi
 from agentcatalog.discovery.endpoints import group, heuristic_id, template, unique_ids
 from agentcatalog.discovery.private import discover_private
 from agentcatalog.discovery.private_service import endpoint_key, merge_private
-from agentcatalog.discovery.redact import redact_url, redact_value
+from agentcatalog.discovery.redact import redact_again, redact_url, redact_value
 from agentcatalog.discovery.schema_infer import infer_many
 from agentcatalog.llm import OpenAIClient
 from agentcatalog.verify.evidence_scan import scan_evidence
@@ -198,6 +198,13 @@ def test_redact_values_and_urls():
         "phone": "***",
     }
     assert redact_value("eyJhbGciOi.eyJzdWIiOi.sig") == "***"
+    # everything inside a sensitive object is hidden, whatever its own keys are
+    assert redact_value({"address": {"locality": "Springfield", "street": "Main St 1", "zip": 12345}, "ok": True}) == {
+        "address": {"locality": "***", "street": "***", "zip": "***"},
+        "ok": True,
+    }
+    assert redact_value({"owner": [{"id": 7, "active": True}]}) == {"owner": [{"id": "***", "active": True}]}
+    assert redact_value({"city": "Springfield", "zipCode": "01000"}) == {"city": "***", "zipCode": "***"}
     link = "https://apps.acme.test/open?x=1#t=209579ab12cd34ef56gh78ij90kl12mn34"
     assert redact_value({"redirectLink": link})["redirectLink"] == "https://apps.acme.test/open?x=1#t=***"
     assert redact_value("Sent to jane@example.com today") == "Sent to *** today"
@@ -314,3 +321,10 @@ def test_the_owners_name_is_hidden_everywhere():
     text = json.dumps(run(entries=entries).captures)
     assert "jdoe1987" not in text and "Doe Studio" not in text and "doe studio" not in text.lower()
     assert '"plan": "free"' in text  # other data stays readable
+
+
+def test_old_captures_get_new_rules_on_export():
+    old = {"samples": [{"request": {"body": None}, "response": {"body": {"address": {"locality": "Springfield"}}}}]}
+    assert redact_again(old)["samples"][0]["response"]["body"] == {"address": {"locality": "***"}}
+    cut = redact_value({"items": list(range(10))})
+    assert cut == {"items": [0, 1, 2, "... 7 more"]} and redact_value(cut) == cut  # the same twice

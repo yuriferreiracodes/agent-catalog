@@ -35,12 +35,12 @@
             "locale": "pt_BR"
           },
           "organization": {
-            "id": 13202883,
-            "language": "pt",
+            "id": "***",
+            "language": "***",
             "is_reseller": false,
-            "pricing_version": "v5",
+            "pricing_version": "***",
             "is_enterprise": false,
-            "country_code": ""
+            "country_code": "***"
           },
           "ticketing": true,
           "has_sales_advanced": false

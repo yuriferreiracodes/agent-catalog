@@ -1,0 +1,263 @@
+"""Run an action for a user, check the result, keep the evidence.
+
+A replay record is what we can show later: which action ran, how (public API or web
+app session), what the product answered, and how the result was checked. It is redacted
+like a capture (`redact.py`): no credentials, no personal values. Records live in MongoDB
+(`replays`); `agentcatalog export` writes them to `evidence/<product>/replays/`.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import time
+import uuid
+from collections.abc import Callable
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any, Literal
+
+import httpx
+from pydantic import BaseModel, Field
+from pymongo import DESCENDING
+from pymongo.asynchronous.database import AsyncDatabase
+
+from agentcatalog.catalog.invocation import Credentials
+from agentcatalog.catalog.model import Action, Replay, ReplayStatus
+from agentcatalog.catalog.repository import CatalogRepository, NotFound
+from agentcatalog.connections.secrets import redactor
+from agentcatalog.discovery.capture import Exchange
+from agentcatalog.discovery.redact import personal_values, redact_exchange, redact_value
+from agentcatalog.replay.checks import Check, Verification, run_check, suggest_check
+from agentcatalog.replay.executor import Executor, Result, Route
+
+REPLAYS = "replays"
+
+
+class RunRequest(BaseModel):
+    inputs: dict[str, Any] = Field(default_factory=dict)
+    route: Route | None = None
+    confirm: bool = False  # required for actions that change data
+    check: Check | None = None  # how to verify; default: found from the catalog
+    auto_check: bool = True
+    by_fresh_agent: bool = False  # set by an agent that started with the catalog only
+
+
+class CheckRecord(BaseModel):
+    action_id: str
+    reason: str
+    expected_status: int | None = None
+    expected_values: int = 0  # how many sent values had to show up (values are not kept)
+    passed: bool
+    message: str
+    problems: list[str] = Field(default_factory=list)
+    attempts: int = 0
+
+
+class ReplayRecord(BaseModel):
+    id: str
+    product: str
+    catalog_version: int
+    action_id: str
+    action_name: str
+    visibility: str
+    effect: str
+    route: Route
+    endpoint: str
+    by_fresh_agent: bool
+    started_at: str
+    duration_ms: int
+    outcome: str
+    message: str
+    sent: bool
+    status: ReplayStatus  # passed: sent, answered OK and (for writes) checked in the product
+    schema_problems: list[str] = Field(default_factory=list)
+    verification: CheckRecord | None = None
+    redacted: Literal[True] = True
+    inputs: Any = None  # redacted
+    samples: list[dict[str, Any]] = Field(default_factory=list)  # the action call, then the check call
+
+    @property
+    def evidence_path(self) -> str:
+        return f"evidence/{self.product}/replays/{self.id}.json"
+
+
+def _exchange(result: Result) -> Exchange | None:
+    call = result.call
+    if call is None or call.status is None:
+        return None
+    request = call.request
+    query = "&".join(
+        f"{k}={v}" for k, values in request.params.items() for v in (values if isinstance(values, list) else [values])
+    )
+    return Exchange(
+        method=request.method,
+        url=request.url + (f"?{query}" if query else ""),
+        request_headers={k.lower(): v for k, v in request.headers.items()},
+        request_body=request.json if request.json is not None else request.data,
+        status=call.status,
+        response_headers={"content-type": call.content_type},
+        response_body=call.body,
+    )
+
+
+def _status(action: Action, result: Result, verification: Verification | None) -> ReplayStatus:
+    if not result.sent:
+        return "not_run"
+    if not result.ok:
+        return "failed"
+    if verification is not None:
+        return "passed" if verification.passed else "failed"
+    return "passed" if action.effect == "read" else "unverified"
+
+
+def build_record(
+    product: str,
+    catalog_version: int,
+    action: Action,
+    request: RunRequest,
+    result: Result,
+    verification: Verification | None,
+    started_at: datetime,
+    duration_ms: int,
+) -> ReplayRecord:
+    exchanges = [
+        e for e in (_exchange(result), verification and verification.result and _exchange(verification.result)) if e
+    ]
+    personal = personal_values(exchanges)
+    samples = [
+        {"role": role, **redact_exchange(e, personal)} for role, e in zip(("action", "check"), exchanges, strict=False)
+    ]
+    check = verification.check if verification else None
+    record = ReplayRecord(
+        # dots keep the name from looking like one long token to the evidence scan
+        id=f"{started_at.strftime('%Y%m%d-%H%M%S')}.{uuid.uuid4().hex[:6]}.{action.id}",
+        product=product,
+        catalog_version=catalog_version,
+        action_id=action.id,
+        action_name=action.name,
+        visibility=action.visibility,
+        effect=action.effect,
+        route=result.route,
+        endpoint=f"{result.call.request.method} {result.call.request.url.split('?')[0]}" if result.call else "",
+        by_fresh_agent=request.by_fresh_agent,
+        started_at=started_at.isoformat(timespec="seconds"),
+        duration_ms=duration_ms,
+        outcome=result.outcome,
+        message=result.message,
+        sent=result.sent,
+        status=_status(action, result, verification),
+        schema_problems=result.schema_problems,
+        verification=CheckRecord(
+            action_id=check.action_id if check else "",
+            reason=check.reason if check else "",
+            expected_status=check.status if check else None,
+            expected_values=len(check.contains) if check else 0,
+            passed=verification.passed,
+            message=verification.message,
+            problems=verification.problems,
+            attempts=verification.attempts,
+        )
+        if verification
+        else None,
+        inputs=redact_value(request.inputs),
+        samples=samples,
+    )
+    # last step, like captures: no known secret and no personal value survives anywhere
+    text = redactor.redact(record.model_dump_json())
+    for value in sorted(personal, key=len, reverse=True):
+        text = text.replace(json.dumps(value)[1:-1], "***")
+    return ReplayRecord.model_validate_json(text)
+
+
+def execute(
+    product: str,
+    catalog_version: int,
+    action: Action,
+    actions: list[Action],
+    executor: Executor,
+    request: RunRequest,
+    sleep: Callable[[float], None] = time.sleep,
+) -> ReplayRecord:
+    """Run the action, then check it in the product (blocking: call it in a thread)."""
+    started_at = datetime.now(UTC)
+    clock = time.monotonic()
+    result = executor.run(action, request.inputs, request.route, confirmed=request.confirm)
+    verification: Verification | None = None
+    if result.ok and action.effect != "read":
+        check = request.check or (
+            suggest_check(action, request.inputs, result, actions) if request.auto_check else None
+        )
+        if check is not None:
+            verification = run_check(check, actions, executor, sleep)
+    elif result.ok and request.check is not None:  # a read with an explicit expectation
+        verification = run_check(request.check, actions, executor, sleep)
+    duration_ms = int((time.monotonic() - clock) * 1000)
+    return build_record(product, catalog_version, action, request, result, verification, started_at, duration_ms)
+
+
+class ReplayRepository:
+    def __init__(self, db: AsyncDatabase):
+        self.items = db[REPLAYS]
+
+    async def ensure_indexes(self) -> None:
+        await self.items.create_index("id", unique=True)
+        await self.items.create_index([("product", 1), ("action_id", 1), ("started_at", DESCENDING)])
+
+    async def save(self, record: ReplayRecord) -> None:
+        await self.items.replace_one({"id": record.id}, record.model_dump(), upsert=True)
+
+    async def get(self, replay_id: str) -> ReplayRecord | None:
+        doc = await self.items.find_one({"id": replay_id}, {"_id": 0})
+        return ReplayRecord.model_validate(doc) if doc else None
+
+    async def list(self, product: str, action_id: str | None = None, limit: int = 50) -> list[ReplayRecord]:
+        query: dict[str, Any] = {"product": product}
+        if action_id:
+            query["action_id"] = action_id
+        cursor = self.items.find(query, {"_id": 0}).sort("started_at", DESCENDING).limit(limit)
+        return [ReplayRecord.model_validate(doc) async for doc in cursor]
+
+
+class ReplayService:
+    """Glue for the API and the CLI: catalog + credentials + executor + records."""
+
+    def __init__(
+        self,
+        catalog: CatalogRepository,
+        replays: ReplayRepository,
+        credentials: Callable[[str], Credentials],
+        client_factory: Callable[[], httpx.Client],
+    ):
+        self.catalog = catalog
+        self.replays = replays
+        self.credentials = credentials
+        self.client_factory = client_factory
+
+    async def run(self, product: str, action_id: str, request: RunRequest) -> ReplayRecord:
+        version, actions = await self.catalog.load_all(product)
+        action = next((a for a in actions if a.id == action_id), None)
+        if action is None:
+            raise NotFound(f"no action {action_id} in {product} version {version.version}")
+        credentials = await asyncio.to_thread(self.credentials, product)
+        executor = Executor(version.meta.product_url, version.meta.auth_methods, credentials, self.client_factory)
+        record = await asyncio.to_thread(execute, product, version.version, action, actions, executor, request)
+        if record.sent:
+            await self.replays.save(record)
+            replay = Replay(
+                status=record.status,
+                by_fresh_agent=record.by_fresh_agent,
+                evidence=record.evidence_path,
+                verified_at=record.started_at,
+                note=(record.verification.message if record.verification else record.message)[:300],
+            )
+            await self.catalog.set_replay(product, version.version, action_id, replay)
+        return record
+
+
+def write_replays(directory: Path, records: list[ReplayRecord]) -> int:
+    """One file per replay (they are history: files are added, never rewritten)."""
+    directory.mkdir(parents=True, exist_ok=True)
+    for record in records:
+        (directory / f"{record.id}.json").write_text(record.model_dump_json(indent=2) + "\n")
+    return len(records)

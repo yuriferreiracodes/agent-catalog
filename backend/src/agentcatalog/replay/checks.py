@@ -1,0 +1,188 @@
+"""Check the real result in the product: after an action, a read action must show it.
+
+A 2xx answer only says the product accepted the request. To prove the change happened,
+we read it back with another catalog action:
+
+- create  `POST /things`           -> `GET /things/{id}` shows the values we sent
+- update  `PUT|PATCH /things/{id}` -> `GET /things/{id}` shows the values we sent
+- delete  `DELETE /things/{id}`    -> `GET /things/{id}` answers 404
+
+The pairs are found from the REST shape of the paths, so this works in any product.
+When there is no such read action, the caller (the agent) can give its own `Check`.
+A check only runs read actions: verifying never changes data.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from typing import Any
+
+from pydantic import BaseModel, Field
+
+from agentcatalog.catalog.model import Action
+from agentcatalog.replay.executor import Executor, Result, Route
+
+ID_KEYS = ("id", "uuid", "key", "identifier")
+MIN_CONTAINS = 3
+MAX_CONTAINS = 5
+ATTEMPTS = 3  # some products show a change a moment later
+WAIT_SECONDS = 1.0
+
+
+class Check(BaseModel):
+    """Read `action_id` with `inputs`; the answer must have `status` (default: any 2xx),
+    and every value in `contains` somewhere in its body (case-insensitive)."""
+
+    action_id: str
+    inputs: dict[str, Any] = Field(default_factory=dict)
+    route: Route | None = None
+    status: int | None = None
+    contains: list[Any] = Field(default_factory=list)
+    reason: str = ""
+
+
+@dataclass
+class Verification:
+    check: Check | None
+    passed: bool
+    message: str
+    result: Result | None = None
+    problems: list[str] = field(default_factory=list)
+    attempts: int = 0
+
+
+def _shape(path: str) -> str:
+    return re.sub(r"\{[^}]+\}", "{}", path.rstrip("/"))
+
+
+def _path_params(path: str) -> list[str]:
+    return re.findall(r"\{([^}]+)\}", path)
+
+
+def _new_id(body: Any) -> Any:
+    """The id of a created thing: `{"id": 7}`, `{"data": {"id": 7}}`..."""
+    if isinstance(body, dict):
+        for key in ID_KEYS:
+            if isinstance(body.get(key), str | int) and not isinstance(body.get(key), bool):
+                return body[key]
+        for value in body.values():
+            if isinstance(value, dict) and (found := _new_id(value)) is not None:
+                return found
+    return None
+
+
+def _sent_values(inputs: dict[str, Any]) -> list[Any]:
+    """Simple values we sent in the body: they must show up when we read the thing back."""
+    body = inputs.get("body")
+    if not isinstance(body, dict):
+        return []
+    values = [
+        v
+        for v in body.values()
+        if (isinstance(v, str) and len(v) >= MIN_CONTAINS) or (isinstance(v, int | float) and not isinstance(v, bool))
+    ]
+    return values[:MAX_CONTAINS]
+
+
+def _read_back(action: Action, actions: list[Action], shape: str) -> Action | None:
+    for candidate in actions:
+        if (
+            candidate.method == "GET"
+            and candidate.effect == "read"
+            and candidate.base_url == action.base_url
+            and _shape(candidate.path) == shape
+            and len(_path_params(candidate.path)) == shape.count("{}")
+        ):
+            return candidate
+    return None
+
+
+def _rename(values: list[Any], names: list[str]) -> dict[str, Any]:
+    return dict(zip(names, values, strict=False))
+
+
+def suggest_check(action: Action, inputs: dict[str, Any], result: Result, actions: list[Action]) -> Check | None:
+    """The read-back check for a write, or None when the catalog has no fitting read action."""
+    if action.effect == "read" or not result.ok or result.call is None:
+        return None
+    shape = _shape(action.path)
+    path_values = [inputs.get("path", {}).get(n) for n in _path_params(action.path)]
+    if action.method == "POST":
+        new_id = _new_id(result.call.body)
+        target = _read_back(action, actions, shape + "/{}")
+        if target is None or new_id is None:
+            return None
+        names = _path_params(target.path)
+        values = [*path_values, str(new_id)]  # path values are text in a URL
+        return Check(
+            action_id=target.id,
+            inputs={"path": _rename(values, names)},
+            route=result.route,
+            contains=_sent_values(inputs),
+            reason=f"the new item ({new_id}) can be read back with {target.id}",
+        )
+    target = _read_back(action, actions, shape)
+    if target is None or None in path_values:
+        return None
+    check_inputs = {"path": _rename(path_values, _path_params(target.path))}
+    if action.method == "DELETE":
+        return Check(
+            action_id=target.id, inputs=check_inputs, route=result.route, status=404, reason="the item is gone"
+        )
+    return Check(
+        action_id=target.id,
+        inputs=check_inputs,
+        route=result.route,
+        contains=_sent_values(inputs),
+        reason="the item shows the new values",
+    )
+
+
+def _contains(body: Any, wanted: Any) -> bool:
+    if isinstance(body, dict):
+        return any(_contains(v, wanted) for v in body.values())
+    if isinstance(body, list):
+        return any(_contains(v, wanted) for v in body)
+    if isinstance(wanted, str) and isinstance(body, str):
+        return body.casefold() == wanted.casefold()
+    return body == wanted and not isinstance(body, bool)
+
+
+def _judge(check: Check, result: Result) -> list[str]:
+    call = result.call
+    if call is None or call.status is None:
+        return [result.message]
+    if check.status is not None:
+        return [] if call.status == check.status else [f"expected HTTP {check.status}, got {call.status}"]
+    if not result.ok:
+        return [result.message]
+    return [f"value {v!r} not found in the answer" for v in check.contains if not _contains(call.body, v)]
+
+
+def run_check(
+    check: Check,
+    actions: list[Action],
+    executor: Executor,
+    sleep: Callable[[float], None],
+    attempts: int = ATTEMPTS,
+) -> Verification:
+    by_id = {a.id: a for a in actions}
+    action = by_id.get(check.action_id)
+    if action is None:
+        return Verification(check, False, f"unknown check action {check.action_id}")
+    if action.effect != "read":
+        return Verification(check, False, f"{check.action_id} changes data: a check may only read")
+    result: Result | None = None
+    problems: list[str] = []
+    for attempt in range(1, attempts + 1):
+        result = executor.run(action, check.inputs, check.route)
+        problems = _judge(check, result)
+        if not problems:
+            return Verification(check, True, f"checked with {check.action_id}: {check.reason}", result, [], attempt)
+        if not result.sent:
+            break
+        if attempt < attempts:
+            sleep(WAIT_SECONDS)
+    return Verification(check, False, f"check with {check.action_id} failed", result, problems, attempts)

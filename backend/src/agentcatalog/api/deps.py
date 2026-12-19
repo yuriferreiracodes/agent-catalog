@@ -12,6 +12,7 @@ from agentcatalog.discovery.public import discover_public
 from agentcatalog.discovery.runs import DiscoveryRunRepository
 from agentcatalog.discovery.service import DiscoverFn
 from agentcatalog.llm import LLM, default_llm
+from agentcatalog.replay.service import ReplayService
 from agentcatalog.verify.openapi_diff import fetch_official
 from agentcatalog.verify.service import FetchFn, VerificationRepository
 
@@ -64,3 +65,7 @@ def get_llm() -> LLM | None:
 
 def get_connections(request: Request) -> ConnectionService:
     return request.app.state.connections
+
+
+def get_replays(request: Request) -> ReplayService:
+    return request.app.state.replays

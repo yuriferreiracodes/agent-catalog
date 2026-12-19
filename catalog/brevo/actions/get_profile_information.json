@@ -180,8 +180,10 @@
     "headers_seen": []
   },
   "replay": {
-    "status": "not_run",
+    "status": "passed",
     "by_fresh_agent": false,
-    "note": ""
+    "evidence": "evidence/brevo/replays/20261219-042258.cddeb3.get_profile_information.json",
+    "verified_at": "2026-12-19T04:22:58+00:00",
+    "note": "HTTP 200"
   }
 }

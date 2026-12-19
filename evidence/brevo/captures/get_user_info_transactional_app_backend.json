@@ -35,12 +35,12 @@
             "locale": "pt_BR"
           },
           "organization": {
-            "language": "pt",
+            "language": "***",
             "isReseller": false,
-            "id": 13202883,
-            "pricingVersion": "v5",
+            "id": "***",
+            "pricingVersion": "***",
             "isEnterprise": false,
-            "countryCode": "",
+            "countryCode": "***",
             "tfnStatus": false
           },
           "activatedApplications": [
@@ -92,12 +92,12 @@
             "locale": "pt_BR"
           },
           "organization": {
-            "language": "pt",
+            "language": "***",
             "isReseller": false,
-            "id": 13202883,
-            "pricingVersion": "v5",
+            "id": "***",
+            "pricingVersion": "***",
             "isEnterprise": false,
-            "countryCode": "",
+            "countryCode": "***",
             "tfnStatus": false
           },
           "activatedApplications": [

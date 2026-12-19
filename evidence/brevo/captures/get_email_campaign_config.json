@@ -41,14 +41,14 @@
             }
           },
           "plans_max_emails_limit": {
-            "Atomic": 15000000,
-            "Bronze": 60000,
-            "Diamond": 3000000,
-            "Gold": 350000,
-            "Lite": 40000,
-            "Micro": 40000,
-            "Platinum": 750000,
-            "Silver": 120000
+            "Atomic": "***",
+            "Bronze": "***",
+            "Diamond": "***",
+            "Gold": "***",
+            "Lite": "***",
+            "Micro": "***",
+            "Platinum": "***",
+            "Silver": "***"
           },
           "tags": null,
           "sms_credits": "***",
@@ -141,14 +141,14 @@
             }
           },
           "plans_max_emails_limit": {
-            "Atomic": 15000000,
-            "Bronze": 60000,
-            "Diamond": 3000000,
-            "Gold": 350000,
-            "Lite": 40000,
-            "Micro": 40000,
-            "Platinum": 750000,
-            "Silver": 120000
+            "Atomic": "***",
+            "Bronze": "***",
+            "Diamond": "***",
+            "Gold": "***",
+            "Lite": "***",
+            "Micro": "***",
+            "Platinum": "***",
+            "Silver": "***"
           },
           "tags": null,
           "sms_credits": "***",

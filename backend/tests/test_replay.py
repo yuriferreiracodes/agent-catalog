@@ -1,0 +1,324 @@
+"""The executor, the result checks and the replay evidence, against a fake product (no network)."""
+
+import json
+
+import httpx
+import pytest
+from pydantic import SecretStr
+
+from agentcatalog.catalog.invocation import Credentials
+from agentcatalog.catalog.model import Action, Parameter, RequestBody, Response
+from agentcatalog.replay.checks import Check, run_check, suggest_check
+from agentcatalog.replay.executor import Executor
+from agentcatalog.replay.service import RunRequest, execute, write_replays
+from agentcatalog.verify.evidence_scan import scan_evidence
+
+from .factories import API_KEY, SESSION, action, contact_actions
+
+KEY = "xkeysib-" + "k3y0" * 12
+SID = "sid-" + "c00k1e" * 6
+OWNER = "owner.person@acme.test"
+
+
+class FakeProduct:
+    """A tiny product: a contacts API (API key) and its web app's own API (session)."""
+
+    def __init__(self):
+        self.contacts: dict[str, dict] = {}
+        self.sent: list[httpx.Request] = []
+        self.fail_first: int | None = None  # answer this status once, then work
+        self.timeouts = 0
+        self.hide_created = False  # a product that "forgets" what it created
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        self.sent.append(request)
+        if self.timeouts:
+            self.timeouts -= 1
+            raise httpx.ReadTimeout("slow", request=request)
+        if self.fail_first:
+            status, self.fail_first = self.fail_first, None
+            return httpx.Response(status, headers={"retry-after": "0"}, json={"message": "busy"})
+        if request.url.host == "api.acme.test":
+            return self.api(request)
+        if request.url.host == "app.acme.test":
+            return self.app(request)
+        return httpx.Response(404)
+
+    def api(self, request: httpx.Request) -> httpx.Response:
+        if request.headers.get("api-key") != KEY:
+            return httpx.Response(401, json={"message": "Key not found"})
+        path = request.url.path.removeprefix("/v3")
+        if request.method == "POST" and path == "/contacts":
+            body = json.loads(request.content)
+            if "@" not in body["email"]:
+                return httpx.Response(400, json={"code": "invalid_parameter", "message": "email is not valid"})
+            new_id = str(len(self.contacts) + 1)
+            if not self.hide_created:
+                self.contacts[new_id] = {"id": int(new_id), "email": body["email"].lower(), "listIds": []}
+            return httpx.Response(201, json={"id": int(new_id)})
+        if path.startswith("/contacts/"):
+            contact_id = path.split("/")[-1]
+            if contact_id not in self.contacts:
+                return httpx.Response(404, json={"message": "Contact does not exist"})
+            if request.method == "DELETE":
+                del self.contacts[contact_id]
+                return httpx.Response(204)
+            if request.method == "PUT":
+                self.contacts[contact_id].update(json.loads(request.content))
+                return httpx.Response(204)
+            return httpx.Response(200, json=self.contacts[contact_id])
+        if path == "/account":
+            return httpx.Response(200, json={"email": OWNER, "plan": [{"type": "free"}]})
+        return httpx.Response(404)
+
+    def app(self, request: httpx.Request) -> httpx.Response:
+        if f"sid={SID}" not in request.headers.get("cookie", ""):
+            return httpx.Response(302, headers={"location": "https://acme.test/login"})
+        if request.url.path == "/expired":
+            return httpx.Response(200, text="<html>sign in</html>", headers={"content-type": "text/html"})
+        if request.url.path == "/web/contacts":
+            return httpx.Response(200, json={"items": list(self.contacts.values()), "owner": {"email": OWNER}})
+        if request.url.path == "/web/permissions":
+            return httpx.Response(200, json={"canExport": True, "userName": "Owner Person"})
+        return httpx.Response(404)
+
+
+def catalog() -> list[Action]:
+    create, get, delete = contact_actions()
+    update = action(
+        "contacts_update",
+        "PUT",
+        "/contacts/{identifier}",
+        parameters=[Parameter(name="identifier", location="path", required=True, schema={"type": "string"})],
+        request_body=RequestBody(
+            required=True,
+            content={"application/json": {"type": "object", "properties": {"email": {"type": "string"}}}},
+        ),
+    )
+    account = action(
+        "account_get",
+        "GET",
+        "/account",
+        visibility="both",
+        responses={
+            "200": Response(content={"application/json": {"type": "object", "required": ["email", "companyName"]}})
+        },
+        replay_hints={"private_endpoint": {"base_url": "https://app.acme.test", "path": "/web/contacts"}},
+    )
+    private = [
+        action(name, "GET", path, visibility="private", base_url="https://app.acme.test", auth=["session"])
+        for name, path in (
+            ("web_permissions", "/web/permissions"),
+            ("web_expired", "/expired"),
+            ("web_missing", "/nothing"),
+        )
+    ]
+    outside = action("elsewhere", "GET", "/x", base_url="https://api.other.test")
+    return [create, get, delete, update, account, *private, outside]
+
+
+def by_id(actions: list[Action]) -> dict[str, Action]:
+    return {a.id: a for a in actions}
+
+
+@pytest.fixture
+def product():
+    return FakeProduct()
+
+
+def executor(product: FakeProduct, key: bool = True, session: bool = True) -> Executor:
+    credentials = Credentials(
+        api_keys={"api-key": SecretStr(KEY)} if key else {},
+        session_cookies={"sid": SecretStr(SID)} if session else {},
+        session_headers={"x-csrf-token": SecretStr("csrf-" + "t" * 20)} if session else {},
+    )
+    return Executor(
+        "https://www.acme.test",
+        [API_KEY, SESSION],
+        credentials,
+        lambda: httpx.Client(transport=httpx.MockTransport(product)),
+        sleep=lambda seconds: None,
+    )
+
+
+# -- executor --------------------------------------------------------------------
+
+
+def test_public_read_uses_the_api_key_and_checks_the_answer_schema(product):
+    result = executor(product).run(by_id(catalog())["account_get"], route="public")
+    assert result.ok and result.route == "public" and result.call.status == 200
+    assert product.sent[0].headers["api-key"] == KEY and "cookie" not in product.sent[0].headers
+    assert result.schema_problems == ["(root): 'companyName' is a required property"]
+
+
+def test_private_action_runs_over_http_with_the_session(product):
+    result = executor(product, key=False).run(by_id(catalog())["web_permissions"])
+    assert result.ok and result.route == "private"
+    sent = product.sent[0]
+    assert f"sid={SID}" in sent.headers["cookie"] and sent.headers["x-csrf-token"].startswith("csrf-")
+    assert "api-key" not in sent.headers
+
+
+def test_both_action_uses_the_api_key_if_connected_else_the_web_app_endpoint(product):
+    account = by_id(catalog())["account_get"]
+    assert executor(product).run(account).route == "public"
+    via_app = executor(product, key=False).run(account)
+    assert via_app.ok and via_app.route == "private"
+    assert str(product.sent[-1].url) == "https://app.acme.test/web/contacts"
+
+
+def test_writes_need_confirmation_and_nothing_is_sent_before(product):
+    create = by_id(catalog())["contacts_create"]
+    result = executor(product).run(create, {"body": {"email": "new@example.com"}})
+    assert result.outcome == "needs_confirmation" and not result.sent
+    assert product.sent == []
+
+
+@pytest.mark.parametrize(
+    ("action_id", "inputs", "key", "session", "outcome"),
+    [
+        ("contacts_get", {}, True, True, "invalid_input"),  # required path value missing
+        ("contacts_get", {"path": {"identifier": "1"}, "query": {"nope": 1}}, True, True, "invalid_input"),
+        ("contacts_get", {"path": {"identifier": "1"}}, False, True, "no_credentials"),
+        ("web_permissions", {}, True, False, "no_credentials"),
+        ("elsewhere", {}, True, True, "blocked"),  # the key would leave the product's domain
+    ],
+)
+def test_nothing_is_sent_when_the_request_is_not_right(product, action_id, inputs, key, session, outcome):
+    result = executor(product, key, session).run(by_id(catalog())[action_id], inputs)
+    assert result.outcome == outcome and not result.sent
+    assert product.sent == []
+
+
+def test_product_errors_are_explained(product):
+    actions = by_id(catalog())
+    bad_key = Executor(
+        "https://acme.test",
+        [API_KEY],
+        Credentials(api_keys={"api-key": SecretStr("wrong")}),
+        lambda: httpx.Client(transport=httpx.MockTransport(product)),
+    )
+    assert bad_key.run(actions["account_get"], route="public").outcome == "auth_failed"
+    signed_out = Executor(
+        "https://acme.test",
+        [SESSION],
+        Credentials(session_cookies={"sid": SecretStr("old")}),
+        lambda: httpx.Client(transport=httpx.MockTransport(product)),
+    )
+    assert signed_out.run(actions["web_permissions"]).outcome == "not_signed_in"  # 302 to login
+    expired = executor(product).run(actions["web_expired"])
+    assert expired.outcome == "not_signed_in" and "HTML" in expired.message
+    missing = executor(product).run(actions["contacts_get"], {"path": {"identifier": "9"}})
+    assert missing.outcome == "http_error" and missing.message == "HTTP 404: Contact does not exist"
+    invalid = executor(product).run(actions["contacts_create"], {"body": {"email": "x"}}, confirmed=True)
+    assert invalid.message == "HTTP 400: email is not valid"
+
+
+def test_reads_are_retried_once_on_busy_answers_and_timeouts_writes_never(product):
+    actions = by_id(catalog())
+    product.fail_first = 503
+    result = executor(product).run(actions["account_get"], route="public")
+    assert result.ok and result.call.attempts == 2
+    product.timeouts = 2
+    slow = executor(product).run(actions["account_get"], route="public")
+    assert slow.outcome == "timeout" and slow.call.attempts == 2
+    product.sent.clear()
+    product.fail_first = 503
+    write = executor(product).run(actions["contacts_create"], {"body": {"email": "a@example.com"}}, confirmed=True)
+    assert write.outcome == "http_error" and len(product.sent) == 1  # a write is never sent twice
+
+
+# -- checks in the product ---------------------------------------------------------
+
+
+def run(product, action_id, inputs, **request):
+    actions = catalog()
+    return execute(
+        "acme",
+        3,
+        by_id(actions)[action_id],
+        actions,
+        executor(product),
+        RunRequest(inputs=inputs, **request),
+        sleep=lambda s: None,
+    )
+
+
+def test_create_is_checked_by_reading_the_new_item_back(product):
+    record = run(product, "contacts_create", {"body": {"email": "Eduardo@Example.com"}}, confirm=True)
+    assert record.outcome == "ok" and record.status == "passed"
+    check = record.verification
+    assert check.passed and check.action_id == "contacts_get" and check.expected_values == 1
+    assert [s["role"] for s in record.samples] == ["action", "check"]
+    assert record.samples[1]["request"]["url"] == "https://api.acme.test/v3/contacts/1"
+
+
+def test_a_create_the_product_does_not_keep_fails_the_check(product):
+    product.hide_created = True
+    record = run(product, "contacts_create", {"body": {"email": "lost@example.com"}}, confirm=True)
+    assert record.outcome == "ok" and record.status == "failed"
+    assert record.verification.problems == ["HTTP 404: Contact does not exist"]
+    assert record.verification.attempts == 3  # waited for a slow product before failing
+
+
+def test_update_and_delete_are_checked(product):
+    product.contacts["1"] = {"id": 1, "email": "old@example.com"}
+    updated = run(
+        product, "contacts_update", {"path": {"identifier": "1"}, "body": {"email": "new@example.com"}}, confirm=True
+    )
+    assert updated.status == "passed" and updated.verification.reason == "the item shows the new values"
+    deleted = run(product, "contacts_delete", {"path": {"identifier": "1"}}, confirm=True)
+    assert deleted.status == "passed" and deleted.verification.expected_status == 404
+
+
+def test_write_without_a_read_action_is_unverified_unless_a_check_is_given(product):
+    actions = [a for a in catalog() if a.id != "contacts_get"]
+    create = by_id(actions)["contacts_create"]
+    request = RunRequest(inputs={"body": {"email": "a@example.com"}}, confirm=True)
+    record = execute("acme", 1, create, actions, executor(product), request)
+    assert record.status == "unverified" and record.verification is None
+    # the agent gives its own check: here, the web app's contact list shows the new email
+    check = Check(action_id="account_get", route="private", contains=["B@example.com"], reason="in the list")
+    request = RunRequest(inputs={"body": {"email": "b@example.com"}}, confirm=True, check=check)
+    assert execute("acme", 1, create, actions, executor(product), request).status == "passed"
+
+
+def test_a_check_may_only_read(product):
+    actions = catalog()
+    result = run_check(Check(action_id="contacts_delete"), actions, executor(product), lambda s: None)
+    assert not result.passed and "may only read" in result.message
+
+
+def test_suggest_check_needs_a_new_id_and_a_matching_read_action(product):
+    actions = catalog()
+    create = by_id(actions)["contacts_create"]
+    result = executor(product).run(create, {"body": {"email": "c@example.com"}}, confirmed=True)
+    assert suggest_check(create, {}, result, actions).inputs == {"path": {"identifier": "1"}}
+    result.call.body = {"created": True}  # no id in the answer
+    assert suggest_check(create, {}, result, actions) is None
+
+
+def test_failed_and_not_sent_runs_are_marked(product):
+    assert run(product, "contacts_create", {"body": {"email": "a@example.com"}}).status == "not_run"
+    assert run(product, "contacts_get", {"path": {"identifier": "404"}}).status == "failed"
+    assert run(product, "web_permissions", {}).status == "passed"
+
+
+# -- evidence --------------------------------------------------------------------------
+
+
+def test_replay_evidence_has_no_credentials_or_personal_data(product, tmp_path):
+    records = [
+        run(product, "contacts_create", {"body": {"email": "eduardo@example.com"}}, confirm=True, by_fresh_agent=True),
+        run(product, "account_get", {}, route="public"),
+        run(product, "account_get", {}, route="private"),
+        run(product, "web_permissions", {}),
+    ]
+    text = "".join(r.model_dump_json() for r in records)
+    for secret in (KEY, SID, "csrf-" + "t" * 20, OWNER, "Owner Person", "eduardo@example.com"):
+        assert secret not in text
+    assert records[0].by_fresh_agent and records[0].inputs == {"body": {"email": "***"}}
+    headers = records[0].samples[0]["request"]["headers"]
+    assert headers["api-key"] == "***" and "cookie" not in {h.lower() for h in headers}
+    assert write_replays(tmp_path / "replays", records) == 4
+    assert scan_evidence(tmp_path) == []

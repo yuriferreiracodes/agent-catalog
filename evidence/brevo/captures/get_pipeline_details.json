@@ -97,12 +97,12 @@
             "reconciliationStatus": "completed",
             "reconciliationEntityStatus": {
               "company": {
-                "status": "",
+                "status": "***",
                 "stats": {
-                  "attr_created": 0,
-                  "attr_deleted": 0,
-                  "attr_updated": 0,
-                  "synced": 0
+                  "attr_created": "***",
+                  "attr_deleted": "***",
+                  "attr_updated": "***",
+                  "synced": "***"
                 }
               },
               "deal": {
@@ -233,12 +233,12 @@
             "reconciliationStatus": "completed",
             "reconciliationEntityStatus": {
               "company": {
-                "status": "",
+                "status": "***",
                 "stats": {
-                  "attr_created": 0,
-                  "attr_deleted": 0,
-                  "attr_updated": 0,
-                  "synced": 0
+                  "attr_created": "***",
+                  "attr_deleted": "***",
+                  "attr_updated": "***",
+                  "synced": "***"
                 }
               },
               "deal": {

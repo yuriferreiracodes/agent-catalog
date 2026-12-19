@@ -134,12 +134,12 @@
             "companyAttributesNewPageView": {
               "visible": [
                 "***",
-                "name",
-                "domain",
+                "***",
+                "***",
                 "... 2 more"
               ],
               "more": [
-                "last_updated_at"
+                "***"
               ],
               "hidden": []
             },
@@ -295,12 +295,12 @@
             "companyAttributesNewPageView": {
               "visible": [
                 "***",
-                "name",
-                "domain",
+                "***",
+                "***",
                 "... 2 more"
               ],
               "more": [
-                "last_updated_at"
+                "***"
               ],
               "hidden": []
             },
