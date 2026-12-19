@@ -169,7 +169,11 @@ def check_session(url: str, cookies: dict[str, str], headers: dict[str, str], cl
         if not is_data(signed_in):
             detail = "the answer is an HTML page, not data: copy a Fetch/XHR request" if signed_in.is_success else None
             return CheckResult(False, signed_in.status_code, detail or explain(signed_in.status_code), target)
+        # the signed-in answer can set cookies (a refreshed session) and httpx keeps them in its jar:
+        # drop them, or the "anonymous" request would be signed in too
+        client.cookies.clear()
         anonymous = client.get(url, headers=utf8_headers(context), follow_redirects=False)
+        client.cookies.clear()
     except BlockedURL as exc:
         return CheckResult(False, None, str(exc), target)
     except httpx.HTTPError as exc:

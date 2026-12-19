@@ -117,3 +117,20 @@ def test_non_ascii_cookie_is_sent_as_utf8():
     result = check_session("https://app.acme.test/api/me", {"sid": "s", "note": "Horário"}, {}, http)
     assert result.ok
     assert handler.requests[0].headers.raw[-1] == (b"Cookie", "sid=s; note=Horário".encode())
+
+
+def test_cookies_set_by_the_signed_in_answer_are_not_sent_anonymously():
+    # real apps refresh the session in Set-Cookie; the anonymous request must not carry it
+    requests = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        if "cookie" in request.headers:
+            return httpx.Response(200, headers={"set-cookie": "sid=fresh; Path=/"}, json={})
+        return httpx.Response(403, json={"error": "auth_required"})
+
+    http = httpx.Client(transport=httpx.MockTransport(handler))
+    result = check_session("https://app.acme.test/api/me", {"sid": "s"}, {}, http)
+    assert result.ok
+    assert "cookie" not in requests[1].headers
+    assert not http.cookies  # no session left in the shared client
