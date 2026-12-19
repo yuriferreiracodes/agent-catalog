@@ -263,6 +263,8 @@ class ReplayService:
         )
         if record.sent:
             await self.replays.save(record)
+            if not replaces_summary(action.replay, record.status, record.by_fresh_agent):
+                return record, result
             replay = Replay(
                 status=record.status,
                 by_fresh_agent=record.by_fresh_agent,
@@ -272,6 +274,13 @@ class ReplayService:
             )
             await self.catalog.set_replay(product, version.version, action_id, replay)
         return record, result
+
+
+def replaces_summary(current: Replay, status: str, by_fresh_agent: bool) -> bool:
+    """A new run becomes the action's replay, except a passing run by the owner (the UI's Run
+    button, a check by hand) over a fresh agent's pass: it adds nothing, and the catalog would lose
+    the proof that an agent with only the catalog could do it. A failing run always replaces it."""
+    return not (current.status == "passed" and current.by_fresh_agent and status == "passed" and not by_fresh_agent)
 
 
 def write_replays(directory: Path, records: list[ReplayRecord]) -> int:

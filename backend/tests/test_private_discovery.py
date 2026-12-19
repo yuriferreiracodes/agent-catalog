@@ -6,12 +6,13 @@ import httpx
 import pytest
 
 from agentcatalog.catalog.classify import classify
+from agentcatalog.catalog.model import Source
 from agentcatalog.connections.secrets import redactor
 from agentcatalog.discovery.capture import CaptureError, Exchange, api_exchanges, load_har
 from agentcatalog.discovery.describe import Description, candidates, describe_with_llm, describe_with_rules
 from agentcatalog.discovery.endpoints import group, heuristic_id, template, unique_ids
-from agentcatalog.discovery.private import discover_private
-from agentcatalog.discovery.private_service import endpoint_key, merge_private
+from agentcatalog.discovery.private import PrivateResult, discover_private, evidence_ref
+from agentcatalog.discovery.private_service import endpoint_key, keep_ids, merge_private
 from agentcatalog.discovery.redact import redact_again, redact_url, redact_value
 from agentcatalog.discovery.schema_infer import infer_many
 from agentcatalog.llm import OpenAIClient
@@ -161,10 +162,10 @@ def test_new_capture_replaces_the_old_one_for_the_same_endpoint():
     assert len(merged) == len(old)
     assert sum(1 for a in merged if (a.method, a.path) == (new[0].method, new[0].path)) == 1
     assert any(a.id == "list_contact_lists" for a in merged)
-    # an endpoint the new run calls noise is removed from the old ones
+    # an endpoint a new, smaller run calls noise stays: only "start fresh" removes what was found
     noisy = next(a for a in old if a.id == "get_stats_overview")
     merged = merge_private(old, [], {endpoint_key(noisy.method, noisy.base_url, noisy.path)})
-    assert "get_stats_overview" not in {a.id for a in merged} and len(merged) == len(old) - 1
+    assert "get_stats_overview" in {a.id for a in merged} and len(merged) == len(old)
 
 
 def test_no_api_calls_gives_no_actions():
@@ -427,3 +428,26 @@ def test_what_counts_as_a_control_value(value, kept):
     from agentcatalog.discovery.schema_infer import is_control_value
 
     assert is_control_value(value) is kept
+
+
+def test_an_endpoint_seen_before_keeps_its_id_when_the_llm_names_it_again():
+    """The replays point at `get_contacts_settings`: a new HAR must not rename it `get_contact_settings`."""
+    web = {"base_url": "https://contacts.acme.test", "visibility": "private"}
+    old = [action("get_contacts_settings", "GET", "/settings", **web)]
+    renamed = action(
+        "get_contact_settings",
+        "GET",
+        "/settings",
+        sources=[Source(kind="capture", ref=evidence_ref("acme", "get_contact_settings"))],
+        **web,
+    )
+    brand_new = action("create_view", "POST", "/view", **web)
+    result = PrivateResult(
+        actions=[renamed, brand_new],
+        captures={"get_contact_settings": {"action_id": "get_contact_settings"}, "create_view": {}},
+    )
+    keep_ids(old, result, "acme")
+    assert [a.id for a in result.actions] == ["get_contacts_settings", "create_view"]
+    assert renamed.sources[0].ref == evidence_ref("acme", "get_contacts_settings")
+    assert result.captures["get_contacts_settings"]["action_id"] == "get_contacts_settings"
+    assert "get_contact_settings" not in result.captures

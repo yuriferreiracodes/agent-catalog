@@ -1,9 +1,17 @@
 {
-  "about": "Private writes (the web app's own API, with the browser session) for a fresh agent, each checked in the product by the app. A settings change creates nothing, so there is nothing to clean. More private writes come from HARs made on purpose.",
+  "about": "Private writes (the web app's own API, with the browser session) for a fresh agent, each checked in the product by the app. A settings change creates nothing, so there is nothing to clean. A contacts table view can only be removed from the tabs in the web app (it stays as a hidden view), so it is not deleted.",
   "scenarios": [
     {
       "name": "utm settings",
       "request": "Use only the web app's private actions (visibility private). Turn UTM tracking off in my settings, then turn it back on."
+    },
+    {
+      "name": "apple mpp setting",
+      "request": "Use only the web app's private actions (visibility private). In my contact settings, stop excluding Apple MPP opens from segments, then exclude them again."
+    },
+    {
+      "name": "contacts table view",
+      "request": "Use only the web app's private actions (visibility private). Create a contacts table view named {tag}, then remove it from my visible tabs."
     }
   ]
 }

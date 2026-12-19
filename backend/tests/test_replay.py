@@ -7,10 +7,10 @@ import pytest
 from pydantic import SecretStr
 
 from agentcatalog.catalog.invocation import Credentials
-from agentcatalog.catalog.model import Action, Parameter, RequestBody, Response
+from agentcatalog.catalog.model import Action, Parameter, Replay, RequestBody, Response
 from agentcatalog.replay.checks import Check, run_check, suggest_check
-from agentcatalog.replay.executor import Executor
-from agentcatalog.replay.service import RunRequest, execute, write_replays
+from agentcatalog.replay.executor import Call, Executor, Result
+from agentcatalog.replay.service import RunRequest, execute, replaces_summary, write_replays
 from agentcatalog.verify.evidence_scan import scan_evidence
 
 from .factories import API_KEY, SESSION, action, contact_actions
@@ -540,3 +540,44 @@ def test_false_is_not_zero_and_a_missing_field_fails():
     missing = Check(action_id="settings_get", fields={"colour": "blue"})
     verification = run_check(missing, actions, executor(product), sleep=lambda s: None, attempts=1)
     assert verification.problems == ["field 'colour' not found in the answer"]
+
+
+def test_with_no_read_of_one_item_a_list_shows_the_new_item_and_then_not():
+    """`POST /view` and `DELETE /view/{id}/order/{o}/remove` have no `GET /view/{id}`: the list of
+    shown views is the read-back. The list of what is shown comes before the hidden one."""
+    web = {"base_url": "https://views.acme.test", "visibility": "private"}
+    create = action("create_view", "POST", "/view", **web)
+    remove = action("remove_view_from_tabs", "DELETE", "/view/{viewId}/order/{orderId}/remove", **web)
+    actions = [
+        create,
+        remove,
+        action("list_hidden_views", "GET", "/view/listing/hidden", **web),
+        action(
+            "list_visible_views",
+            "GET",
+            "/view/listing/visible",
+            parameters=[Parameter(name="objectType", location="query", required=True, schema={"examples": ["deal"]})],
+            **web,
+        ),
+        action("other_host_views", "GET", "/view/listing/visible", base_url="https://other.acme.test"),
+    ]
+
+    def answer(status, body):
+        return Result("x", "private", "ok", "", call=Call(request=None, status=status, body=body))
+
+    created = answer(201, {"data": {"id": 7, "order_id": 9}})
+    check = suggest_check(create, {"body": {"name": "v", "object_type": "contact"}}, created, actions)
+    assert (check.action_id, check.contains) == ("list_visible_views", [7])
+    assert check.inputs == {"query": {"objectType": "contact"}}  # the sent value, not the example
+    removed = answer(204, None)
+    check = suggest_check(remove, {"path": {"viewId": 7, "orderId": 9}}, removed, actions)
+    assert (check.action_id, check.absent) == ("list_visible_views", [7])
+    assert check.inputs == {"query": {"objectType": "deal"}}  # nothing sent: the capture's example
+
+
+def test_a_passing_run_by_hand_keeps_the_fresh_agent_pass_and_a_failure_replaces_it():
+    fresh = Replay(status="passed", by_fresh_agent=True)
+    assert not replaces_summary(fresh, "passed", by_fresh_agent=False)
+    assert replaces_summary(fresh, "failed", by_fresh_agent=False)
+    assert replaces_summary(fresh, "passed", by_fresh_agent=True)
+    assert replaces_summary(Replay(status="passed"), "passed", by_fresh_agent=False)
