@@ -91,3 +91,34 @@ def test_chat_usage_adds_provider_answers():
         "output_tokens": 52,
         "reasoning_tokens": 30,
     }
+
+
+def test_a_write_scenario_creates_and_deletes_and_the_delete_is_checked(client, product, tmp_path):  # noqa: F811
+    scenarios = tmp_path / "writes.json"
+    scenarios.write_text(
+        json.dumps(
+            {"scenarios": [{"name": "contact", "request": "Create the contact {tag}@example.com, then delete it."}]}
+        )
+    )
+    email = "replaytestx1@example.com"
+    llm = ScriptedLLM(
+        say(call("use_actions", {"action_ids": ["contacts_create", "contacts_delete"]})),
+        say(call("contacts_create", {"body": {"email": email}})),
+        say(call("contacts_delete", {"path": {"identifier": email}})),
+        say(text="Created and deleted."),
+    )
+    client.app.dependency_overrides[get_chat_llm] = lambda: llm
+    report = batch_replay.run_scenarios("", "acme", scenarios, print, e2e.App("", client), tag="replaytest")
+
+    assert email in llm.seen[0][0][-1]["content"]  # the tag went into the request
+    assert {r.action_id: (r.effect, r.status) for r in report.results} == {
+        "contacts_create": ("write", "passed"),
+        "contacts_delete": ("delete", "passed"),
+    }
+    assert report.scenarios[0]["cleanup"] == "checked: gone (404)"
+    assert product.contacts == {}  # nothing left in the product
+
+    path = batch_replay.write_report(tmp_path / "replay-batch", report)
+    assert "## Write scenarios" in path.read_text() and email not in path.read_text()
+    summary = batch_replay.write_summary(tmp_path / "replay-batch").read_text()
+    assert "| write, public | 2 | 0 | 0 | 0 | 2 |" in summary
