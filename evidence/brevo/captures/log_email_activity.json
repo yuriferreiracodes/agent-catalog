@@ -1,0 +1,35 @@
+{
+  "action_id": "log_email_activity",
+  "endpoint": "POST https://transactional-app-backend.brevo.com/api/email/logs",
+  "captured_at": "2026-12-19T03:43:13+00:00",
+  "origin": "explore",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://transactional-app-backend.brevo.com/api/email/logs",
+        "headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": {
+          "startDate": "2026-12-12T00:00:00.000Z",
+          "endDate": "2026-12-19T03:41:02.716Z",
+          "limit": 20,
+          "page": 1
+        }
+      },
+      "sent": false,
+      "response": null,
+      "note": "not sent: the recorder stops writes during auto-explore, so no data was changed"
+    }
+  ]
+}

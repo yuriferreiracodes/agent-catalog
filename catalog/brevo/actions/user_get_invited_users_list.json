@@ -3,7 +3,7 @@
   "name": "Get the list of all your users",
   "description": "Retrieves the list of all users associated with your organization, including both active and pending invited users. Each user entry includes their email address, owner status, current invitation status, and feature access levels for marketing, CRM, and conversations.",
   "category": "user",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -140,9 +140,22 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "user_getInvitedUsersList"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_invited_users_list.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "user_get_invited_users_list",
+    "private_endpoint": {
+      "base_url": "https://user-management-api.brevo.com",
+      "path": "/user/invited/list"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

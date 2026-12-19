@@ -56,9 +56,9 @@
 
 ## Catalog
 
-- Actions: 405
-- By visibility: both 3, private 81, public 321
-- By replay status: not_run 405
+- Actions: 369
+- By visibility: both 17, private 45, public 307
+- By replay status: not_run 369
 
 ## What was compared
 
@@ -89,5 +89,6 @@
 
 ## Duplicates
 
-- warning same_name `get plan`: get_plan_meetings_api, get_plan_phone_management_api
-- warning same_name `get realtime wizard status`: get_realtime_wizard_status_transactional_app_backend, get_realtime_wizard_status_transactional_app_backend_sms
+- warning same_name `get account settings`: get_account_settings_account_management_backend, get_account_settings_crm_backend_api
+- warning same_name `get all task types`: get_all_task_types, tasks_get_all_task_types
+- warning same_name `get user information`: get_user_info_ai_support_saas_api_tickets, get_user_info_transactional_app_backend, get_user_info_unified_objects

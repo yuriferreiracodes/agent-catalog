@@ -1,0 +1,111 @@
+{
+  "id": "get_user_info_ai_support_saas_api_tickets",
+  "name": "Get user information",
+  "description": "Retrieve information about the user, including account and ticketing details.",
+  "category": "user",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://ai-support-saas-api-tickets.brevo.com",
+  "path": "/api/v1/userInfo",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "account": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "is_owner": {
+                  "type": "boolean"
+                },
+                "locale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "email",
+                "id",
+                "is_owner",
+                "locale"
+              ]
+            },
+            "organization": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "language": {
+                  "type": "string"
+                },
+                "is_reseller": {
+                  "type": "boolean"
+                },
+                "pricing_version": {
+                  "type": "string"
+                },
+                "is_enterprise": {
+                  "type": "boolean"
+                },
+                "country_code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "country_code",
+                "id",
+                "is_enterprise",
+                "is_reseller",
+                "language",
+                "pricing_version"
+              ]
+            },
+            "ticketing": {
+              "type": "boolean"
+            },
+            "has_sales_advanced": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "account",
+            "has_sales_advanced",
+            "organization",
+            "ticketing"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_user_info_ai_support_saas_api_tickets.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

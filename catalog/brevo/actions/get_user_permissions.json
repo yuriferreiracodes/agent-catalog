@@ -1,0 +1,57 @@
+{
+  "id": "get_user_permissions",
+  "name": "Check user permissions",
+  "description": "Retrieve the permissions for the current user, including ownership status.",
+  "category": "settings",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://loyalty-api.brevo.com",
+  "path": "/loyalty/get-user-permissions",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "is_owner": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "actions",
+            "is_owner"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_user_permissions.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

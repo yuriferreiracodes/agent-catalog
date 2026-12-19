@@ -1,0 +1,54 @@
+{
+  "id": "get_conversion_goals_config",
+  "name": "Get conversion goals configuration",
+  "description": "Retrieve the configuration settings for conversion goals, including user type and excluded conversion users.",
+  "category": "conversions",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://conversions-backend.brevo.com",
+  "path": "/conversions-goals/config",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "user_type": {
+              "type": "string"
+            },
+            "excluded_conversion_user": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "excluded_conversion_user",
+            "user_type"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_conversion_goals_config.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

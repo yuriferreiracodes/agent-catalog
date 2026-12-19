@@ -1,8 +1,8 @@
 {
   "id": "get_email_campaign_config",
-  "name": "Get email campaign config",
-  "description": "Web app call GET /email-campaign/api/config (named by rules, not reviewed by an LLM).",
-  "category": "email_campaign",
+  "name": "Get email campaign configuration",
+  "description": "Fetch configuration settings related to email campaigns, including branding and limits.",
+  "category": "settings",
   "visibility": "private",
   "effect": "read",
   "method": "GET",
@@ -335,7 +335,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 2,
+    "calls_seen": 4,
     "sent_during_capture": true,
     "headers_seen": []
   },

@@ -1,7 +1,7 @@
 {
   "id": "get_billing_organization_currency",
   "name": "Get billing organization currency",
-  "description": "Web app call GET /billing/api/organization/currency (named by rules, not reviewed by an LLM).",
+  "description": "Retrieve the currency code for billing purposes for the organization.",
   "category": "billing",
   "visibility": "private",
   "effect": "read",
@@ -38,7 +38,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 2,
+    "calls_seen": 3,
     "sent_during_capture": true,
     "headers_seen": []
   },

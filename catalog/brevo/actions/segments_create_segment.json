@@ -3,7 +3,7 @@
   "name": "Create a segment",
   "description": "Create a segment from a definition, the rules that decide which contacts belong to it. The response returns the `id` of the new segment.\n\nBrevo counts the contacts in the background, so the response does not include the contact count or `countStatus`. To follow the count, use the new `id` with [Get segment details](https://developers.brevo.com/reference/get-segment). `countStatus` is `inProgress` right after creation, then `computed` once the count is ready.\n\nAfter a `504`, the segment may already exist, and a second create with the same name returns `duplicate_parameter`. Check [Get all segments](https://developers.brevo.com/reference/list-segments) before you try again.\n\nThe request body has these fields:\n\n| Field | Required | Description |\n|---|---|---|\n| `name` | Yes | Length: 1 to 50 characters. Must be unique in the account, ignoring case. |\n| `segmentFolderId` | No | The folder to create the segment in, from [Get all segment folders](https://developers.brevo.com/reference/list-segment-folders). Defaults to the default folder. |\n| `definition` | Yes | The rules that decide which contacts are in the segment: a list of groups (`matchAny`), each with a list of conditions (`matchAll`). |\n\nTo learn about the conditions, filters, and timeframes that a definition supports, with examples, see [Manage segments with the API](https://developers.brevo.com/docs/manage-segments-with-the-api).",
   "category": "segments",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "write",
   "method": "POST",
   "base_url": "https://api.brevo.com/v3",
@@ -2111,9 +2111,26 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/segments-management.json",
       "operation_id": "segments_createSegment"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/create_segment_count.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/query_segments.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": false,
+    "headers_seen": [],
+    "same_as": "segments_create_segment",
+    "private_endpoint": {
+      "base_url": "https://segments-api.brevo.com",
+      "path": "/segment/query"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

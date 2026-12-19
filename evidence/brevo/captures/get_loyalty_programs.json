@@ -1,7 +1,7 @@
 {
   "action_id": "get_loyalty_programs",
   "endpoint": "GET https://loyalty-api.brevo.com/loyalty/programs",
-  "captured_at": "2026-12-19T02:33:00+00:00",
+  "captured_at": "2026-12-19T03:43:13+00:00",
   "origin": "explore",
   "calls_seen": 1,
   "redacted": true,

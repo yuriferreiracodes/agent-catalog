@@ -3,7 +3,7 @@
   "name": "Get events",
   "description": "<Note>\nThis endpoint currently only supports custom events.\n</Note>\n\nRetrieve a list of events filtered by various criteria.",
   "category": "event",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -351,9 +351,22 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/events.json",
       "operation_id": "event_getEvents"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_events_list.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "event_get_events",
+    "private_endpoint": {
+      "base_url": "https://onboarding-backend-api.brevo.com",
+      "path": "/events/list"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

@@ -30,13 +30,15 @@ backend/   Python 3.12, FastAPI, uv
                   auth_detect.py (login methods of a product),
                   private discovery: capture.py (HAR -> API calls), endpoints.py (group, templates, action),
                   schema_infer.py, describe.py (LLM or rules), redact.py, private.py, private_service.py,
-                  recorder.py (Playwright auto-explore / record), evidence.py (captures in MongoDB -> files)
+                  recorder.py (Playwright auto-explore / record), evidence.py (captures in MongoDB -> files),
+                  ai_explorer.py (LLM picks the next step on each screen), safety.py (policy + limits)
     verify/       openapi_diff.py (compare with the official spec), duplicates.py, report.py (JSON + Markdown),
                   service.py (run + store verifications), evidence_scan.py (no secrets / personal data in evidence)
     connections/  secrets.py (encrypted vault, log redaction), probe.py (test a key or session, cURL parser),
                   service.py (connect, status in MongoDB without secrets, credentials for the executor)
     agent/        chat agent (later)
     settings.py   all config from env vars
+    llm.py        LLM client with structured outputs (OpenAI), `default_llm()`
     cli.py        `agentcatalog discover|verify|import|export|versions|diff|record|discover-private`
   tests/
 frontend/  React, TypeScript, Vite (calls the backend on /api)
@@ -70,7 +72,7 @@ npm run lint && npm run typecheck && npm run build
 2. **The catalog must match the official spec.** Public schemas are copied from the spec, never invented or "improved". After any change to discovery or the catalog, run `agentcatalog verify`; it must PASS.
 3. **The verifier must stay independent** from the extractor (own fetch, own `$ref` walking). If you change one, do not reuse the other's code to make tests pass. Every new check gets a test that breaks the catalog on purpose and expects a failure.
 4. **Fetch only public addresses.** Any code that downloads a URL from a user or a page must use `guarded_client` (url_guard.py).
-5. **Private actions run over HTTP only** (httpx + saved session). Never automate clicks in the product UI to execute an action. Playwright is only for login and for recording network calls. Auto-explore only opens links, skips risky links (logout, delete...) and holds back every write call (recorded, not sent).
+5. **Private actions run over HTTP only** (httpx + saved session). Never automate clicks in the product UI to execute an action. Playwright is only for login and for recording network calls. Exploration never types or submits forms, skips risky links and buttons (logout, delete, send, pay...) and holds back every write call (recorded, not sent). The LLM only proposes the next step; `SafetyPolicy` decides.
 6. **Evidence is redacted** before it is written outside `evidence/raw/` (`redact.py`; `agentcatalog verify` scans it).
    A raw capture (HAR) holds cookies: read it in memory, never store it outside `evidence/raw/` or `*.har` (git-ignored). The LLM gets value-free outlines only.
    Secrets of connected accounts live only in the encrypted vault (`DATA_DIR`), never in MongoDB or API answers.

@@ -1,7 +1,7 @@
 {
   "id": "get_account_apps_information",
-  "name": "Get account apps information",
-  "description": "Web app call GET /account/apps/information (named by rules, not reviewed by an LLM).",
+  "name": "Get account applications information",
+  "description": "Fetch information about the account's applications, including activation status and user settings.",
   "category": "account",
   "visibility": "private",
   "effect": "read",
@@ -11,7 +11,17 @@
   "auth": [
     "session"
   ],
-  "parameters": [],
+  "parameters": [
+    {
+      "name": "t",
+      "in": "query",
+      "required": false,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    }
+  ],
   "responses": {
     "200": {
       "description": "seen in the web app",
@@ -231,7 +241,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 1,
+    "calls_seen": 7,
     "sent_during_capture": true,
     "headers_seen": []
   },

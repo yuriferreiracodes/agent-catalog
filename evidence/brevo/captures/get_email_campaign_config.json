@@ -1,9 +1,9 @@
 {
   "action_id": "get_email_campaign_config",
   "endpoint": "GET https://email-campaigns-backend.brevo.com/email-campaign/api/config",
-  "captured_at": "2026-12-19T02:33:00+00:00",
-  "origin": "explore",
-  "calls_seen": 2,
+  "captured_at": "2026-12-19T03:50:11+00:00",
+  "origin": "ai-explore",
+  "calls_seen": 4,
   "redacted": true,
   "samples": [
     {
@@ -111,7 +111,7 @@
         "method": "GET",
         "url": "https://email-***-backend.brevo.com/email-campaign/api/config",
         "headers": {
-          "accept": "application/json, text/plain, */*",
+          "accept": "*/*",
           "origin": "https://app.brevo.com",
           "referer": "https://app.brevo.com/",
           "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",

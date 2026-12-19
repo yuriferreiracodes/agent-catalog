@@ -1,0 +1,106 @@
+{
+  "id": "get_validation_info",
+  "name": "Get compliance validation information",
+  "description": "Fetch validation information regarding compliance and account status. No inputs are required.",
+  "category": "settings",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://onboarding-backend-api.brevo.com",
+  "path": "/compliance/validation-info",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "isActive": {
+              "type": "boolean"
+            },
+            "profileCompleted": {
+              "type": "boolean"
+            },
+            "phoneValidated": {
+              "type": "boolean"
+            },
+            "isAccessible": {
+              "type": "boolean"
+            },
+            "data": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "client_id": {
+                    "type": "integer"
+                  },
+                  "action": {
+                    "type": "string"
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "allow_auto_revalidation": {
+                    "type": "boolean"
+                  },
+                  "account_statement": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "account_statement",
+                  "action",
+                  "allow_auto_revalidation",
+                  "client_id",
+                  "source",
+                  "status",
+                  "timestamp"
+                ]
+              }
+            },
+            "hideDomainVerification": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "data",
+            "hideDomainVerification",
+            "isAccessible",
+            "isActive",
+            "phoneValidated",
+            "profileCompleted"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_validation_info.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

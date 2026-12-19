@@ -6,7 +6,7 @@ uv run agentcatalog import [--product brevo]          # JSON files -> MongoDB (n
 uv run agentcatalog export [--product brevo] [--version N]
 uv run agentcatalog versions [--product brevo]
 uv run agentcatalog diff OLD NEW [--product brevo]
-uv run agentcatalog record https://app.brevo.com --url https://www.brevo.com [--explore 30] [--cdp URL]
+uv run agentcatalog record https://app.brevo.com --url https://www.brevo.com [--explore 30 | --ai-steps 40] [--cdp URL]
 uv run agentcatalog discover-private FILE.har --url https://www.brevo.com
 """
 
@@ -119,11 +119,26 @@ def cmd_discover_private(args: argparse.Namespace) -> int:
 def cmd_record(args: argparse.Namespace) -> int:
     from agentcatalog.discovery.recorder import record_interactive
 
+    ai_explore = None
+    if args.ai_steps:
+        from agentcatalog.discovery.ai_explorer import explore_with_ai, llm_decider
+        from agentcatalog.discovery.safety import Limits
+        from agentcatalog.llm import default_llm
+
+        llm = default_llm()
+        if llm is None:
+            raise CliError("--ai-steps needs an LLM: set OPENAI_API_KEY in .env")
+        limits = Limits(max_steps=args.ai_steps)
+
+        def ai_explore(context, recorder, start_url):
+            return explore_with_ai(context, recorder, start_url, llm_decider(llm), limits, _print_event)
+
     entries = record_interactive(
         args.app_url,
         get_settings().data_dir / "browser-profile",  # git-ignored; keeps the user signed in
         explore_pages=args.explore,
         cdp_url=args.cdp,
+        ai_explore=ai_explore,
         emit=_print_event,
     )
     print(f"recorded {len(entries)} calls")
@@ -266,6 +281,7 @@ def main() -> None:
     r.add_argument("app_url", help="the signed-in app, e.g. https://app.brevo.com")
     r.add_argument("--url", required=True, help="product URL, e.g. https://www.brevo.com")
     r.add_argument("--explore", type=int, default=0, metavar="PAGES", help="auto-explore N pages after sign in")
+    r.add_argument("--ai-steps", type=int, default=0, metavar="N", help="after sign in, let the LLM explore N steps")
     r.add_argument("--cdp", help="use your own Chrome (started with --remote-debugging-port=9222)")
     r.add_argument("--save-har", help="also save the raw capture (*.har, git-ignored)")
     r.add_argument("--replace", action="store_true", help="start fresh: drop private actions found before")

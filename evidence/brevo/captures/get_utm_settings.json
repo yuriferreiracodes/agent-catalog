@@ -1,0 +1,68 @@
+{
+  "action_id": "get_utm_settings",
+  "endpoint": "GET https://marketing-common-api.brevo.com/settings/utm-settings",
+  "captured_at": "2026-12-19T03:50:11+00:00",
+  "origin": "ai-explore",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://marketing-common-api.brevo.com/settings/utm-settings",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "utmTracking***": false,
+          "utmSettings": [
+            {
+              "name": "***",
+              "templateValue": "brevo",
+              "campaignValue": "brevo",
+              "workflowValue": "brevo",
+              "***": true,
+              "isInbuilt": true,
+              "isMandatory": true
+            },
+            {
+              "name": "***",
+              "templateValue": "email",
+              "campaignValue": "email",
+              "workflowValue": "email",
+              "***": true,
+              "isInbuilt": true,
+              "isMandatory": true
+            },
+            {
+              "name": "***",
+              "templateValue": "[TEMPLATE_NAME]",
+              "campaignValue": "[CAMPAIGN_NAME]",
+              "workflowValue": "[MESSAGE_NAME]",
+              "***": true,
+              "isInbuilt": true,
+              "isMandatory": true
+            },
+            "... 3 more"
+          ],
+          "proPlanCustomUtmLimit": 1,
+          "max***CustomUtmLimit": 10
+        }
+      }
+    }
+  ]
+}

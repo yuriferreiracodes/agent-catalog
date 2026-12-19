@@ -3,7 +3,7 @@
   "name": "Get all the contacts",
   "description": "Retrieve all contacts from your Brevo account with support for pagination, filtering, and sorting. Results default to 50 contacts per page (maximum 1000) sorted in descending order of creation, and can be filtered by modification date, creation date, contact IDs (up to 20), list IDs, segment ID, or contact attributes using the equals operator. Note that either listIds or segmentId can be passed but not both simultaneously.",
   "category": "contacts",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -326,9 +326,22 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_getContacts"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_contacts_preview.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "contacts_get_contacts",
+    "private_endpoint": {
+      "base_url": "https://crm-backend-api.brevo.com",
+      "path": "/crm/backend/contacts/preview"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

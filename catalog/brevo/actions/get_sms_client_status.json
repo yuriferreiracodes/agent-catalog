@@ -1,0 +1,64 @@
+{
+  "id": "get_sms_client_status",
+  "name": "Get SMS client status",
+  "description": "Retrieve the SMS status for a specific client, including whether they have a registered sender and if SMS is enabled. Input the client ID to get the status.",
+  "category": "sms",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://compliance-centre.brevo.com",
+  "path": "/sms/client/{clientId}/status",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "clientId",
+      "in": "path",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "isEnabled": {
+              "type": "string"
+            },
+            "has_registered_sender": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "has_registered_sender",
+            "isEnabled"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_sms_client_status.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

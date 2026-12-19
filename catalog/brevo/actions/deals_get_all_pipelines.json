@@ -3,7 +3,7 @@
   "name": "Get all pipelines",
   "description": "Retrieve the list of all deal pipelines configured for your account, including each pipeline''s stages and settings. If no pipelines have been configured yet, a default pipeline is automatically created and returned.",
   "category": "deals",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -86,9 +86,22 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "deals_getAllPipelines"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_pipeline_details.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 3,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "deals_get_all_pipelines",
+    "private_endpoint": {
+      "base_url": "https://crm-backend-api.brevo.com",
+      "path": "/crm/backend/pipeline/details"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

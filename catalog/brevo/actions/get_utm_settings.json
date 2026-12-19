@@ -1,0 +1,99 @@
+{
+  "id": "get_utm_settings",
+  "name": "Get UTM settings",
+  "description": "Retrieve UTM settings including limits and tracking status. No inputs are required.",
+  "category": "settings",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://marketing-common-api.brevo.com",
+  "path": "/settings/utm-settings",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "utmTrackingEnabled": {
+              "type": "boolean"
+            },
+            "utmSettings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "templateValue": {
+                    "type": "string"
+                  },
+                  "campaignValue": {
+                    "type": "string"
+                  },
+                  "workflowValue": {
+                    "type": "string"
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "isInbuilt": {
+                    "type": "boolean"
+                  },
+                  "isMandatory": {
+                    "type": "boolean"
+                  },
+                  "isAdditional": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "campaignValue",
+                  "enabled",
+                  "isInbuilt",
+                  "name",
+                  "templateValue",
+                  "workflowValue"
+                ]
+              }
+            },
+            "proPlanCustomUtmLimit": {
+              "type": "integer"
+            },
+            "maxEnabledCustomUtmLimit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "maxEnabledCustomUtmLimit",
+            "proPlanCustomUtmLimit",
+            "utmSettings",
+            "utmTrackingEnabled"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_utm_settings.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

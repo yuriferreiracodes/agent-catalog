@@ -1,0 +1,71 @@
+{
+  "action_id": "get_account_information",
+  "endpoint": "GET https://user-management-api.brevo.com/user/account/information",
+  "captured_at": "2026-12-19T03:50:11+00:00",
+  "origin": "ai-explore",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://user-management-api.brevo.com/user/account/information?t=***",
+        "headers": {
+          "accept": "application/json",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "userId": 13202883,
+          "userTokenId": "***",
+          "isEntV4SubAccount": false,
+          "organizationType": "***",
+          "isPushowlUser": false,
+          "accountInfo": {
+            "accountId": "***",
+            "email": "***",
+            "is***": true,
+            "canManagePlans": true,
+            "permissions": {
+              "organization_members": true,
+              "teams": true
+            }
+          },
+          "isEnterprise": false,
+          "isAgency": false,
+          "dateFormat": "dd-mm-yyyy",
+          "isPartnerForPushowl***": true,
+          "isUserRoleManagement***": false,
+          "isTeamManagement***": false,
+          "isTeamScopePermissions***": false,
+          "isSSO***": false,
+          "isChorusProUser": false,
+          "pricingVersion": "v5",
+          "userSeatInfo": {
+            "marketing": {
+              "is_plan_update_required": true,
+              "seats_to_adjust": 0
+            },
+            "sales": {
+              "is_plan_update_required": true,
+              "seats_to_adjust": 0
+            }
+          },
+          "isInternal": false
+        }
+      }
+    }
+  ]
+}

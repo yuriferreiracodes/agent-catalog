@@ -3,7 +3,7 @@
   "name": "List all attributes",
   "description": "Retrieve all contact attributes defined in your Brevo account, grouped by category (normal, transactional, category, calculated, global). Each attribute includes its name, type, and category, along with enumeration values for category-type attributes and options for multiple-choice-type attributes.",
   "category": "contacts",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -179,9 +179,34 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_getAttributes"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_contact_attributes_contacts_api_v2.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_all_attributes.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_contact_attributes_crm_backend_api.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_contact_attributes.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "contacts_get_attributes",
+    "private_endpoint": {
+      "base_url": "https://crm-backend-api.brevo.com",
+      "path": "/crm/backend/contact-attributes"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

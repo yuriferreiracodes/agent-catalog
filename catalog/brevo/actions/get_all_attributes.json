@@ -1,0 +1,102 @@
+{
+  "id": "get_all_attributes",
+  "name": "Get all attributes",
+  "description": "Retrieve a list of all attributes available in the system.",
+  "category": "attributes",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://crm-backend-api.brevo.com",
+  "path": "/crm/backend/attributes",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "internalName": {
+                "type": "string"
+              },
+              "group": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "attributeTypeName": {
+                "type": "string"
+              },
+              "isEditable": {
+                "type": "boolean"
+              },
+              "label": {
+                "type": "string"
+              },
+              "objectType": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "createdBy": {
+                "type": "string"
+              },
+              "attributeOptions": {
+                "type": "null"
+              },
+              "isValueReadonly": {
+                "type": "boolean"
+              },
+              "oldInternalName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "attributeOptions",
+              "attributeTypeName",
+              "createdAt",
+              "createdBy",
+              "description",
+              "group",
+              "id",
+              "internalName",
+              "isEditable",
+              "isValueReadonly",
+              "label",
+              "objectType",
+              "oldInternalName"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_all_attributes.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 3,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

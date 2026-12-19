@@ -1,8 +1,8 @@
 {
   "id": "get_client_info",
-  "name": "Get client info",
-  "description": "Web app call GET /client/info (named by rules, not reviewed by an LLM).",
-  "category": "client",
+  "name": "Get client account information",
+  "description": "Retrieve details about the client's account, including account ID, name, and email. No inputs are required.",
+  "category": "settings",
   "visibility": "private",
   "effect": "read",
   "method": "GET",
@@ -81,7 +81,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 1,
+    "calls_seen": 2,
     "sent_during_capture": true,
     "headers_seen": []
   },

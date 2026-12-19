@@ -6,7 +6,7 @@ from pymongo import MongoClient
 
 from agentcatalog.api.db import Mongo
 from agentcatalog.catalog.repository import CatalogRepository
-from agentcatalog.settings import Settings
+from agentcatalog.settings import Settings, get_settings
 
 
 @pytest.fixture(autouse=True)
@@ -17,6 +17,11 @@ def _secrets_in_tmp(tmp_path, monkeypatch):
     monkeypatch.setattr("agentcatalog.connections.service.dotenv_values", lambda path: {})
     for name in [n for n in os.environ if n.endswith("_API_KEY")]:
         monkeypatch.delenv(name)
+    # an empty value wins over the developer's .env: unit tests never call a real LLM
+    monkeypatch.setenv("OPENAI_API_KEY", "")
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
 
 
 @pytest.fixture

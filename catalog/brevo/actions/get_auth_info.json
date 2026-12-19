@@ -1,0 +1,176 @@
+{
+  "id": "get_auth_info",
+  "name": "Get authentication information",
+  "description": "Retrieve organization and account information for authentication purposes.",
+  "category": "auth",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://phone-management-api.brevo.com",
+  "path": "/auth",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "organization": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "sib_organization_id": {
+                  "type": "string"
+                },
+                "sib_int_organization_id": {
+                  "type": "integer"
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "onboarded_at": {
+                  "type": "null"
+                },
+                "block_provisioning": {
+                  "type": "boolean"
+                },
+                "twilio_sid": {
+                  "type": "null"
+                },
+                "experiment": {
+                  "type": "null"
+                },
+                "show_trial_ended": {
+                  "type": "boolean"
+                },
+                "feature_flags": {
+                  "type": "array",
+                  "items": {}
+                },
+                "is_corporate": {
+                  "type": "boolean"
+                },
+                "extra_endpoints": {
+                  "type": "integer"
+                },
+                "default_phone_country_code": {
+                  "type": "string"
+                },
+                "address_country_code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "address_country_code",
+                "block_provisioning",
+                "created_at",
+                "default_phone_country_code",
+                "experiment",
+                "extra_endpoints",
+                "feature_flags",
+                "id",
+                "is_corporate",
+                "onboarded_at",
+                "show_trial_ended",
+                "sib_int_organization_id",
+                "sib_organization_id",
+                "twilio_sid",
+                "updated_at"
+              ]
+            },
+            "organization_account": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "sib_account_id": {
+                  "type": "string"
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "first_name": {
+                  "type": "string"
+                },
+                "last_name": {
+                  "type": "string"
+                },
+                "phone": {
+                  "type": "string"
+                },
+                "locale_code": {
+                  "type": "string"
+                },
+                "long_locale_code": {
+                  "type": "string"
+                },
+                "is_bo": {
+                  "type": "boolean"
+                },
+                "is_bo_admin": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "created_at",
+                "email",
+                "first_name",
+                "id",
+                "is_bo",
+                "is_bo_admin",
+                "last_name",
+                "locale_code",
+                "long_locale_code",
+                "phone",
+                "sib_account_id",
+                "updated_at"
+              ]
+            }
+          },
+          "required": [
+            "organization",
+            "organization_account"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_auth_info.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

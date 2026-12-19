@@ -1,0 +1,132 @@
+{
+  "action_id": "get_organization_config",
+  "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/organization/config",
+  "captured_at": "2026-12-19T03:50:11+00:00",
+  "origin": "ai-explore",
+  "calls_seen": 9,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://crm-backend-api.brevo.com/crm/backend/organization/config",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": 1,
+          "companyOrg": "***",
+          "crmOnboardingDone": false,
+          "crmFolderId": 0,
+          "listAttributes": [
+            {
+              "field": "SOBRENOME",
+              "fieldKey": "lastname",
+              "dataType": "text",
+              "show": null,
+              "order": null,
+              "IsRecurring": null,
+              "ProcessID": null
+            },
+            {
+              "field": "NOME",
+              "fieldKey": "firstname",
+              "dataType": "text",
+              "show": null,
+              "order": null,
+              "IsRecurring": null,
+              "ProcessID": null
+            },
+            {
+              "field": "SMS",
+              "fieldKey": null,
+              "dataType": "text",
+              "show": null,
+              "order": null,
+              "IsRecurring": null,
+              "ProcessID": null
+            },
+            "... 6 more"
+          ],
+          "dateFormat": "dd-mm-yyyy",
+          "TimeFormat": "24"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://crm-backend-api.brevo.com/crm/backend/organization/config",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": 1,
+          "companyOrg": "***",
+          "crmOnboardingDone": false,
+          "crmFolderId": 0,
+          "listAttributes": [
+            {
+              "field": "SOBRENOME",
+              "fieldKey": "lastname",
+              "dataType": "text",
+              "show": null,
+              "order": null,
+              "IsRecurring": null,
+              "ProcessID": null
+            },
+            {
+              "field": "NOME",
+              "fieldKey": "firstname",
+              "dataType": "text",
+              "show": null,
+              "order": null,
+              "IsRecurring": null,
+              "ProcessID": null
+            },
+            {
+              "field": "SMS",
+              "fieldKey": null,
+              "dataType": "text",
+              "show": null,
+              "order": null,
+              "IsRecurring": null,
+              "ProcessID": null
+            },
+            "... 6 more"
+          ],
+          "dateFormat": "dd-mm-yyyy",
+          "TimeFormat": "24"
+        }
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "name": "Get deal attributes",
   "description": "Retrieve the list of all attributes defined for deals, including both system-default and custom attributes. Each attribute includes its label, internal name, type, required status, and available options for select-type attributes.",
   "category": "deals",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -133,9 +133,22 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "deals_getDealAttributes"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_deal_attributes.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "deals_get_deal_attributes",
+    "private_endpoint": {
+      "base_url": "https://crm-backend-api.brevo.com",
+      "path": "/crm/backend/attributes/deals"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,
