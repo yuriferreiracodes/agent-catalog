@@ -9,7 +9,7 @@ in data (`catalog/brevo`, `evidence/brevo`) and in the end-to-end test scenario.
 
 ```
                   ┌────────────────────────── web UI (React) ──────────────────────────┐
-                  │ Overview · Connections · Discovery · Catalog · Chat · Verification │
+                  │        Overview · Connections · Discovery · Catalog · Chat         │
                   └──────────────────────────┬─────────────────────────────────────────┘
                                              │ /api (JSON, SSE)
 ┌────────────────────────────────── backend (FastAPI) ──────────────────────────────────┐

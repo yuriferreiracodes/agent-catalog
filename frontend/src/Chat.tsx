@@ -179,7 +179,7 @@ export default function Chat({ ws }: { ws: Workspace }) {
     <>
       <PageHead
         title="Agent Chat"
-        text="Each new chat is a fresh agent that knows only the catalog. Public actions use your API key, private actions the web app API with your session. Reads run at once; anything that changes data waits for your approval."
+        text="Each new chat is a fresh agent that knows only the catalog. Public actions use your API key, private actions the web app API with your session. Reads run at once; anything that changes data waits for your approval. Model key: OPENAI_API_KEY in the server .env file (the model is LLM_MODEL); it never reaches the browser."
         actions={
           <button type="button" className="btn primary" onClick={() => void start()} disabled={busy || !product}>
             <Plus size={16} /> New chat
