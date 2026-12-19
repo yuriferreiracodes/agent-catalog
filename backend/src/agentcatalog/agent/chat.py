@@ -32,7 +32,7 @@ from agentcatalog.agent.grounding import (
     problems,
     summarize,
 )
-from agentcatalog.agent.tools import MAX_LOADED, META_TOOLS, action_tool, search, summary
+from agentcatalog.agent.tools import MAX_LOADED, META_TOOLS, action_tool, search, summary, tool_name
 from agentcatalog.catalog.model import Action
 from agentcatalog.catalog.repository import CatalogRepository, NotFound
 from agentcatalog.connections.secrets import redactor
@@ -209,6 +209,7 @@ class Agent:
         self.llm = llm
         self.actions = actions
         self.by_id = {a.id: a for a in actions}
+        self.by_tool = {tool_name(a.id): a for a in actions}  # the LLM calls an action by its tool name
         self.run = run
         self.max_rounds = max_rounds
         self._reads: dict[str, str] = {}  # the same read twice in one turn is not sent again
@@ -283,7 +284,7 @@ class Agent:
             waiting.results[call_id] = self._use(chat, [str(i) for i in args.get("action_ids", [])])
         elif name == "plan_writes":
             self._plan(chat, call_id, args, waiting)
-        elif (action := self.by_id.get(name)) is None:
+        elif (action := self.by_tool.get(name)) is None:
             waiting.results[call_id] = _json({"error": f"unknown tool {name}: use search_actions"})
         elif action.requires_confirmation:
             refs = self._refs(chat, waiting, args)
@@ -398,8 +399,8 @@ class Agent:
             if function["name"] == "use_actions":
                 loaded += json.loads(function.get("arguments") or "{}").get("action_ids", [])
 
-        def changes_data(action_id: str) -> bool:
-            action = self.by_id.get(action_id)
+        def changes_data(name: str) -> bool:  # an action id (loaded) or a tool name (called)
+            action = self.by_id.get(name) or self.by_tool.get(name)
             return action is not None and action.effect != "read"
 
         wrote = any(c["name"] == "plan_writes" or changes_data(c["name"]) for c in calls)

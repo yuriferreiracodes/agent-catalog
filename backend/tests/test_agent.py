@@ -382,3 +382,25 @@ def test_chat_api(client, product):
     assert {r["action_id"] for r in replays} == {"contacts_get_lists", "contacts_create"}
     assert all(r["by_fresh_agent"] for r in replays)
     assert client.get("/api/chats/unknown").status_code == 404
+
+
+@pytest.mark.anyio
+async def test_an_action_with_a_long_id_can_be_called(product):
+    """LLM function names are 64 characters at most: a longer id gets a short unique tool name."""
+    from agentcatalog.agent.tools import tool_name
+
+    long_id = "contacts_get_the_list_of_all_the_contact_lists_of_this_account_in_one_page"
+    lists = next(a for a in catalog() if a.id == "contacts_get_lists").model_copy(update={"id": long_id})
+    name = tool_name(long_id)
+    assert len(name) == 64 and name != tool_name(long_id + "_other") and tool_name("short_id") == "short_id"
+    llm = ScriptedLLM(
+        say(call("use_actions", {"action_ids": [long_id]})),
+        say(call(name, {})),
+        say(text="You have lists."),
+    )
+    actions = [*catalog(), lists]
+    chat = new_chat("Acme", actions, llm.name)
+    await agent(llm, product, actions).send(chat, "Which lists do I have?")
+    assert name in llm.tool_names(1)
+    action_steps = [s for s in chat.steps if s.kind == "action"]
+    assert [(s.action_id, s.status) for s in action_steps] == [(long_id, "passed")]
