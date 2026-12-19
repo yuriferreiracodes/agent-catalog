@@ -12,6 +12,7 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 | Public API coverage | **324/324** official operations, 100% exact, 0 mismatches, 0 missing, 0 duplicates ([report](catalog/brevo/verification/report.md)), checked by an independent verifier and live in CI |
 | Private actions | found by an AI-guided explorer in the real web app, named and classified by an LLM, each with a redacted capture ([evidence/brevo/captures](evidence/brevo/captures)) |
 | Execution | a **fresh agent** ran public and private actions over HTTP with my account; every private endpoint refused the same call **without** the session (HTTP 401/403) ([end-to-end report](evidence/brevo/e2e/report.md), [replays](evidence/brevo/replays)) |
+| Fresh agent replay | **94 of 172 read actions** passed on a real account, each run by a new chat that knows only the catalog: **40/44 private**, 14/16 both, 40/112 public. The rest: 53 not run because the account has no such item (no workflow, loyalty program, deal...: no real id to use), 25 refused by the product (mostly the free plan, HTTP 403) ([summary](evidence/brevo/replay-batch/summary.md)) |
 | Safety | writes need approval (agent, UI, API), exploration never sends a write, credentials only go to the product's domain, no secrets or personal data in the repository |
 
 ## Review it
@@ -36,6 +37,19 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 5. with `--allow-writes`: the acceptance request (Eduardo + Newsletter). Every write is approved (the flag is the owner's approval). The script then checks the result **in Brevo itself**, independently of the agent: the contact exists and is in the list. `--cleanup` deletes the test contact and the lists the run created.
 
 Report: [evidence/brevo/e2e/report.md](evidence/brevo/e2e/report.md) (redacted; `agentcatalog verify` scans it).
+
+## Batch replay
+
+`agentcatalog replay-batch` checks how much of the catalog a fresh agent can really run. It gives the catalog's read actions, 10 at a time, each batch to a **new chat** (catalog only). The agent loads them, fills the inputs from the account (when an action needs an id, it reads a list first and takes a real one) and runs them. Writes are always declined, so no data changes.
+
+```bash
+cd backend
+uv run agentcatalog replay-batch --limit 10          # a small run first: the report shows the LLM tokens (cost)
+uv run agentcatalog replay-batch                     # all read actions (Brevo: 172, about 15 minutes)
+uv run agentcatalog replay-batch --ids a,b           # some actions again, for example after a fix
+```
+
+Each run writes a report with one line per action (result, reason, evidence file) and the LLM tokens used, and `summary.md` keeps the latest result of each action over all runs: [evidence/brevo/replay-batch](evidence/brevo/replay-batch). When the agent did not run an action, its own reason is kept (for example "automation_list_workflows returned 0 workflows, so no real workflowId exists"): it never invents an id. The full Brevo run used about 3.2M input tokens (75% cached) and 56k output tokens with `gpt-5.4`.
 
 ## How it works
 
