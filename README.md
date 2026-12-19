@@ -7,6 +7,8 @@ Built to work on products it has never seen; [Brevo](https://www.brevo.com) is t
 ## Quickstart
 
 ```bash
+git clone https://github.com/yuriferreiracodes/agent-catalog.git
+cd agent-catalog
 cp .env.example .env            # add OPENAI_API_KEY (for the explorer and the chat agent)
 docker compose up --build
 ```
