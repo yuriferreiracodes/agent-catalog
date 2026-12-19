@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Bot, CircleX, Hand, LoaderCircle, MessageSquare, Plus, Search, Send, ShieldCheck, User, Wrench, Zap } from 'lucide-react'
+import { Bot, CircleX, Hand, ListChecks, ShieldAlert, LoaderCircle, MessageSquare, Plus, Search, Send, ShieldCheck, User, Wrench, Zap } from 'lucide-react'
 import { api, errorText } from './api'
 import type { Workspace } from './App'
 import { routeLabel } from './format'
 import { ReplayById } from './ReplayView'
-import { Badge, Empty, ErrorAlert, MethodBadge, PageHead, Panel, ReplayBadge, VisibilityBadge } from './ui'
+import { Badge, Empty, ErrorAlert, MethodBadge, PageHead, ReplayBadge, VisibilityBadge } from './ui'
 
 type Step = {
-  kind: 'user' | 'assistant' | 'search' | 'load' | 'action' | 'declined' | 'error'
+  kind: 'user' | 'assistant' | 'search' | 'load' | 'action' | 'plan' | 'declined' | 'blocked' | 'error'
   text: string
   action_id: string | null
   outcome: string | null
@@ -26,7 +26,11 @@ type Pending = {
   method: string
   path: string
   inputs: Record<string, unknown>
+  refs: Ref[]
+  summary: string
+  steps: string[]
 }
+type Ref = { field: string; id: string; name: string | null; warning: string | null }
 type ChatView = { id: string; product: string; model: string; loaded: string[]; steps: Step[]; pending: Pending[] }
 
 const SUGGESTIONS = ['Which lists do I have, and how many contacts?', 'What permissions and limits does my account have?']
@@ -108,6 +112,22 @@ function StepView({ step, product }: { step: Step; product: string }) {
           </div>
         </div>
       )
+    case 'plan':
+      return (
+        <div className="toolcall">
+          <div className="line">
+            <ListChecks size={14} /> <span className="muted">Plan approved:</span> {step.text}
+          </div>
+        </div>
+      )
+    case 'blocked':
+      return (
+        <div className="toolcall blocked">
+          <div className="line">
+            <ShieldAlert size={14} /> <code>{step.action_id}</code> sent back to the agent: {step.text}
+          </div>
+        </div>
+      )
     case 'error':
       return (
         <div className="toolcall error">
@@ -169,7 +189,7 @@ export default function Chat({ ws }: { ws: Workspace }) {
     <>
       <PageHead
         title="Agent Chat"
-        text="Each new chat is a fresh agent that knows only the catalog. Reads run at once; anything that changes data waits for your approval."
+        text="Each new chat is a fresh agent that knows only the catalog. Public actions use your API key, private actions the web app API with your session. Reads run at once; anything that changes data waits for your approval. Model key: OPENAI_API_KEY in the server .env file (the model is LLM_MODEL); it never reaches the browser."
         actions={
           <button type="button" className="btn primary" onClick={() => void start()} disabled={busy || !product}>
             <Plus size={16} /> New chat
@@ -194,6 +214,15 @@ export default function Chat({ ws }: { ws: Workspace }) {
             </Empty>
           ) : (
             <>
+              <div className="panel-head">
+                <span className="row small" style={{ gap: 6 }}>
+                  <Bot size={14} /> Fresh agent · <code>{chat.model}</code>
+                </span>
+                <span className="end muted small">
+                  {actions.length} actions run ({actions.filter((a) => a.route === 'private').length} private,{' '}
+                  {actions.filter((a) => a.route !== 'private').length} public)
+                </span>
+              </div>
               <div className="chat-scroll" aria-live="polite">
                 {chat.steps.length === 0 && !sending && (
                   <div className="stack tight muted">
@@ -213,10 +242,33 @@ export default function Chat({ ws }: { ws: Workspace }) {
                 {chat.pending.length > 0 && (
                   <div className="approve" role="alertdialog" aria-label="Approval needed">
                     <strong>
-                      Approve {chat.pending.length === 1 ? 'this action' : `these ${chat.pending.length} actions`}? They change data in your
-                      account.
+                      {chat.pending.some((p) => p.steps.length > 0)
+                        ? 'Approve this plan? The changes below run one after the other, without asking again.'
+                        : `Approve ${chat.pending.length === 1 ? 'this action' : `these ${chat.pending.length} actions`}? They change data in your account.`}
                     </strong>
-                    {chat.pending.map((p) => (
+                    {chat.pending
+                      .filter((p) => p.steps.length > 0)
+                      .map((p) => (
+                        <div key={p.call_id} className="stack tight">
+                          <ol className="plan">
+                            {p.steps.map((s, i) => (
+                              <li key={i}>{s}</li>
+                            ))}
+                          </ol>
+                          {p.refs.some((r) => r.warning) && (
+                            <ul className="refs">
+                              {p.refs.map((r) => (
+                                <li key={r.id} className="warn small">
+                                  {r.warning}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      ))}
+                    {chat.pending
+                      .filter((p) => p.steps.length === 0)
+                      .map((p) => (
                       <div key={p.call_id} className="stack tight">
                         <div className="row">
                           <VisibilityBadge value={p.visibility} />
@@ -226,7 +278,26 @@ export default function Chat({ ws }: { ws: Workspace }) {
                             <span className="wrap-any">{p.path}</span>
                           </span>
                         </div>
-                        <pre>{JSON.stringify(p.inputs, null, 2)}</pre>
+                        {p.refs.some((r) => r.warning) && (
+                          <ul className="refs">
+                            {p.refs
+                              .filter((r) => r.warning)
+                              .map((r) => (
+                              <li key={`${r.field}:${r.id}`} className={r.warning ? 'warn' : undefined}>
+                                <code>
+                                  {r.field} {r.id}
+                                </code>{' '}
+                                = {r.name ? <strong>{r.name}</strong> : <span className="muted">no name read</span>}
+                                {r.warning && <div className="small">{r.warning}</div>}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {p.summary && <div>{p.summary}</div>}
+                        <details>
+                          <summary className="small muted">Request details</summary>
+                          <pre>{JSON.stringify(p.inputs, null, 2)}</pre>
+                        </details>
                       </div>
                     ))}
                     <div className="row">
@@ -269,46 +340,6 @@ export default function Chat({ ws }: { ws: Workspace }) {
             </>
           )}
         </section>
-        <aside className="stack">
-          <Panel title="Session">
-            {chat ? (
-              <dl className="kv small">
-                <dt>Product</dt>
-                <dd>{chat.product}</dd>
-                <dt>Model</dt>
-                <dd>{chat.model}</dd>
-                <dt>Actions run</dt>
-                <dd>
-                  {actions.length} ({actions.filter((a) => a.route === 'private').length} private, {actions.filter((a) => a.route !== 'private').length} public)
-                </dd>
-              </dl>
-            ) : (
-              <span className="muted small">No chat yet.</span>
-            )}
-          </Panel>
-          <Panel title="Loaded tools">
-            {chat && chat.loaded.length ? (
-              <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
-                {chat.loaded.map((t) => (
-                  <li key={t}>
-                    <code className="wrap-any">{t}</code>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <span className="muted small">The agent loads actions from the catalog when it needs them.</span>
-            )}
-          </Panel>
-          <Panel title="Rules">
-            <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
-              <li>
-                <Badge>public</Badge> actions use your API key; <Badge tone="primary">private</Badge> actions use the web app API with your session.
-              </li>
-              <li>Writes wait for Approve. A new message counts as decline.</li>
-              <li>Every run is checked in the product when possible and saved as redacted evidence.</li>
-            </ul>
-          </Panel>
-        </aside>
       </div>
     </>
   )

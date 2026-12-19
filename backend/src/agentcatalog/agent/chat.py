@@ -22,6 +22,16 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 from pymongo.asynchronous.database import AsyncDatabase
 
+from agentcatalog.agent.grounding import (
+    ChatItems,
+    Ref,
+    check,
+    check_plan,
+    created_kind,
+    plan_steps,
+    problems,
+    summarize,
+)
 from agentcatalog.agent.tools import MAX_LOADED, META_TOOLS, action_tool, search, summary
 from agentcatalog.catalog.model import Action
 from agentcatalog.catalog.repository import CatalogRepository, NotFound
@@ -31,31 +41,31 @@ from agentcatalog.replay.executor import Result
 from agentcatalog.replay.service import ReplayRecord, ReplayService, RunRequest
 
 CHATS = "chats"
-MAX_ROUNDS = 12  # LLM calls per user message
+MAX_ROUNDS = 20  # LLM calls per user message (search, read, plan, fix the plan...)
 MAX_RESULT_CHARS = 6_000
 
 # (action_id, inputs, confirmed) -> evidence record + raw result
 Runner = Callable[[str, dict[str, Any], bool], Awaitable[tuple[ReplayRecord, Result]]]
 
-SYSTEM = """You are an assistant that acts in {product} for the user, through the product's action catalog.
-You know nothing about the account yet: find out with actions.
-
-How to work:
-1. Use search_actions to find actions (search with simple words, try other words if needed).
-2. Use use_actions to load the ones you need, then call them as tools.
-3. Do all the reads you need before any write: ids from names (a list id from the list name), the items
-   that already exist, and names the account defines (contact attributes, fields). Never invent ids or names.
-4. Names must match what the user said (ignoring case). If the thing the user names does not exist
-   (a list, a folder...), do not use another one: create it if the user's request needs it, or tell the user.
-5. Use every detail the user gave, in the place the action and the account expect
-   (for example a person's first name in the account's first-name attribute).
-6. Call actions that change data directly. The app asks the user to approve them; do not ask in text first.
-   If the user declines, do not try again unless they ask.
-7. If an action fails, read the message, fix the inputs and try again, or explain the problem.
-8. At the end, say in a few short sentences what you did, and how the result was checked
-   (the "check" field of each result).
-
-The catalog has {count} actions. Categories: {categories}. Today is {today}."""
+SYSTEM = """You act in {product} for the user, only through the catalog actions. You know nothing about the account
+   until you read it.
+1. Goal: write down every fact that must be true at the end (e.g. "list Newsletter exists", "contact X exists", "X is
+   in Newsletter").
+2. Find actions: search_actions with simple words, then use_actions to load them. Read each action's REQUIRED fields.
+3. Dependencies: every required id (folderId, listIds...) is a dependency. For each one, find an action that reads it
+   or creates it.
+4. Read first: read every item the user named and every dependency. Match names exactly (ignore case). Never use a
+   different item instead.
+5. Missing item the user named: create it, never replace it with an existing one. Missing dependency the user did not
+   name (e.g. a folder): use the first existing one, or create it if none exist.
+6. Plan: call plan_writes ONCE with ALL changes in dependency order (creates first, then uses). Each step names the
+   items it creates and needs.
+7. Do not ask the user in text whether to create or continue: approving the plan is their yes. Never drop part of the
+   request.
+8. Execute the steps in order. Take each new id from the result of the step that created it. Never invent ids.
+9. If a step fails, stop, and say what failed and what is already done. If the user declines, do not retry.
+10. Answer in 2-3 sentences: what you did, and how each result was checked. Catalog: {count} actions. Categories:
+   {categories}. Today: {today}."""
 
 
 class Pending(BaseModel):
@@ -67,12 +77,15 @@ class Pending(BaseModel):
     method: str
     path: str
     inputs: dict[str, Any]
+    refs: list[Ref] = Field(default_factory=list)  # the ids it sends, with names and warnings
+    summary: str = ""  # one plain line, built from the call
+    steps: list[str] = Field(default_factory=list)  # a plan (action_id "plan_writes"): the changes, in words
 
 
 class Step(BaseModel):
     """What the user sees: messages and every tool call with its outcome."""
 
-    kind: Literal["user", "assistant", "search", "load", "action", "declined", "error"]
+    kind: Literal["user", "assistant", "search", "load", "action", "plan", "declined", "blocked", "error"]
     text: str = ""
     action_id: str | None = None
     outcome: str | None = None
@@ -97,6 +110,10 @@ class Chat(BaseModel):
     loaded: list[str] = Field(default_factory=list)
     steps: list[Step] = Field(default_factory=list)
     waiting: Waiting | None = None
+    blocked: list[str] = Field(default_factory=list)  # writes sent back once for bad ids
+    plan_approved: bool = False  # the user approved this request's plan: its writes run without a new click
+    plan_actions: list[str] = Field(default_factory=list)  # the actions of that plan
+    facts: dict[str, Any] = Field(default_factory=dict)  # ChatItems from the FULL results (the LLM gets them cut)
 
 
 class ChatView(BaseModel):
@@ -145,7 +162,7 @@ def _json(value: Any) -> str:
     return redactor.redact(text)  # a known secret never reaches the LLM
 
 
-def tool_result(record: ReplayRecord, result: Result) -> str:
+def tool_result(record: ReplayRecord, result: Result, refs: list[Ref] | None = None) -> str:
     """What the LLM gets back: the real answer (it needs ids and names), cut, with secrets removed."""
     call = result.call
     payload: dict[str, Any] = {
@@ -158,6 +175,8 @@ def tool_result(record: ReplayRecord, result: Result) -> str:
         payload["check"] = ("passed: " if record.verification.passed else "failed: ") + record.verification.message
         if record.verification.problems:
             payload["check_problems"] = record.verification.problems
+    if refs:
+        payload["ids_used"] = [{"field": r.field, "id": r.id, "name": r.name} for r in refs]
     if call and call.body is not None:
         payload["response"] = call.body
     return _json(payload)
@@ -175,6 +194,8 @@ class Agent:
     async def send(self, chat: Chat, text: str) -> None:
         if chat.waiting:
             await self._resolve(chat, approve=False, reason="the user wrote a new message instead of approving")
+        chat.plan_approved = False  # a plan covers one request only
+        chat.plan_actions = []
         chat.messages.append({"role": "user", "content": text})
         chat.steps.append(Step(kind="user", text=text))
         await self._loop(chat)
@@ -201,8 +222,14 @@ class Agent:
         chat.steps.append(Step(kind="load", text=", ".join(known) or "nothing"))
         return _json({"loaded": [summary(self.by_id[i]) for i in known], "unknown_ids": unknown})
 
-    async def _run_action(self, chat: Chat, action: Action, inputs: dict[str, Any], confirmed: bool) -> str:
+    async def _run_action(
+        self, chat: Chat, action: Action, inputs: dict[str, Any], confirmed: bool, refs: list[Ref] | None = None
+    ) -> str:
         record, result = await self.run(action.id, inputs, confirmed)
+        if result.call is not None and result.call.body is not None:
+            facts = ChatItems.load(chat.facts)
+            facts.add_result({"response": result.call.body}, inputs)
+            chat.facts = facts.dump()
         chat.steps.append(
             Step(
                 kind="action",
@@ -215,7 +242,7 @@ class Agent:
                 route=record.route,
             )
         )
-        return tool_result(record, result)
+        return tool_result(record, result, refs)
 
     async def _call(self, chat: Chat, call: dict[str, Any], waiting: Waiting) -> None:
         call_id, name = call["id"], call["function"]["name"]
@@ -232,9 +259,31 @@ class Agent:
             waiting.results[call_id] = _json({"actions": found})
         elif name == "use_actions":
             waiting.results[call_id] = self._use(chat, [str(i) for i in args.get("action_ids", [])])
+        elif name == "plan_writes":
+            self._plan(chat, call_id, args, waiting)
         elif (action := self.by_id.get(name)) is None:
             waiting.results[call_id] = _json({"error": f"unknown tool {name}: use search_actions"})
         elif action.requires_confirmation:
+            refs = self._refs(chat, waiting, args)
+            key = f"{action.id}:{json.dumps(args, sort_keys=True)}"
+            if (found := problems(refs)) and key not in chat.blocked:
+                chat.blocked.append(key)  # once: the same call again goes to the user, with the warning
+                chat.steps.append(Step(kind="blocked", action_id=action.id, text="; ".join(found)))
+                waiting.results[call_id] = _json(
+                    {"outcome": "blocked", "message": "not run, not shown to the user: fix the ids", "problems": found}
+                )
+                return
+            if (
+                chat.plan_approved
+                and action.id in chat.plan_actions
+                and action.effect == "write"
+                and not problems(refs)
+            ):
+                # covered by the approved plan; a delete, a call outside the plan or with a warning still asks
+                waiting.results[call_id] = await self._run_action(chat, action, args, confirmed=True, refs=refs)
+                if chat.steps[-1].outcome != "ok":
+                    chat.plan_approved = False  # a failed step stops the plan: the next writes ask again
+                return
             waiting.pending.append(
                 Pending(
                     call_id=call_id,
@@ -245,6 +294,8 @@ class Agent:
                     method=action.method,
                     path=action.path,
                     inputs=args,
+                    refs=refs,
+                    summary=summarize(action.name, args, refs),
                 )
             )
         else:
@@ -255,13 +306,104 @@ class Agent:
                 return
             waiting.results[call_id] = self._reads[key] = await self._run_action(chat, action, args, confirmed=False)
 
+    def _plan(self, chat: Chat, call_id: str, args: dict[str, Any], waiting: Waiting) -> None:
+        """Check the plan before the user sees it; a plan with a problem goes back to the model."""
+        steps = plan_steps(args.get("steps"))
+        if not steps:
+            waiting.results[call_id] = _json({"error": "a plan needs at least one step"})
+            return
+        effects = {a.id: a.effect for a in self.actions}
+        said = " ".join(str(m.get("content") or "") for m in chat.messages if m.get("role") == "user")
+        kinds = {a.id: created_kind(a.method, a.path) for a in self.actions}
+        found = check_plan(steps, self._items(chat, waiting), effects, said, kinds)
+        if found:
+            # always: a plan that uses a missing item never reaches the user (a write can, with its warning)
+            key = f"plan_writes:{json.dumps(args, sort_keys=True)}"
+            again = key in chat.blocked
+            chat.blocked.append(key)
+            chat.steps.append(Step(kind="blocked", action_id="plan_writes", text="; ".join(found)))
+            message = "plan not shown to the user: fix it"
+            if again:
+                message += ". This is the same plan again: fix it, or answer in text and say what is missing"
+            waiting.results[call_id] = _json({"outcome": "blocked", "message": message, "problems": found})
+            return
+        waiting.pending.append(
+            Pending(
+                call_id=call_id,
+                action_id="plan_writes",
+                name="Plan",
+                effect="write",
+                visibility="",
+                method="",
+                path="",
+                inputs={"actions": [s.action_id for s in steps]},
+                refs=[Ref(field="plan", id=str(i), warning=w) for i, w in enumerate(found, 1)],
+                summary=f"{len(steps)} changes",
+                steps=[s.text for s in steps],
+            )
+        )
+
+    @staticmethod
+    def _items(chat: Chat, waiting: Waiting) -> ChatItems:
+        """Everything read so far, this round's reads included."""
+        this_round = [{"role": "tool", "tool_call_id": k, "content": v} for k, v in waiting.results.items()]
+        return ChatItems.from_messages(chat.messages + this_round, base=ChatItems.load(chat.facts))
+
+    @classmethod
+    def _refs(cls, chat: Chat, waiting: Waiting, args: dict[str, Any]) -> list[Ref]:
+        """The write's ids against everything read so far, this round's reads included."""
+        items = cls._items(chat, waiting)
+        said = " ".join(str(m.get("content") or "") for m in chat.messages if m.get("role") == "user")
+        return check(args, items, said)
+
+    def _nudge(self, chat: Chat) -> str | None:
+        """A note for a model that stops in text where it should plan; at most one per request.
+
+        Two cases: a plan was blocked (missing item) and none reached the user; or the model
+        loaded actions that change data but never planned or wrote anything."""
+        start = max((i for i, m in enumerate(chat.messages) if m.get("role") == "user"), default=0)
+        turn = chat.messages[start:]
+        if any(m.get("role") == "system" and m.get("content") in (NUDGE, NUDGE_NO_PLAN) for m in turn):
+            return None
+        calls = [c["function"] for m in turn for c in (m.get("tool_calls") or [])]
+        results = [str(m.get("content")) for m in turn if m.get("role") == "tool"]
+        if any('"outcome": "approved"' in r for r in results):
+            return None  # a plan went through: the model may finish in text
+        if any('"plan not shown to the user' in r for r in results):
+            return NUDGE
+        loaded: list[str] = []
+        for function in calls:
+            if function["name"] == "use_actions":
+                loaded += json.loads(function.get("arguments") or "{}").get("action_ids", [])
+
+        def changes_data(action_id: str) -> bool:
+            action = self.by_id.get(action_id)
+            return action is not None and action.effect != "read"
+
+        wrote = any(c["name"] == "plan_writes" or changes_data(c["name"]) for c in calls)
+        changes = any(changes_data(i) for i in loaded)
+        return NUDGE_NO_PLAN if changes and not wrote else None
+
     async def _resolve(self, chat: Chat, approve: bool, reason: str) -> None:
         waiting = chat.waiting
         assert waiting is not None
         for item in waiting.pending:
-            if approve:
+            if item.action_id == "plan_writes":
+                chat.plan_approved = approve
+                chat.plan_actions = [str(a) for a in item.inputs.get("actions", [])] if approve else []
+                chat.steps.append(
+                    Step(
+                        kind="plan" if approve else "declined",
+                        action_id="plan_writes",
+                        text=" / ".join(item.steps) if approve else reason,
+                    )
+                )
+                message = "approved: run these writes now, no need to ask again" if approve else f"{reason}: not run"
+                outcome = "approved" if approve else "declined"
+                waiting.results[item.call_id] = _json({"outcome": outcome, "message": message})
+            elif approve:
                 waiting.results[item.call_id] = await self._run_action(
-                    chat, self.by_id[item.action_id], item.inputs, confirmed=True
+                    chat, self.by_id[item.action_id], item.inputs, confirmed=True, refs=item.refs
                 )
             else:
                 chat.steps.append(Step(kind="declined", action_id=item.action_id, text=reason))
@@ -284,9 +426,12 @@ class Agent:
                 chat.steps.append(Step(kind="error", text=str(exc)))
                 return
             chat.messages.append(message)
+            calls = message.get("tool_calls") or []
+            if not calls and (note := self._nudge(chat)):
+                chat.messages.append({"role": "system", "content": note})  # once per request
+                continue
             if message.get("content"):
                 chat.steps.append(Step(kind="assistant", text=message["content"]))
-            calls = message.get("tool_calls") or []
             if not calls:
                 return
             waiting = Waiting(order=[c["id"] for c in calls])
@@ -297,6 +442,20 @@ class Agent:
                 return
             self._answer(chat, waiting)
         chat.steps.append(Step(kind="error", text=f"stopped after {self.max_rounds} steps: ask again to go on"))
+
+
+NUDGE = (
+    "App note: your plan was blocked because an item it needs does not exist (or is not the one the user "
+    "named), and you answered in text. Do not ask the user: search for the action that creates the missing "
+    "item and call plan_writes again with that step first; approving the plan is the user's yes. Answer in "
+    "text only if no action in the catalog can create it, and then say which one is missing."
+)
+NUDGE_NO_PLAN = (
+    "App note: you loaded actions that change data but answered in text without a plan. If the request "
+    "needs changes, do not ask the user whether to go on: call plan_writes (create missing items first); "
+    "approving the plan is the user's yes. Answer in text only if the request needs no change, or if no "
+    "action in the catalog can do it (then say which part is not possible)."
+)
 
 
 class ChatRepository:

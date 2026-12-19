@@ -214,6 +214,26 @@ def test_redact_values_and_urls():
     assert redact_url("https://a.test/x?type=contact&email=a%40b.co&id=123") == (
         "https://a.test/x?type=contact&email=***&id=***"
     )
+    # paging stays readable; ids, emails and long numbers in other keys do not
+    assert redact_url("https://a.test/lists?limit=50&offset=0&sort=desc&phone=5511999990000") == (
+        "https://a.test/lists?limit=50&offset=0&sort=desc&phone=***"
+    )
+
+
+def test_an_item_name_stays_but_a_person_name_does_not():
+    """A reader must see which list a replay used; a person's name is personal data."""
+    lists = {"lists": [{"id": 2, "name": "Sua primeira lista", "folderId": 1}], "count": 1}
+    assert redact_value(lists) == lists
+    assert redact_value({"id": 0, "email": "jane@example.com", "name": "Jane Roe"}) == {
+        "id": 0,
+        "email": "***",
+        "name": "***",
+    }
+    person = {"firstName": "Jane", "lastName": "Roe", "fullName": "Jane Roe", "userName": "jroe", "name": "Jane"}
+    assert set(redact_value(person).values()) == {"***"}
+    assert redact_value({"attributes": {"FIRSTNAME": "Eduardo", "LASTNAME": "Silva"}}) == {
+        "attributes": {"FIRSTNAME": "***", "LASTNAME": "***"}
+    }
 
 
 def test_evidence_scan_passes_clean_captures_and_catches_leaks(tmp_path):

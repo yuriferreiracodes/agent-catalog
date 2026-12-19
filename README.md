@@ -17,12 +17,12 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 ## Review it
 
 1. `cp .env.example .env`, add `OPENAI_API_KEY` (for the explorer and the chat agent), then `docker compose up --build` and open http://localhost:5173.
-2. **Overview**: catalog counts, public API coverage and verified replays. **Verification > Verify now** downloads the official specs again.
+2. **Overview**: catalog counts, public API coverage, the public / private / both split, and the private actions a fresh agent replayed (with evidence). **Verify now** downloads the official specs again.
 3. **Discovery > Start discovery**: public discovery from `https://www.brevo.com` with live progress (about a minute).
 4. **Connections**: an API key from your own Brevo account (Settings > SMTP & API), and a browser session (sign in at app.brevo.com, DevTools > Network, copy one Fetch/XHR GET as cURL, paste it).
 5. **Discovery > Private discovery > Explore with my session** (AI-guided): watch the explorer, see the private actions it finds. Writes are held back, so your data does not change.
 6. **Action Catalog**: filter **Public / Private / Both**, open an action, **Run this action** (for example a private one such as `get_account_permissions`).
-7. **Agent Chat > New chat**: *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*. The agent reads first, asks before any change, runs the actions after **Approve**, and shows how each result was checked.
+7. **Agent Chat > New chat**: *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*. The agent reads first, shows its plan (for example: create the Newsletter list, then create Eduardo in it), runs it after one **Approve**, and shows how each result was checked.
 8. Or all at once: `cd backend && uv run agentcatalog e2e --api http://localhost:8000` (add `--allow-writes --cleanup` for the Eduardo request).
 
 ## End-to-end check
@@ -52,20 +52,17 @@ Everything can be done in the browser (http://localhost:5173 with Docker). A col
 
 | Page | What you can do |
 | --- | --- |
-| **Overview** | Main numbers: catalog actions, **public API coverage**, **verified replays**, failed or unverified runs; the public / private / both split; the latest discovery and verification; the latest runs. API and MongoDB status are in a details panel. |
-| **Connections** | **API key** and **browser session** in separate panels: status, expiry, last validation, and masked hints only (never keys, cookies or tokens). Test, replace or disconnect. Instructions and technical details are in expandable sections. |
-| **Discovery** | Tabs for **public** (product URL; spec URL under Advanced settings) and **private** discovery (**AI-guided exploration** and **HAR import** in separate panels; the safety policy is shown). **Live progress** (Server-Sent Events) with the real stages, elapsed time, actions found and events; recent runs. |
-| **Action Catalog** | Full-width table with search, **Public / Private / Both**, category, effect and replay status filters, and pages. Click a row: a side drawer with the call, the web app endpoint of `both` actions, auth, OpenAPI and capture sources, parameters, collapsible schemas, the last run with its evidence, and **Run this action** (inputs prefilled, route for `both`, a checkbox to confirm writes). |
-| **Agent Chat** | **New chat** starts a fresh agent. Every search, loaded tool and action run is shown, with the route (**public API** or **web app session**), the result, the check and the redacted evidence. Writes wait in an **Approve and run / Decline** box. |
-| **Verification** | Official OpenAPI coverage by category, what was compared and every schema difference; **captured / replayed / verified** actions; **private actions replayed by a fresh agent**; sanitized request and response evidence in a drawer. **Verify now** runs the independent verifier again. |
+| **Overview** | One page for the review criteria: catalog actions, **public API coverage** (324/324), private actions captured and **replayed by a fresh agent** (each with its evidence), the public / private / both split, and the last verification (PASS, differences by category). **Verify now** runs the independent verifier again. |
+| **Connections** | The **product URL** and the **login methods found** (API key in the `api-key` header, OAuth2 found but not supported, browser session). **API key** and **browser session** in separate panels: status, expiry, last validation, and masked hints only (never keys, cookies or tokens). Test, replace or disconnect. |
+| **Discovery** | Tabs for **public** (product URL; spec URL under Advanced settings) and **private** discovery (**AI-guided exploration** and **HAR import** in separate panels; the safety policy is shown). **Live progress** (Server-Sent Events) with the real stages, elapsed time, actions found and events. |
+| **Action Catalog** | Full-width table with search, **Public / Private / Both**, category, effect and replay status filters, and pages. Click a row: a side drawer with the call on top; description, auth, sources, schemas, the last run with its evidence and **Run this action** (inputs prefilled, route for `both`, a checkbox to confirm writes) are in closed sections. |
+| **Agent Chat** | **New chat** starts a fresh agent. Every search, loaded tool and action run is shown, with the route (**public API** or **web app session**), the result, the check and the redacted evidence. Before any change the agent shows its **plan** in plain words; one **Approve** runs it (a delete, or a write with an id warning, still asks on its own). A single write shows one plain line, ids as names, with the request under details. The top bar shows the model; the page says where its key lives (`OPENAI_API_KEY` in the server `.env`, never in the browser). |
 
-| Overview | Action Catalog (drawer) |
+| Overview | Action Catalog |
 | --- | --- |
 | ![Overview](docs/screenshots/overview.png) | ![Catalog](docs/screenshots/catalog.png) |
-| **Discovery (live progress)** | **Agent Chat** |
+| **Discovery** | **Agent Chat** |
 | ![Discovery](docs/screenshots/discovery.png) | ![Chat](docs/screenshots/chat.png) |
-| **Verification** | |
-| ![Verification](docs/screenshots/verification.png) | |
 
 ## Connect your account
 
@@ -161,6 +158,12 @@ In the UI, **Agent Chat > New chat**. A new chat knows only the catalog: no disc
 Model: `LLM_MODEL` (default `gpt-5.4`). In my tests `gpt-4o-mini` looped (reading the same list again and again) and used the wrong list. `gpt-4.1-mini` worked, but it missed easy facts: asked "How many contacts do I have?", it saw `count: 1` in the answer and still said it could not tell the total. `gpt-5.4` answers "You have 1 contact" and explains that the number comes from `count`.
 
 Example (live, my account): *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*: the agent searched (`create contact`, `add contact to list`), loaded `contacts_create_contact`, `contacts_get_lists` and `contacts_add_contact_to_list`, read the lists, and said that there is only "Sua primeira lista", then asked whether to create "Newsletter".
+
+Assumption: the brief does not say whether the "Newsletter" list exists. A new free account does not have it, so the agent asks, and creates it after **Approve**. If the account has it, the agent uses it.
+
+Every write is checked before it reaches **Approve** (`agent/grounding.py`): each id it sends must come from a result in the chat, and when the user names a kind of item ("the Newsletter **list**"), the id must point to the item with that name. Otherwise the call goes back to the model once. This is not product-specific (lists, folders, segments, templates...). It exists because a real run put Eduardo in "Sua primeira lista" and said "Newsletter".
+
+The plan is checked the same way before the user sees it: each step names its catalog action, the items it needs and the item it creates. A step that needs an item no result showed and no earlier step creates (so "create Newsletter" must come before "add to Newsletter"), or that uses another item than the one the user named, sends the plan back to the model. An approved plan runs only its own actions and stops at the first failed step.
 
 ## Catalog format
 

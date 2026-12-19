@@ -1,59 +1,58 @@
-import { useEffect, useState } from 'react'
-import type { ReactNode } from 'react'
-import { Activity, CirclePlay, Library, ScanSearch, Server, ShieldCheck } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Bot, FileSearch, Library, RefreshCw, ScanSearch, ShieldCheck } from 'lucide-react'
 import { api, errorText } from './api'
 import type { Workspace } from './App'
-import type { ActionSummary, ReplayRecord, Run, Verification } from './types'
-import { ago, runTone, when } from './format'
-import { Badge, Empty, ErrorAlert, Loading, PageHead, Panel, ReplayBadge, VisibilityBadge } from './ui'
+import { ago, when } from './format'
+import { ReplayCard } from './ReplayView'
+import type { ActionSummary, ReplayRecord, VerificationDetail } from './types'
+import { Alert, Badge, Drawer, Empty, ErrorAlert, Loading, PageHead, Panel } from './ui'
 
-type Health = { status: string; env: string; mongodb: string }
 const LABELS = ['public', 'private', 'both'] as const
 
-type Overview = {
-  health: Health | null
-  verification: Verification | null
-  actions: ActionSummary[]
-  replays: ReplayRecord[]
-  discovery: Run | null
-}
+type Overview = { verification: VerificationDetail | null; actions: ActionSummary[]; replays: ReplayRecord[] }
 
-async function fetchOverview(product: string | null): Promise<Overview> {
-  // /api/health answers 503 with a JSON body when MongoDB is down: read the body either way
-  const health = (await fetch('/api/health')
-    .then((r) => r.json())
-    .catch(() => null)) as Health | null
-  const discovery = (await api<Run[]>('/api/discoveries?limit=1').catch(() => []))[0] ?? null
-  if (!product) return { health, verification: null, actions: [], replays: [], discovery }
+async function fetchOverview(product: string): Promise<Overview> {
   const [actions, replays, verification] = await Promise.all([
     api<ActionSummary[]>(`/api/catalogs/${product}/actions?limit=500`),
-    api<ReplayRecord[]>(`/api/replays/${product}?limit=8`),
-    api<Verification>(`/api/catalogs/${product}/verifications/latest`).catch(() => null),
+    api<ReplayRecord[]>(`/api/replays/${product}?limit=200`),
+    api<VerificationDetail>(`/api/catalogs/${product}/verifications/latest`).catch(() => null),
   ])
-  return { health, verification, actions, replays, discovery }
+  return { verification, actions, replays }
 }
 
-function Metric({ label, value, sub, tone, icon }: { label: string; value: string | number; sub?: string; tone?: string; icon: ReactNode }) {
+function Metric({ label, value, sub, tone }: { label: string; value: string | number; sub: string; tone?: string }) {
   return (
     <div className="panel metric">
-      <span className="label">
-        {icon}
-        {label}
-      </span>
+      <span className="label">{label}</span>
       <span className={`value ${tone ?? ''}`}>{value}</span>
-      {sub && <span className="sub">{sub}</span>}
+      <span className="sub">{sub}</span>
     </div>
   )
 }
 
+// latest passing run per private action, done by a fresh agent through the web app session
+function freshPrivateRuns(replays: ReplayRecord[]): ReplayRecord[] {
+  const seen = new Map<string, ReplayRecord>()
+  for (const r of replays) {
+    if (r.visibility !== 'public' && r.route === 'private' && r.by_fresh_agent && r.status === 'passed' && !seen.has(r.action_id)) {
+      seen.set(r.action_id, r)
+    }
+  }
+  return [...seen.values()]
+}
+
 export default function Dashboard({ ws }: { ws: Workspace }) {
-  const { version, connection, go } = ws
+  const { version, go } = ws
   const product = version?.product ?? null
   const [data, setData] = useState<Overview | null>(null)
+  const [fresh, setFresh] = useState<VerificationDetail | null>(null) // from "Verify now"
+  const [open, setOpen] = useState<ReplayRecord | null>(null)
+  const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const close = useCallback(() => setOpen(null), [])
 
   useEffect(() => {
-    if (!ws.loaded) return
+    if (!product) return
     let stop = false
     fetchOverview(product)
       .then((found) => !stop && setData(found))
@@ -61,226 +60,203 @@ export default function Dashboard({ ws }: { ws: Workspace }) {
     return () => {
       stop = true
     }
-  }, [product, ws.loaded])
+  }, [product])
 
-  if (error) return <ErrorAlert error={error} />
+  const freshPrivate = useMemo(() => freshPrivateRuns(data?.replays ?? []), [data])
+
+  async function verifyNow() {
+    if (!product) return
+    setBusy(true)
+    setError(null)
+    try {
+      setFresh(await api<VerificationDetail>(`/api/catalogs/${product}/verifications`, { method: 'POST' }))
+    } catch (e) {
+      setError(errorText(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  if (!ws.loaded) return <Loading />
+  if (!version)
+    return (
+      <Panel>
+        <Empty title="No catalog yet" icon={<Library size={28} />}>
+          <span>Start with a public discovery: it finds the product&apos;s documented API from its website.</span>
+          <button type="button" className="btn primary" onClick={() => go('discovery')}>
+            <ScanSearch size={16} /> Start discovery
+          </button>
+        </Empty>
+      </Panel>
+    )
+  if (error && !data) return <ErrorAlert error={error} />
   if (!data) return <Loading />
 
-  const { health, verification, actions, replays, discovery } = data
-  const s = verification?.summary
-  const count = (status: string) => actions.filter((a) => a.replay === status).length
-  const verified = actions.filter((a) => a.replay === 'passed')
-  const ran = actions.filter((a) => a.replay !== 'not_run')
-  const privateVerified = verified.filter((a) => a.visibility !== 'public').length
-  const total = version?.counts.total ?? 0
+  const report = fresh ?? data.verification
+  const s = report?.summary
+  const captured = data.actions.filter((a) => a.visibility !== 'public').length
+  const verified = data.actions.filter((a) => a.replay === 'passed').length
+  const total = version.counts.total ?? 0
+  const cats = report ? Object.entries(report.by_category).sort((a, b) => b[1].official - a[1].official) : []
 
   return (
     <>
       <PageHead
         title="Overview"
-        text={version ? `Catalog version ${version.version} of ${version.product}, made ${when(version.created_at)} from ${version.source}.` : undefined}
+        text={`Catalog version ${version.version} of ${version.product}, ${when(version.created_at)}.`}
+        actions={
+          <button type="button" className="btn" onClick={() => void verifyNow()} disabled={busy}>
+            <RefreshCw size={16} className={busy ? 'spin' : ''} /> {busy ? 'Verifying…' : 'Verify now'}
+          </button>
+        }
       />
-      {!version ? (
-        <Panel>
-          <Empty title="No catalog yet" icon={<Library size={28} />}>
-            <span>Start with a public discovery: it finds the product&apos;s documented API from its website.</span>
-            <button type="button" className="btn primary" onClick={() => go('discovery')}>
-              <ScanSearch size={16} /> Start discovery
-            </button>
-          </Empty>
-        </Panel>
-      ) : (
-        <div className="stack">
-          <div className="grid cols-4">
-            <Metric
-              icon={<Library size={14} />}
-              label="Catalog actions"
-              value={total}
-              sub={`${version.counts.public ?? 0} public · ${version.counts.private ?? 0} private · ${version.counts.both ?? 0} both`}
-            />
-            <Metric
-              icon={<ShieldCheck size={14} />}
-              label="Public API coverage"
-              value={s ? `${s.coverage_percent}%` : '—'}
-              tone={s ? (s.coverage_percent === 100 ? 'good' : 'warn') : ''}
-              sub={s ? `${s.exact}/${s.official_operations} official operations exact` : 'Not verified yet'}
-            />
-            <Metric
-              icon={<CirclePlay size={14} />}
-              label="Verified replays"
-              value={verified.length}
-              tone={verified.length ? 'good' : ''}
-              sub={`${ran.length} actions ran for real · ${privateVerified} private or both`}
-            />
-            <Metric
-              icon={<Activity size={14} />}
-              label="Failed or unverified"
-              value={count('failed') + count('unverified')}
-              tone={count('failed') ? 'bad' : ''}
-              sub={`${count('failed')} failed · ${count('unverified')} unverified`}
-            />
-          </div>
-
-          <Panel
-            title="Action distribution"
-            actions={
-              <button type="button" className="btn sm" onClick={() => go('catalog')}>
-                Open catalog
-              </button>
-            }
-          >
-            <div className="dist" role="img" aria-label={LABELS.map((l) => `${l} ${version.counts[l] ?? 0}`).join(', ')}>
-              {LABELS.map((l) => (
-                <span key={l} className={`seg ${l}`} style={{ width: `${((version.counts[l] ?? 0) / Math.max(total, 1)) * 100}%` }} />
-              ))}
-            </div>
-            <div className="legend">
-              <span>
-                <i className="dot public" /> <strong>{version.counts.public ?? 0}</strong> public <span className="muted">documented API only</span>
-              </span>
-              <span>
-                <i className="dot private" /> <strong>{version.counts.private ?? 0}</strong> private <span className="muted">web app only</span>
-              </span>
-              <span>
-                <i className="dot both" /> <strong>{version.counts.both ?? 0}</strong> both <span className="muted">API, also used by the web app</span>
-              </span>
-            </div>
-          </Panel>
-
-          <div className="grid cols-2">
-            <Panel
-              title="Latest discovery"
-              icon={<ScanSearch size={16} />}
-              actions={
-                <button type="button" className="btn sm" onClick={() => go('discovery')}>
-                  Discovery
-                </button>
-              }
-            >
-              {discovery ? (
-                <dl className="kv">
-                  <dt>Status</dt>
-                  <dd>
-                    <Badge tone={runTone(discovery.status)}>{discovery.status}</Badge>
-                  </dd>
-                  <dt>Kind</dt>
-                  <dd>
-                    {discovery.kind}
-                    {discovery.origin ? ` · ${discovery.origin}` : ''}
-                  </dd>
-                  <dt>Started</dt>
-                  <dd>
-                    {when(discovery.created_at)} <span className="muted">({ago(discovery.created_at)})</span>
-                  </dd>
-                  <dt>Result</dt>
-                  <dd>
-                    {discovery.result
-                      ? `version ${discovery.result.version}${discovery.result.new_version ? ' (new)' : ' (no changes)'} · ${discovery.result.counts.total ?? 0} actions`
-                      : (discovery.error ?? '—')}
-                  </dd>
-                </dl>
-              ) : (
-                <span className="muted">No discovery run yet.</span>
-              )}
-            </Panel>
-            <Panel
-              title="Latest verification"
-              icon={<ShieldCheck size={16} />}
-              actions={
-                <button type="button" className="btn sm" onClick={() => go('verification')}>
-                  Verification
-                </button>
-              }
-            >
-              {verification && s ? (
-                <dl className="kv">
-                  <dt>Result</dt>
-                  <dd>
-                    <Badge tone={verification.ok ? 'success' : 'danger'}>{verification.ok ? 'Passed' : 'Failed'}</Badge>
-                  </dd>
-                  <dt>Compared</dt>
-                  <dd>
-                    {s.exact} exact · {s.mismatches} mismatches · {s.missing} missing · {s.duplicate_errors} duplicates
-                  </dd>
-                  <dt>Catalog</dt>
-                  <dd>
-                    version {verification.version}
-                    {verification.version !== version.version && <span className="warn"> · older than the current version</span>}
-                  </dd>
-                  <dt>When</dt>
-                  <dd>
-                    {when(verification.created_at)} <span className="muted">({verification.sources.length} spec files)</span>
-                  </dd>
-                </dl>
-              ) : (
-                <span className="muted">No verification yet.</span>
-              )}
-            </Panel>
-          </div>
-
-          <Panel title="Latest runs" icon={<CirclePlay size={16} />} flush>
-            {replays.length === 0 ? (
-              <Empty title="No action ran yet">Run one from the Action Catalog or the Agent Chat.</Empty>
-            ) : (
-              <div className="table-wrap">
-                <table className="data">
-                  <thead>
-                    <tr>
-                      <th>Action</th>
-                      <th>Label</th>
-                      <th>Route</th>
-                      <th>Result</th>
-                      <th>By</th>
-                      <th>When</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {replays.map((r) => (
-                      <tr key={r.id}>
-                        <td>{r.action_name}</td>
-                        <td>
-                          <VisibilityBadge value={r.visibility} />
-                        </td>
-                        <td className="muted">{r.route === 'private' ? 'web app session' : 'public API'}</td>
-                        <td>
-                          <ReplayBadge status={r.status} />
-                        </td>
-                        <td className="muted">{r.by_fresh_agent ? 'fresh agent' : 'user'}</td>
-                        <td className="muted nowrap">{ago(r.started_at)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </Panel>
+      <div className="stack">
+        <ErrorAlert error={error} />
+        <div className="grid cols-4">
+          <Metric label="Catalog actions" value={total} sub={`${version.counts.public ?? 0} public · ${version.counts.private ?? 0} private · ${version.counts.both ?? 0} both`} />
+          <Metric
+            label="Public API coverage"
+            value={s ? `${s.coverage_percent}%` : '—'}
+            tone={s ? (s.coverage_percent === 100 ? 'good' : 'warn') : ''}
+            sub={s ? `${s.exact}/${s.official_operations} official operations, schema by schema` : 'Not verified yet'}
+          />
+          <Metric label="Private actions captured" value={captured} sub="each one from a recorded web app call" />
+          <Metric label="Replayed by a fresh agent" value={freshPrivate.length} tone={freshPrivate.length ? 'good' : ''} sub={`private actions · ${verified} actions verified in total`} />
         </div>
-      )}
 
-      <details className="box" style={{ marginTop: 16 }}>
-        <summary>
-          <Server size={14} /> Infrastructure details
-        </summary>
-        <dl className="kv">
-          <dt>API</dt>
-          <dd className={health?.status === 'ok' ? 'good' : 'bad'}>
-            {health?.status ?? 'unreachable'}
-            {health ? ` (${health.env})` : ''}
-          </dd>
-          <dt>MongoDB</dt>
-          <dd className={health?.mongodb === 'ok' ? 'good' : 'bad'}>{health?.mongodb ?? 'unknown'}</dd>
-          <dt>API key</dt>
-          <dd>{connection?.api_key ? `connected (${connection.api_key.hint})` : 'not connected'}</dd>
-          <dt>Browser session</dt>
-          <dd>
-            {connection?.session
-              ? connection.session.expired
-                ? 'expired'
-                : `connected until ${when(connection.session.expires_at)}`
-              : 'not connected'}
-          </dd>
-        </dl>
-      </details>
+        <Panel
+          title="Action distribution"
+          actions={
+            <button type="button" className="btn sm" onClick={() => go('catalog')}>
+              Open catalog
+            </button>
+          }
+        >
+          <div className="dist" role="img" aria-label={LABELS.map((l) => `${l} ${version.counts[l] ?? 0}`).join(', ')}>
+            {LABELS.map((l) => (
+              <span key={l} className={`seg ${l}`} style={{ width: `${((version.counts[l] ?? 0) / Math.max(total, 1)) * 100}%` }} />
+            ))}
+          </div>
+          <div className="legend">
+            <span>
+              <i className="dot public" /> <strong>{version.counts.public ?? 0}</strong> public <span className="muted">documented API only</span>
+            </span>
+            <span>
+              <i className="dot private" /> <strong>{version.counts.private ?? 0}</strong> private <span className="muted">web app only</span>
+            </span>
+            <span>
+              <i className="dot both" /> <strong>{version.counts.both ?? 0}</strong> both <span className="muted">API, also used by the web app</span>
+            </span>
+          </div>
+        </Panel>
+
+        <Panel title="Public API verification" icon={<ShieldCheck size={16} />}>
+          {report && s ? (
+            <>
+              <Alert tone={report.ok ? 'success' : 'danger'}>
+                <strong>{report.ok ? 'PASS' : 'FAIL'}</strong> · {s.exact} exact · {s.mismatches} schema mismatches · {s.missing} missing · {s.extra} extra ·{' '}
+                {s.duplicate_errors} duplicates. Compared with {report.sources.length} official spec files, downloaded again by an independent verifier (
+                {ago(report.created_at)}).
+                {report.version !== version.version && <span> Made for an older catalog version: verify again.</span>}
+              </Alert>
+              {(report.mismatches?.length ?? 0) + (report.missing?.length ?? 0) > 0 && (
+                <ul className="small" style={{ margin: 0, paddingLeft: 18, maxHeight: '14rem', overflow: 'auto' }}>
+                  {report.mismatches.map((m, i) => (
+                    <li key={i} className="wrap-any">
+                      <code>{m.action}</code> · {m.where}: {m.detail}
+                    </li>
+                  ))}
+                  {report.missing.map((m) => (
+                    <li key={m} className="bad wrap-any">
+                      missing: {m}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <details className="box">
+                <summary>Coverage by category ({cats.length})</summary>
+                <div className="table-wrap">
+                  <table className="data">
+                    <thead>
+                      <tr>
+                        <th>Category</th>
+                        <th className="num">Official</th>
+                        <th className="num">Exact</th>
+                        <th className="num">Missing</th>
+                        <th className="num">Coverage</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {cats.map(([name, c]) => (
+                        <tr key={name}>
+                          <td>{name}</td>
+                          <td className="num">{c.official}</td>
+                          <td className="num">{c.exact}</td>
+                          <td className={`num ${c.missing ? 'bad' : ''}`}>{c.missing}</td>
+                          <td className={`num ${c.coverage_percent === 100 ? 'good' : 'warn'}`}>{c.coverage_percent}%</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </>
+          ) : (
+            <Empty title="Not verified yet">Click Verify now.</Empty>
+          )}
+        </Panel>
+
+        <Panel title="Private actions replayed by a fresh agent" icon={<Bot size={16} />} flush>
+          {freshPrivate.length === 0 ? (
+            <Empty title="None yet">
+              <span>Start a new chat and ask something only the web app can answer.</span>
+              <button type="button" className="btn" onClick={() => go('chat')}>
+                Open Agent Chat
+              </button>
+            </Empty>
+          ) : (
+            <div className="table-wrap">
+              <table className="data">
+                <thead>
+                  <tr>
+                    <th>Action</th>
+                    <th>Endpoint (web app API)</th>
+                    <th>Result</th>
+                    <th>When</th>
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {freshPrivate.map((r) => (
+                    <tr key={r.id}>
+                      <td>{r.action_name}</td>
+                      <td className="ep">
+                        <div className="endpoint" title={r.endpoint}>
+                          <span className="path">{r.endpoint}</span>
+                        </div>
+                      </td>
+                      <td>
+                        <Badge tone="success">Verified</Badge>
+                      </td>
+                      <td className="muted small nowrap">{ago(r.started_at)}</td>
+                      <td>
+                        <button type="button" className="btn sm" onClick={() => setOpen(r)}>
+                          <FileSearch size={14} /> Evidence
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Panel>
+      </div>
+      {open && (
+        <Drawer title={open.action_name} onClose={close} head={<span className="muted small">Sanitized request and response</span>}>
+          <ReplayCard record={open} />
+        </Drawer>
+      )}
     </>
   )
 }

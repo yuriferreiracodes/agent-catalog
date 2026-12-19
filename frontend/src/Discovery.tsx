@@ -1,12 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Bot, FileUp, Globe, ListChecks, Lock, Play, ShieldCheck } from 'lucide-react'
+import { Bot, FileUp, Globe, Lock, Play, ShieldCheck } from 'lucide-react'
 import { api, errorText } from './api'
 import type { Workspace } from './App'
 import RunProgress from './RunProgress'
 import type { Run } from './types'
-import { ago, runTone } from './format'
-import { Alert, Badge, Empty, ErrorAlert, Panel, PageHead, Tabs } from './ui'
+import { Alert, Badge, ErrorAlert, Panel, PageHead, Tabs } from './ui'
 import { isRunning, useRun } from './useRun'
 
 type Tab = 'public' | 'private'
@@ -31,9 +30,10 @@ function useStart() {
 }
 
 function ProgressPanel({ run, onOpenCatalog }: { run: Run | null; onOpenCatalog: () => void }) {
+  if (!run) return null // shown once a discovery starts
   return (
     <Panel title="Progress">
-      {run ? <RunProgress run={run} onOpenCatalog={onOpenCatalog} /> : <Empty title="No run yet">Start a discovery to see its stages and events live.</Empty>}
+      <RunProgress run={run} onOpenCatalog={onOpenCatalog} />
     </Panel>
   )
 }
@@ -232,60 +232,6 @@ function PrivateDiscovery({ ws }: { ws: Workspace }) {
   )
 }
 
-const RECENT_MS = 5000
-
-function RecentRuns() {
-  const [runs, setRuns] = useState<Run[] | null>(null)
-  useEffect(() => {
-    const load = () =>
-      api<Run[]>('/api/discoveries?limit=10')
-        .then(setRuns)
-        .catch(() => setRuns([]))
-    void load()
-    const timer = window.setInterval(() => void load(), RECENT_MS) // runs started here or from the CLI
-    return () => window.clearInterval(timer)
-  }, [])
-  return (
-    <Panel title="Recent runs" icon={<ListChecks size={16} />} flush>
-      {!runs ? (
-        <p className="muted" style={{ padding: 16 }}>
-          Loading…
-        </p>
-      ) : runs.length === 0 ? (
-        <Empty title="No runs yet" />
-      ) : (
-        <div className="table-wrap">
-          <table className="data">
-            <thead>
-              <tr>
-                <th>Kind</th>
-                <th>Status</th>
-                <th>Result</th>
-                <th>When</th>
-              </tr>
-            </thead>
-            <tbody>
-              {runs.map((r) => (
-                <tr key={r.id}>
-                  <td>
-                    {r.kind}
-                    {r.origin ? <span className="muted"> · {r.origin}</span> : ''}
-                  </td>
-                  <td>
-                    <Badge tone={runTone(r.status)}>{r.status}</Badge>
-                  </td>
-                  <td className="muted small nowrap">{r.result ? `v${r.result.version}${r.result.new_version ? ' new' : ''}` : r.error ? 'error' : '—'}</td>
-                  <td className="muted small nowrap">{ago(r.created_at)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </Panel>
-  )
-}
-
 export default function Discovery({ ws }: { ws: Workspace }) {
   const [tab, setTab] = useState<Tab>('public')
   return (
@@ -300,7 +246,7 @@ export default function Discovery({ ws }: { ws: Workspace }) {
           { id: 'private', label: 'Private discovery', icon: <Lock size={16} /> },
         ]}
       />
-      <div className="grid main-side">
+      <div style={{ maxWidth: 1100 }}>
         {/* both stay mounted, so a running discovery keeps its progress when you switch tabs */}
         <div role="tabpanel" aria-labelledby="tab-public" hidden={tab !== 'public'}>
           <PublicDiscovery ws={ws} />
@@ -308,7 +254,6 @@ export default function Discovery({ ws }: { ws: Workspace }) {
         <div role="tabpanel" aria-labelledby="tab-private" hidden={tab !== 'private'}>
           <PrivateDiscovery ws={ws} />
         </div>
-        <RecentRuns />
       </div>
     </>
   )

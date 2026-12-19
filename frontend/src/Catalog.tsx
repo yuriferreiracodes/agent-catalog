@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 import { FunnelX, Library, Play, Search } from 'lucide-react'
 import { api, errorText } from './api'
 import type { Workspace } from './App'
 import { ReplayById, ReplayCard } from './ReplayView'
 import type { Action, ActionSummary, ReplayRecord, Visibility } from './types'
-import { Alert, Badge, Drawer, Empty, ErrorAlert, Json, Loading, MethodBadge, PageHead, Pager, Panel, ReplayBadge, VisibilityBadge } from './ui'
+import { Alert, Drawer, Empty, ErrorAlert, Json, Loading, MethodBadge, PageHead, Pager, Panel, ReplayBadge, VisibilityBadge } from './ui'
 import { when } from './format'
 
 type Inputs = { schema: Record<string, unknown>; example: Record<string, unknown>; requires_confirmation: boolean; routes: string[] }
@@ -99,6 +99,16 @@ function RunForm({ product, action }: { product: string; action: Action }) {
   )
 }
 
+// A drawer section, closed by default: the call stays on top, the details open on demand.
+function Fold({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <details className="box">
+      <summary>{title}</summary>
+      <div className="stack tight">{children}</div>
+    </details>
+  )
+}
+
 function ActionDrawer({ product, id, onClose }: { product: string; id: string; onClose: () => void }) {
   const [action, setAction] = useState<Action | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -121,7 +131,6 @@ function ActionDrawer({ product, id, onClose }: { product: string; id: string; o
         action && (
           <div className="row">
             <VisibilityBadge value={action.visibility} />
-            <Badge>{action.effect}</Badge>
             <ReplayBadge status={action.replay.status} />
             <code className="muted small">{action.id}</code>
           </div>
@@ -154,15 +163,13 @@ function ActionDrawer({ product, id, onClose }: { product: string; id: string; o
             </div>
           </section>
           {action.description && (
-            <section>
-              <div className="section-title">Description</div>
+            <Fold title="Description">
               <p className="wrap-any" style={{ whiteSpace: 'pre-wrap', maxHeight: '12rem', overflow: 'auto' }}>
                 {action.description}
               </p>
-            </section>
+            </Fold>
           )}
-          <section>
-            <div className="section-title">Authentication and sources</div>
+          <Fold title="Authentication and sources">
             <dl className="kv">
               <dt>Category</dt>
               <dd>{action.category}</dd>
@@ -179,10 +186,9 @@ function ActionDrawer({ product, id, onClose }: { product: string; id: string; o
               <dt>Capture evidence</dt>
               <dd className="wrap-any small">{captures.length ? captures.map((s) => s.ref).join(', ') : <span className="muted">none (documented API only)</span>}</dd>
             </dl>
-          </section>
+          </Fold>
           {action.parameters.length > 0 && (
-            <section>
-              <div className="section-title">Parameters</div>
+            <Fold title={`Parameters (${action.parameters.length})`}>
               <div className="panel table-wrap">
                 <table className="data">
                   <thead>
@@ -208,23 +214,20 @@ function ActionDrawer({ product, id, onClose }: { product: string; id: string; o
                   </tbody>
                 </table>
               </div>
-            </section>
+            </Fold>
           )}
           {(action.request_body || Object.keys(action.responses).length > 0) && (
-            <section className="stack tight">
-              <div className="section-title">Schemas</div>
+            <Fold title="Request and response schemas">
               {action.request_body && <Json value={action.request_body.content} label={`Request body (${action.request_body.content_type})`} />}
               {Object.keys(action.responses).length > 0 && <Json value={action.responses} label={`Responses: ${Object.keys(action.responses).join(', ')}`} />}
-            </section>
+            </Fold>
           )}
-          <section>
-            <div className="section-title">Last run {action.replay.verified_at && <span>· {when(action.replay.verified_at)}</span>}</div>
+          <Fold title={<>Last run <ReplayBadge status={action.replay.status} /> {action.replay.verified_at && <span className="muted small">{when(action.replay.verified_at)}</span>}</>}>
             {lastReplay ? <ReplayById product={product} id={lastReplay} /> : <p className="muted">Never ran with a real account.</p>}
-          </section>
-          <section>
-            <div className="section-title">Run this action</div>
+          </Fold>
+          <Fold title="Run this action">
             <RunForm product={product} action={action} />
-          </section>
+          </Fold>
         </>
       )}
     </Drawer>
@@ -367,7 +370,6 @@ export default function Catalog({ ws }: { ws: Workspace }) {
                       <th>Endpoint</th>
                       <th>Category</th>
                       <th>Visibility</th>
-                      <th>Effect</th>
                       <th>Verification</th>
                     </tr>
                   </thead>
@@ -402,7 +404,6 @@ export default function Catalog({ ws }: { ws: Workspace }) {
                         <td>
                           <VisibilityBadge value={a.visibility} />
                         </td>
-                        <td className="muted">{a.effect}</td>
                         <td>
                           <ReplayBadge status={a.replay} />
                         </td>

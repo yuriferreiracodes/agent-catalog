@@ -39,15 +39,15 @@ backend/   Python 3.12, FastAPI, uv
     replay/       executor.py (action + inputs -> one HTTP call, safety checks, errors), checks.py (read the
                   result back in the product), service.py (replay records in MongoDB -> evidence files)
     agent/        tools.py (search_actions, use_actions, actions as LLM tools), chat.py (agent loop, approvals,
-                  chats in MongoDB)
+                  chats in MongoDB), grounding.py (every id of a write must come from the chat and match what the user named)
     settings.py   all config from env vars
     llm.py        LLM client: structured outputs and tool calling (OpenAI), `default_llm()`
     e2e.py        end-to-end check on a real account through the running app's API -> evidence/<product>/e2e/
     cli.py        `agentcatalog discover|verify|import|export|versions|diff|record|discover-private|run|e2e`
   tests/
 frontend/  React, TypeScript, Vite, lucide-react icons, Inter font (calls the backend on /api): App.tsx (sidebar, header,
-           page by URL hash), pages Dashboard.tsx (Overview), Connect.tsx (Connections), Discovery, Catalog, Chat,
-           Verification; ui.tsx (shared components), format.ts, index.css (design tokens). Show only real API data.
+           page by URL hash), pages Dashboard.tsx (Overview with the verification), Connect.tsx (Connections), Discovery,
+           Catalog, Chat; ui.tsx (shared components), format.ts, index.css (design tokens). Show only real API data.
 catalog/   the generated catalogs (committed), one folder per product: <product>/catalog.json, actions/, verification/
 evidence/  redacted captures, replay records and the e2e report (committed); evidence/raw/ is git-ignored
 docs/      ARCHITECTURE.md (components, data flow, decisions), screenshots

@@ -47,7 +47,7 @@ class CheckRecord(BaseModel):
     action_id: str
     reason: str
     expected_status: int | None = None
-    expected_values: int = 0  # how many sent values had to show up (values are not kept)
+    expected_values: int = 0  # how many sent values had to show up, or be gone (values are not kept)
     passed: bool
     message: str
     problems: list[str] = Field(default_factory=list)
@@ -152,7 +152,7 @@ def build_record(
             action_id=check.action_id if check else "",
             reason=check.reason if check else "",
             expected_status=check.status if check else None,
-            expected_values=len(check.contains) if check else 0,
+            expected_values=len(check.contains) + len(check.absent) if check else 0,
             passed=verification.passed,
             message=verification.message,
             problems=verification.problems,
