@@ -197,8 +197,11 @@ class Executor:
         if action.effect != "read" and not confirmed:
             return stop("needs_confirmation", f"{action.name} changes data ({action.effect}): confirm to run it")
         if not _has_credentials(target, self.methods, self.credentials):
-            need = "a signed-in session" if route == "private" else f"one of: {', '.join(target.auth)}"
-            return stop("no_credentials", f"not connected: {action.id} needs {need}")
+            if action.visibility == "both":  # neither route has credentials: either one would do
+                need = "an API key or a signed-in session"
+            else:
+                need = "a signed-in session" if route == "private" else f"one of: {', '.join(target.auth)}"
+            return stop("no_credentials", f"not connected: {action.id} needs {need} (connect it in Connections)")
         try:
             request = build_request(target, inputs, list(self.methods.values()), self.credentials)
         except InvocationError as exc:

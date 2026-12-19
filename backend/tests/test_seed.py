@@ -53,7 +53,9 @@ def test_an_empty_database_gets_the_committed_catalog_and_evidence(mongo_setting
         assert [(v["product"], v["version"], v["source"]) for v in versions] == [("acme", 1, "import")]
         assert len(client.get("/api/catalogs/acme/actions").json()) == 3
         assert client.get(f"/api/replays/acme/{REPLAY['id']}").json()["status"] == "passed"
-        assert client.get("/api/catalogs/acme/verifications/latest").json()["summary"] == {"exact": 3}
+        verification = client.get("/api/catalogs/acme/verifications/latest").json()
+        assert verification["summary"] == {"exact": 3}
+        assert verification["created_at"] == meta().generated_at  # the committed report's time, not "just now"
         captures = client.portal.call(client.app.state.captures.get, "acme", ["web_permissions"])
         assert captures == {"web_permissions": {"redacted": True}}
 

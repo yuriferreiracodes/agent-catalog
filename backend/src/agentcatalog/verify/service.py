@@ -41,8 +41,11 @@ class VerificationRepository:
     async def ensure_indexes(self) -> None:
         await self.items.create_index([("product", 1), ("created_at", DESCENDING)])
 
-    async def save(self, product: str, version: int, data: dict[str, Any]) -> dict[str, Any]:
-        doc = {"product": product, "version": version, "created_at": now_iso(), **data}
+    async def save(
+        self, product: str, version: int, data: dict[str, Any], created_at: str | None = None
+    ) -> dict[str, Any]:
+        """`created_at` is now, unless the report was made earlier (a committed report loaded on first start)."""
+        doc = {"product": product, "version": version, "created_at": created_at or now_iso(), **data}
         await self.items.insert_one(doc)
         doc.pop("_id", None)
         return doc

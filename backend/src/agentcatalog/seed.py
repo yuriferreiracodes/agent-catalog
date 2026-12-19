@@ -61,7 +61,9 @@ async def seed_if_empty(
             await replays.save(record)
         report = folder / "verification" / "report.json"
         if report.exists():
-            await verifications.save(product, version.version, json.loads(report.read_text()))
+            # dated like the committed catalog, not "just now": it was not downloaded again on this start
+            made = version.meta.generated_at
+            await verifications.save(product, version.version, json.loads(report.read_text()), created_at=made)
         done.append(Seeded(product, version.counts.get("total", 0), len(found), len(records), report.exists()))
         log.info("seeded %s from the repository: %s", product, done[-1])
     return done
