@@ -102,7 +102,9 @@ def credentials_for(vault: SecretVault, product: str) -> Credentials:
     return Credentials(
         api_keys={k: SecretStr(v) for k, v in entry.get("api_keys", {}).items()},
         session_cookies={k: SecretStr(v) for k, v in session.get("cookies", {}).items()},
-        session_headers={k: SecretStr(v) for k, v in session.get("headers", {}).items()},
+        session_headers={
+            k: SecretStr(v) for k, v in {**session.get("context_headers", {}), **session.get("headers", {})}.items()
+        },
     )
 
 
@@ -196,7 +198,15 @@ class ConnectionService:
             raise ConnectError(f"test call failed: {result.detail} ({result.target})")
         hours = max(1, min(hours, SESSION_HOURS_MAX))
         expires_at = (datetime.now(UTC) + timedelta(hours=hours)).isoformat(timespec="seconds")
-        await asyncio.to_thread(self.vault.set_session, product, copied.cookies, headers, expires_at, copied.url)
+        await asyncio.to_thread(
+            self.vault.set_session,
+            product,
+            copied.cookies,
+            copied.session_headers,
+            expires_at,
+            copied.url,
+            copied.context_headers,
+        )
         status = SessionStatus(
             cookie_names=sorted(copied.cookies),
             header_names=sorted(copied.session_headers),
@@ -224,7 +234,8 @@ class ConnectionService:
             status.api_key.test = _info(result)
             await self._save_status(product, "api_key", status.api_key)
         if status.session and (session := secrets.get("session")):
-            result = await self._test_session(session["test_url"], session["cookies"], session["headers"])
+            headers = {**session.get("context_headers", {}), **session["headers"]}
+            result = await self._test_session(session["test_url"], session["cookies"], headers)
             status.session.test = _info(result)
             await self._save_status(product, "session", status.session)
         return await self.status(product)

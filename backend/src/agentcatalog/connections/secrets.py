@@ -124,14 +124,23 @@ class SecretVault:
             self._save()
 
     def set_session(
-        self, product: str, cookies: dict[str, str], headers: dict[str, str], expires_at: str, test_url: str
+        self,
+        product: str,
+        cookies: dict[str, str],
+        headers: dict[str, str],
+        expires_at: str,
+        test_url: str,
+        context_headers: dict[str, str] | None = None,
     ) -> None:
-        """`test_url` is the request the user copied: kept to test the session again later."""
+        """`headers` are secret (auth, CSRF). `context_headers` are not (User-Agent, Origin)
+        but must be sent with the session; they are not masked in logs.
+        `test_url` is the request the user copied: kept to test the session again later."""
         redactor.add(*cookies.values(), *headers.values())
         with self._lock:
             self._data.setdefault(product, {})["session"] = {
                 "cookies": cookies,
                 "headers": headers,
+                "context_headers": context_headers or {},
                 "expires_at": expires_at,
                 "test_url": test_url,
             }

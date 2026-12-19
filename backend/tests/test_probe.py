@@ -20,7 +20,12 @@ def test_parse_chrome_curl_keeps_only_session_data():
     assert (req.method, req.url) == ("GET", "https://app.acme.test/api/v1/me?x=1")
     assert req.cookies == {"sid": "session-cookie-1", "theme": "dark"}
     assert req.session_headers == {"x-csrf-token": "csrf-abc-123"}
-    assert req.context_headers == {"origin": "https://app.acme.test"}
+    # the session may be bound to the browser: its User-Agent is sent again
+    assert req.context_headers == {
+        "accept": "application/json",
+        "origin": "https://app.acme.test",
+        "user-agent": "Mozilla/5.0",
+    }
 
 
 # Firefox "Copy as cURL (POSIX)" when a cookie has non-ASCII text (fake values)

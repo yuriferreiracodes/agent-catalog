@@ -29,8 +29,9 @@ from agentcatalog.discovery.url_guard import BlockedURL
 WHOAMI = re.compile(r"/(account|me|user|users/me|profile|whoami|organization|identity)(/|$)", re.I)
 # request headers that carry the session (besides cookies); everything else is dropped
 SESSION_HEADER = re.compile(r"(authorization|csrf|xsrf|token|session|auth)", re.I)
-# not secret, but some apps check them before answering
-CONTEXT_HEADERS = {"origin", "referer", "x-requested-with"}
+# not secret, but apps check them: a session is often bound to the browser that signed in
+# (same User-Agent), and APIs check Origin/Referer
+CONTEXT_HEADERS = {"origin", "referer", "x-requested-with", "user-agent", "accept", "accept-language"}
 
 
 @dataclass
@@ -68,7 +69,7 @@ def pick_test_action(actions: list[Action]) -> Action | None:
 
 def explain(status: int) -> str:
     if status in (401, 403):
-        return "the product refused the credential (check the key, its permissions and IP allow-list)"
+        return f"the product refused the credential (HTTP {status}): check that it is valid and not expired"
     if 300 <= status < 400:
         return "redirected, probably to the login page: the session is not signed in"
     if status == 429:

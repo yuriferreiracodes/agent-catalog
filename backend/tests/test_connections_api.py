@@ -5,6 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from agentcatalog.api.app import create_app
+from agentcatalog.connections.secrets import redactor
 from agentcatalog.connections.service import credentials_for
 
 from . import test_auth_detect
@@ -100,6 +101,8 @@ def test_browser_session(client):
     creds = credentials_for(client.app.state.connections.vault, "acme")
     assert creds.session_cookies["sid"].get_secret_value() == GOOD_SID
     assert creds.session_headers["x-csrf-token"].get_secret_value() == "csrf-123456"
+    assert creds.session_headers["accept"].get_secret_value() == "application/json"  # sent again, not masked
+    assert redactor.redact("accept: application/json") == "accept: application/json"
 
 
 @pytest.mark.parametrize(
