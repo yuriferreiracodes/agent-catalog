@@ -1,15 +1,15 @@
 {
   "action_id": "get_campaigns_statistics",
   "endpoint": "GET https://marketing-report-statistics.brevo.com/campaigns/statistics",
-  "captured_at": "2026-12-19T02:33:00+00:00",
-  "origin": "explore",
+  "captured_at": "2026-12-19T03:20:20+00:00",
+  "origin": "ai-explore",
   "calls_seen": 3,
   "redacted": true,
   "samples": [
     {
       "request": {
         "method": "GET",
-        "url": "https://marketing-report-statistics.brevo.com/***/statistics?startDate=***&endDate=***&page=***&pageSize=***&sortBy=sendDate&sortOrder=desc",
+        "url": "https://marketing-report-statistics.brevo.com/***/statistics?startDate=***&endDate=***&page=***&pageSize=***&sortBy=sendDate&sortOrder=desc&campaignType=email",
         "headers": {
           "accept": "*/*",
           "origin": "https://app.brevo.com",

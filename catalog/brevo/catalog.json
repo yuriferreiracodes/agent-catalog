@@ -2,7 +2,7 @@
   "meta": {
     "product": "Brevo",
     "product_url": "https://brevo.com",
-    "generated_at": "2026-12-19T02:27:03+00:00",
+    "generated_at": "2026-12-19T03:20:21+00:00",
     "spec_sources": [
       "https://developers.brevo.com/openapi.json"
     ],
@@ -38,8 +38,8 @@
       "public": 321,
       "private": 81
     },
-    "version": 5,
-    "content_hash": "d8dfbe348119910cb11b2ff036017dd4d2a294bf97b68a26b8f25ec13ee3a405"
+    "version": 7,
+    "content_hash": "e72d76d285c40e62dfa64768f168908b49debcc9bb1e219c2068a70bf56a5904"
   },
   "actions": [
     {

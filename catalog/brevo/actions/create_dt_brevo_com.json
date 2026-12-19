@@ -39,7 +39,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 20,
+    "calls_seen": 19,
     "sent_during_capture": false,
     "headers_seen": []
   },

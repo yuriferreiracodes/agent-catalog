@@ -1,8 +1,8 @@
 {
   "action_id": "get_crm_plan_manager_info",
   "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/plan-manager-info",
-  "captured_at": "2026-12-19T02:33:00+00:00",
-  "origin": "explore",
+  "captured_at": "2026-12-19T03:20:20+00:00",
+  "origin": "ai-explore",
   "calls_seen": 3,
   "redacted": true,
   "samples": [

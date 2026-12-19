@@ -1,8 +1,8 @@
 {
   "action_id": "get_segment_all_contact_owners",
   "endpoint": "GET https://segments-api.brevo.com/segment/all-contact-owners",
-  "captured_at": "2026-12-19T02:33:00+00:00",
-  "origin": "explore",
+  "captured_at": "2026-12-19T03:20:20+00:00",
+  "origin": "ai-explore",
   "calls_seen": 1,
   "redacted": true,
   "samples": [

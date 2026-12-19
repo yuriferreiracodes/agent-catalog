@@ -74,7 +74,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 2,
+    "calls_seen": 1,
     "sent_during_capture": true,
     "headers_seen": []
   },

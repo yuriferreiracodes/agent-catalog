@@ -1,8 +1,8 @@
 {
   "action_id": "list_crm_object_config_attribute_group_view",
   "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/object-config/attribute-group-view",
-  "captured_at": "2026-12-19T02:33:00+00:00",
-  "origin": "explore",
+  "captured_at": "2026-12-19T03:20:20+00:00",
+  "origin": "ai-explore",
   "calls_seen": 2,
   "redacted": true,
   "samples": [

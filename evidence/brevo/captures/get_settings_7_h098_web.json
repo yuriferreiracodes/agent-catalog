@@ -1,9 +1,9 @@
 {
   "action_id": "get_settings_7_h098_web",
   "endpoint": "GET https://fsrelay.brevo.com/s/settings/7H098/v1/web",
-  "captured_at": "2026-12-19T02:33:00+00:00",
-  "origin": "explore",
-  "calls_seen": 18,
+  "captured_at": "2026-12-19T03:20:20+00:00",
+  "origin": "ai-explore",
+  "calls_seen": 15,
   "redacted": true,
   "samples": [
     {
@@ -32,9 +32,10 @@
           "BehaviorSignalSettings": {
             "ElementBlocks": [
               {
-                "Selector": "body.page__body div#root div div.childAppContent div div.false.page__strut main.page__content div#content.campaign-page-content div.row div span div#mappingData div.text-center div.text-left button#co...",
+                "Selector": "div.fulHeight div div div.editor div.editorSectionGroup.editorSectionGroup__sibdebarOpen aside.editorSection.editorSection-left div.editorSection-left__inner div.editorSection-left__settings app-node-...",
                 "Signals": [
-                  2
+                  2,
+                  1
                 ]
               },
               {
@@ -45,10 +46,10 @@
                 ]
               },
               {
-                "Selector": "div.fulHeight div div div.editor div.editorSectionGroup.editorSectionGroup__sibdebarOpen aside.editorSection.editorSection-left div.editorSection-left__inner div.editorSection-left__settings app-node-...",
+                "Selector": "div.page__strut div main.content.page__content div#main-content div div.row div div.row div form#cal_form[name=\"cal_form\"] div.calender-res-height.calender_twin div.datepicker div.datepickerContainer ...",
                 "Signals": [
-                  1,
-                  2
+                  2,
+                  1
                 ]
               },
               "... 15 more"
@@ -142,13 +143,13 @@
           "ElementKeeps": null,
           "ElementWatches": [
             {
-              "Selector": "[id=\"ai_tab_nav\"]"
+              "Selector": "***"
             },
             {
-              "Selector": "body.page__body div#root div div.childAppContent div div.false.page__strut main.page__content section.content__body section.false.flex.justify-content-space-between a#contImp__import-options__option-c..."
+              "Selector": "body.page__body div#popover[aria-describedby=\"popover-body\"][aria-labelledby=\"popover-heading\"][data-placement=\"right\"][role=\"dialog\"] div#popover-body button#upgrade-button[data-testid=\"upgrade_butto..."
             },
             {
-              "Selector": "body.page__body div#root div div div.childAppContent div.page__strut main.page__content div div.outerContainer div div.contactDetail_body div.contact_detail_container div div div.overViewContainer div"
+              "Selector": "[data-icon=\"aura-ai-icon\"]"
             },
             "... 60 more"
           ],
@@ -255,9 +256,10 @@
           "BehaviorSignalSettings": {
             "ElementBlocks": [
               {
-                "Selector": "body.page__body div#root div div.childAppContent div div.false.page__strut main.page__content div#content.campaign-page-content div.row div span div#mappingData div.text-center div.text-left button#co...",
+                "Selector": "div.fulHeight div div div.editor div.editorSectionGroup.editorSectionGroup__sibdebarOpen aside.editorSection.editorSection-left div.editorSection-left__inner div.editorSection-left__settings app-node-...",
                 "Signals": [
-                  2
+                  2,
+                  1
                 ]
               },
               {
@@ -268,10 +270,10 @@
                 ]
               },
               {
-                "Selector": "div.fulHeight div div div.editor div.editorSectionGroup.editorSectionGroup__sibdebarOpen aside.editorSection.editorSection-left div.editorSection-left__inner div.editorSection-left__settings app-node-...",
+                "Selector": "div.page__strut div main.content.page__content div#main-content div div.row div div.row div form#cal_form[name=\"cal_form\"] div.calender-res-height.calender_twin div.datepicker div.datepickerContainer ...",
                 "Signals": [
-                  1,
-                  2
+                  2,
+                  1
                 ]
               },
               "... 15 more"
@@ -365,13 +367,13 @@
           "ElementKeeps": null,
           "ElementWatches": [
             {
-              "Selector": "[id=\"ai_tab_nav\"]"
+              "Selector": "***"
             },
             {
-              "Selector": "body.page__body div#root div div.childAppContent div div.false.page__strut main.page__content section.content__body section.false.flex.justify-content-space-between a#contImp__import-options__option-c..."
+              "Selector": "body.page__body div#popover[aria-describedby=\"popover-body\"][aria-labelledby=\"popover-heading\"][data-placement=\"right\"][role=\"dialog\"] div#popover-body button#upgrade-button[data-testid=\"upgrade_butto..."
             },
             {
-              "Selector": "body.page__body div#root div div div.childAppContent div.page__strut main.page__content div div.outerContainer div div.contactDetail_body div.contact_detail_container div div div.overViewContainer div"
+              "Selector": "[data-icon=\"aura-ai-icon\"]"
             },
             "... 60 more"
           ],

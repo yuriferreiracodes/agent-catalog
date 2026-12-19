@@ -1,8 +1,8 @@
 {
   "action_id": "get_categories_app_store_backend",
   "endpoint": "GET https://app-store-backend.brevo.com/categories",
-  "captured_at": "2026-12-19T02:33:00+00:00",
-  "origin": "explore",
+  "captured_at": "2026-12-19T03:20:20+00:00",
+  "origin": "ai-explore",
   "calls_seen": 1,
   "redacted": true,
   "samples": [

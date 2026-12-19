@@ -1,8 +1,8 @@
 {
   "action_id": "get_editor_api_localization_languages",
   "endpoint": "GET https://editor-api.brevo.com/editor-api/localization/languages",
-  "captured_at": "2026-12-19T02:33:00+00:00",
-  "origin": "explore",
+  "captured_at": "2026-12-19T03:20:20+00:00",
+  "origin": "ai-explore",
   "calls_seen": 1,
   "redacted": true,
   "samples": [

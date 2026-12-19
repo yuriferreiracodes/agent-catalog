@@ -1,9 +1,9 @@
 {
   "action_id": "get_array_config",
   "endpoint": "GET https://ph.brevo.com/array/{arrayId}/config",
-  "captured_at": "2026-12-19T02:33:00+00:00",
-  "origin": "explore",
-  "calls_seen": 20,
+  "captured_at": "2026-12-19T03:20:20+00:00",
+  "origin": "ai-explore",
+  "calls_seen": 17,
   "redacted": true,
   "samples": [
     {

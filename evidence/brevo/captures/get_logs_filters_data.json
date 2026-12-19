@@ -1,8 +1,8 @@
 {
   "action_id": "get_logs_filters_data",
   "endpoint": "GET https://transactional-app-backend.brevo.com/api/email/logs/filters/data",
-  "captured_at": "2026-12-19T02:33:00+00:00",
-  "origin": "explore",
+  "captured_at": "2026-12-19T03:20:20+00:00",
+  "origin": "ai-explore",
   "calls_seen": 1,
   "redacted": true,
   "samples": [
