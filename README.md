@@ -4,7 +4,7 @@ An AI-powered system that discovers public APIs and private product actions, val
 
 Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system used to develop and test it.
 
-> Status: work in progress. Public discovery, verification, account connection, private discovery and the action executor (replay) work; the chat agent and the full UI are next.
+> Status: work in progress. Public discovery, verification, account connection, private discovery, the action executor (replay) and the chat agent work; the full UI and the final delivery are next.
 
 ## How it works (so far)
 
@@ -96,6 +96,20 @@ or `POST /api/catalogs/{product}/actions/{id}/run` with `{"inputs": {...}, "conf
 Live runs (my account): `account_get_account` (public API), `contacts_get_lists` (`both`, through the web app endpoint `segments-api.brevo.com/segment/lists` with the session), `get_account_permissions` and `get_profile_information` (private), and a `404` read, all in `evidence/brevo/replays/`.
 
 Known gaps: the private route of a `both` action sends path values only (the web app's own query and body fields are not known). Request bodies other than JSON and forms (file uploads) are not supported. The read-back check needs REST-like paths; otherwise the caller gives the check.
+
+## Chat agent
+
+In the UI, **Chat agent > New chat (fresh agent)**. A new chat knows only the catalog: no discovery context, no memory of other chats. Its replays are marked `by_fresh_agent: true`.
+
+- **Catalog actions become tools while the chat goes on.** A catalog has hundreds of actions, too many tools for one LLM call. The agent starts with two tools: `search_actions(query)` (ranked by words in the name, id, category and description) and `use_actions(ids)`. Each action it loads becomes a real tool (OpenAI tool calling) whose parameters are the action's input JSON Schema (up to 12 at a time; very large body schemas are shortened, and the inputs are still validated when the action runs).
+- **It runs several actions per request**: up to 12 LLM steps per message. A read the agent repeats with the same inputs is not sent again.
+- **Reads run at once. Anything that changes data waits for the user**: the chat shows the action and its inputs with **Approve and run** / **Decline**. Only after approval does the executor run it (with `confirm`). A new message instead of an answer counts as "declined". The LLM cannot skip this: the check is in code, not in the prompt.
+- Each action goes through the executor (HTTP only, checks, read-back check, replay evidence), and the agent reports the `check` result at the end. The chat links each run to its evidence.
+- The LLM gets the real answers (cut to 6,000 characters, with known secrets removed), because it needs ids and names. Chats are stored in MongoDB (`chats`, local only, never exported).
+
+Model: `LLM_MODEL` (default `gpt-4.1-mini`). In my tests `gpt-4o-mini` looped (reading the same list again and again) and used the wrong list. `gpt-4.1-mini` read the lists, saw there is no "Newsletter" list, and asked before creating one.
+
+Example (live, my account): *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*: the agent searched (`create contact`, `add contact to list`), loaded `contacts_create_contact`, `contacts_get_lists` and `contacts_add_contact_to_list`, read the lists, and said that there is only "Sua primeira lista", then asked whether to create "Newsletter".
 
 ## Catalog format
 
@@ -192,6 +206,10 @@ npm run dev                                         # UI on :5173
 | `POST` | `/api/catalogs/{product}/actions/{id}/run` | `{inputs, route, confirm, check, auto_check, by_fresh_agent}`: run the action over HTTP with the connected account, check the result, save the replay. Returns the redacted replay record. |
 | `GET` | `/api/replays/{product}?action_id=&limit=` | Replay records, newest first. |
 | `GET` | `/api/replays/{product}/{replay_id}` | One replay record. |
+| `POST` | `/api/chats` | `{product}`: a new chat (a fresh agent). `503` without an LLM key. |
+| `GET` | `/api/chats/{id}` | The chat: steps (messages, searches, tool loads, action runs with outcome and evidence) and pending approvals. |
+| `POST` | `/api/chats/{id}/messages` | `{text}`: the agent works until it answers or needs an approval. |
+| `POST` | `/api/chats/{id}/confirm` | `{approve}`: run (or decline) the pending actions; the agent goes on. |
 | `POST` | `/api/discoveries/private/har?product_url=&replace=` | Body: a HAR file (max 50 MB). Returns the run (`202`). |
 | `GET` | `/api/health` | MongoDB and catalog status. |
 

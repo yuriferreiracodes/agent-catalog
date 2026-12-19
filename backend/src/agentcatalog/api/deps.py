@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from fastapi import Request
 
+from agentcatalog.agent.chat import ChatService
 from agentcatalog.catalog.repository import CatalogRepository
 from agentcatalog.connections.service import ConnectionService
 from agentcatalog.discovery.describe import DescribeFn, default_describe
@@ -11,7 +12,7 @@ from agentcatalog.discovery.evidence import CaptureRepository
 from agentcatalog.discovery.public import discover_public
 from agentcatalog.discovery.runs import DiscoveryRunRepository
 from agentcatalog.discovery.service import DiscoverFn
-from agentcatalog.llm import LLM, default_llm
+from agentcatalog.llm import LLM, ChatLLM, default_chat_llm, default_llm
 from agentcatalog.replay.service import ReplayService
 from agentcatalog.verify.openapi_diff import fetch_official
 from agentcatalog.verify.service import FetchFn, VerificationRepository
@@ -69,3 +70,11 @@ def get_connections(request: Request) -> ConnectionService:
 
 def get_replays(request: Request) -> ReplayService:
     return request.app.state.replays
+
+
+def get_chats(request: Request) -> ChatService:
+    return request.app.state.chats
+
+
+def get_chat_llm() -> ChatLLM | None:
+    return default_chat_llm()

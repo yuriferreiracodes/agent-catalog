@@ -9,6 +9,7 @@ can be added without touching them.
 
 from __future__ import annotations
 
+import contextlib
 import json
 from typing import Any, Protocol
 
@@ -29,6 +30,15 @@ class LLM(Protocol):
     name: str
 
     def structured(self, system: str, user: str, schema: dict[str, Any], schema_name: str) -> dict[str, Any]: ...
+
+
+class ChatLLM(Protocol):
+    """Chat with tool calling: returns the assistant message (OpenAI format:
+    `{"role": "assistant", "content": ..., "tool_calls": [...]}`)."""
+
+    name: str
+
+    def chat(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]]) -> dict[str, Any]: ...
 
 
 class OpenAIClient:
@@ -60,6 +70,34 @@ class OpenAIClient:
             raise LLMError(f"LLM answered HTTP {exc.response.status_code}") from None
         except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
             raise LLMError(f"LLM call failed: {exc.__class__.__name__}") from None
+
+    def chat(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]]) -> dict[str, Any]:
+        try:
+            response = self._client.post(
+                OPENAI_URL,
+                headers={"Authorization": f"Bearer {self._key}"},
+                json={"model": self.model, "temperature": 0, "messages": messages, "tools": tools},
+            )
+            response.raise_for_status()
+            message = response.json()["choices"][0]["message"]
+        except httpx.HTTPStatusError as exc:
+            detail = ""
+            with contextlib.suppress(ValueError, KeyError, TypeError):
+                detail = str(exc.response.json()["error"]["message"])[:300]
+            raise LLMError(f"LLM answered HTTP {exc.response.status_code} {detail}".strip()) from None
+        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
+            raise LLMError(f"LLM call failed: {exc.__class__.__name__}") from None
+        out: dict[str, Any] = {"role": "assistant", "content": message.get("content")}
+        if message.get("tool_calls"):
+            out["tool_calls"] = [
+                {"id": c["id"], "type": "function", "function": c["function"]} for c in message["tool_calls"]
+            ]
+        return out
+
+
+def default_chat_llm() -> ChatLLM | None:
+    llm = default_llm()
+    return llm if isinstance(llm, OpenAIClient) else None
 
 
 def default_llm() -> LLM | None:

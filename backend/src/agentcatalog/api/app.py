@@ -17,8 +17,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
+from agentcatalog.agent.chat import ChatRepository, ChatService
 from agentcatalog.api.db import Mongo
-from agentcatalog.api.routes import catalog, connections, discovery, private_discovery, replays
+from agentcatalog.api.routes import catalog, chat, connections, discovery, private_discovery, replays
 from agentcatalog.catalog.repository import CatalogRepository
 from agentcatalog.catalog.store import CatalogStore, product_dirs
 from agentcatalog.connections.secrets import SecretVault, install_log_redaction
@@ -62,6 +63,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             lambda product: credentials_for(vault, product),
             default_client,
         )
+        app.state.chats = ChatService(app.state.catalog, app.state.replays, ChatRepository(mongo.db))
         install_log_redaction()
         if await mongo.ping():
             await app.state.catalog.ensure_indexes()
@@ -69,6 +71,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             await app.state.verifications.ensure_indexes()
             await app.state.captures.ensure_indexes()
             await app.state.replays.replays.ensure_indexes()
+            await app.state.chats.chats.ensure_indexes()
         else:
             log.warning("MongoDB not reachable at startup; /api/health will report it")
         yield
@@ -86,6 +89,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(catalog.router)
     app.include_router(connections.router)
     app.include_router(replays.router)
+    app.include_router(chat.router)
 
     @app.get("/api/health/live")
     async def live() -> dict[str, str]:

@@ -55,3 +55,10 @@ table.actions td {
 .tag.both {
   background: #e6f4ea;
 }
+
+.chat { margin-top: 12px; }
+.bubble { margin: 0; padding: 8px 12px; border-radius: 8px; background: #f0f2f5; white-space: pre-wrap; }
+.bubble.user { background: #1c1f24; color: #fff; align-self: flex-end; max-width: 85%; }
+.tool { margin: 0; font-size: 13px; }
+.approve { border: 1px solid #e0b000; background: #fffbea; border-radius: 8px; padding: 10px 12px; }
+.approve pre { margin: 4px 0 0; font-size: 12px; background: #fff; padding: 6px; border-radius: 4px; overflow: auto; }
