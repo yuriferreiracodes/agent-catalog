@@ -236,22 +236,115 @@ def test_search_filter_includes_both_on_each_route():
     assert by(None) == by("any") == ["account_permissions", "contacts_create", "contacts_get_lists"]
 
 
-def test_openai_chat_sends_tools_and_reads_tool_calls():
+REASONING = {"type": "reasoning", "id": "rs_1", "summary": [], "encrypted_content": "opaque"}
+
+
+def responses_api(seen):
+    """A fake Responses API: records the request, answers with reasoning + a tool call (or an error)."""
+
+    def handler(request):
+        seen["url"] = str(request.url)
+        seen["body"] = body = json.loads(request.content)
+        if body["input"][-1].get("content") == "fail":
+            return httpx.Response(400, json={"error": {"message": "Invalid schema for function 'x'"}})
+        output = [
+            REASONING,
+            {"type": "function_call", "id": "fc_1", "call_id": "call_1", "name": "search_actions", "arguments": "{}"},
+            {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "Looking."}]},
+        ]
+        return httpx.Response(200, json={"output": output})
+
+    return handler
+
+
+def test_openai_chat_uses_the_responses_api_with_reasoning():
+    seen = {}
+    llm = OpenAIClient("sk-test", "model-x", httpx.Client(transport=httpx.MockTransport(responses_api(seen))), "medium")
+    tool = {"type": "function", "function": {"name": "t", "description": "d", "parameters": {"type": "object"}}}
+    answer = llm.chat([{"role": "system", "content": "s"}, {"role": "user", "content": "hi"}], [tool])
+
+    assert seen["url"] == "https://api.openai.com/v1/responses"
+    body = seen["body"]
+    assert body["reasoning"] == {"effort": "medium"} and "temperature" not in body  # not allowed together
+    assert body["store"] is False and body["include"] == ["reasoning.encrypted_content"]
+    # flat tool; strict off, because catalog schemas do not follow the strict rules
+    assert body["tools"] == [
+        {"type": "function", "name": "t", "description": "d", "parameters": {"type": "object"}, "strict": False}
+    ]
+    assert body["input"] == [{"role": "system", "content": "s"}, {"role": "user", "content": "hi"}]
+    # the answer comes back in the Chat Completions shape the agent uses, with the reasoning to send back
+    assert answer == {
+        "role": "assistant",
+        "content": "Looking.",
+        "tool_calls": [{"id": "call_1", "type": "function", "function": {"name": "search_actions", "arguments": "{}"}}],
+        "reasoning": [REASONING],
+    }
+    with pytest.raises(LLMError, match="HTTP 400 Invalid schema"):
+        llm.chat([{"role": "user", "content": "fail"}], [])
+
+
+def test_openai_chat_sends_back_reasoning_tool_calls_and_results_in_order():
+    seen = {}
+    llm = OpenAIClient("sk-test", "m", httpx.Client(transport=httpx.MockTransport(responses_api(seen))), "high")
+    messages = [
+        {"role": "user", "content": "add Eduardo"},
+        {
+            "role": "assistant",
+            "content": None,
+            "tool_calls": [call("contacts_get_lists", {}, "c1")],
+            "reasoning": [REASONING],
+        },
+        {"role": "tool", "tool_call_id": "c1", "content": '{"lists": []}'},
+        {"role": "system", "content": "note"},
+    ]
+    llm.chat(messages, [])
+    assert seen["body"]["input"] == [
+        {"role": "user", "content": "add Eduardo"},
+        REASONING,
+        {"type": "function_call", "call_id": "c1", "name": "contacts_get_lists", "arguments": "{}"},
+        {"type": "function_call_output", "call_id": "c1", "output": '{"lists": []}'},
+        {"role": "system", "content": "note"},
+    ]
+    assert "tools" not in seen["body"]
+
+
+@pytest.mark.parametrize(
+    ("effort", "reasoning"),
+    [("", None), ("none", {"effort": "none"})],
+)
+def test_openai_chat_without_reasoning_keeps_temperature_zero(effort, reasoning):
+    seen = {}
+    llm = OpenAIClient("sk-test", "m", httpx.Client(transport=httpx.MockTransport(responses_api(seen))), effort)
+    llm.chat([{"role": "user", "content": "hi"}], [])
+    assert seen["body"]["temperature"] == 0 and "include" not in seen["body"]
+    assert seen["body"].get("reasoning") == reasoning
+
+
+def test_structured_calls_never_use_reasoning():
     seen = {}
 
     def openai(request):
-        seen["body"] = json.loads(request.content)
-        if seen["body"]["messages"][-1]["content"] == "fail":
-            return httpx.Response(400, json={"error": {"message": "Invalid schema for function 'x'"}})
-        message = {"role": "assistant", "content": None, "tool_calls": [call("search_actions", {"query": "contact"})]}
-        return httpx.Response(200, json={"choices": [{"message": message}]})
+        seen["url"], seen["body"] = str(request.url), json.loads(request.content)
+        return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
 
-    llm = OpenAIClient("sk-test", "model-x", httpx.Client(transport=httpx.MockTransport(openai)))
-    answer = llm.chat([{"role": "user", "content": "hi"}], [{"type": "function", "function": {"name": "t"}}])
-    assert answer["tool_calls"][0]["function"]["name"] == "search_actions"
-    assert seen["body"]["tools"] == [{"type": "function", "function": {"name": "t"}}]
-    with pytest.raises(LLMError, match="HTTP 400 Invalid schema"):
-        llm.chat([{"role": "user", "content": "fail"}], [])
+    llm = OpenAIClient("sk-test", "m", httpx.Client(transport=httpx.MockTransport(openai)), "high")
+    llm.structured("s", "u", {"type": "object"}, "x")
+    assert seen["url"].endswith("/v1/chat/completions")
+    assert seen["body"]["temperature"] == 0 and "reasoning" not in seen["body"]
+
+
+def test_default_llm_reads_the_reasoning_setting(monkeypatch):
+    from agentcatalog import llm as llm_module
+    from agentcatalog.settings import Settings
+
+    monkeypatch.setattr(llm_module, "get_settings", lambda: Settings(openai_api_key="sk-test", _env_file=None))
+    assert llm_module.default_llm().reasoning_effort == "medium"
+    monkeypatch.setattr(
+        llm_module,
+        "get_settings",
+        lambda: Settings(openai_api_key="sk-test", llm_reasoning_effort="", _env_file=None),
+    )
+    assert llm_module.default_llm().reasoning_effort == ""
 
 
 # -- API ------------------------------------------------------------------------------
