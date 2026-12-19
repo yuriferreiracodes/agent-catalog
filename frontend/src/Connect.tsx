@@ -249,6 +249,7 @@ export default function Connections({ ws }: { ws: Workspace }) {
   const [status, setStatusState] = useState<ConnectionStatus | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [changing, setChanging] = useState(false)
   const { refresh } = ws
 
   const setStatus = useCallback(
@@ -331,6 +332,14 @@ export default function Connections({ ws }: { ws: Workspace }) {
         }
       />
       <div className="stack">
+        {known && !changing ? (
+          <div className="row muted">
+            Product <strong style={{ color: 'var(--text)' }}>{options?.product ?? ws.version?.product}</strong> <span className="small">({known})</span>
+            <button type="button" className="btn link small" onClick={() => setChanging(true)}>
+              Change
+            </button>
+          </div>
+        ) : (
         <form
           className="row"
           onSubmit={(e) => {
@@ -343,6 +352,7 @@ export default function Connections({ ws }: { ws: Workspace }) {
             Show login methods
           </button>
         </form>
+        )}
         <ErrorAlert error={error} />
         {!options && !error && (busy || known) && <Loading text="Looking for login methods…" />}
         {options && status && <ConnectionPanels options={options} status={status} setStatus={setStatus} busy={busy && !status} />}

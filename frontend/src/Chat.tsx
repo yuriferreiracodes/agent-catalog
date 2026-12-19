@@ -5,7 +5,7 @@ import { api, errorText } from './api'
 import type { Workspace } from './App'
 import { routeLabel } from './format'
 import { ReplayById } from './ReplayView'
-import { Badge, Empty, ErrorAlert, MethodBadge, PageHead, Panel, ReplayBadge, VisibilityBadge } from './ui'
+import { Badge, Empty, ErrorAlert, MethodBadge, PageHead, ReplayBadge, VisibilityBadge } from './ui'
 
 type Step = {
   kind: 'user' | 'assistant' | 'search' | 'load' | 'action' | 'declined' | 'blocked' | 'error'
@@ -179,7 +179,7 @@ export default function Chat({ ws }: { ws: Workspace }) {
     <>
       <PageHead
         title="Agent Chat"
-        text="Each new chat is a fresh agent that knows only the catalog. Reads run at once; anything that changes data waits for your approval."
+        text="Each new chat is a fresh agent that knows only the catalog. Public actions use your API key, private actions the web app API with your session. Reads run at once; anything that changes data waits for your approval."
         actions={
           <button type="button" className="btn primary" onClick={() => void start()} disabled={busy || !product}>
             <Plus size={16} /> New chat
@@ -204,6 +204,15 @@ export default function Chat({ ws }: { ws: Workspace }) {
             </Empty>
           ) : (
             <>
+              <div className="panel-head">
+                <span className="row small" style={{ gap: 6 }}>
+                  <Bot size={14} /> Fresh agent · <code>{chat.model}</code>
+                </span>
+                <span className="end muted small">
+                  {actions.length} actions run ({actions.filter((a) => a.route === 'private').length} private,{' '}
+                  {actions.filter((a) => a.route !== 'private').length} public)
+                </span>
+              </div>
               <div className="chat-scroll" aria-live="polite">
                 {chat.steps.length === 0 && !sending && (
                   <div className="stack tight muted">
@@ -292,46 +301,6 @@ export default function Chat({ ws }: { ws: Workspace }) {
             </>
           )}
         </section>
-        <aside className="stack">
-          <Panel title="Session">
-            {chat ? (
-              <dl className="kv small">
-                <dt>Product</dt>
-                <dd>{chat.product}</dd>
-                <dt>Model</dt>
-                <dd>{chat.model}</dd>
-                <dt>Actions run</dt>
-                <dd>
-                  {actions.length} ({actions.filter((a) => a.route === 'private').length} private, {actions.filter((a) => a.route !== 'private').length} public)
-                </dd>
-              </dl>
-            ) : (
-              <span className="muted small">No chat yet.</span>
-            )}
-          </Panel>
-          <Panel title="Loaded tools">
-            {chat && chat.loaded.length ? (
-              <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
-                {chat.loaded.map((t) => (
-                  <li key={t}>
-                    <code className="wrap-any">{t}</code>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <span className="muted small">The agent loads actions from the catalog when it needs them.</span>
-            )}
-          </Panel>
-          <Panel title="Rules">
-            <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
-              <li>
-                <Badge>public</Badge> actions use your API key; <Badge tone="primary">private</Badge> actions use the web app API with your session.
-              </li>
-              <li>Writes wait for Approve. A new message counts as decline.</li>
-              <li>Every run is checked in the product when possible and saved as redacted evidence.</li>
-            </ul>
-          </Panel>
-        </aside>
       </div>
     </>
   )
