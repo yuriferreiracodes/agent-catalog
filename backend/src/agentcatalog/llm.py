@@ -97,8 +97,11 @@ class OpenAIClient:
                 OPENAI_RESPONSES_URL, headers={"Authorization": f"Bearer {self._key}"}, json=body
             )
             response.raise_for_status()
-            output = response.json()["output"]
-            return chat_message(output)
+            data = response.json()
+            message = chat_message(data["output"])
+            if isinstance(data.get("usage"), dict):
+                message["usage"] = data["usage"]  # tokens of this call: the agent adds them up (cost)
+            return message
         except httpx.HTTPStatusError as exc:
             detail = ""
             with contextlib.suppress(ValueError, KeyError, TypeError):

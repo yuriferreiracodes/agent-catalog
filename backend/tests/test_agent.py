@@ -252,7 +252,7 @@ def responses_api(seen):
             {"type": "function_call", "id": "fc_1", "call_id": "call_1", "name": "search_actions", "arguments": "{}"},
             {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "Looking."}]},
         ]
-        return httpx.Response(200, json={"output": output})
+        return httpx.Response(200, json={"output": output, "usage": {"input_tokens": 12, "output_tokens": 3}})
 
     return handler
 
@@ -278,6 +278,7 @@ def test_openai_chat_uses_the_responses_api_with_reasoning():
         "content": "Looking.",
         "tool_calls": [{"id": "call_1", "type": "function", "function": {"name": "search_actions", "arguments": "{}"}}],
         "reasoning": [REASONING],
+        "usage": {"input_tokens": 12, "output_tokens": 3},  # the agent adds it to the chat's cost
     }
     with pytest.raises(LLMError, match="HTTP 400 Invalid schema"):
         llm.chat([{"role": "user", "content": "fail"}], [])

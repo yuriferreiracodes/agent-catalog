@@ -101,6 +101,25 @@ class Waiting(BaseModel):
     pending: list[Pending] = Field(default_factory=list)
 
 
+class Usage(BaseModel):
+    """LLM tokens a chat used, from the provider's answers: the cost of a request."""
+
+    calls: int = 0
+    input_tokens: int = 0
+    cached_input_tokens: int = 0
+    output_tokens: int = 0
+    reasoning_tokens: int = 0
+
+    def add(self, usage: dict[str, Any] | None) -> None:
+        if not usage:
+            return
+        self.calls += 1
+        self.input_tokens += int(usage.get("input_tokens") or 0)
+        self.cached_input_tokens += int((usage.get("input_tokens_details") or {}).get("cached_tokens") or 0)
+        self.output_tokens += int(usage.get("output_tokens") or 0)
+        self.reasoning_tokens += int((usage.get("output_tokens_details") or {}).get("reasoning_tokens") or 0)
+
+
 class Chat(BaseModel):
     id: str
     product: str
@@ -114,6 +133,7 @@ class Chat(BaseModel):
     plan_approved: bool = False  # the user approved this request's plan: its writes run without a new click
     plan_actions: list[str] = Field(default_factory=list)  # the actions of that plan
     facts: dict[str, Any] = Field(default_factory=dict)  # ChatItems from the FULL results (the LLM gets them cut)
+    usage: Usage = Field(default_factory=Usage)
 
 
 class ChatView(BaseModel):
@@ -124,6 +144,7 @@ class ChatView(BaseModel):
     loaded: list[str]
     steps: list[Step]
     pending: list[Pending]
+    usage: Usage = Field(default_factory=Usage)
 
 
 def view(chat: Chat) -> ChatView:
@@ -135,6 +156,7 @@ def view(chat: Chat) -> ChatView:
         loaded=chat.loaded,
         steps=chat.steps,
         pending=chat.waiting.pending if chat.waiting else [],
+        usage=chat.usage,
     )
 
 
@@ -425,6 +447,7 @@ class Agent:
             except LLMError as exc:
                 chat.steps.append(Step(kind="error", text=str(exc)))
                 return
+            chat.usage.add(message.pop("usage", None))  # kept out of the messages sent back
             chat.messages.append(message)
             calls = message.get("tool_calls") or []
             if not calls and (note := self._nudge(chat)):
