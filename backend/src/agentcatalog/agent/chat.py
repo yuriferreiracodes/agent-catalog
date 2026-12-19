@@ -32,7 +32,7 @@ from agentcatalog.agent.grounding import (
     problems,
     summarize,
 )
-from agentcatalog.agent.tools import MAX_LOADED, META_TOOLS, action_tool, search, summary
+from agentcatalog.agent.tools import MAX_LOADED, META_TOOLS, action_tool, search, summary, tool_name
 from agentcatalog.catalog.model import Action
 from agentcatalog.catalog.repository import CatalogRepository, NotFound
 from agentcatalog.connections.secrets import redactor
@@ -101,6 +101,25 @@ class Waiting(BaseModel):
     pending: list[Pending] = Field(default_factory=list)
 
 
+class Usage(BaseModel):
+    """LLM tokens a chat used, from the provider's answers: the cost of a request."""
+
+    calls: int = 0
+    input_tokens: int = 0
+    cached_input_tokens: int = 0
+    output_tokens: int = 0
+    reasoning_tokens: int = 0
+
+    def add(self, usage: dict[str, Any] | None) -> None:
+        if not usage:
+            return
+        self.calls += 1
+        self.input_tokens += int(usage.get("input_tokens") or 0)
+        self.cached_input_tokens += int((usage.get("input_tokens_details") or {}).get("cached_tokens") or 0)
+        self.output_tokens += int(usage.get("output_tokens") or 0)
+        self.reasoning_tokens += int((usage.get("output_tokens_details") or {}).get("reasoning_tokens") or 0)
+
+
 class Chat(BaseModel):
     id: str
     product: str
@@ -114,6 +133,7 @@ class Chat(BaseModel):
     plan_approved: bool = False  # the user approved this request's plan: its writes run without a new click
     plan_actions: list[str] = Field(default_factory=list)  # the actions of that plan
     facts: dict[str, Any] = Field(default_factory=dict)  # ChatItems from the FULL results (the LLM gets them cut)
+    usage: Usage = Field(default_factory=Usage)
 
 
 class ChatView(BaseModel):
@@ -124,6 +144,7 @@ class ChatView(BaseModel):
     loaded: list[str]
     steps: list[Step]
     pending: list[Pending]
+    usage: Usage = Field(default_factory=Usage)
 
 
 def view(chat: Chat) -> ChatView:
@@ -135,6 +156,7 @@ def view(chat: Chat) -> ChatView:
         loaded=chat.loaded,
         steps=chat.steps,
         pending=chat.waiting.pending if chat.waiting else [],
+        usage=chat.usage,
     )
 
 
@@ -187,6 +209,7 @@ class Agent:
         self.llm = llm
         self.actions = actions
         self.by_id = {a.id: a for a in actions}
+        self.by_tool = {tool_name(a.id): a for a in actions}  # the LLM calls an action by its tool name
         self.run = run
         self.max_rounds = max_rounds
         self._reads: dict[str, str] = {}  # the same read twice in one turn is not sent again
@@ -261,7 +284,7 @@ class Agent:
             waiting.results[call_id] = self._use(chat, [str(i) for i in args.get("action_ids", [])])
         elif name == "plan_writes":
             self._plan(chat, call_id, args, waiting)
-        elif (action := self.by_id.get(name)) is None:
+        elif (action := self.by_tool.get(name)) is None:
             waiting.results[call_id] = _json({"error": f"unknown tool {name}: use search_actions"})
         elif action.requires_confirmation:
             refs = self._refs(chat, waiting, args)
@@ -376,8 +399,8 @@ class Agent:
             if function["name"] == "use_actions":
                 loaded += json.loads(function.get("arguments") or "{}").get("action_ids", [])
 
-        def changes_data(action_id: str) -> bool:
-            action = self.by_id.get(action_id)
+        def changes_data(name: str) -> bool:  # an action id (loaded) or a tool name (called)
+            action = self.by_id.get(name) or self.by_tool.get(name)
             return action is not None and action.effect != "read"
 
         wrote = any(c["name"] == "plan_writes" or changes_data(c["name"]) for c in calls)
@@ -425,6 +448,7 @@ class Agent:
             except LLMError as exc:
                 chat.steps.append(Step(kind="error", text=str(exc)))
                 return
+            chat.usage.add(message.pop("usage", None))  # kept out of the messages sent back
             chat.messages.append(message)
             calls = message.get("tool_calls") or []
             if not calls and (note := self._nudge(chat)):

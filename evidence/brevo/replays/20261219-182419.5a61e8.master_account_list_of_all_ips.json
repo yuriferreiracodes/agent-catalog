@@ -1,0 +1,47 @@
+{
+  "id": "20261219-182419.5a61e8.master_account_list_of_all_ips",
+  "product": "brevo",
+  "catalog_version": 12,
+  "action_id": "master_account_list_of_all_ips",
+  "action_name": "List of all IPs",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/corporate/ip",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T18:24:19+00:00",
+  "duration_ms": 588,
+  "outcome": "auth_failed",
+  "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/corporate/ip",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "Current account is not a corporate user",
+          "code": "permission_denied"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+"""Batch replay through the real app (TestClient), a scripted LLM and a fake product."""
+
+import json
+
+from agentcatalog import batch_replay, e2e
+from agentcatalog.api.deps import get_chat_llm
+from agentcatalog.verify.evidence_scan import scan_evidence
+
+from .test_agent import ScriptedLLM, call, say
+from .test_e2e import client, product  # noqa: F401 (fixtures)
+from .test_replay import KEY
+
+USAGE = {
+    "input_tokens": 1000,
+    "input_tokens_details": {"cached_tokens": 400},
+    "output_tokens": 50,
+    "output_tokens_details": {"reasoning_tokens": 30},
+}
+
+
+def with_usage(message):
+    return {**message, "usage": USAGE}
+
+
+def test_pick_reads_keeps_reads_in_a_stable_order():
+    actions = [
+        {"id": "b", "effect": "read", "visibility": "private"},
+        {"id": "a", "effect": "read", "visibility": "public"},
+        {"id": "c", "effect": "write", "visibility": "public"},
+    ]
+    assert [a["id"] for a in batch_replay.pick_reads(actions, None, 0, None)] == ["a", "b"]
+    assert [a["id"] for a in batch_replay.pick_reads(actions, "private", 0, None)] == ["b"]
+    assert [a["id"] for a in batch_replay.pick_reads(actions, None, 1, 1)] == ["b"]
+    assert [a["id"] for a in batch_replay.pick_reads(actions, None, 0, None, ["b", "c"])] == ["b"]  # reads only
+
+
+def test_the_summary_keeps_the_latest_result_of_each_action(tmp_path):
+    def run(name, rows):
+        results = [
+            {"action_id": a, "visibility": "public", "status": st, "route": "", "message": m, "evidence": ""}
+            for a, st, m in rows
+        ]
+        (tmp_path / f"{name}.json").write_text(json.dumps({"results": results, "usage": {"calls": 2}}))
+
+    run("20260101T000000", [("a", "passed", ""), ("b", "not_run", "unknown tool")])
+    run("20260102T000000", [("b", "passed", "")])  # b again, after a fix
+    text = batch_replay.write_summary(tmp_path).read_text()
+    assert "| **all** | **2** | **0** | **0** | **0** | **2** |" in text
+    assert "unknown tool" not in text and "LLM use over all runs: 4 calls" in text
+
+
+def test_a_fresh_agent_runs_the_reads_and_the_report_says_what_did_not_run(client, tmp_path):  # noqa: F811
+    llm = ScriptedLLM(
+        with_usage(say(call("use_actions", {"action_ids": ["contacts_get_lists", "web_permissions"]}))),
+        with_usage(say(call("contacts_get_lists", {}, "c1"), call("web_permissions", {}, "c2"))),
+        with_usage(
+            say(text="Done.\n\ncontacts_get_lists - passed - HTTP 200\n`contacts_get` - not run - no contact id  ")
+        ),
+    )
+    client.app.dependency_overrides[get_chat_llm] = lambda: llm
+    report = batch_replay.run_batches("", "acme", batch_size=10, log=print, app=e2e.App("", client))
+
+    results = {r.action_id: r for r in report.results}
+    assert set(results) == {"contacts_get", "contacts_get_lists", "web_permissions"}  # the reads only
+    assert results["contacts_get_lists"].status == "passed" and results["contacts_get_lists"].route == "public"
+    assert results["web_permissions"].status == "passed" and results["web_permissions"].route == "private"
+    assert results["contacts_get"].status == "not_run" and results["contacts_get"].message == "no contact id"
+    assert "contacts_get" in llm.seen[0][0][-1]["content"]  # the agent got the whole list
+    # tokens add up over the chat, and never go back to the model inside the messages
+    assert report.usage["calls"] == 3 and report.usage["input_tokens"] == 3000
+    assert report.usage["cached_input_tokens"] == 1200 and report.usage["reasoning_tokens"] == 90
+    assert all("usage" not in m for m in llm.seen[-1][0])
+
+    path = batch_replay.write_report(tmp_path / "replay-batch", report)
+    text = path.read_text()
+    assert "| web_permissions | private | passed | private |" in text and "3000 input tokens" in text
+    assert KEY not in text and scan_evidence(tmp_path) == []
+
+
+def test_chat_usage_adds_provider_answers():
+    from agentcatalog.agent.chat import Usage
+
+    usage = Usage()
+    usage.add(USAGE)
+    usage.add(None)  # an answer without usage is not a call to count
+    usage.add({"input_tokens": 10, "output_tokens": 2})
+    assert usage.model_dump() == {
+        "calls": 2,
+        "input_tokens": 1010,
+        "cached_input_tokens": 400,
+        "output_tokens": 52,
+        "reasoning_tokens": 30,
+    }

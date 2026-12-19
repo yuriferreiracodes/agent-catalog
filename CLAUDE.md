@@ -43,7 +43,8 @@ backend/   Python 3.12, FastAPI, uv
     settings.py   all config from env vars
     llm.py        LLM client: structured outputs and tool calling (OpenAI), `default_llm()`
     e2e.py        end-to-end check on a real account through the running app's API -> evidence/<product>/e2e/
-    cli.py        `agentcatalog discover|verify|import|export|versions|diff|record|discover-private|run|e2e`
+    batch_replay.py  fresh agents re-run the read actions in batches -> evidence/<product>/replay-batch/
+    cli.py        `agentcatalog discover|verify|import|export|versions|diff|record|discover-private|run|e2e|replay-batch`
   tests/
 frontend/  React, TypeScript, Vite, lucide-react icons, Inter font (calls the backend on /api): App.tsx (sidebar, header,
            page by URL hash), pages Dashboard.tsx (Overview with the verification), Connect.tsx (Connections), Discovery,
@@ -66,6 +67,7 @@ uv run uvicorn agentcatalog.api.app:app --reload
 uv run agentcatalog discover https://www.brevo.com
 uv run agentcatalog verify                # must say PASS
 uv run agentcatalog e2e --api http://localhost:8000   # real account, read-only unless --allow-writes
+uv run agentcatalog replay-batch [--limit 10]         # fresh agents re-run read actions (costs LLM tokens)
 uv run agentcatalog import | export | versions | diff OLD NEW
 uv run ruff check . && uv run ruff format --check .
 uv run pytest -q                          # all tests (CI)

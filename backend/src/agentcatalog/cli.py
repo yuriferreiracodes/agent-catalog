@@ -9,6 +9,7 @@ uv run agentcatalog diff OLD NEW [--product brevo]
 uv run agentcatalog record https://app.brevo.com --url https://www.brevo.com [--explore 30 | --ai-steps 40] [--cdp URL]
 uv run agentcatalog discover-private FILE.har --url https://www.brevo.com
 uv run agentcatalog e2e [--api http://localhost:8000] [--allow-writes] [--cleanup]
+uv run agentcatalog replay-batch [--visibility private] [--limit 10] [--batch-size 10]
 uv run agentcatalog run ACTION_ID [--product brevo] [--inputs JSON] [--route public|private] [--yes] [--check JSON]
 """
 
@@ -293,6 +294,29 @@ def cmd_e2e(args: argparse.Namespace) -> int:
     return 0 if report.ok else 1
 
 
+def cmd_replay_batch(args: argparse.Namespace) -> int:
+    """Fresh agents re-run read actions on a real account through the running app, then the evidence export."""
+    from agentcatalog.batch_replay import run_batches, write_report, write_summary
+
+    product = _store(args.product).dir.name
+    ids = [i.strip() for i in args.ids.split(",") if i.strip()] if args.ids else None
+    try:
+        report = run_batches(args.api, product, args.visibility, args.offset, args.limit, args.batch_size, ids=ids)
+    except (RuntimeError, OSError) as exc:
+        raise CliError(f"batch replay stopped: {exc}") from None
+    directory = get_settings().evidence_dir / product / "replay-batch"
+    path = write_report(directory, report)
+    write_summary(directory)
+
+    async def work(repo: CatalogRepository) -> int:
+        await _export(repo, product, _store(product))
+        return 0
+
+    asyncio.run(_with_repo(work))
+    print(f"report: {path} -> {report.counts()}, tokens {dict(report.usage)}")
+    return 0
+
+
 def cmd_versions(args: argparse.Namespace) -> int:
     product = _store(args.product).dir.name
 
@@ -378,6 +402,16 @@ def main() -> None:
     ee.add_argument("--allow-writes", action="store_true", help="run the Eduardo request: creates a contact and a list")
     ee.add_argument("--cleanup", action="store_true", help="delete the test contact and list afterwards")
     ee.set_defaults(func=cmd_e2e)
+
+    rb = sub.add_parser("replay-batch", help="fresh agents re-run read actions on a real account, then export")
+    rb.add_argument("--product")
+    rb.add_argument("--api", default="http://localhost:8000", help="the running app (Docker: http://localhost:8000)")
+    rb.add_argument("--visibility", choices=["public", "private", "both"], help="only this visibility")
+    rb.add_argument("--offset", type=int, default=0, help="skip the first N read actions (sorted by id)")
+    rb.add_argument("--limit", type=int, help="run at most N read actions (start small to measure the cost)")
+    rb.add_argument("--batch-size", type=int, default=10, help="actions per fresh chat")
+    rb.add_argument("--ids", help="only these action ids, comma separated (for example to run some again)")
+    rb.set_defaults(func=cmd_replay_batch)
 
     dp = sub.add_parser("discover-private", help="find private actions in a HAR file from DevTools")
     dp.add_argument("har", help="HAR file (DevTools > Network > Save all as HAR)")

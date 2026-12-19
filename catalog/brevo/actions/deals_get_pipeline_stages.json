@@ -125,8 +125,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-181915.518fc5.deals_get_pipeline_stages.json",
+    "verified_at": "2026-12-19T18:19:15+00:00",
+    "note": "HTTP 200"
   }
 }

@@ -1,0 +1,115 @@
+{
+  "id": "20261219-171131.5f5452.contacts_add_contact_to_list",
+  "product": "brevo",
+  "catalog_version": 12,
+  "action_id": "contacts_add_contact_to_list",
+  "action_name": "Add existing contacts to a list",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/contacts/lists/8/contacts/add",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T17:11:31+00:00",
+  "duration_ms": 1230,
+  "outcome": "ok",
+  "message": "HTTP 201",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [
+    "contacts/failure: [] is valid under each of {'type': 'array', 'items': {'type': 'integer', 'format': 'int64'}}, {'type': 'array', 'items': {'type': 'string', 'format': 'email'}}"
+  ],
+  "verification": {
+    "action_id": "contacts_get_contacts_from_list",
+    "reason": "contacts_get_contacts_from_list shows the 1 sent value(s)",
+    "expected_status": null,
+    "expected_values": 1,
+    "passed": true,
+    "message": "checked with contacts_get_contacts_from_list: contacts_get_contacts_from_list shows the 1 sent value(s)",
+    "problems": [],
+    "attempts": 1
+  },
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "listId": 8
+    },
+    "body": {
+      "ids": [
+        9
+      ]
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/contacts/lists/8/contacts/add",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "ids": [
+            9
+          ]
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "contacts": {
+            "success": [
+              9
+            ],
+            "failure": []
+          }
+        }
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/contacts/lists/8/contacts",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "contacts": [
+            {
+              "id": 9,
+              "email": "***",
+              "emailBlacklisted": false,
+              "smsBlacklisted": false,
+              "whatsappBlacklisted": false,
+              "createdAt": "2026-12-19T18:11:28.208+01:00",
+              "modifiedAt": "2026-12-19T18:11:31.036+01:00",
+              "listIds": [
+                8
+              ],
+              "listUnsubscribed": [],
+              "attributes": {},
+              "subscriptions": {}
+            }
+          ],
+          "count": 1
+        }
+      }
+    }
+  ]
+}

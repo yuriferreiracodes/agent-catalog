@@ -181,9 +181,9 @@
   },
   "replay": {
     "status": "passed",
-    "by_fresh_agent": false,
-    "evidence": "evidence/brevo/replays/20261219-042258.cddeb3.get_profile_information.json",
-    "verified_at": "2026-12-19T04:22:58+00:00",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-182320.615dc7.get_profile_information.json",
+    "verified_at": "2026-12-19T18:23:20+00:00",
     "note": "HTTP 200"
   }
 }

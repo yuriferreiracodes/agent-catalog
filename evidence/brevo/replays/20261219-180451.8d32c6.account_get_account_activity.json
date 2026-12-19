@@ -1,0 +1,52 @@
+{
+  "id": "20261219-180451.8d32c6.account_get_account_activity",
+  "product": "brevo",
+  "catalog_version": 12,
+  "action_id": "account_get_account_activity",
+  "action_name": "Get user activity logs",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/organization/activities",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T18:04:51+00:00",
+  "duration_ms": 661,
+  "outcome": "http_error",
+  "message": "HTTP 400: Upgrade to Enterprise plan to access this API.",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "limit": 1,
+      "offset": 0
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/organization/activities?limit=1&offset=0",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "bad_request",
+          "message": "Upgrade to Enterprise plan to access this API."
+        }
+      }
+    }
+  ]
+}

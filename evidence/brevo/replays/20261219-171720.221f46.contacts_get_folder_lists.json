@@ -1,0 +1,64 @@
+{
+  "id": "20261219-171720.221f46.contacts_get_folder_lists",
+  "product": "brevo",
+  "catalog_version": 12,
+  "action_id": "contacts_get_folder_lists",
+  "action_name": "Get lists in a folder",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/contacts/folders/10/lists",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T17:17:20+00:00",
+  "duration_ms": 632,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "folderId": 10
+    },
+    "query": {
+      "limit": 50,
+      "offset": 0,
+      "sort": "desc"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/contacts/folders/10/lists?limit=50&offset=0&sort=desc",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "lists": [
+            {
+              "id": 11,
+              "name": "VIP Customers",
+              "uniqueSubscribers": 0,
+              "totalBlacklisted": 0,
+              "totalSubscribers": 0
+            }
+          ],
+          "count": 1
+        }
+      }
+    }
+  ]
+}

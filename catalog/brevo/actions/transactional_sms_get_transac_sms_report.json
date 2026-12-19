@@ -214,8 +214,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-182743.4d2689.transactional_sms_get_transac_sms_report.json",
+    "verified_at": "2026-12-19T18:27:43+00:00",
+    "note": "HTTP 200"
   }
 }

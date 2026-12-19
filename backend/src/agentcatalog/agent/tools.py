@@ -10,6 +10,7 @@ two meta tools, and the actions it chooses become real tools while the chat goes
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from typing import Any
@@ -159,6 +160,18 @@ def _parameters(action: Action) -> dict[str, Any]:
     return schema
 
 
+MAX_TOOL_NAME = 64  # the LLM API refuses longer function names
+
+
+def tool_name(action_id: str) -> str:
+    """The function name of an action: its id, or for a long id a prefix + a short hash, so it stays unique
+    and the agent's call can be mapped back to the action."""
+    if len(action_id) <= MAX_TOOL_NAME:
+        return action_id
+    digest = hashlib.sha1(action_id.encode()).hexdigest()[:8]
+    return f"{action_id[: MAX_TOOL_NAME - 9]}_{digest}"
+
+
 def action_tool(action: Action) -> dict[str, Any]:
     notes = [f"{action.method} {action.path}", f"effect: {action.effect}", f"visibility: {action.visibility}"]
     if action.requires_confirmation:
@@ -166,5 +179,5 @@ def action_tool(action: Action) -> dict[str, Any]:
     description = f"{action.name}. ({'; '.join(notes)})\n{action.description[:MAX_DESCRIPTION]}"
     return {
         "type": "function",
-        "function": {"name": action.id[:64], "description": description, "parameters": _parameters(action)},
+        "function": {"name": tool_name(action.id), "description": description, "parameters": _parameters(action)},
     }
