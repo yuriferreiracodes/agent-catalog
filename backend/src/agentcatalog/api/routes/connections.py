@@ -38,6 +38,8 @@ class ApiKeyIn(BaseModel):
 class SessionIn(BaseModel):
     curl: str = Field(min_length=10, max_length=64_000)
     hours: int = Field(default=SESSION_HOURS_DEFAULT, ge=1, le=SESSION_HOURS_MAX)
+    # the URL the user typed: with no catalog yet, it gives the product's domain
+    product_url: str | None = Field(default=None, max_length=2048)
 
     @field_validator("curl")
     @classmethod
@@ -82,9 +84,18 @@ async def connect_api_key(product: str, body: ApiKeyIn, connections: Connections
 
 @router.put("/{product}/session")
 async def connect_session(product: str, body: SessionIn, connections: Connections) -> ConnectionStatus:
-    """Take a request copied from the signed-in web app; keep its cookies if replaying it works."""
+    """Take a request copied from the signed-in web app; keep its cookies if replaying it works.
+    Works before discovery: the product's domain comes from the catalog, else from `product_url`."""
+    url = None
+    if body.product_url:
+        try:
+            url = normalize_url(body.product_url)
+        except ValueError as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc)) from None
+        if product_slug(product_name(url)) != product:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, f"{body.product_url} is not the product {product}")
     try:
-        return await connections.connect_session(product, body.curl, body.hours)
+        return await connections.connect_session(product, body.curl, body.hours, url)
     except NotFound as exc:
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
     except ConnectError as exc:

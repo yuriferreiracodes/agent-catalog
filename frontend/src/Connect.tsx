@@ -115,7 +115,7 @@ function SessionForm({ options, status, onSaved }: { options: AuthOptions; statu
     setBusy(true)
     setError(null)
     try {
-      onSaved(await api<ConnectionStatus>(`/api/connections/${status.product}/session`, { method: 'PUT', body: JSON.stringify({ curl, hours }) }))
+      onSaved(await api<ConnectionStatus>(`/api/connections/${status.product}/session`, { method: 'PUT', body: JSON.stringify({ curl, hours, product_url: options.product_url }) }))
       setCurl('')
     } catch (e) {
       setError(errorText(e))
@@ -204,7 +204,11 @@ function LoginMethods({ options }: { options: AuthOptions }) {
           <Badge tone="success">Supported</Badge>
         </li>
       </ul>
-      {!options.catalog_found && <p className="muted small">Run a public discovery first to find the API login methods.</p>}
+      {!options.catalog_found && (
+        <p className="muted small">
+          API login methods come from the product&apos;s API spec: run a public discovery in <a href="#/discovery">Discovery</a> to see them. The browser session works now.
+        </p>
+      )}
     </Panel>
   )
 }
@@ -214,7 +218,12 @@ function ConnectionPanels({ options, status, setStatus, busy }: { options: AuthO
   const session = status.session
   const apiKeyOptions = options.api.filter((o) => o.kind === 'apiKey')
   let apiBody: ReactNode
-  if (!options.catalog_found) apiBody = <Alert>No catalog for this product yet: run a public discovery first to see its API login methods.</Alert>
+  if (!options.catalog_found)
+    apiBody = (
+      <Alert>
+        API login methods come from the product&apos;s API spec. Run a public discovery in <a href="#/discovery">Discovery</a> to see them.
+      </Alert>
+    )
   else if (options.api.length === 0) apiBody = <Alert>The product&apos;s API spec lists no login method.</Alert>
   else
     apiBody = (
@@ -257,7 +266,8 @@ function ConnectionPanels({ options, status, setStatus, busy }: { options: AuthO
             <Validation test={session.test} />
           </dl>
         )}
-        {options.catalog_found ? <SessionForm options={options} status={status} onSaved={setStatus} /> : <Alert>Run a public discovery first.</Alert>}
+        {/* no catalog needed: the product's domain comes from the URL above */}
+        <SessionForm options={options} status={status} onSaved={setStatus} />
       </Panel>
     </div>
   )

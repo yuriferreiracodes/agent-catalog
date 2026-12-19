@@ -141,3 +141,40 @@ def test_options(client, monkeypatch):
     assert [a["id"] for a in found["api"]] == ["api-key"]
     assert found["browser"]["login_url"] == "https://app.acme.test/sign-in"
     assert client.get("/api/connections/options", params={"product_url": "ftp://x"}).status_code == 422
+
+
+@pytest.fixture
+def fresh(mongo_settings):
+    """A new install: no catalog yet."""
+    with TestClient(create_app(mongo_settings)) as c:
+        c.app.state.connections.client_factory = lambda: httpx.Client(transport=httpx.MockTransport(product))
+        yield c
+
+
+def test_a_session_connects_before_discovery_with_the_product_url(fresh):
+    """Connections comes first in the menu: the session needs only the URL the user typed."""
+    ok = fresh.put("/api/connections/acme/session", json={"curl": CURL, "product_url": "https://www.acme.test"})
+    assert ok.status_code == 200 and ok.json()["session"]["test"]["ok"]
+    creds = credentials_for(fresh.app.state.connections.vault, "acme")
+    assert creds.session_cookies["sid"].get_secret_value() == GOOD_SID
+
+
+@pytest.mark.parametrize(
+    ("body", "code", "error"),
+    [
+        ({"curl": CURL}, 404, "enter the product URL first"),
+        ({"curl": CURL.replace("app.acme.test", "app.evil.test"), "product_url": "acme.test"}, 400, "not to acme.test"),
+        ({"curl": CURL, "product_url": "https://www.other.test"}, 400, "is not the product acme"),
+        ({"curl": CURL, "product_url": "ftp://acme.test"}, 422, ""),
+    ],
+)
+def test_a_session_before_discovery_is_still_checked(fresh, body, code, error):
+    response = fresh.put("/api/connections/acme/session", json=body)
+    assert response.status_code == code and error in str(response.json()["detail"])
+    assert fresh.get("/api/connections/acme").json()["session"] is None
+
+
+def test_the_api_key_still_needs_a_catalog(fresh):
+    """API login methods come from the product's API spec, found by discovery."""
+    response = fresh.put("/api/connections/acme/api-key", json={"method_id": "api-key", "api_key": GOOD_KEY})
+    assert response.status_code == 404 and "run discovery first" in response.json()["detail"]
