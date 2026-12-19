@@ -1,0 +1,59 @@
+{
+  "id": "20261219-053410.9d0a86.contacts_get_lists",
+  "product": "brevo",
+  "catalog_version": 12,
+  "action_id": "contacts_get_lists",
+  "action_name": "Get all the lists",
+  "visibility": "both",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://segments-api.brevo.com/segment/lists",
+  "by_fresh_agent": false,
+  "started_at": "2026-12-19T05:34:10+00:00",
+  "duration_ms": 706,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://segments-api.brevo.com/segment/lists",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "folderName": "***",
+              "lists": [
+                {
+                  "id": 2,
+                  "name": "***"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
