@@ -14,13 +14,21 @@ menus, filters and "create" forms (never submitted) that only appear after a cli
 
 What the LLM gets: page paths, titles, element texts (emails and tokens hidden),
 API paths found so far. Never cookies, headers or captured data.
+
+"Submit forms" mode (off by default): one more step, `fill`, fills the open form with test
+values (`replaytest...`, chosen by code from each field's type, never personal data), and the
+form's save / create button may be clicked. The recorder holds every write back and answers
+`200 {}`, so the app goes on and nothing reaches the product: the write becomes a private
+action that is `not_run` until a user approves a real run and the app checks it.
 """
 
 from __future__ import annotations
 
+import contextlib
 import json
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -60,10 +68,80 @@ OBSERVE_JS = """() => {
   const dialog = [...document.querySelectorAll('[role=dialog], dialog[open], [aria-modal="true"]')]
     .some(d => { const b = d.getBoundingClientRect();
                  return b.width > 0 && b.height > 0 && !d.closest('[aria-hidden="true"]'); });
-  return {title: document.title, dialog,
+  const fields = [...document.querySelectorAll('input, textarea, select')].filter(f => {
+    const b = f.getBoundingClientRect();
+    return b.width > 0 && b.height > 0 && !f.disabled && !f.readOnly && !f.value &&
+           !['hidden', 'password', 'file', 'checkbox', 'radio', 'submit', 'button', 'image', 'reset'].includes(f.type);
+  }).length;
+  return {title: document.title, dialog, fields,
           headings: [...document.querySelectorAll('h1, h2')].slice(0, 6).map(h => h.innerText.trim().slice(0, 80)),
           elements: out};
 }"""
+
+# Runs in the page: the empty fields of the open dialog (or of the page's forms) a test value can go in.
+FIELDS_JS = """() => {
+  document.querySelectorAll('[data-ac-field]').forEach(e => e.removeAttribute('data-ac-field'));
+  const dialogs = [...document.querySelectorAll('[role=dialog], dialog[open], [aria-modal="true"]')]
+    .filter(d => { const b = d.getBoundingClientRect(); return b.width > 0 && b.height > 0; });
+  const root = dialogs.length ? dialogs[dialogs.length - 1] : document;
+  const skip = ['hidden', 'password', 'file', 'checkbox', 'radio', 'submit', 'button', 'image', 'reset',
+                'color', 'range'];
+  const out = []; let n = 0;
+  for (const f of root.querySelectorAll('input, textarea, select')) {
+    const b = f.getBoundingClientRect();
+    if (b.width === 0 || b.height === 0 || f.disabled || f.readOnly || f.value || skip.includes(f.type)) continue;
+    const label = f.labels && f.labels[0] ? f.labels[0].innerText : '';
+    const id = 'f' + (n++);
+    f.setAttribute('data-ac-field', id);
+    out.push({id, tag: f.tagName.toLowerCase(), type: (f.getAttribute('type') || '').toLowerCase(),
+              hint: [f.name, f.id, f.placeholder, f.getAttribute('aria-label'), label].join(' ').toLowerCase()});
+    if (n >= 20) break;
+  }
+  return out;
+}"""
+NO_VALUE_HINTS = ("phone", "tel", "mobile", "sms", "whatsapp", "password", "card", "iban", "cvv")
+
+
+def fill_value(field: dict[str, str], tag: str, today: str) -> str | None:
+    """A safe test value for one field, from its type and name; None leaves it empty.
+    Never a phone number or a password: nothing that could reach a real person or account."""
+    kind, hint = field.get("type", ""), field.get("hint", "")
+    if any(word in hint for word in NO_VALUE_HINTS) or kind == "tel":
+        return None
+    if kind == "email" or "mail" in hint:
+        return f"{tag}@example.com"
+    if kind == "number":
+        return "1"
+    if kind == "url" or "url" in hint or "website" in hint:
+        return f"https://example.com/{tag}"
+    if kind == "date":
+        return today
+    if kind == "datetime-local":
+        return f"{today}T10:00"
+    if kind == "time":
+        return "10:00"
+    return tag
+
+
+def fill_form(page: Any, tag: str) -> int:
+    """Fill the empty fields of the open form; returns how many were filled. Playwright types
+    like a user, so the app's own field events run (a value set by script is often ignored)."""
+    today = datetime.now(UTC).date().isoformat()
+    filled = 0
+    for item in page.evaluate(FIELDS_JS):
+        locator = page.locator(f'[data-ac-field="{item["id"]}"]').first
+        with contextlib.suppress(Exception):  # one odd field must not stop the form
+            if item["tag"] == "select":
+                if locator.locator("option").count() > 1:
+                    locator.select_option(index=1, timeout=3000)
+                    filled += 1
+                continue
+            value = fill_value(item, tag, today)
+            if value is not None:
+                locator.fill(value, timeout=3000)
+                filled += 1
+    return filled
+
 
 SYSTEM = """You explore a signed-in web app to find every business feature: what a user can see and do.
 The app records the network calls each screen makes, so the goal is to visit as many DIFFERENT
@@ -92,19 +170,45 @@ SCHEMA: dict[str, Any] = {
 }
 
 
-def llm_decider(llm: LLM) -> Decide:
+SUBMIT_SYSTEM = (
+    SYSTEM.replace("(forms are opened to see them, never submitted)", "(forms are opened, filled and submitted)")
+    + """
+
+This run also finds what users can CREATE and CHANGE. One more step:
+- fill: fill the open form with test values (the app picks them; element_id is null). Then click the
+  form's save / create / add / next button to submit it.
+Open "create / new / add / edit" forms of different features (a contact, a list, a campaign, a
+template, a deal...), fill and submit each one once. The app holds every write back and answers
+it with a fake success, so nothing reaches the product and the next screen may look empty: that
+is expected, move on to another feature."""
+)
+SUBMIT_SCHEMA: dict[str, Any] = {
+    **SCHEMA,
+    "properties": {
+        **SCHEMA["properties"],
+        "kind": {"type": "string", "enum": ["open", "click", "back", "done", "fill"]},
+    },
+}
+
+
+def llm_decider(llm: LLM, submit_forms: bool = False) -> Decide:
+    system, schema = (SUBMIT_SYSTEM, SUBMIT_SCHEMA) if submit_forms else (SYSTEM, SCHEMA)
+
     def decide(screen: dict[str, Any]) -> dict[str, Any]:
-        return llm.structured(SYSTEM, json.dumps(screen, ensure_ascii=False), SCHEMA, "next_step")
+        return llm.structured(system, json.dumps(screen, ensure_ascii=False), schema, "next_step")
 
     return decide
 
 
-def rules_decider() -> Decide:
+def rules_decider(submit_forms: bool = False) -> Decide:
     """No LLM: breadth first over what the screen offers. New pages from the navigation,
     then tabs and buttons of this page, then back. Less clever, same safety rules."""
 
     def decide(screen: dict[str, Any]) -> dict[str, Any]:
-        if screen["screen"]["dialog_open"]:
+        last = screen["recent_steps"][-1].get("did") if screen["recent_steps"] else None
+        if submit_forms and screen["screen"].get("empty_form_fields") and last not in ("fill", "back"):
+            return {"reason": "fill the form with test values", "kind": "fill", "element_id": None}
+        if screen["screen"]["dialog_open"] and not (submit_forms and last == "fill"):
             return {"reason": "close the dialog", "kind": "back", "element_id": None}
         visited = set(screen["visited_pages"])
         elements = screen["elements"]
@@ -197,6 +301,7 @@ def screen_for_llm(
             "title": _hide(str(observed.get("title", ""))[:100]),
             "headings": [_hide(h) for h in observed.get("headings", [])],
             "dialog_open": bool(observed.get("dialog")),
+            **({"empty_form_fields": int(observed.get("fields") or 0)} if policy.submit_forms else {}),
         },
         "elements": [
             {
@@ -220,13 +325,18 @@ def screen_for_llm(
 
 def _parse(answer: dict[str, Any]) -> Decision:
     kind = answer.get("kind")
-    if kind not in ("open", "click", "back", "done"):
+    if kind not in ("open", "click", "back", "done", "fill"):
         raise LLMError(f"unknown step kind {kind!r}")
     element_id = answer.get("element_id")
     return Decision(kind, str(element_id) if element_id else None, str(answer.get("reason", ""))[:200])
 
 
-def _act(page: Any, decision: Decision, element: Element | None, observed: dict[str, Any], start_url: str) -> None:
+def _act(
+    page: Any, decision: Decision, element: Element | None, observed: dict[str, Any], start_url: str, tag: str
+) -> int:
+    """Do the step; returns the number of fields filled (a `fill`), else 0."""
+    if decision.kind == "fill":
+        return fill_form(page, tag)
     if decision.kind == "open" and element is not None:
         page.goto(element.href, wait_until="domcontentloaded", timeout=30000)
     elif decision.kind == "click" and element is not None:
@@ -236,6 +346,7 @@ def _act(page: Any, decision: Decision, element: Element | None, observed: dict[
             page.keyboard.press("Escape")
         elif page.go_back(wait_until="domcontentloaded", timeout=30000) is None:
             page.goto(start_url, wait_until="domcontentloaded", timeout=30000)
+    return 0
 
 
 def explore_with_ai(
@@ -245,12 +356,15 @@ def explore_with_ai(
     decide: Decide,
     limits: Limits,
     emit: Emit = noop,
+    submit_forms: bool = False,
 ) -> Exploration:
-    policy = SafetyPolicy(recorder.domain)
+    policy = SafetyPolicy(recorder.domain, submit_forms)
     budget = Budget(limits)
     result = Exploration()
     page = context.new_page()
     recorder.hold_writes = True
+    recorder.fake_ok = submit_forms
+    tag = "replaytest" + datetime.now(UTC).strftime("%d%H%M")  # test values: never personal data
     failures = 0
     try:
         page.goto(start_url, wait_until="domcontentloaded", timeout=30000)
@@ -267,6 +381,12 @@ def explore_with_ai(
             f"AI exploration started on {_path(page.url)} (limits: {limits.max_steps} steps, "
             f"{limits.max_pages} pages, {int(limits.max_seconds)} s)",
         )
+        if submit_forms:
+            emit(
+                "explore",
+                f"submit forms mode: forms are filled with test values ({tag}...) and submitted; "
+                "every write is held back and answered 200 {}, nothing is sent",
+            )
 
         while (reason := budget.stop_reason()) is None:
             observed = page.evaluate(OBSERVE_JS)
@@ -303,7 +423,9 @@ def explore_with_ai(
             if decision.kind == "open" and element is not None:
                 result.opened.append(_path(element.href))
             try:
-                _act(page, decision, element, observed, start_url)
+                filled = _act(page, decision, element, observed, start_url, tag)
+                if decision.kind == "fill":
+                    step.text = f"{filled} fields"
                 settle(page)
             except Exception as exc:  # a click that times out or a page that fails must not stop the run
                 if element is not None:
@@ -332,6 +454,7 @@ def explore_with_ai(
             )
     finally:
         recorder.hold_writes = False
+        recorder.fake_ok = False
         page.close()
 
     result.entries, result.held, result.stop_reason = recorder.entries, recorder.held, reason
@@ -356,6 +479,7 @@ def ai_explore_with_session(
     decide: Decide,
     emit: Emit = noop,
     check: Callable[[str], None] = check_public_url,
+    submit_forms: bool = False,
 ) -> Exploration:
     with session_browser(start_url, cookies, user_agent, check) as (context, recorder):
-        return explore_with_ai(context, recorder, start_url, decide, limits, emit)
+        return explore_with_ai(context, recorder, start_url, decide, limits, emit, submit_forms)

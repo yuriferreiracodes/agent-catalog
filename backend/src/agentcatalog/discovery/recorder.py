@@ -11,8 +11,10 @@ Two ways, both produce HAR entries for `private.discover_private`:
 Safety rules (the user's real account):
 * Only navigation: it opens links, it never clicks buttons or fills forms.
 * Links that look dangerous (logout, delete, unsubscribe...) are skipped.
-* During auto-explore every write call (POST/PUT/PATCH/DELETE) to the product is
-  **held back**: recorded (so the action is found) but not sent, so no data changes.
+* During auto-explore every write call (POST/PUT/PATCH/DELETE) is **held back**, to any
+  domain: the product's own API calls are recorded (so the action is found), and nothing
+  is sent, so no data changes anywhere. With `fake_ok` (the "submit forms" mode) the page
+  gets a fake `200 {}` instead of an error, so a form can go on to its next screen.
 * Every request goes through the public-address check (no calls to private networks).
 * Images, fonts and media are not loaded (faster, and not needed).
 
@@ -62,6 +64,7 @@ class Recorder:
         self.domain = domain
         self.entries: list[dict[str, Any]] = []
         self.hold_writes = False
+        self.fake_ok = False  # answer a held write with 200 {} instead of an error ("submit forms" mode)
         self.held = 0
         self._check = resolve
         self._hosts: dict[str, bool] = {}
@@ -87,13 +90,22 @@ class Recorder:
         if request.resource_type in SKIP_RESOURCES or not self._public(request.url):
             route.abort("blockedbyclient")
             return
-        is_write = request.method not in READ_METHODS and request.resource_type in API_RESOURCES
-        if self.hold_writes and is_write and in_domain(request.url, self.domain):
-            self.held += 1
-            self.entries.append(_entry(request, None, None, not_sent=True))
-            route.abort("blockedbyclient")
+        if self.hold_writes and request.method not in READ_METHODS:
+            self._hold(route, request)
             return
         route.continue_()
+
+    def _hold(self, route: Any, request: Any) -> None:
+        """Never sent, whatever the domain or kind (fetch, a form post, a beacon): only the
+        product's own API calls are kept, they are what a catalog action is made of."""
+        api = request.resource_type in API_RESOURCES
+        if api and in_domain(request.url, self.domain):
+            self.held += 1
+            self.entries.append(_entry(request, None, None, not_sent=True))
+        if self.fake_ok and api:
+            route.fulfill(status=200, content_type="application/json", body="{}")
+        else:
+            route.abort("blockedbyclient")
 
     def _finished(self, request: Any) -> None:
         if request.resource_type not in API_RESOURCES or not in_domain(request.url, self.domain):

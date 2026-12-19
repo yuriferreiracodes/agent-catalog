@@ -87,6 +87,7 @@ function PrivateDiscovery({ ws }: { ws: Workspace }) {
   const [maxSteps, setMaxSteps] = useState(40)
   const [maxPages, setMaxPages] = useState(30)
   const [replace, setReplace] = useState(false)
+  const [submitForms, setSubmitForms] = useState(false)
   const [har, setHar] = useState<File | null>(null)
   const { run, error, running, start } = useStart()
   const session = ws.connection?.session
@@ -97,7 +98,14 @@ function PrivateDiscovery({ ws }: { ws: Workspace }) {
     void start(() =>
       api<Run>('/api/discoveries/private', {
         method: 'POST',
-        body: JSON.stringify({ product_url: productUrl, mode, max_pages: maxPages, max_steps: maxSteps, replace }),
+        body: JSON.stringify({
+          product_url: productUrl,
+          mode,
+          max_pages: maxPages,
+          max_steps: maxSteps,
+          replace,
+          submit_forms: mode === 'ai' && submitForms,
+        }),
       }),
     )
   }
@@ -150,6 +158,12 @@ function PrivateDiscovery({ ws }: { ws: Workspace }) {
                 </select>
               </label>
             </div>
+            {mode === 'ai' && (
+              <label className="check small">
+                <input type="checkbox" checked={submitForms} onChange={(e) => setSubmitForms(e.target.checked)} /> Also fill and submit forms
+                (finds private writes): test values only, and every write is held back, nothing is sent
+              </label>
+            )}
             <details className="box">
               <summary>Advanced settings</summary>
               <div className="stack">
@@ -185,9 +199,16 @@ function PrivateDiscovery({ ws }: { ws: Workspace }) {
                 <ShieldCheck size={14} /> Safety policy
               </summary>
               <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
-                <li>No typing, and no form is submitted.</li>
+                {submitForms && mode === 'ai' ? (
+                  <li>
+                    Forms are filled with test values (replaytest…, never a phone number or a password) and their save / create button is
+                    clicked. The write is recorded and answered with a fake success: it never reaches the product.
+                  </li>
+                ) : (
+                  <li>No typing, and no form is submitted.</li>
+                )}
                 <li>Nothing that looks like delete, send, pay, upgrade or logout is clicked.</li>
-                <li>Every write call is recorded but not sent, so your data does not change.</li>
+                <li>Every write call, to any domain, is recorded but not sent, so your data does not change.</li>
                 <li>The LLM only proposes the next step; the safety policy decides.</li>
               </ul>
             </details>

@@ -9,7 +9,7 @@ from typing import Annotated, Any, Literal
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request, status
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from agentcatalog.api.deps import (
     get_ai_explore,
@@ -55,11 +55,20 @@ class StartExplore(BaseModel):
     max_steps: int = Field(default=40, ge=1, le=300)  # ai mode
     max_minutes: int = Field(default=10, ge=1, le=60)  # ai mode
     replace: bool = False  # start fresh: drop private actions found by earlier runs
+    # ai mode only: also fill forms with test values and submit them, to find private writes.
+    # Every write is held back (not sent, to any domain) and answered with a fake 200 {}.
+    submit_forms: bool = False
 
     @field_validator("product_url")
     @classmethod
     def _product_url(cls, value: str) -> str:
         return normalize_url(value)
+
+    @model_validator(mode="after")
+    def _submit_needs_ai(self) -> StartExplore:
+        if self.submit_forms and self.mode != "ai":
+            raise ValueError("submit_forms needs the AI-guided mode (mode: ai)")
+        return self
 
 
 def start_url(session: dict[str, Any], product_url: str) -> str:
@@ -104,13 +113,13 @@ async def explore_with_session(
         limits = Limits(max_steps=body.max_steps, max_pages=body.max_pages, max_seconds=body.max_minutes * 60)
         if llm is None:
             emit("explore", "no LLM key (OPENAI_API_KEY): exploring with rules (tabs and menus too, no LLM)")
-            decide = rules_decider()
+            decide = rules_decider(body.submit_forms)
         else:
             emit("explore", f"AI exploration with {llm.name}")
-            decide = llm_decider(llm)
-        return ai_explore(start, cookies, user_agent, limits, decide, emit).entries
+            decide = llm_decider(llm, body.submit_forms)
+        return ai_explore(start, cookies, user_agent, limits, decide, emit, submit_forms=body.submit_forms).entries
 
-    origin = "ai-explore" if body.mode == "ai" else "explore"
+    origin = ("ai-explore-submit" if body.submit_forms else "ai-explore") if body.mode == "ai" else "explore"
     run = await runs.create(body.product_url, [], kind="private", origin=origin)
     record = record_ai if body.mode == "ai" else record_links
     background.add_task(run_private_discovery, run.id, runs, catalog, captures, record, origin, describe, body.replace)

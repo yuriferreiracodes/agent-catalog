@@ -27,8 +27,8 @@ def fake_explore(calls):
 
 
 def fake_ai_explore(calls):
-    def explore(start_url, cookies, user_agent, limits, decide, emit):
-        calls.append({"ai": start_url, "limits": limits, "decide": decide})
+    def explore(start_url, cookies, user_agent, limits, decide, emit, submit_forms=False):
+        calls.append({"ai": start_url, "limits": limits, "decide": decide, "submit_forms": submit_forms})
         emit("step", "step 1: click 'Lists' on /: +3 calls, 2 new endpoints")
         return Exploration(entries=acme_app(), stop_reason="test")
 
@@ -197,7 +197,18 @@ def test_ai_mode_runs_the_llm_explorer_with_limits(client):
     ]
 
 
-@pytest.mark.parametrize("body", [{"max_steps": 0}, {"max_minutes": 61}, {"mode": "random"}])
+def test_submit_forms_is_off_by_default_and_passed_through_when_asked(client):
+    connect_session(client)
+    client.app.dependency_overrides[get_llm] = lambda: FakeLLM()
+    finished(client, client.post("/api/discoveries/private", json={"product_url": URL}))
+    run = finished(client, client.post("/api/discoveries/private", json={"product_url": URL, "submit_forms": True}))
+    assert [c["submit_forms"] for c in client.calls] == [False, True]
+    assert run["status"] == "succeeded" and run["origin"] == "ai-explore-submit"
+
+
+@pytest.mark.parametrize(
+    "body", [{"max_steps": 0}, {"max_minutes": 61}, {"mode": "random"}, {"mode": "links", "submit_forms": True}]
+)
 def test_bad_limits_are_refused(client, body):
     assert client.post("/api/discoveries/private", json={"product_url": URL, **body}).status_code == 422
 

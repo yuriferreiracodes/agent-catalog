@@ -12,8 +12,15 @@ Three layers, from the screen to the network:
 2. **Limits** (`Limits`): steps, pages, LLM calls, time, and stopping after many
    useless steps in a row.
 3. **Network guard** (`recorder.Recorder.hold_writes`): even if a click slips
-   through, every write call to the product is recorded but **not sent**, and calls to
-   private addresses are blocked.
+   through, every write call (to any domain) is **not sent**, the product's own ones are
+   recorded, and calls to private addresses are blocked.
+
+"Submit forms" mode (`submit_forms=True`, off by default): to find the product's private
+*writes*, the explorer may also fill a form with test values (`fill`, values chosen by
+code, never by the LLM) and click its save / create button. Only the words that submit a
+form are allowed (save, submit, confirm, apply); destructive or costly ones (delete, send,
+publish, pay, invite...) stay refused. The network guard is what makes this safe: the
+write is recorded and answered with a fake `200 {}`, nothing reaches the product.
 """
 
 from __future__ import annotations
@@ -26,7 +33,7 @@ from urllib.parse import urlsplit
 
 from agentcatalog.discovery.recorder import LOGIN_PAGE, RISKY_LINK, follow_link
 
-Kind = Literal["click", "open", "back", "done"]
+Kind = Literal["click", "open", "back", "done", "fill"]
 
 # Words on buttons, menus and tabs that change or end something, or cost money, in the
 # languages a web app is most often shown in. Whole words only: "Senders" is not "send".
@@ -63,6 +70,15 @@ RISKY_WORDS = {
     "fatturazione|fatture|fattura|crediti|invita|condividi|connetti|installa|autorizza|stampa|chiama",
 }
 RISKY_TEXT = re.compile(r"\b(" + "|".join(RISKY_WORDS.values()) + r")\b", re.IGNORECASE)
+# Risky words that only submit a form: allowed in "submit forms" mode, where every write is held back.
+SUBMIT_WORDS = {
+    "save", "submit", "confirm", "apply",
+    "salvar", "gravar", "confirmar", "aplicar",
+    "guardar", "aprobar",
+    "enregistrer", "sauvegarder", "confirmer", "appliquer",
+    "speichern", "bestätigen", "anwenden",
+    "salva", "conferma", "applica",
+}  # fmt: skip
 UNSAFE_ROLES = {"textbox", "searchbox", "combobox", "checkbox", "radio", "switch", "slider", "spinbutton", "option"}
 UNSAFE_TAGS = {"input", "textarea", "select", "option", "label"}
 
@@ -142,8 +158,9 @@ class Budget:
 
 
 class SafetyPolicy:
-    def __init__(self, domain: str):
+    def __init__(self, domain: str, submit_forms: bool = False):
         self.domain = domain
+        self.submit_forms = submit_forms
         self.tried: set[str] = set()  # see tried_key
         self.failed: set[str] = set()  # elements whose click failed (covered, not clickable)
 
@@ -165,10 +182,13 @@ class SafetyPolicy:
         """Why this element must never be used, or None. Used to hide it from the LLM too."""
         if element.tag in UNSAFE_TAGS or element.role in UNSAFE_ROLES:
             return "form fields are never touched"
-        if element.type in ("submit", "reset", "file") or (element.in_form and element.tag == "button"):
+        if element.type in ("reset", "file"):
+            return "forms are never reset and files never uploaded"
+        submits = element.type == "submit" or (element.in_form and element.tag == "button")
+        if submits and not self.submit_forms:
             return "forms are never submitted"
         words = f"{element.text} {element.href}"
-        if RISKY_TEXT.search(element.text) or (element.href and RISKY_LINK.search(words)):
+        if self._risky_text(element.text) or (element.href and RISKY_LINK.search(words)):
             return "looks like it changes or ends something"
         if element.href and not element.href.startswith(("http://", "https://", "#", "/")):
             return "not a web link"  # javascript:, mailto:, tel:, data:
@@ -176,8 +196,22 @@ class SafetyPolicy:
             return "leaves the product, or a login or file link"
         return None
 
+    def _risky_text(self, text: str) -> bool:
+        found = {m.group(1).lower() for m in RISKY_TEXT.finditer(text)}
+        if self.submit_forms:
+            found -= SUBMIT_WORDS  # "Save" submits a form; the held-back write makes it safe
+        return bool(found)
+
     def check(self, decision: Decision, elements: dict[str, Element], page_key: str) -> Verdict:
         if decision.kind in ("back", "done"):
+            return Verdict(True)
+        if decision.kind == "fill":
+            if not self.submit_forms:
+                return Verdict(False, "forms are filled only in the 'submit forms' mode")
+            key = f"fill|{page_key}"
+            if key in self.tried:
+                return Verdict(False, "this form was already filled; click its save / create button")
+            self.tried.add(key)
             return Verdict(True)
         element = elements.get(decision.element_id or "")
         if element is None:

@@ -7,8 +7,14 @@ import time
 import httpx
 import pytest
 
-from agentcatalog.discovery.ai_explorer import SCHEMA, ai_explore_with_session, llm_decider, rules_decider
-from agentcatalog.discovery.recorder import SessionInvalid
+from agentcatalog.discovery.ai_explorer import (
+    SCHEMA,
+    ai_explore_with_session,
+    fill_value,
+    llm_decider,
+    rules_decider,
+)
+from agentcatalog.discovery.recorder import Recorder, SessionInvalid
 from agentcatalog.discovery.safety import Budget, Decision, Element, Limits, SafetyPolicy, to_elements
 from agentcatalog.llm import LLMError, OpenAIClient
 
@@ -279,3 +285,121 @@ def test_llm_decider_sends_a_strict_schema_and_reads_the_answer():
     failing = OpenAIClient("sk-test", "m", httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(429))))
     with pytest.raises(LLMError, match="429"):
         llm_decider(failing)({})
+
+
+# -- "submit forms" mode: fill and submit, every write held back --------------------------
+
+
+def test_submit_mode_allows_a_form_save_but_never_a_destructive_or_costly_button():
+    off, on = SafetyPolicy("acme.test"), SafetyPolicy("acme.test", submit_forms=True)
+    save = Element(id="s", tag="button", text="Save", type="submit", in_form=True)
+    assert off.element_risk(save) == "forms are never submitted"
+    assert on.element_risk(save) is None
+    for text in ("Delete all contacts", "Send campaign", "Save and send", "Publish", "Pay now", "Invite users"):
+        assert on.element_risk(Element(id="x", tag="button", text=text, in_form=True)) is not None, text
+    assert on.element_risk(Element(id="f", tag="input", text="Email")) == "form fields are never touched"
+    assert on.element_risk(Element(id="u", tag="input", text="CSV", type="file")) is not None
+
+
+def test_fill_is_refused_unless_the_mode_is_on_and_happens_once_per_page():
+    off, on = SafetyPolicy("acme.test"), SafetyPolicy("acme.test", submit_forms=True)
+    assert not off.check(Decision("fill"), {}, "/app").allowed
+    assert on.check(Decision("fill"), {}, "/app").allowed
+    assert not on.check(Decision("fill"), {}, "/app").allowed  # already filled: submit it
+    assert on.check(Decision("fill"), {}, "/app/lists").allowed
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [
+        ({"type": "email", "hint": "email"}, "replaytest1@example.com"),
+        ({"type": "text", "hint": "contact e-mail"}, "replaytest1@example.com"),
+        ({"type": "text", "hint": "list name"}, "replaytest1"),
+        ({"type": "number", "hint": "quantity"}, "1"),
+        ({"type": "url", "hint": ""}, "https://example.com/replaytest1"),
+        ({"type": "date", "hint": ""}, "2026-12-20"),
+        ({"type": "tel", "hint": "number"}, None),  # never a phone number: it could reach a person
+        ({"type": "text", "hint": "mobile phone"}, None),
+        ({"type": "text", "hint": "card number"}, None),
+    ],
+)
+def test_test_values_come_from_the_field_type_and_are_never_personal(field, value):
+    assert fill_value(field, "replaytest1", "2026-12-20") == value
+
+
+class FakeRoute:
+    def __init__(self):
+        self.did = None
+
+    def continue_(self):
+        self.did = "sent"
+
+    def abort(self, reason):
+        self.did = "aborted"
+
+    def fulfill(self, status, content_type, body):
+        self.did = f"faked {status} {body}"
+
+
+class FakeRequest:
+    def __init__(self, method, url, resource_type="fetch"):
+        self.method, self.url, self.resource_type = method, url, resource_type
+        self.headers, self.post_data = {"content-type": "application/json"}, '{"name": "x"}'
+
+
+@pytest.mark.parametrize("fake_ok", [False, True])
+def test_held_writes_never_leave_for_any_domain(fake_ok):
+    recorder = Recorder("acme.test", resolve=lambda url: None)
+    recorder.hold_writes, recorder.fake_ok = True, fake_ok
+    cases = {
+        "own api": FakeRequest("POST", "https://api.acme.test/contacts"),
+        "other domain": FakeRequest("POST", "https://tracker.other.test/collect"),
+        "form post": FakeRequest("POST", "https://app.acme.test/save", "document"),
+        "beacon": FakeRequest("POST", "https://api.acme.test/beacon", "ping"),
+        "read": FakeRequest("GET", "https://api.acme.test/contacts"),
+    }
+    done = {}
+    for name, request in cases.items():
+        route = FakeRoute()
+        recorder._route(route, request)
+        done[name] = route.did
+    fake = "faked 200 {}" if fake_ok else "aborted"
+    assert done == {
+        "own api": fake,
+        "other domain": fake,
+        "form post": "aborted",
+        "beacon": "aborted",
+        "read": "sent",
+    }
+    assert recorder.held == 1 and recorder.entries[0]["_notSent"]  # only the product's own API call is kept
+
+
+@needs_browser
+def test_submit_mode_fills_and_submits_a_form_and_the_write_is_held_back(app):
+    screens = []
+
+    def decide(screen):
+        screens.append(screen)
+        by_text = {e["text"]: e for e in screen["elements"]}
+        done = [s.get("did") for s in screen["recent_steps"]]
+        if "Create contact" in by_text and "fill" not in done:
+            return {"reason": "open the form", "kind": "click", "element_id": by_text["Create contact"]["id"]}
+        if screen["screen"].get("empty_form_fields") and "fill" not in done:
+            return {"reason": "fill it", "kind": "fill", "element_id": None}
+        if "Save" in by_text and "fill" in done and screen["recent_steps"][-1].get("element") != "Save":
+            return {"reason": "submit it", "kind": "click", "element_id": by_text["Save"]["id"]}
+        return {"reason": "all seen", "kind": "done", "element_id": None}
+
+    result = ai_explore_with_session(
+        f"{app}/app", SID, None, Limits(max_steps=10), decide, check=ALLOW_LOCAL, submit_forms=True
+    )
+    held = [e for e in result.entries if e.get("_notSent")]
+    assert [(e["request"]["method"], e["request"]["url"].removeprefix(app)) for e in held] == [
+        ("POST", "/api/v1/contacts")
+    ]
+    assert result.held == 1
+    assert [s.text for s in result.steps if s.kind == "fill"] == ["1 fields"]
+    hits = fake_web_app.Handler.hits
+    assert not [h for h in hits if h.startswith(("POST", "DELETE"))]  # found, never sent
+    seen = {e["text"] for s in screens for e in s["elements"]}
+    assert "Save" in seen and "Delete all contacts" not in seen and "Send campaign" not in seen
