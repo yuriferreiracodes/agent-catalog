@@ -28,6 +28,7 @@ from agentcatalog.catalog.model import (
     Action,
     ActionSummary,
     CatalogMeta,
+    Replay,
     Visibility,
     count_by_visibility,
     product_slug,
@@ -60,7 +61,10 @@ class NotFound(LookupError):
 
 
 def action_hash(action: Action) -> str:
-    canonical = json.dumps(action.model_dump(by_alias=True, exclude_none=True), sort_keys=True, ensure_ascii=False)
+    """What the action *is*. The replay result is not part of it: running an action must
+    not create a new catalog version."""
+    content = action.model_dump(by_alias=True, exclude_none=True, exclude={"replay"})
+    canonical = json.dumps(content, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(canonical.encode()).hexdigest()
 
 
@@ -95,6 +99,8 @@ class CatalogRepository:
         if latest is not None and latest.content_hash == content_hash:
             return latest, False
 
+        if latest is not None:
+            actions = await self._keep_replays(product, latest.version, actions, hashes)
         number = (latest.version if latest else 0) + 1
         counts = count_by_visibility(actions)
         version = CatalogVersion(
@@ -114,6 +120,30 @@ class CatalogRepository:
         # orphan actions that no version points to, never a version with missing actions
         await self.versions.insert_one(version.model_dump())
         return version, True
+
+    async def _keep_replays(
+        self, product: str, version: int, actions: list[Action], hashes: dict[str, str]
+    ) -> list[Action]:
+        """An action that did not change keeps its last replay result in the new version."""
+        cursor = self.actions.find(
+            {"product": product, "version": version, "action.replay.status": {"$ne": "not_run"}},
+            {"action_id": 1, "hash": 1, "action.replay": 1},
+        )
+        replays = {doc["action_id"]: (doc["hash"], doc["action"]["replay"]) async for doc in cursor}
+        kept = []
+        for action in actions:
+            found = replays.get(action.id)
+            if found and found[0] == hashes[action.id] and action.replay.status == "not_run":
+                action = action.model_copy(update={"replay": Replay.model_validate(found[1])})
+            kept.append(action)
+        return kept
+
+    async def set_replay(self, product: str, version: int, action_id: str, replay: Replay) -> None:
+        """The last replay result of an action, shown in the catalog (not part of its hash)."""
+        await self.actions.update_one(
+            {"product": product, "version": version, "action_id": action_id},
+            {"$set": {"action.replay": replay.model_dump(exclude_none=True)}},
+        )
 
     @staticmethod
     def _action_doc(product: str, version: int, action: Action, digest: str) -> dict[str, Any]:

@@ -4,7 +4,7 @@ An AI-powered system that discovers public APIs and private product actions, val
 
 Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system used to develop and test it.
 
-> Status: work in progress. Public discovery, verification, account connection and private discovery work; replay, the chat agent and the full UI are next.
+> Status: work in progress. Public discovery, verification, account connection, private discovery and the action executor (replay) work; the chat agent and the full UI are next.
 
 ## How it works (so far)
 
@@ -58,11 +58,44 @@ The pipeline (nothing product-specific):
 - **Deduplicate**: calls are grouped by endpoint; a new run replaces old captures of the same endpoint and keeps the others; ids are unique.
 - **Describe and classify** with an LLM when `OPENAI_API_KEY` is set: name, description, category, business action or noise (tracking, feature flags, UI), and whether it is the same as a documented public action. The LLM sees a value-free outline only; its `same_as` answer is accepted only if it is one of the candidate public actions with the same method. Without a key, simple rules from the path are used.
 - **Classify**: public / private / both (by path match, or the LLM's `same_as`).
-- **Evidence**: one redacted capture per action in `evidence/<product>/captures/<id>.json`: cookies dropped, auth/csrf headers `***`, values under sensitive keys `***`, emails / phones / tokens `***` (also inside longer texts and URL paths), the account owner's name, email and company hidden wherever they appear, long lists cut. `agentcatalog verify` scans the evidence with its own patterns and fails if anything looks like a secret or personal data.
+- **Evidence**: one redacted capture per action in `evidence/<product>/captures/<id>.json`: cookies dropped, auth/csrf headers `***`, values under sensitive keys `***` (and every value inside a sensitive object, like an `address`), emails / phones / tokens `***` (also inside longer texts and URL paths), the account owner's name, email and company hidden wherever they appear, long lists cut. `agentcatalog verify` scans the evidence with its own patterns and fails if anything looks like a secret or personal data.
 
 A run makes a new catalog version in MongoDB (private actions from earlier runs are kept; **Start fresh** / `replace` drops them). `agentcatalog export` writes the catalog files and the captures to commit.
 
 Known gaps: auto-explore only finds what pages load by themselves (reads); writes are found from held-back calls or a HAR/recording where you do them. Apps that keep the session token in browser storage instead of cookies cannot be auto-explored with a copied session (use the HAR or the recorder). Without an LLM key, names are rule-based and some noise stays.
+
+## Run an action (executor and replay)
+
+A catalog action runs over HTTP only (httpx), never by clicking in the product:
+
+```bash
+# in Docker the vault with your connection is in the backend container
+docker compose exec backend agentcatalog run get_account_permissions --product brevo
+docker compose exec backend agentcatalog run contacts_get_contacts --inputs '{"query": {"limit": 1}}' --show
+docker compose exec backend agentcatalog run contacts_get_lists --route private   # a `both` action, the web app way
+```
+
+or `POST /api/catalogs/{product}/actions/{id}/run` with `{"inputs": {...}, "confirm": false}`.
+
+1. **Safety first, nothing is sent until:**
+   - a write or delete has `confirm: true` (`--yes`); otherwise the outcome is `needs_confirmation`;
+   - the inputs match the action's JSON Schema (`invalid_input`, with the reason);
+   - the action has a credential we hold (`no_credentials`);
+   - the URL is on the product's own domain (`blocked`): a key or cookie never goes anywhere else.
+2. **Run**: public actions use the API key; private actions use the saved session (cookies + CSRF/auth headers + the same User-Agent). A `both` action uses the API when the key is connected, otherwise the web app's own endpoint with the session (`route` chooses).
+3. **Errors are explained**, so an agent can fix its inputs: `auth_failed` (401/403), `not_signed_in` (a redirect to login, or an HTML page instead of data), `http_error` with the product's own message (`HTTP 400: email is not valid`), `timeout`, `network_error`. Reads are retried once on 429/502/503/504 and timeouts (waiting `Retry-After`, max 5 s). **Writes are never sent twice.**
+4. **Check the answer**: the response is compared with the action's response schema. Differences are reported, not fatal (real APIs do not always match their spec: Brevo's `/account` answers `credits: 300`, the spec says string).
+5. **Check the real result in the product**: a 2xx only says the product accepted the request. After a write, another catalog action reads it back:
+   - create `POST /things` -> `GET /things/{new id}` must show the values we sent;
+   - update `PUT|PATCH /things/{id}` -> `GET /things/{id}` must show the new values;
+   - delete `DELETE /things/{id}` -> `GET /things/{id}` must answer 404.
+
+   The pair is found from the path shape, so it works for any product. When the catalog has no such read action, the caller can give its own check (`{"action_id", "inputs", "status", "contains"}`). A check may only run read actions, and it tries 3 times (some products show a change a moment later). A write with no possible check is `unverified`, not `passed`.
+6. **Evidence**: every call that was sent becomes a replay record (MongoDB `replays`; `agentcatalog export` writes `evidence/<product>/replays/<time>.<id>.<action>.json`): action, route, endpoint, outcome, schema problems, the check and its result, `by_fresh_agent`, and the redacted request and answer of the action and of the check (same redaction as captures; `agentcatalog verify` scans them). The action in the catalog gets `replay: {status, evidence, verified_at, by_fresh_agent}`. Running an action does not make a new catalog version, and an unchanged action keeps its replay result in the next version.
+
+Live runs (my account): `account_get_account` (public API), `contacts_get_lists` (`both`, through the web app endpoint `segments-api.brevo.com/segment/lists` with the session), `get_account_permissions` and `get_profile_information` (private), and a `404` read, all in `evidence/brevo/replays/`.
+
+Known gaps: the private route of a `both` action sends path values only (the web app's own query and body fields are not known). Request bodies other than JSON and forms (file uploads) are not supported. The read-back check needs REST-like paths; otherwise the caller gives the check.
 
 ## Catalog format
 
@@ -80,7 +113,7 @@ One folder per product, so the same tool can hold catalogs of several products:
 
 ### How an action is called
 
-An agent sends one input object, grouped by where each value goes: `{"path": {...}, "query": {...}, "header": {...}, "body": ...}`. The inputs are checked against the action's JSON Schema before any request is sent. Path values are URL-encoded. Credentials are never stored in the catalog: they are added at the end (API key header, bearer token or browser session). Actions that write or delete data need the user's confirmation.
+An agent sends one input object, grouped by where each value goes: `{"path": {...}, "query": {...}, "header": {...}, "body": ...}`. The inputs are checked against the action's JSON Schema before any request is sent. Path values are URL-encoded. Credentials are never stored in the catalog: they are added at the end (API key header, bearer token or browser session). Actions that write or delete data need the user's confirmation. See [Run an action](#run-an-action-executor-and-replay).
 
 ### Storage and versions
 
@@ -127,6 +160,7 @@ uv run agentcatalog export [--version N]            # MongoDB -> JSON files + re
 uv run agentcatalog discover-private app.har --url https://www.brevo.com   # private actions from a HAR
 uv run playwright install chromium                  # once, for the recorder
 uv run agentcatalog record https://app.brevo.com --url https://www.brevo.com --ai-steps 40
+uv run agentcatalog run get_account_permissions        # run one action with the connected account
 uv run pytest -q                                    # MongoDB tests are skipped if no MongoDB is running
 
 cd ../frontend
@@ -155,6 +189,9 @@ npm run dev                                         # UI on :5173
 | `DELETE` | `/api/connections/{product}` | Disconnect: delete the saved secrets. |
 | `POST` | `/api/discoveries/private` | `{product_url, mode: "ai"\|"links", max_steps, max_pages, max_minutes, replace}`: explore the web app with the connected session. Returns the run (`202`). |
 | `GET` | `/api/discoveries/{id}/events` | Live progress (Server-Sent Events): one `progress` event per run event, then `end`. |
+| `POST` | `/api/catalogs/{product}/actions/{id}/run` | `{inputs, route, confirm, check, auto_check, by_fresh_agent}`: run the action over HTTP with the connected account, check the result, save the replay. Returns the redacted replay record. |
+| `GET` | `/api/replays/{product}?action_id=&limit=` | Replay records, newest first. |
+| `GET` | `/api/replays/{product}/{replay_id}` | One replay record. |
 | `POST` | `/api/discoveries/private/har?product_url=&replace=` | Body: a HAR file (max 50 MB). Returns the run (`202`). |
 | `GET` | `/api/health` | MongoDB and catalog status. |
 

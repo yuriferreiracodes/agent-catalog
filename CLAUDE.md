@@ -36,14 +36,16 @@ backend/   Python 3.12, FastAPI, uv
                   service.py (run + store verifications), evidence_scan.py (no secrets / personal data in evidence)
     connections/  secrets.py (encrypted vault, log redaction), probe.py (test a key or session, cURL parser),
                   service.py (connect, status in MongoDB without secrets, credentials for the executor)
+    replay/       executor.py (action + inputs -> one HTTP call, safety checks, errors), checks.py (read the
+                  result back in the product), service.py (replay records in MongoDB -> evidence files)
     agent/        chat agent (later)
     settings.py   all config from env vars
     llm.py        LLM client with structured outputs (OpenAI), `default_llm()`
-    cli.py        `agentcatalog discover|verify|import|export|versions|diff|record|discover-private`
+    cli.py        `agentcatalog discover|verify|import|export|versions|diff|record|discover-private|run`
   tests/
 frontend/  React, TypeScript, Vite (calls the backend on /api)
 catalog/   the generated catalogs (committed), one folder per product: <product>/catalog.json, actions/, verification/
-evidence/  redacted captures and replay results (committed); evidence/raw/ is git-ignored
+evidence/  redacted captures and replay records (committed); evidence/raw/ is git-ignored
 docker-compose.yml   mongo + backend + frontend
 ```
 

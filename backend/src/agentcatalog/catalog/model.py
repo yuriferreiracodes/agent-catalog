@@ -20,7 +20,8 @@ from pydantic import BaseModel, Field
 
 Visibility = Literal["public", "private", "both"]
 Effect = Literal["read", "write", "delete"]
-ReplayStatus = Literal["not_run", "passed", "failed"]
+# unverified: the product accepted a change, but no read action could show it
+ReplayStatus = Literal["not_run", "passed", "failed", "unverified"]
 
 
 class Parameter(BaseModel):

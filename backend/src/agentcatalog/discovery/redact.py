@@ -26,9 +26,11 @@ from agentcatalog.discovery.endpoints import SAFE_EXAMPLE, Endpoint
 MAX_LIST = 3
 MAX_STRING = 200
 MAX_SAMPLES = 2
+CUT_MARK = re.compile(r"^\.\.\. \d+ more$")
 SENSITIVE_KEY = re.compile(
     r"pass(word|wd)?|secret|token|auth|cookie|session|csrf|api_?key|^key$|email|e_mail|phone|mobile|sms|whatsapp|"
-    r"name$|address|^ip$|ip_?address|iban|card|ssn|birth|company|organi[sz]ation|slug|owner|login|sender|signature",
+    r"name$|address|street|city|locality|zip_?code|postal|^ip$|ip_?address|iban|card|ssn|birth|company|organi[sz]ation|"
+    r"slug|owner|login|sender|signature",
     re.IGNORECASE,
 )
 # keys whose values identify the user or their company: these values are then hidden
@@ -61,13 +63,18 @@ EMBEDDED = re.compile(
 KEEP_RESPONSE_HEADERS = {"content-type"}
 
 
-def redact_value(value: Any, key: str = "") -> Any:
-    if key and SENSITIVE_KEY.search(key) and not isinstance(value, dict | list | bool) and value is not None:
+def redact_value(value: Any, key: str = "", hidden: bool = False) -> Any:
+    """`hidden`: we are inside a sensitive object (an `address`, an `owner`...): every value
+    in it is hidden, whatever its own key is (`{"address": {"locality": "..."}}`)."""
+    hidden = hidden or bool(key and SENSITIVE_KEY.search(key))
+    if hidden and not isinstance(value, dict | list | bool) and value is not None:
         return REDACTED
     if isinstance(value, dict):
-        return {k: redact_value(v, k) for k, v in value.items()}
+        return {k: redact_value(v, k, hidden) for k, v in value.items()}
     if isinstance(value, list):
-        cut = [redact_value(v, key) for v in value[:MAX_LIST]]
+        if value and isinstance(value[-1], str) and CUT_MARK.match(value[-1]):  # already cut: keep the count
+            return [redact_value(v, key, hidden) for v in value[:-1]] + [value[-1]]
+        cut = [redact_value(v, key, hidden) for v in value[:MAX_LIST]]
         return cut + ([f"... {len(value) - MAX_LIST} more"] if len(value) > MAX_LIST else [])
     if isinstance(value, str):
         if SENSITIVE_VALUE.match(value.strip()):
@@ -140,6 +147,16 @@ def redact_exchange(exchange: Exchange, personal: set[str] | None = None) -> dic
     # last step: no known secret may survive anywhere (headers we did not expect, odd fields)
     text = _hide(redactor.redact(json.dumps(sample, ensure_ascii=False)), personal or set())
     return json.loads(text)
+
+
+def redact_again(capture: dict[str, Any]) -> dict[str, Any]:
+    """Apply today's rules to a stored capture (redaction is idempotent): a capture saved
+    before a rule was added gets it on the next export."""
+    for sample in capture.get("samples", []):
+        for part in ("request", "response"):
+            if isinstance(sample.get(part), dict) and "body" in sample[part]:
+                sample[part]["body"] = redact_value(sample[part]["body"])
+    return capture
 
 
 def capture_record(

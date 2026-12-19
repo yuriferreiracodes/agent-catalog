@@ -8,6 +8,7 @@ uv run agentcatalog versions [--product brevo]
 uv run agentcatalog diff OLD NEW [--product brevo]
 uv run agentcatalog record https://app.brevo.com --url https://www.brevo.com [--explore 30 | --ai-steps 40] [--cdp URL]
 uv run agentcatalog discover-private FILE.har --url https://www.brevo.com
+uv run agentcatalog run ACTION_ID [--product brevo] [--inputs JSON] [--route public|private] [--yes] [--check JSON]
 """
 
 from __future__ import annotations
@@ -27,7 +28,9 @@ from agentcatalog.catalog.sync import export_catalog, import_catalog
 from agentcatalog.discovery.capture import load_har
 from agentcatalog.discovery.evidence import CaptureRepository, capture_ids, write_evidence
 from agentcatalog.discovery.public import discover_public
+from agentcatalog.discovery.redact import redact_again
 from agentcatalog.discovery.service import known_private_actions
+from agentcatalog.replay.service import ReplayRepository, write_replays
 from agentcatalog.settings import get_settings
 from agentcatalog.verify.evidence_scan import scan_evidence
 from agentcatalog.verify.report import render_markdown
@@ -83,9 +86,12 @@ async def _export(repo: CatalogRepository, product: str, store: CatalogStore, ve
     _, actions = await repo.load_all(product, found.version)
     ids = capture_ids(actions)
     captures = await CaptureRepository(repo.versions.database).get(product, ids)
+    captures = {k: redact_again(v) for k, v in captures.items()}
     missing = sorted(set(ids) - set(captures))
     count = write_evidence(get_settings().evidence_dir / product / "captures", captures)
-    print(f"{product}: exported version {found.version} to {store.dir} and {count} captures to evidence/")
+    replays = await ReplayRepository(repo.versions.database).list(product, limit=10_000)
+    written = write_replays(get_settings().evidence_dir / product / "replays", replays)
+    print(f"{product}: exported version {found.version} to {store.dir}, {count} captures and {written} replays")
     if missing:
         print(f"  warning: no capture stored for {', '.join(missing[:10])}")
 
@@ -175,8 +181,10 @@ def cmd_verify(args: argparse.Namespace) -> int:
     evidence = get_settings().evidence_dir / store.dir.name
     leaks = scan_evidence(evidence)
     private = sum(1 for a in actions if a.visibility != "public")
+    captures = len(list((evidence / "captures").glob("*.json")))
+    replays = len(list((evidence / "replays").glob("*.json")))
     print(
-        f"evidence: {len(list(evidence.rglob('*.json')))} captures for {private} private/both actions, "
+        f"evidence: {captures} captures for {private} private/both actions, {replays} replays, "
         f"{len(leaks)} problems -> {'PASS' if not leaks else 'FAIL'}"
     )
     for leak in leaks[:15]:
@@ -215,6 +223,51 @@ def cmd_export(args: argparse.Namespace) -> int:
     async def work(repo: CatalogRepository) -> int:
         await _export(repo, product, store, args.version)
         return 0
+
+    return asyncio.run(_with_repo(work))
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    """Run one action with the connected account (the vault in DATA_DIR), like a fresh agent would."""
+    from agentcatalog.connections.secrets import SecretVault
+    from agentcatalog.connections.service import credentials_for, default_client
+    from agentcatalog.replay.checks import Check
+    from agentcatalog.replay.service import ReplayService, RunRequest
+
+    product = _store(args.product).dir.name
+    try:
+        request = RunRequest(
+            inputs=json.loads(args.inputs),
+            route=args.route,
+            confirm=args.yes,
+            check=Check.model_validate_json(args.check) if args.check else None,
+            by_fresh_agent=args.fresh_agent,
+        )
+    except ValueError as exc:
+        raise CliError(f"bad --inputs or --check: {exc}") from None
+    settings = get_settings()
+    vault = SecretVault(settings.data_dir, settings.secret_key.get_secret_value() if settings.secret_key else None)
+
+    async def work(repo: CatalogRepository) -> int:
+        replays = ReplayRepository(repo.versions.database)
+        await replays.ensure_indexes()
+        service = ReplayService(repo, replays, lambda p: credentials_for(vault, p), default_client)
+        record = await service.run(product, args.action_id, request)
+        print(f"{record.action_id} via {record.route}: {record.outcome} ({record.message}) -> {record.status}")
+        if record.endpoint:
+            print(f"  {record.endpoint}  {record.duration_ms} ms")
+        for problem in record.schema_problems:
+            print(f"  response schema: {problem}")
+        if record.verification:
+            v = record.verification
+            print(f"  check: {'PASS' if v.passed else 'FAIL'} {v.message}")
+            for problem in v.problems:
+                print(f"    {problem}")
+        if record.sent:
+            print(f"  evidence: {record.evidence_path} (written by `agentcatalog export`)")
+        if args.show:
+            print(json.dumps(record.samples[0]["response"] if record.samples else None, indent=2)[:4000])
+        return 0 if record.status in ("passed", "unverified") else 1
 
     return asyncio.run(_with_repo(work))
 
@@ -286,6 +339,17 @@ def main() -> None:
     r.add_argument("--save-har", help="also save the raw capture (*.har, git-ignored)")
     r.add_argument("--replace", action="store_true", help="start fresh: drop private actions found before")
     r.set_defaults(func=cmd_record)
+
+    rn = sub.add_parser("run", help="run one action over HTTP with the connected account, check it, keep evidence")
+    rn.add_argument("action_id")
+    rn.add_argument("--product")
+    rn.add_argument("--inputs", default="{}", help='JSON: {"path": {...}, "query": {...}, "body": ...}')
+    rn.add_argument("--route", choices=["public", "private"], help="for `both` actions: API key or web app session")
+    rn.add_argument("--yes", action="store_true", help="confirm an action that changes data")
+    rn.add_argument("--check", help='JSON: {"action_id": ..., "inputs": {...}, "status": 404, "contains": [...]}')
+    rn.add_argument("--fresh-agent", action="store_true", help="mark the replay as done by a fresh agent")
+    rn.add_argument("--show", action="store_true", help="print the redacted answer")
+    rn.set_defaults(func=cmd_run)
 
     dp = sub.add_parser("discover-private", help="find private actions in a HAR file from DevTools")
     dp.add_argument("har", help="HAR file (DevTools > Network > Save all as HAR)")
