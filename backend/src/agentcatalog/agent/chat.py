@@ -22,6 +22,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 from pymongo.asynchronous.database import AsyncDatabase
 
+from agentcatalog.agent.grounding import ChatItems, Ref, check, problems
 from agentcatalog.agent.tools import MAX_LOADED, META_TOOLS, action_tool, search, summary
 from agentcatalog.catalog.model import Action
 from agentcatalog.catalog.repository import CatalogRepository, NotFound
@@ -49,11 +50,13 @@ How to work:
    (a list, a folder...), do not use another one: create it if the user's request needs it, or tell the user.
 5. Use every detail the user gave, in the place the action and the account expect
    (for example a person's first name in the account's first-name attribute).
-6. Call actions that change data directly. The app asks the user to approve them; do not ask in text first.
+6. Before a write, the app checks every id you send against what this chat has read. If it answers
+   "blocked", fix the ids (read, or create the missing item) instead of sending the same call again.
+7. Call actions that change data directly. The app asks the user to approve them; do not ask in text first.
    If the user declines, do not try again unless they ask.
-7. If an action fails, read the message, fix the inputs and try again, or explain the problem.
-8. At the end, say in a few short sentences what you did, and how the result was checked
-   (the "check" field of each result).
+8. If an action fails, read the message, fix the inputs and try again, or explain the problem.
+9. At the end, say in a few short sentences what you did, and how the result was checked
+   (the "check" field of each result). Name items as the results name them ("ids_used"), never as you expected.
 
 The catalog has {count} actions. Categories: {categories}. Today is {today}."""
 
@@ -67,12 +70,13 @@ class Pending(BaseModel):
     method: str
     path: str
     inputs: dict[str, Any]
+    refs: list[Ref] = Field(default_factory=list)  # the ids it sends, with names and warnings
 
 
 class Step(BaseModel):
     """What the user sees: messages and every tool call with its outcome."""
 
-    kind: Literal["user", "assistant", "search", "load", "action", "declined", "error"]
+    kind: Literal["user", "assistant", "search", "load", "action", "declined", "blocked", "error"]
     text: str = ""
     action_id: str | None = None
     outcome: str | None = None
@@ -97,6 +101,7 @@ class Chat(BaseModel):
     loaded: list[str] = Field(default_factory=list)
     steps: list[Step] = Field(default_factory=list)
     waiting: Waiting | None = None
+    blocked: list[str] = Field(default_factory=list)  # writes sent back once for bad ids
 
 
 class ChatView(BaseModel):
@@ -145,7 +150,7 @@ def _json(value: Any) -> str:
     return redactor.redact(text)  # a known secret never reaches the LLM
 
 
-def tool_result(record: ReplayRecord, result: Result) -> str:
+def tool_result(record: ReplayRecord, result: Result, refs: list[Ref] | None = None) -> str:
     """What the LLM gets back: the real answer (it needs ids and names), cut, with secrets removed."""
     call = result.call
     payload: dict[str, Any] = {
@@ -158,6 +163,8 @@ def tool_result(record: ReplayRecord, result: Result) -> str:
         payload["check"] = ("passed: " if record.verification.passed else "failed: ") + record.verification.message
         if record.verification.problems:
             payload["check_problems"] = record.verification.problems
+    if refs:
+        payload["ids_used"] = [{"field": r.field, "id": r.id, "name": r.name} for r in refs]
     if call and call.body is not None:
         payload["response"] = call.body
     return _json(payload)
@@ -201,7 +208,9 @@ class Agent:
         chat.steps.append(Step(kind="load", text=", ".join(known) or "nothing"))
         return _json({"loaded": [summary(self.by_id[i]) for i in known], "unknown_ids": unknown})
 
-    async def _run_action(self, chat: Chat, action: Action, inputs: dict[str, Any], confirmed: bool) -> str:
+    async def _run_action(
+        self, chat: Chat, action: Action, inputs: dict[str, Any], confirmed: bool, refs: list[Ref] | None = None
+    ) -> str:
         record, result = await self.run(action.id, inputs, confirmed)
         chat.steps.append(
             Step(
@@ -215,7 +224,7 @@ class Agent:
                 route=record.route,
             )
         )
-        return tool_result(record, result)
+        return tool_result(record, result, refs)
 
     async def _call(self, chat: Chat, call: dict[str, Any], waiting: Waiting) -> None:
         call_id, name = call["id"], call["function"]["name"]
@@ -235,6 +244,15 @@ class Agent:
         elif (action := self.by_id.get(name)) is None:
             waiting.results[call_id] = _json({"error": f"unknown tool {name}: use search_actions"})
         elif action.requires_confirmation:
+            refs = self._refs(chat, waiting, args)
+            key = f"{action.id}:{json.dumps(args, sort_keys=True)}"
+            if (found := problems(refs)) and key not in chat.blocked:
+                chat.blocked.append(key)  # once: the same call again goes to the user, with the warning
+                chat.steps.append(Step(kind="blocked", action_id=action.id, text="; ".join(found)))
+                waiting.results[call_id] = _json(
+                    {"outcome": "blocked", "message": "not run, not shown to the user: fix the ids", "problems": found}
+                )
+                return
             waiting.pending.append(
                 Pending(
                     call_id=call_id,
@@ -245,6 +263,7 @@ class Agent:
                     method=action.method,
                     path=action.path,
                     inputs=args,
+                    refs=refs,
                 )
             )
         else:
@@ -255,13 +274,21 @@ class Agent:
                 return
             waiting.results[call_id] = self._reads[key] = await self._run_action(chat, action, args, confirmed=False)
 
+    @staticmethod
+    def _refs(chat: Chat, waiting: Waiting, args: dict[str, Any]) -> list[Ref]:
+        """The write's ids against everything read so far, this round's reads included."""
+        this_round = [{"role": "tool", "tool_call_id": k, "content": v} for k, v in waiting.results.items()]
+        items = ChatItems.from_messages(chat.messages + this_round)
+        said = " ".join(str(m.get("content") or "") for m in chat.messages if m.get("role") == "user")
+        return check(args, items, said)
+
     async def _resolve(self, chat: Chat, approve: bool, reason: str) -> None:
         waiting = chat.waiting
         assert waiting is not None
         for item in waiting.pending:
             if approve:
                 waiting.results[item.call_id] = await self._run_action(
-                    chat, self.by_id[item.action_id], item.inputs, confirmed=True
+                    chat, self.by_id[item.action_id], item.inputs, confirmed=True, refs=item.refs
                 )
             else:
                 chat.steps.append(Step(kind="declined", action_id=item.action_id, text=reason))

@@ -4,7 +4,9 @@ A capture proves the web app really made the call, so it keeps the shape of the
 request and answer. It never keeps credentials or personal data:
 
 * headers: cookies dropped, auth/csrf/token headers become *** (`scrub_headers`);
-* values under sensitive keys (password, token, email, phone, name...) become ***;
+* values under sensitive keys (password, token, email, phone, a person's name...) become ***;
+  an item's own `name` (a list, a folder) stays, so a reader can see which item was used,
+  unless the object is a person (it also has an email, a phone or a first name...);
 * any string that looks like an email, phone, token or IP becomes ***;
 * every known secret (vault, capture cookies) is replaced again as a last step;
 * long lists are cut to a few items.
@@ -29,7 +31,7 @@ MAX_SAMPLES = 2
 CUT_MARK = re.compile(r"^\.\.\. \d+ more$")
 SENSITIVE_KEY = re.compile(
     r"pass(word|wd)?|secret|token|auth|cookie|session|csrf|api_?key|^key$|email|e_mail|phone|mobile|sms|whatsapp|"
-    r"name$|address|street|city|locality|zip_?code|postal|^ip$|ip_?address|iban|card|ssn|birth|company|organi[sz]ation|"
+    r"(first|last|full|display|user|given|family|middle|nick|sur|account|contact)_?name$|address|street|city|locality|zip_?code|postal|^ip$|ip_?address|iban|card|ssn|birth|company|organi[sz]ation|"
     r"slug|owner|login|sender|signature",
     re.IGNORECASE,
 )
@@ -61,6 +63,13 @@ EMBEDDED = re.compile(
     re.IGNORECASE,
 )
 KEEP_RESPONSE_HEADERS = {"content-type"}
+PAGING_KEY = re.compile(r"^(limit|offset|page|per_?page|page_?size|size|skip|take|top|start)$", re.IGNORECASE)
+PAGING_VALUE = re.compile(r"^\d{1,6}$")
+
+
+def _is_person(value: dict[str, Any]) -> bool:
+    """An object about a person: its bare `name` is the person's name."""
+    return any(PERSON_KEY.search(k) or SENSITIVE_KEY.search(k) and re.search("name", k, re.I) for k in value)
 
 
 def redact_value(value: Any, key: str = "", hidden: bool = False) -> Any:
@@ -70,7 +79,8 @@ def redact_value(value: Any, key: str = "", hidden: bool = False) -> Any:
     if hidden and not isinstance(value, dict | list | bool) and value is not None:
         return REDACTED
     if isinstance(value, dict):
-        return {k: redact_value(v, k, hidden) for k, v in value.items()}
+        person = _is_person(value)
+        return {k: redact_value(v, k, hidden or (person and k.lower() == "name")) for k, v in value.items()}
     if isinstance(value, list):
         if value and isinstance(value[-1], str) and CUT_MARK.match(value[-1]):  # already cut: keep the count
             return [redact_value(v, key, hidden) for v in value[:-1]] + [value[-1]]
@@ -85,11 +95,17 @@ def redact_value(value: Any, key: str = "", hidden: bool = False) -> Any:
 
 
 def redact_url(url: str) -> str:
-    """Query values are kept only when they are plain words (`objectType=contact`); tokens
+    """Query values are kept only when they are plain words (`objectType=contact`) or small
+    paging numbers (`limit=50`); tokens
     and emails in the path are hidden too (some apps put keys in the path)."""
     parts = urlsplit(url)
     path = EMBEDDED.sub(REDACTED, parts.path)
-    query = [(k, v if SAFE_EXAMPLE.match(v) else REDACTED) for k, v in parse_qsl(parts.query, keep_blank_values=True)]
+
+    def keep(key: str, value: str) -> bool:
+        return bool(SAFE_EXAMPLE.match(value) or (PAGING_KEY.match(key) and PAGING_VALUE.match(value)))
+
+    pairs = parse_qsl(parts.query, keep_blank_values=True)
+    query = [(k, v if keep(k, v) else REDACTED) for k, v in pairs]
     return urlunsplit((parts.scheme, parts.netloc, path, urlencode(query, safe="*"), ""))
 
 

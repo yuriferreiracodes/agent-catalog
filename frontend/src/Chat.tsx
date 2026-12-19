@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Bot, CircleX, Hand, LoaderCircle, MessageSquare, Plus, Search, Send, ShieldCheck, User, Wrench, Zap } from 'lucide-react'
+import { Bot, CircleX, Hand, ShieldAlert, LoaderCircle, MessageSquare, Plus, Search, Send, ShieldCheck, User, Wrench, Zap } from 'lucide-react'
 import { api, errorText } from './api'
 import type { Workspace } from './App'
 import { routeLabel } from './format'
@@ -8,7 +8,7 @@ import { ReplayById } from './ReplayView'
 import { Badge, Empty, ErrorAlert, MethodBadge, PageHead, Panel, ReplayBadge, VisibilityBadge } from './ui'
 
 type Step = {
-  kind: 'user' | 'assistant' | 'search' | 'load' | 'action' | 'declined' | 'error'
+  kind: 'user' | 'assistant' | 'search' | 'load' | 'action' | 'declined' | 'blocked' | 'error'
   text: string
   action_id: string | null
   outcome: string | null
@@ -26,7 +26,9 @@ type Pending = {
   method: string
   path: string
   inputs: Record<string, unknown>
+  refs: Ref[]
 }
+type Ref = { field: string; id: string; name: string | null; warning: string | null }
 type ChatView = { id: string; product: string; model: string; loaded: string[]; steps: Step[]; pending: Pending[] }
 
 const SUGGESTIONS = ['Which lists do I have, and how many contacts?', 'What permissions and limits does my account have?']
@@ -105,6 +107,14 @@ function StepView({ step, product }: { step: Step; product: string }) {
         <div className="toolcall declined">
           <div className="line">
             <Hand size={14} /> <code>{step.action_id}</code> not run: {step.text}
+          </div>
+        </div>
+      )
+    case 'blocked':
+      return (
+        <div className="toolcall blocked">
+          <div className="line">
+            <ShieldAlert size={14} /> <code>{step.action_id}</code> sent back to the agent: {step.text}
           </div>
         </div>
       )
@@ -226,6 +236,19 @@ export default function Chat({ ws }: { ws: Workspace }) {
                             <span className="wrap-any">{p.path}</span>
                           </span>
                         </div>
+                        {p.refs.length > 0 && (
+                          <ul className="refs">
+                            {p.refs.map((r) => (
+                              <li key={`${r.field}:${r.id}`} className={r.warning ? 'warn' : undefined}>
+                                <code>
+                                  {r.field} {r.id}
+                                </code>{' '}
+                                = {r.name ? <strong>{r.name}</strong> : <span className="muted">no name read</span>}
+                                {r.warning && <div className="small">{r.warning}</div>}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                         <pre>{JSON.stringify(p.inputs, null, 2)}</pre>
                       </div>
                     ))}
