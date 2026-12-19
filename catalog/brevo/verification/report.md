@@ -56,9 +56,9 @@
 
 ## Catalog
 
-- Actions: 369
-- By visibility: both 17, private 45, public 307
-- By replay status: failed 25, not_run 243, passed 100, unverified 1
+- Actions: 370
+- By visibility: both 17, private 46, public 307
+- By replay status: failed 25, not_run 221, passed 121, unverified 3
 
 ## What was compared
 

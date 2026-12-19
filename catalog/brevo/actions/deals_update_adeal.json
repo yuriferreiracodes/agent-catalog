@@ -165,8 +165,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-184709.cd35ec.deals_update_adeal.json",
+    "verified_at": "2026-12-19T18:47:09+00:00",
+    "note": "checked with deals_get_adeal: the item shows the new values"
   }
 }

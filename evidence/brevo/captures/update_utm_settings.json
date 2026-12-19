@@ -1,0 +1,33 @@
+{
+  "action_id": "update_utm_settings",
+  "endpoint": "PATCH https://marketing-common-api.brevo.com/settings/utm-settings",
+  "captured_at": "2026-12-19T18:48:01+00:00",
+  "origin": "har",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "PATCH",
+        "url": "https://marketing-common-api.brevo.com/settings/utm-settings",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "content-type": "application/json",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/"
+        },
+        "body": {
+          "utmTrackingEnabled": true
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": "text/xml"
+        },
+        "body": null
+      }
+    }
+  ]
+}

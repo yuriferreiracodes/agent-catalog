@@ -197,8 +197,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-184641.0f4e2c.companies_update_acompany.json",
+    "verified_at": "2026-12-19T18:46:41+00:00",
+    "note": "checked with companies_get_acompany: the item shows the new values"
   }
 }

@@ -8,11 +8,11 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 
 | | |
 | --- | --- |
-| Catalog | **369 actions**: 307 `public` (documented API only), 17 `both` (documented, and the web app uses them too), 45 `private` (only in the signed-in web app) |
+| Catalog | **370 actions**: 307 `public` (documented API only), 17 `both` (documented, and the web app uses them too), 46 `private` (only in the signed-in web app) |
 | Public API coverage | **324/324** official operations, 100% exact, 0 mismatches, 0 missing, 0 duplicates ([report](catalog/brevo/verification/report.md)), checked by an independent verifier and live in CI |
-| Private actions | found by an AI-guided explorer in the real web app, named and classified by an LLM, each with a redacted capture ([evidence/brevo/captures](evidence/brevo/captures)) |
+| Private actions | found by an AI-guided explorer in the real web app (reads) and from a HAR of a change made on purpose (the UTM settings write), named and classified by an LLM, each with a redacted capture ([evidence/brevo/captures](evidence/brevo/captures)) |
 | Execution | a **fresh agent** ran public and private actions over HTTP with my account; every private endpoint refused the same call **without** the session (HTTP 401/403) ([end-to-end report](evidence/brevo/e2e/report.md), [replays](evidence/brevo/replays)) |
-| Fresh agent replay | **94 of 172 read actions** passed on a real account, each run by a new chat that knows only the catalog: **40/44 private**, 14/16 both, 40/112 public. The rest: 53 not run because the account has no such item (no workflow, loyalty program, deal...: no real id to use), 25 refused by the product (mostly the free plan, HTTP 403) ([summary](evidence/brevo/replay-batch/summary.md)) |
+| Fresh agent replay | **94 of 172 read actions** passed on a real account, each run by a new chat that knows only the catalog: **40/44 private**, 14/16 both, 40/112 public. The rest: 53 not run because the account has no such item (no workflow, loyalty program, deal...: no real id to use), 25 refused by the product (mostly the free plan, HTTP 403). **Writes**: 9 create-change-delete scenarios, 25 of 27 write actions checked in the product (the 2 others: an attribute has no read action to check it), every test item deleted and read back as gone (404). **Private write**: a fresh agent turned UTM tracking on and off from a plain request, over the web app API with the session, checked by reading the settings back ([summary](evidence/brevo/replay-batch/summary.md)) |
 | Safety | writes need approval (agent, UI, API), exploration never sends a write, credentials only go to the product's domain, no secrets or personal data in the repository |
 
 ## Review it
@@ -47,7 +47,10 @@ cd backend
 uv run agentcatalog replay-batch --limit 10          # a small run first: the report shows the LLM tokens (cost)
 uv run agentcatalog replay-batch                     # all read actions (Brevo: 172, about 15 minutes)
 uv run agentcatalog replay-batch --ids a,b           # some actions again, for example after a fix
+uv run agentcatalog replay-batch --writes scenarios/brevo-writes.json   # create, change and delete test items
 ```
+
+**Writes** come from a scenario file (data, one per product): each scenario is one plain request such as *"Create a contact folder named {tag}, rename it to {tag}-b, then delete it"*, given to a new chat. The script approves the plan (the flag is the owner's approval, like `e2e --allow-writes`); the app checks every write in the product, and a delete passes only when the item reads back as gone (404), so nothing is left in the account. No scenario sends email or SMS.
 
 Each run writes a report with one line per action (result, reason, evidence file) and the LLM tokens used, and `summary.md` keeps the latest result of each action over all runs: [evidence/brevo/replay-batch](evidence/brevo/replay-batch). When the agent did not run an action, its own reason is kept (for example "automation_list_workflows returned 0 workflows, so no real workflowId exists"): it never invents an id. The full Brevo run used about 3.2M input tokens (75% cached) and 56k output tokens with `gpt-5.4`.
 
@@ -293,7 +296,7 @@ Discovery only calls public internet addresses. Every request, redirects include
 
 ## Known gaps and trade-offs
 
-- **Private writes**: exploration never submits forms, so private write actions are learned from the requests the web app *tried* to send (held back, not sent): their answers are unknown. In Brevo only one private write was found, and it is really a search (`POST /api/email/logs`); it runs, but it is `unverified` (no read action shows a search). Real private writes (for example creating something only the web app can create) need a recording or HAR where the user does them on purpose. The end-to-end write demo uses public actions for that reason; the private demo uses reads, proven private by the refused call without credentials.
+- **Private writes**: exploration never submits forms, so it does not change data by itself; private write actions come from the requests the web app *tried* to send (held back, not sent, so their answers are unknown) or from a HAR where the user makes the change on purpose. In Brevo one private write was captured that way (`update_utm_settings`, `PATCH /settings/utm-settings`): a fresh agent runs it from a plain request and the app checks it with `get_utm_settings`, no CSRF token needed. Other private writes need the same step (one HAR per change); `log_email_activity` is really a search (`POST /api/email/logs`) and stays `unverified`.
 - **Effect by method**: an action's effect (read / write / delete) comes from its HTTP method, so a `POST` search is a "write" and asks for approval.
 - **`both` actions through the web app** send path values only: the web app's own query and body fields are not known well enough to send the public inputs there.
 - **Read-back checks** need REST-like paths (`POST /things` + `GET /things/{id}`); otherwise the caller gives its own check, or the result is `unverified`.

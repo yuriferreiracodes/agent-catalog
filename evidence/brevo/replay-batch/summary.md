@@ -1,15 +1,16 @@
 # Batch replay by fresh agents: summary
 
-172 read actions, latest result of each over 2 run(s) (20261219T181304, 20261219T183149). `passed` means a fresh agent ran it on a real account and the product answered with data; `not_run` gives the agent's reason (most often: the account has no such item, so there is no real id to use).
+199 actions, latest result of each over 4 run(s) (20261219T181304, 20261219T183149, 20261219T184243, 20261219T185044). `passed` means a fresh agent ran it on a real account and the product answered with data; `not_run` gives the agent's reason (most often: the account has no such item, so there is no real id to use). Writes come from create-change-delete scenarios; a write passes only when the app read the change back in the product.
 
-| Visibility | passed | unverified | failed | not_run | total |
+| Kind, visibility | passed | unverified | failed | not_run | total |
 | --- | --- | --- | --- | --- | --- |
-| both | 14 | 0 | 2 | 0 | 16 |
-| private | 40 | 0 | 4 | 0 | 44 |
-| public | 40 | 0 | 19 | 53 | 112 |
-| **all** | **94** | **0** | **25** | **53** | **172** |
+| read, both | 14 | 0 | 2 | 0 | 16 |
+| read, private | 40 | 0 | 4 | 0 | 44 |
+| read, public | 40 | 0 | 19 | 53 | 112 |
+| write, public | 25 | 2 | 0 | 0 | 27 |
+| **all** | **119** | **2** | **25** | **53** | **199** |
 
-LLM use over all runs: 183 calls, 3233026 input tokens (2443392 cached), 56245 output tokens.
+LLM use over all runs: 302 calls, 4051540 input tokens (3083520 cached), 79550 output tokens.
 
 | Action | Visibility | Result | Route | Reason / check | Evidence | Run |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,11 +28,23 @@ LLM use over all runs: 183 calls, 3233026 input tokens (2443392 cached), 56245 o
 | balance_get_transaction_history_api | public | not_run |  | loyalty program list returned 0 items, so no real pid was available to supply. |  | 20261219T181304 |
 | branding_get_brand | public | passed | public | HTTP 200 | replays/20261219-181451.c6a71a.branding_get_brand.json | 20261219T181304 |
 | branding_get_social_icons | public | passed | public | HTTP 200 | replays/20261219-181423.51eefb.branding_get_social_icons.json | 20261219T181304 |
+| companies_create_acompany | public | passed | public | checked with companies_get_acompany: the new item (***) can be read back with companies_get_acompany | replays/20261219-184744.32fec8.companies_create_acompany.json | 20261219T184243 |
+| companies_delete_acompany | public | passed | public | checked with companies_get_acompany: the item is gone | replays/20261219-184755.f1c68c.companies_delete_acompany.json | 20261219T184243 |
 | companies_get_acompany | public | not_run |  | companies list returned 0 items, so no real company id was available. |  | 20261219T181304 |
 | companies_get_all_companies | both | passed | public | HTTP 200 | replays/20261219-181428.7a933b.companies_get_all_companies.json | 20261219T181304 |
 | companies_get_company_attributes | public | passed | public | HTTP 200 | replays/20261219-181423.0a2160.companies_get_company_attributes.json | 20261219T181304 |
+| companies_update_acompany | public | passed | public | checked with companies_get_acompany: the item shows the new values | replays/20261219-184641.0f4e2c.companies_update_acompany.json | 20261219T184243 |
 | consent_groups_get_consent_group | public | not_run |  | could not get a real consent-group id because listing consent groups returned 403 CONSENT_GROUP_NOT_ENABLED. |  | 20261219T181304 |
 | consent_groups_get_consent_groups | public | failed | public | the product refused the credential (HTTP 403): check that it is valid and not expired | replays/20261219-181421.e37581.consent_groups_get_consent_groups.json | 20261219T181304 |
+| contacts_add_contact_to_list | public | passed | public | checked with contacts_get_contacts_from_list: contacts_get_contacts_from_list shows the 1 sent value(s) | replays/20261219-184540.f8dab1.contacts_add_contact_to_list.json | 20261219T184243 |
+| contacts_create_attribute | public | unverified | public | HTTP 201 | replays/20261219-184608.eef88b.contacts_create_attribute.json | 20261219T184243 |
+| contacts_create_contact | public | passed | public | checked with contacts_get_contact_info: the new item (12) can be read back with contacts_get_contact_info | replays/20261219-184537.7b2bc6.contacts_create_contact.json | 20261219T184243 |
+| contacts_create_folder | public | passed | public | checked with contacts_get_folder: the new item (13) can be read back with contacts_get_folder | replays/20261219-184359.7e8450.contacts_create_folder.json | 20261219T184243 |
+| contacts_create_list | public | passed | public | checked with contacts_get_list: the new item (15) can be read back with contacts_get_list | replays/20261219-184532.9f09ed.contacts_create_list.json | 20261219T184243 |
+| contacts_delete_attribute | public | unverified | public | HTTP 204 | replays/20261219-184610.6fa56e.contacts_delete_attribute.json | 20261219T184243 |
+| contacts_delete_contact | public | passed | public | checked with contacts_get_contact_info: the item is gone | replays/20261219-184546.6c16a6.contacts_delete_contact.json | 20261219T184243 |
+| contacts_delete_folder | public | passed | public | checked with contacts_get_folder: the item is gone | replays/20261219-184301.59a808.contacts_delete_folder.json | 20261219T184243 |
+| contacts_delete_list | public | passed | public | checked with contacts_get_list: the item is gone | replays/20261219-184548.5a0968.contacts_delete_list.json | 20261219T184243 |
 | contacts_get_attributes | both | passed | public | HTTP 200 | replays/20261219-181424.81a9c6.contacts_get_attributes.json | 20261219T181304 |
 | contacts_get_contact_info | public | passed | public | HTTP 200 | replays/20261219-181533.a32b9e.contacts_get_contact_info.json | 20261219T181304 |
 | contacts_get_contact_stats | public | passed | public | HTTP 200 | replays/20261219-181534.d5d3cd.contacts_get_contact_stats.json | 20261219T181304 |
@@ -43,18 +56,24 @@ LLM use over all runs: 183 calls, 3233026 input tokens (2443392 cached), 56245 o
 | contacts_get_list | public | passed | public | HTTP 200 | replays/20261219-181537.296d81.contacts_get_list.json | 20261219T181304 |
 | contacts_get_lists | both | passed | public | HTTP 200 | replays/20261219-181527.0ca74d.contacts_get_lists.json | 20261219T181304 |
 | contacts_get_segments | public | passed | public | HTTP 200 | replays/20261219-181529.82cd1b.contacts_get_segments.json | 20261219T181304 |
+| contacts_remove_contact_from_list | public | passed | public | checked with contacts_get_contacts_from_list: contacts_get_contacts_from_list no longer shows the 1 sent value(s) | replays/20261219-184543.23cc7b.contacts_remove_contact_from_list.json | 20261219T184243 |
+| contacts_update_folder | public | passed | public | checked with contacts_get_folder: the item shows the new values | replays/20261219-184258.e7ab7b.contacts_update_folder.json | 20261219T184243 |
+| contacts_update_list | public | passed | public | checked with contacts_get_list: the item shows the new values | replays/20261219-184405.1acb05.contacts_update_list.json | 20261219T184243 |
 | conversations_get_amessage | public | not_run |  | get_agent_chats returned 0 chats, so no real message id was available. |  | 20261219T181304 |
 | conversations_get_an_automated_message | public | not_run |  | get_agent_chats returned 0 chats and no read action exposed a real pushed-message id. |  | 20261219T181304 |
 | coupons_get_coupon_collection | public | not_run |  | could not obtain a real collection id because coupons_get_coupon_collections was refused by the product. |  | 20261219T181304 |
 | coupons_get_coupon_collections | public | failed | public | the product refused the credential (HTTP 403): check that it is valid and not expired | replays/20261219-181621.31ec15.coupons_get_coupon_collections.json | 20261219T181304 |
 | custom_objects_get_associated_records | public | passed | public | HTTP 200 | replays/20261219-181655.e9ad0c.custom_objects_get_associated_records.json | 20261219T181304 |
 | custom_objects_getrecords | public | not_run |  | get_account_apps_information showed isEnterprise=false, so this Enterprise-only endpoint had no usable custom object type to run with. |  | 20261219T181304 |
+| deals_create_adeal | public | passed | public | checked with deals_get_adeal: the new item (***) can be read back with deals_get_adeal | replays/20261219-184706.664a08.deals_create_adeal.json | 20261219T184243 |
+| deals_delete_adeal | public | passed | public | checked with deals_get_adeal: the item is gone | replays/20261219-184711.799585.deals_delete_adeal.json | 20261219T184243 |
 | deals_get_adeal | public | not_run |  | deals_get_all_deals returned 0 deals, so no real deal id was available. |  | 20261219T181304 |
 | deals_get_all_deals | both | passed | public | HTTP 200 | replays/20261219-181622.840d2a.deals_get_all_deals.json | 20261219T181304 |
 | deals_get_all_pipelines | both | passed | public | HTTP 200 | replays/20261219-181623.4410dc.deals_get_all_pipelines.json | 20261219T181304 |
 | deals_get_apipeline | public | passed | public | HTTP 200 | replays/20261219-181655.722ba2.deals_get_apipeline.json | 20261219T181304 |
 | deals_get_deal_attributes | both | passed | public | HTTP 200 | replays/20261219-181914.f1deee.deals_get_deal_attributes.json | 20261219T181304 |
 | deals_get_pipeline_stages | public | passed | public | HTTP 200 | replays/20261219-181915.518fc5.deals_get_pipeline_stages.json | 20261219T181304 |
+| deals_update_adeal | public | passed | public | checked with deals_get_adeal: the item shows the new values | replays/20261219-184709.cd35ec.deals_update_adeal.json | 20261219T184243 |
 | domains_get_domain_configuration | public | not_run |  | the agent did not run it |  | 20261219T181304 |
 | domains_get_domains | both | passed | public | HTTP 200 | replays/20261219-181750.2a312d.domains_get_domains.json | 20261219T181304 |
 | ecommerce_get_attributed_product_sales_for_asingle_brevo_campaign_or_workflow | public | not_run |  | no real campaign/workflow ID available; automation_list_workflows returned 0 workflows, email_campaigns_get_email_campaigns returned count 0, and sms_campaigns_get_sms_campaigns returned no items. |  | 20261219T183149 |
@@ -134,8 +153,11 @@ LLM use over all runs: 183 calls, 3233026 input tokens (2443392 cached), 56245 o
 | master_account_get_the_list_of_all_the_sub_accounts_of_the_master_account | public | failed | public | the product refused the credential (HTTP 403): check that it is valid and not expired | replays/20261219-183221.3f7300.master_account_get_the_list_of_all_the_sub_accounts_of_the_master_account.json | 20261219T183149 |
 | master_account_list_of_all_ips | public | failed | public | the product refused the credential (HTTP 403): check that it is valid and not expired | replays/20261219-182419.5a61e8.master_account_list_of_all_ips.json | 20261219T181304 |
 | master_account_list_sub_account_api_keys | public | not_run |  | loaded it, but I could not obtain a real subAccountId: the catalog exposed the sub-account list action in search, but the tool itself was not callable here, so there was no account-backed ID to use. |  | 20261219T181304 |
+| notes_create_anote | public | passed | public | checked with notes_get_anote: the new item (***) can be read back with notes_get_anote | replays/20261219-184746.1ee27b.notes_create_anote.json | 20261219T184243 |
+| notes_delete_anote | public | passed | public | checked with notes_get_anote: the item is gone | replays/20261219-184752.1d6dba.notes_delete_anote.json | 20261219T184243 |
 | notes_get_all_notes | public | passed | public | HTTP 200 | replays/20261219-182526.7ba2a2.notes_get_all_notes.json | 20261219T181304 |
 | notes_get_anote | public | not_run |  | depends on a real note ID from notes_get_all_notes, and that list came back empty. |  | 20261219T181304 |
+| notes_update_anote | public | passed | public | checked with notes_get_anote: the item shows the new values | replays/20261219-184749.a6757c.notes_update_anote.json | 20261219T184243 |
 | payments_get_payment_request | public | not_run |  | loaded it, but I found no readable catalog action to list payment requests, so I had no real payment request ID from your account to supply. |  | 20261219T181304 |
 | process_get_process | public | passed | public | HTTP 200 | replays/20261219-182545.97ba4c.process_get_process.json | 20261219T181304 |
 | process_get_processes | public | passed | public | HTTP 200 | replays/20261219-182527.f478f0.process_get_processes.json | 20261219T181304 |
@@ -154,9 +176,12 @@ LLM use over all runs: 183 calls, 3233026 input tokens (2443392 cached), 56245 o
 | senders_get_senders | public | passed | public | HTTP 200 | replays/20261219-182629.ff02f8.senders_get_senders.json | 20261219T181304 |
 | sms_campaigns_get_sms_campaign | public | not_run |  | sms_campaigns_get_sms_campaigns did not return any usable real campaign ID, so there was no real campaignId. |  | 20261219T181304 |
 | sms_campaigns_get_sms_campaigns | public | passed | public | HTTP 200 | replays/20261219-182703.775bb5.sms_campaigns_get_sms_campaigns.json | 20261219T181304 |
+| tasks_create_atask | public | passed | public | checked with tasks_get_atask: the new item (***) can be read back with tasks_get_atask | replays/20261219-185110.de6b80.tasks_create_atask.json | 20261219T185044 |
+| tasks_delete_atask | public | passed | public | checked with tasks_get_atask: the item is gone | replays/20261219-185116.825cfd.tasks_delete_atask.json | 20261219T185044 |
 | tasks_get_all_task_types | both | passed | public | HTTP 200 | replays/20261219-182704.0c5775.tasks_get_all_task_types.json | 20261219T181304 |
 | tasks_get_all_tasks | public | passed | public | HTTP 200 | replays/20261219-182705.a62c64.tasks_get_all_tasks.json | 20261219T181304 |
 | tasks_get_atask | public | not_run |  | requires a real task id, but tasks_get_all_tasks returned no tasks in this account. |  | 20261219T181304 |
+| tasks_update_atask | public | passed | public | checked with tasks_get_atask: the item shows the new values | replays/20261219-185113.47e69e.tasks_update_atask.json | 20261219T185044 |
 | tier_get_list_of_tier_groups | public | not_run |  | requires a real loyalty program pid, but program_get_lplist returned no loyalty programs. |  | 20261219T181304 |
 | tier_get_loyalty_program_tier | public | not_run |  | requires a real loyalty program pid, but program_get_lplist returned no loyalty programs. |  | 20261219T181304 |
 | tier_get_tier_group | public | not_run |  | requires real pid and gid, but there were no loyalty programs to list groups from. |  | 20261219T181304 |
@@ -179,8 +204,11 @@ LLM use over all runs: 183 calls, 3233026 input tokens (2443392 cached), 56245 o
 | user_get_invited_users_list | both | passed | public | HTTP 200 | replays/20261219-182839.eb1d93.user_get_invited_users_list.json | 20261219T181304 |
 | user_get_user_permission | public | failed | public | HTTP 400 | replays/20261219-182857.0aea35.user_get_user_permission.json | 20261219T181304 |
 | wallet_get_wallet_pass_install_url | public | not_run |  | I got a real contactId (11) from contacts_get_contacts, but found no catalog read/list action to obtain a real passId. |  | 20261219T181304 |
+| webhooks_create_webhook | public | passed | public | checked with webhooks_get_webhook: the new item (2747646) can be read back with webhooks_get_webhook | replays/20261219-184912.b9a618.webhooks_create_webhook.json | 20261219T184243 |
+| webhooks_delete_webhook | public | passed | public | checked with webhooks_get_webhook: the item is gone | replays/20261219-184924.966f1f.webhooks_delete_webhook.json | 20261219T184243 |
 | webhooks_get_webhook | public | not_run |  | could not supply a real webhookId because webhooks_get_webhooks returned HTTP 400 document_not_found and no webhook records. |  | 20261219T181304 |
 | webhooks_get_webhooks | public | failed | public | HTTP 400: Webhook record does not exist | replays/20261219-182840.c0a116.webhooks_get_webhooks.json | 20261219T181304 |
+| webhooks_update_webhook | public | passed | public | checked with webhooks_get_webhook: the item shows the new values | replays/20261219-184917.952b6e.webhooks_update_webhook.json | 20261219T184243 |
 | whats_app_campaigns_get_whats_app_campaign | public | not_run |  | could not supply a real campaignId because whats_app_campaigns_get_whats_app_campaigns returned HTTP 403 (plan not eligible for using whatsapp). |  | 20261219T181304 |
 | whats_app_campaigns_get_whats_app_campaigns | public | failed | public | the product refused the credential (HTTP 403): check that it is valid and not expired | replays/20261219-182840.140dd6.whats_app_campaigns_get_whats_app_campaigns.json | 20261219T181304 |
 | whats_app_campaigns_get_whats_app_config | both | failed | public | the product refused the credential (HTTP 403): check that it is valid and not expired | replays/20261219-182924.41dfbd.whats_app_campaigns_get_whats_app_config.json | 20261219T181304 |

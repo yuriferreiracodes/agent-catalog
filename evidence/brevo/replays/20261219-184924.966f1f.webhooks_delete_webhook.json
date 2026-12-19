@@ -1,0 +1,80 @@
+{
+  "id": "20261219-184924.966f1f.webhooks_delete_webhook",
+  "product": "brevo",
+  "catalog_version": 13,
+  "action_id": "webhooks_delete_webhook",
+  "action_name": "Delete a webhook",
+  "visibility": "public",
+  "effect": "delete",
+  "route": "public",
+  "endpoint": "DELETE https://api.brevo.com/v3/webhooks/2747646",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T18:49:24+00:00",
+  "duration_ms": 1264,
+  "outcome": "ok",
+  "message": "HTTP 204",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": {
+    "action_id": "webhooks_get_webhook",
+    "reason": "the item is gone",
+    "expected_status": 404,
+    "expected_values": 0,
+    "passed": true,
+    "message": "checked with webhooks_get_webhook: the item is gone",
+    "problems": [],
+    "attempts": 1
+  },
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "webhookId": 2747646
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.brevo.com/v3/webhooks/2747646",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": null
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/webhooks/2747646",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "document_not_found",
+          "message": "Webhook id does not exist"
+        }
+      }
+    }
+  ]
+}

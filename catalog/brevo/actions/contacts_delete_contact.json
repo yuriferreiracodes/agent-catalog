@@ -176,9 +176,9 @@
   "replay_hints": {},
   "replay": {
     "status": "passed",
-    "by_fresh_agent": false,
-    "evidence": "evidence/brevo/replays/20261219-171239.d76ab7.contacts_delete_contact.json",
-    "verified_at": "2026-12-19T17:12:39+00:00",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-184546.6c16a6.contacts_delete_contact.json",
+    "verified_at": "2026-12-19T18:45:46+00:00",
     "note": "checked with contacts_get_contact_info: the item is gone"
   }
 }

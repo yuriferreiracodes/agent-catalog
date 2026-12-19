@@ -159,8 +159,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-185110.de6b80.tasks_create_atask.json",
+    "verified_at": "2026-12-19T18:51:10+00:00",
+    "note": "checked with tasks_get_atask: the new item (6b26d21eb985253c70ea08b4) can be read back with tasks_get_atask"
   }
 }

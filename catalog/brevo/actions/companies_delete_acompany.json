@@ -127,8 +127,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-184755.f1c68c.companies_delete_acompany.json",
+    "verified_at": "2026-12-19T18:47:55+00:00",
+    "note": "checked with companies_get_acompany: the item is gone"
   }
 }

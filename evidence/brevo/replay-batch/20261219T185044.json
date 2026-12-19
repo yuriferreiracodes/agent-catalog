@@ -1,0 +1,62 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-19T18:50:44+00:00",
+  "model": "openai:gpt-5.4",
+  "redacted": true,
+  "counts": {
+    "passed": 3
+  },
+  "extra_runs": 0,
+  "usage": {
+    "calls": 10,
+    "input_tokens": 58450,
+    "cached_input_tokens": 44544,
+    "output_tokens": 1723,
+    "reasoning_tokens": 928
+  },
+  "results": [
+    {
+      "action_id": "tasks_create_atask",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with tasks_get_atask: the new item (***) can be read back with tasks_get_atask",
+      "evidence": "replays/20261219-185110.de6b80.tasks_create_atask.json",
+      "chat": "9c35f68d",
+      "effect": "write"
+    },
+    {
+      "action_id": "tasks_update_atask",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with tasks_get_atask: the item shows the new values",
+      "evidence": "replays/20261219-185113.47e69e.tasks_update_atask.json",
+      "chat": "9c35f68d",
+      "effect": "write"
+    },
+    {
+      "action_id": "tasks_delete_atask",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with tasks_get_atask: the item is gone",
+      "evidence": "replays/20261219-185116.825cfd.tasks_delete_atask.json",
+      "chat": "9c35f68d",
+      "effect": "delete"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "task",
+      "request": "Create a task named replaytest12191850x1 for tomorrow with the task type Email. Change its name to replaytest12191850x1-b, then delete the task.",
+      "writes": {
+        "tasks_create_atask": "passed",
+        "tasks_update_atask": "passed",
+        "tasks_delete_atask": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "9c35f68d"
+    }
+  ]
+}

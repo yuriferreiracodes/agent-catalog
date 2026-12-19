@@ -145,8 +145,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-184258.e7ab7b.contacts_update_folder.json",
+    "verified_at": "2026-12-19T18:42:58+00:00",
+    "note": "checked with contacts_get_folder: the item shows the new values"
   }
 }
