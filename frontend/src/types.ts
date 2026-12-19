@@ -3,11 +3,15 @@
 export type Visibility = 'public' | 'private' | 'both'
 export type ReplayStatus = 'not_run' | 'passed' | 'failed' | 'unverified'
 
-export type RunEvent = { at: string; stage: string; message: string }
+export type RunEvent = { at: string; stage: string; message: string; data?: Record<string, unknown> }
 export type Run = {
   id: string
-  kind: string
+  kind: 'public' | 'private'
   origin: string | null
+  product_url: string
+  created_at: string
+  started_at: string | null
+  finished_at: string | null
   status: 'queued' | 'running' | 'succeeded' | 'failed'
   events?: RunEvent[]
   error: string | null
@@ -109,4 +113,21 @@ export type Verification = {
   }
   by_category: Record<string, { official: number; matched: number; exact: number; missing: number; coverage_percent: number }>
   sources: string[]
+}
+
+export type CheckInfo = { ok: boolean; status_code: number | null; detail: string; target: string; tested_at: string }
+export type ConnectionStatus = {
+  product: string
+  api_key: { method_id: string; hint: string; source: string; test: CheckInfo } | null
+  session: { cookie_names: string[]; header_names: string[]; expires_at: string; expired: boolean; test: CheckInfo } | null
+  env_api_key_available: boolean
+}
+
+export type VerificationDetail = Verification & {
+  mismatches: { action: string; where: string; detail: string }[]
+  missing: string[]
+  extra: string[]
+  duplicates: { kind: string; key: string; action_ids: string[]; error: boolean }[]
+  checked: Record<string, number>
+  catalog: { actions: number; by_visibility: Record<string, number>; by_replay_status: Record<string, number> }
 }
