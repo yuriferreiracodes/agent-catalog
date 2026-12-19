@@ -322,3 +322,97 @@ def test_replay_evidence_has_no_credentials_or_personal_data(product, tmp_path):
     assert headers["api-key"] == "***" and "cookie" not in {h.lower() for h in headers}
     assert write_replays(tmp_path / "replays", records) == 4
     assert scan_evidence(tmp_path) == []
+
+
+class Lists(FakeProduct):
+    """Lists with integer ids, like many products: `GET /contacts/lists/{listId}` wants an integer."""
+
+    def api(self, request):
+        if request.headers.get("api-key") == KEY and request.method == "POST" and request.url.path == "/v3/lists":
+            return httpx.Response(201, json={"id": 3})
+        if request.headers.get("api-key") == KEY and request.url.path == "/v3/lists/3":
+            return httpx.Response(200, json={"id": 3, "name": "Newsletter", "folderId": 1})
+        return super().api(request)
+
+
+def test_a_new_integer_id_is_read_back_as_an_integer():
+    """A real run failed its own check: the new list id was sent as '3' to an integer path parameter."""
+    body = RequestBody(content={"application/json": {"type": "object", "properties": {"name": {"type": "string"}}}})
+    create = action("lists_create", "POST", "/lists", request_body=body)
+    list_id = Parameter(name="listId", location="path", required=True, schema={"type": "integer"})
+    get = action("lists_get", "GET", "/lists/{listId}", parameters=[list_id])
+    actions = [create, get]
+    request = RunRequest(inputs={"body": {"name": "Newsletter"}}, confirm=True)
+    record = execute("acme", 1, create, actions, executor(Lists()), request, sleep=lambda s: None)
+    assert record.verification.problems == []
+    assert record.status == "passed" and record.verification.action_id == "lists_get"
+    assert record.samples[1]["request"]["url"] == "https://api.acme.test/v3/lists/3"
+
+
+class Members(FakeProduct):
+    """List 4 and its members: add and remove really change who is in it."""
+
+    def __init__(self, keep=True):
+        super().__init__()
+        self.members: list[str] = []
+        self.keep = keep  # False: answers 201 but does not add (the check must catch it)
+
+    def api(self, request):
+        path = request.url.path
+        if request.headers.get("api-key") == KEY and path.startswith("/v3/lists/4/contacts"):
+            if path.endswith("/add"):
+                emails = json.loads(request.content)["emails"]
+                self.members += emails if self.keep else []
+                return httpx.Response(201, json={"contacts": {"success": emails, "failure": []}})
+            if path.endswith("/remove"):
+                emails = json.loads(request.content)["emails"]
+                self.members = [m for m in self.members if m not in emails]
+                return httpx.Response(201, json={"contacts": {"success": emails, "failure": []}})
+            return httpx.Response(200, json={"contacts": [{"id": 5, "email": m} for m in self.members], "count": 0})
+        return super().api(request)
+
+
+def membership_actions():
+    list_id = Parameter(name="listId", location="path", required=True, schema={"type": "integer"})
+    emails = RequestBody(
+        content={
+            "application/json": {
+                "type": "object",
+                "properties": {"emails": {"type": "array", "items": {"type": "string"}}},
+            }
+        }
+    )
+    add = action("lists_add", "POST", "/lists/{listId}/contacts/add", parameters=[list_id], request_body=emails)
+    remove = action(
+        "lists_remove", "POST", "/lists/{listId}/contacts/remove", parameters=[list_id], request_body=emails
+    )
+    members = action("lists_members", "GET", "/lists/{listId}/contacts", parameters=[list_id])
+    return [add, remove, members]
+
+
+def run_membership(product, action_id, email="eduardo@example.com"):
+    actions = membership_actions()
+    request = RunRequest(inputs={"path": {"listId": 4}, "body": {"emails": [email]}}, confirm=True)
+    return execute("acme", 1, by_id(actions)[action_id], actions, executor(product), request, sleep=lambda s: None)
+
+
+def test_add_to_a_list_is_checked_by_reading_the_list():
+    """A real run: "add Eduardo to Newsletter" was unverified (no GET with the same path shape)."""
+    record = run_membership(Members(), "lists_add")
+    assert record.status == "passed" and record.verification.action_id == "lists_members"
+    assert record.verification.expected_values == 1
+    assert record.samples[1]["request"]["url"] == "https://api.acme.test/v3/lists/4/contacts"
+    assert "eduardo" not in record.verification.reason  # the reason goes to the evidence
+
+
+def test_an_add_the_product_did_not_keep_fails_the_check():
+    record = run_membership(Members(keep=False), "lists_add")
+    assert record.status == "failed"
+    assert record.verification.problems == ["value '***' not found in the answer"]  # the email is redacted
+
+
+def test_remove_from_a_list_is_checked_too():
+    product = Members()
+    product.members = ["eduardo@example.com"]
+    record = run_membership(product, "lists_remove")
+    assert record.status == "passed" and "no longer shows" in record.verification.reason

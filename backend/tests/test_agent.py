@@ -118,10 +118,11 @@ async def test_fresh_agent_finds_actions_asks_before_writing_runs_and_checks(pro
     assert [m["role"] for m in chat.messages] == ["system"]  # fresh: nothing from discovery
     await bot.send(chat, "Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list")
 
-    # only the two meta tools at first; the loaded actions became tools afterwards
-    assert llm.tool_names(0) == ["search_actions", "use_actions"]
-    assert llm.tool_names(2) == ["search_actions", "use_actions", "contacts_create", "contacts_get_lists"]
-    create_tool = llm.seen[2][1][2]["function"]
+    # only the meta tools at first; the loaded actions became tools afterwards
+    meta_tools = ["search_actions", "use_actions", "plan_writes"]
+    assert llm.tool_names(0) == meta_tools
+    assert llm.tool_names(2) == [*meta_tools, "contacts_create", "contacts_get_lists"]
+    create_tool = llm.seen[2][1][3]["function"]
     assert create_tool["parameters"]["properties"]["body"]["required"] == ["email"]
     assert "approves" in create_tool["description"]
     found = llm.last_tool_results(1)
@@ -211,6 +212,28 @@ def test_search_and_tools():
     tool = action_tool(next(a for a in actions if a.id == "segments_create"))
     assert len(json.dumps(tool["function"]["parameters"])) < MAX_SCHEMA_CHARS
     assert tool["function"]["parameters"]["properties"]["body"]["type"] == "object"
+
+
+@pytest.mark.parametrize("visibility", [None, "any", "both", "public"])
+def test_search_filter_never_hides_public_writes(visibility):
+    """A model sent visibility='both' meaning 'everything' and lost every public write (create contact, create list)."""
+    found = [a["id"] for a in search(catalog(), "create contact", visibility)]
+    assert "contacts_create" in found
+
+
+def test_search_filter_includes_both_on_each_route():
+    actions = [
+        action("contacts_create"),
+        action("contacts_get_lists", "GET", "/contacts/lists", visibility="both"),
+        action("account_permissions", "GET", "/account/permissions", visibility="private", name="contacts permissions"),
+    ]
+
+    def by(visibility):
+        return sorted(a["id"] for a in search(actions, "contacts", visibility))
+
+    assert by("public") == ["contacts_create", "contacts_get_lists"]
+    assert by("private") == ["account_permissions", "contacts_get_lists"]
+    assert by(None) == by("any") == ["account_permissions", "contacts_create", "contacts_get_lists"]
 
 
 def test_openai_chat_sends_tools_and_reads_tool_calls():

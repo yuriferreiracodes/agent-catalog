@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Boxes, Library, LayoutDashboard, MessageSquare, PanelLeftClose, PanelLeftOpen, Plug, ScanSearch, ShieldCheck } from 'lucide-react'
+import { Boxes, Library, LayoutDashboard, MessageSquare, PanelLeftClose, PanelLeftOpen, Plug, ScanSearch } from 'lucide-react'
 import { api } from './api'
 import Catalog from './Catalog'
 import Chat from './Chat'
@@ -9,18 +9,16 @@ import Dashboard from './Dashboard'
 import Discovery from './Discovery'
 import type { CatalogVersion, ConnectionStatus } from './types'
 import { Badge } from './ui'
-import VerificationPage from './Verification'
 
-export type Page = 'overview' | 'connections' | 'discovery' | 'catalog' | 'chat' | 'verification'
+export type Page = 'overview' | 'connections' | 'discovery' | 'catalog' | 'chat'
 const PAGES: { id: Page; label: string; icon: ReactNode }[] = [
   { id: 'overview', label: 'Overview', icon: <LayoutDashboard size={18} /> },
   { id: 'connections', label: 'Connections', icon: <Plug size={18} /> },
   { id: 'discovery', label: 'Discovery', icon: <ScanSearch size={18} /> },
   { id: 'catalog', label: 'Action Catalog', icon: <Library size={18} /> },
   { id: 'chat', label: 'Agent Chat', icon: <MessageSquare size={18} /> },
-  { id: 'verification', label: 'Verification', icon: <ShieldCheck size={18} /> },
 ]
-const OLD: Record<string, Page> = { connect: 'connections' } // links from before the redesign
+const OLD: Record<string, Page> = { connect: 'connections', verification: 'overview' } // links from before the redesign
 
 // What every page needs: the product of the latest catalog and its connection status.
 export type Workspace = {
@@ -141,7 +139,6 @@ export default function App() {
           {page === 'discovery' && <Discovery ws={ws} />}
           {page === 'catalog' && <Catalog ws={ws} />}
           {page === 'chat' && <Chat ws={ws} />}
-          {page === 'verification' && <VerificationPage ws={ws} />}
         </main>
       </div>
     </div>

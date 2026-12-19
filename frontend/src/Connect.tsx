@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
-import { Cookie, KeyRound, RefreshCw, Trash } from 'lucide-react'
+import { Cookie, KeyRound, RefreshCw, ShieldCheck, Trash } from 'lucide-react'
 import { api, errorText } from './api'
 import type { Workspace } from './App'
 import type { CheckInfo, ConnectionStatus } from './types'
@@ -176,11 +176,43 @@ function SessionForm({ options, status, onSaved }: { options: AuthOptions; statu
   )
 }
 
+function LoginMethods({ options }: { options: AuthOptions }) {
+  return (
+    <Panel title="Login methods found" icon={<ShieldCheck size={16} />}>
+      <ul className="methods">
+        {options.api.map((o) => (
+          <li key={o.id}>
+            <strong>{o.kind === 'apiKey' ? 'API key' : o.name || o.id}</strong>{' '}
+            <span className="muted small">
+              public API ·{' '}
+              {o.kind === 'apiKey' ? (
+                <>
+                  sent in {o.location} <code>{o.name}</code>
+                </>
+              ) : (
+                `${o.kind} ${o.location}`
+              )}
+            </span>{' '}
+            {o.kind === 'apiKey' ? <Badge tone="success">Supported</Badge> : <Badge>Found, not supported yet</Badge>}
+          </li>
+        ))}
+        <li>
+          <strong>Browser session</strong>{' '}
+          <span className="muted small">
+            web app API{options.browser.login_url ? ` · sign in at ${options.browser.login_url}` : ''}, then paste one request as cURL
+          </span>{' '}
+          <Badge tone="success">Supported</Badge>
+        </li>
+      </ul>
+      {!options.catalog_found && <p className="muted small">Run a public discovery first to find the API login methods.</p>}
+    </Panel>
+  )
+}
+
 function ConnectionPanels({ options, status, setStatus, busy }: { options: AuthOptions; status: ConnectionStatus; setStatus: (s: ConnectionStatus) => void; busy: boolean }) {
   const key = status.api_key
   const session = status.session
   const apiKeyOptions = options.api.filter((o) => o.kind === 'apiKey')
-  const other = options.api.filter((o) => o.kind !== 'apiKey')
   let apiBody: ReactNode
   if (!options.catalog_found) apiBody = <Alert>No catalog for this product yet: run a public discovery first to see its API login methods.</Alert>
   else if (options.api.length === 0) apiBody = <Alert>The product&apos;s API spec lists no login method.</Alert>
@@ -189,11 +221,6 @@ function ConnectionPanels({ options, status, setStatus, busy }: { options: AuthO
       <>
         {apiKeyOptions.map((option) => (
           <ApiKeyForm key={option.id} option={option} status={status} onSaved={setStatus} />
-        ))}
-        {other.map((o) => (
-          <p key={o.id} className="muted small">
-            {o.id} ({o.kind}): found in the spec, not supported yet.
-          </p>
         ))}
       </>
     )
@@ -345,6 +372,7 @@ export default function Connections({ ws }: { ws: Workspace }) {
         </form>
         <ErrorAlert error={error} />
         {!options && !error && (busy || known) && <Loading text="Looking for login methods…" />}
+        {options && <LoginMethods options={options} />}
         {options && status && <ConnectionPanels options={options} status={status} setStatus={setStatus} busy={busy && !status} />}
       </div>
     </>

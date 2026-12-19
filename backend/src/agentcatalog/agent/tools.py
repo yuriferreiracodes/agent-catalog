@@ -35,7 +35,14 @@ SEARCH_TOOL = {
             "type": "object",
             "properties": {
                 "query": {"type": "string", "description": "a few words about the action you need"},
-                "visibility": {"type": "string", "enum": ["public", "private", "both"]},
+                "visibility": {
+                    "type": "string",
+                    "enum": ["any", "public", "private"],
+                    "description": (
+                        "optional filter: 'public' = public API, 'private' = web app API with the session; "
+                        "actions labeled 'both' match either. Leave it out (or 'any') to search everything."
+                    ),
+                },
             },
             "required": ["query"],
             "additionalProperties": False,
@@ -58,7 +65,44 @@ USE_TOOL = {
         },
     },
 }
-META_TOOLS = [SEARCH_TOOL, USE_TOOL]
+PLAN_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "plan_writes",
+        "description": (
+            "Before the first change of a request, list every change in order: first create what is missing, "
+            "then use it. The app checks the plan (each action exists; each item a step needs was read or is "
+            "created by an earlier step), then the user approves it once and you call the writes directly."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "steps": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "action_id": {"type": "string", "description": "the catalog action that does this step"},
+                            "text": {"type": "string", "description": "the change in plain words, with names"},
+                            "needs": {
+                                "type": "array",
+                                "items": {"type": "string"},
+                                "description": "names of existing items this step uses (a list, a folder, an email)",
+                            },
+                            "creates": {"type": "string", "description": "the name of the item this step creates"},
+                        },
+                        "required": ["action_id", "text"],
+                        "additionalProperties": False,
+                    },
+                }
+            },
+            "required": ["steps"],
+            "additionalProperties": False,
+        },
+    },
+}
+META_TOOLS = [SEARCH_TOOL, USE_TOOL, PLAN_TOOL]
 
 
 def _stem(word: str) -> str:
@@ -69,12 +113,19 @@ def _words(text: str) -> set[str]:
     return {_stem(w) for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP_WORDS}
 
 
+def _visible(action: Action, visibility: str | None) -> bool:
+    """'public' or 'private' also match 'both' (the action works on either route); anything else matches all."""
+    if visibility not in ("public", "private"):
+        return True
+    return action.visibility in (visibility, "both")
+
+
 def search(actions: list[Action], query: str, visibility: str | None = None, limit: int = MAX_RESULTS) -> list[dict]:
     """Rank by words in the name and id (3 points) and in the description or category (1 point)."""
     wanted = _words(query)
     scored = []
     for action in actions:
-        if visibility and action.visibility != visibility:
+        if not _visible(action, visibility):
             continue
         title = _words(f"{action.id.replace('_', ' ')} {action.name}")
         body = _words(f"{action.category} {action.description[:400]}")
