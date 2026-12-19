@@ -38,9 +38,10 @@ backend/   Python 3.12, FastAPI, uv
                   service.py (connect, status in MongoDB without secrets, credentials for the executor)
     replay/       executor.py (action + inputs -> one HTTP call, safety checks, errors), checks.py (read the
                   result back in the product), service.py (replay records in MongoDB -> evidence files)
-    agent/        chat agent (later)
+    agent/        tools.py (search_actions, use_actions, actions as LLM tools), chat.py (agent loop, approvals,
+                  chats in MongoDB)
     settings.py   all config from env vars
-    llm.py        LLM client with structured outputs (OpenAI), `default_llm()`
+    llm.py        LLM client: structured outputs and tool calling (OpenAI), `default_llm()`
     cli.py        `agentcatalog discover|verify|import|export|versions|diff|record|discover-private|run`
   tests/
 frontend/  React, TypeScript, Vite (calls the backend on /api)

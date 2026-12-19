@@ -116,8 +116,28 @@ def success_schema(action: Action) -> dict[str, Any] | None:
 # -- building a request --------------------------------------------------------
 
 
+ANNOTATIONS = {"description", "title", "example", "examples", "deprecated", "readOnly", "writeOnly", "$comment"}
+
+
+def _loosen(schema: Any) -> Any:
+    """Drop `oneOf`/`anyOf` lists whose options say nothing (only a description): some
+    specs have them where a `$ref` could not be resolved. Every value matches all the
+    empty options, so `oneOf` would refuse every input. The catalog keeps the spec as it is;
+    only the check of the inputs ignores them."""
+    if isinstance(schema, list):
+        return [_loosen(s) for s in schema]
+    if not isinstance(schema, dict):
+        return schema
+    out = {k: _loosen(v) for k, v in schema.items()}
+    for key in ("oneOf", "anyOf"):
+        options = out.get(key)
+        if isinstance(options, list) and all(isinstance(o, dict) and set(o) <= ANNOTATIONS for o in options):
+            del out[key]
+    return out
+
+
 def validate_inputs(action: Action, inputs: dict[str, Any]) -> None:
-    validator = Draft202012Validator(input_schema(action))
+    validator = Draft202012Validator(_loosen(input_schema(action)))
     errors = sorted(validator.iter_errors(inputs), key=lambda e: list(e.absolute_path))
     if errors:
         lines = [f"{'/'.join(map(str, e.absolute_path)) or '(root)'}: {e.message}" for e in errors[:5]]

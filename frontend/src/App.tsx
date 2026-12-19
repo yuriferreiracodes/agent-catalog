@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Chat from './Chat'
 import Connect from './Connect'
 import PrivateDiscovery from './PrivateDiscovery'
 
@@ -56,6 +57,7 @@ export default function App() {
       </section>
       <Connect />
       <PrivateDiscovery />
+      <Chat />
     </main>
   )
 }

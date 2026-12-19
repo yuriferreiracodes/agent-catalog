@@ -1,0 +1,56 @@
+{
+  "id": "20261219-044811.0fcf4f.contacts_get_lists",
+  "product": "brevo",
+  "catalog_version": 10,
+  "action_id": "contacts_get_lists",
+  "action_name": "Get all the lists",
+  "visibility": "both",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/contacts/lists",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T04:48:11+00:00",
+  "duration_ms": 633,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/contacts/lists",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "lists": [
+            {
+              "id": 2,
+              "name": "***",
+              "folderId": 1,
+              "uniqueSubscribers": 1,
+              "totalBlacklisted": 0,
+              "totalSubscribers": 0
+            }
+          ],
+          "count": 1
+        }
+      }
+    }
+  ]
+}

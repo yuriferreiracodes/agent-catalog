@@ -2,6 +2,7 @@ import pytest
 from pydantic import SecretStr
 
 from agentcatalog.catalog.invocation import Credentials, InvocationError, build_request, input_schema, success_schema
+from agentcatalog.catalog.model import RequestBody
 
 from .factories import API_KEY, SESSION, action, contact_actions
 
@@ -87,3 +88,27 @@ def test_write_and_delete_need_confirmation_read_does_not():
 def test_success_schema_is_the_first_2xx_with_a_body():
     assert success_schema(CREATE) == {"type": "object"}
     assert success_schema(DELETE) is None
+
+
+def test_empty_one_of_options_do_not_block_every_input():
+    from agentcatalog.catalog.invocation import validate_inputs
+
+    weak = action(
+        "lists_add",
+        request_body=RequestBody(
+            required=True,
+            content={
+                "application/json": {"oneOf": [{"description": "Reference to A"}, {"description": "Reference to B"}]}
+            },
+        ),
+    )
+    validate_inputs(weak, {"body": {"emails": ["a@example.com"]}})  # would fail: matches both options
+    strict = action(
+        "lists_add2",
+        request_body=RequestBody(
+            required=True,
+            content={"application/json": {"oneOf": [{"type": "string"}, {"type": "integer"}]}},
+        ),
+    )
+    with pytest.raises(InvocationError):
+        validate_inputs(strict, {"body": {"emails": []}})

@@ -179,7 +179,20 @@ def execute(
     request: RunRequest,
     sleep: Callable[[float], None] = time.sleep,
 ) -> ReplayRecord:
-    """Run the action, then check it in the product (blocking: call it in a thread)."""
+    return execute_full(product, catalog_version, action, actions, executor, request, sleep)[0]
+
+
+def execute_full(
+    product: str,
+    catalog_version: int,
+    action: Action,
+    actions: list[Action],
+    executor: Executor,
+    request: RunRequest,
+    sleep: Callable[[float], None] = time.sleep,
+) -> tuple[ReplayRecord, Result]:
+    """Run the action, then check it in the product (blocking: call it in a thread).
+    Returns the redacted record (evidence) and the raw result (for the agent, memory only)."""
     started_at = datetime.now(UTC)
     clock = time.monotonic()
     result = executor.run(action, request.inputs, request.route, confirmed=request.confirm)
@@ -193,7 +206,8 @@ def execute(
     elif result.ok and request.check is not None:  # a read with an explicit expectation
         verification = run_check(request.check, actions, executor, sleep)
     duration_ms = int((time.monotonic() - clock) * 1000)
-    return build_record(product, catalog_version, action, request, result, verification, started_at, duration_ms)
+    record = build_record(product, catalog_version, action, request, result, verification, started_at, duration_ms)
+    return record, result
 
 
 class ReplayRepository:
@@ -235,13 +249,18 @@ class ReplayService:
         self.client_factory = client_factory
 
     async def run(self, product: str, action_id: str, request: RunRequest) -> ReplayRecord:
+        return (await self.run_full(product, action_id, request))[0]
+
+    async def run_full(self, product: str, action_id: str, request: RunRequest) -> tuple[ReplayRecord, Result]:
         version, actions = await self.catalog.load_all(product)
         action = next((a for a in actions if a.id == action_id), None)
         if action is None:
             raise NotFound(f"no action {action_id} in {product} version {version.version}")
         credentials = await asyncio.to_thread(self.credentials, product)
         executor = Executor(version.meta.product_url, version.meta.auth_methods, credentials, self.client_factory)
-        record = await asyncio.to_thread(execute, product, version.version, action, actions, executor, request)
+        record, result = await asyncio.to_thread(
+            execute_full, product, version.version, action, actions, executor, request
+        )
         if record.sent:
             await self.replays.save(record)
             replay = Replay(
@@ -252,7 +271,7 @@ class ReplayService:
                 note=(record.verification.message if record.verification else record.message)[:300],
             )
             await self.catalog.set_replay(product, version.version, action_id, replay)
-        return record
+        return record, result
 
 
 def write_replays(directory: Path, records: list[ReplayRecord]) -> int:
