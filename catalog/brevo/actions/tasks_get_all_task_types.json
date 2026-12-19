@@ -3,7 +3,7 @@
   "name": "Get all task types",
   "description": "Retrieve the list of all available task types, such as Email, Call, Meeting, Todo, Lunch, Deadline, and LinkedIn. If no task types exist yet, the default set is automatically created and returned. Use the task type ID when creating or updating tasks.",
   "category": "tasks",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -104,9 +104,22 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "tasks_getAllTaskTypes"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_task_types.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "tasks_get_all_task_types",
+    "private_endpoint": {
+      "base_url": "https://crm-backend-api.brevo.com",
+      "path": "/crm/backend/tasktypes"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

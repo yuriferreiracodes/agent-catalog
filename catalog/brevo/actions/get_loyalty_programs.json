@@ -1,7 +1,7 @@
 {
   "id": "get_loyalty_programs",
-  "name": "Get loyalty programs",
-  "description": "Web app call GET /loyalty/programs (named by rules, not reviewed by an LLM).",
+  "name": "Get all loyalty programs",
+  "description": "Fetch a list of all loyalty programs available in your account.",
   "category": "loyalty",
   "visibility": "private",
   "effect": "read",

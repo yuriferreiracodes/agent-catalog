@@ -1,0 +1,65 @@
+{
+  "action_id": "get_account_permissions",
+  "endpoint": "GET https://ip-management-api.brevo.com/api/account/permissions",
+  "captured_at": "2026-12-19T03:50:11+00:00",
+  "origin": "ai-explore",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://ip-management-api.brevo.com/api/account/permissions",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "permissions": {
+            "template": [
+              "any"
+            ],
+            "email": [
+              "***"
+            ],
+            "sender_ip_domain": [
+              "***"
+            ]
+          },
+          "sender-ip": true,
+          "dedicated_ip": false,
+          "transactional_by_shared_ip": true,
+          "new_sender_ui": true,
+          "new_dedicated_ip_ui": true,
+          "pricing_version": "v5",
+          "enterprise": false,
+          "entri_domain_authentication": true,
+          "sender_naos_adopted_ui": true,
+          "new_dkim_authentication": true,
+          "unique_dkim_key_pool": false,
+          "new-editor-workflow": false,
+          "email_campaign_frequency_cap": false,
+          "enforce_sender_verification": false,
+          "dmarc_quarantine_policy": false,
+          "unified_dkim_api": false,
+          "hide_master_domains": false,
+          "sdm_backend_feature": true,
+          "branded_domain_feature": true
+        }
+      }
+    }
+  ]
+}

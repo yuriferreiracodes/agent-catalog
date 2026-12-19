@@ -3,7 +3,7 @@
   "name": "Get all deals",
   "description": "Retrieve a paginated list of deals with optional filtering, sorting, and search capabilities. Results can be filtered by attributes such as deal name or owner, linked companies, linked contacts, or modification/creation timestamps. Default sort order is descending by creation date.",
   "category": "deals",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -246,9 +246,22 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "deals_getAllDeals"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_deals.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "deals_get_all_deals",
+    "private_endpoint": {
+      "base_url": "https://crm-backend-api.brevo.com",
+      "path": "/crm/backend/deals"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

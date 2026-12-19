@@ -1,0 +1,84 @@
+{
+  "id": "list_ai_agents",
+  "name": "List AI agents",
+  "description": "Retrieve a list of AI agents along with their status and parent information.",
+  "category": "ai",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://onboarding-backend-api.brevo.com",
+  "path": "/settings/ai/agents",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "parent": {
+                "type": "string"
+              },
+              "status": {
+                "type": "boolean"
+              },
+              "agents": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "badge_name": {
+                      "type": "string"
+                    },
+                    "app_enabled": {
+                      "type": "boolean"
+                    },
+                    "status": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "app_enabled",
+                    "badge_name",
+                    "name",
+                    "status"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "agents",
+              "parent",
+              "status"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_ai_agents.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 10,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

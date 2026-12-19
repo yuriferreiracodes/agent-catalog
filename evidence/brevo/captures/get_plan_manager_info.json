@@ -1,0 +1,102 @@
+{
+  "action_id": "get_plan_manager_info",
+  "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/plan-manager-info",
+  "captured_at": "2026-12-19T03:50:11+00:00",
+  "origin": "ai-explore",
+  "calls_seen": 6,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://crm-backend-api.brevo.com/crm/backend/plan-manager-info",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "type": "free",
+          "status": "active",
+          "start_at": "2026-12-18T21:24:26Z",
+          "end_at": "2027-01-18T21:24:26Z",
+          "next_renewal_at": "2027-01-18T21:24:26Z",
+          "pricing_version": "v5",
+          "plan_cf_category": "free",
+          "addon_features": {
+            "crm_pipeline": {
+              "***": "1",
+              "max_limit": "1",
+              "used": "1"
+            },
+            "crm_deal": {
+              "***": "1",
+              "max_limit": "50",
+              "used": "0"
+            }
+          },
+          "additional_features": null,
+          "sales_users_addon_category": "free"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://crm-backend-api.brevo.com/crm/backend/plan-manager-info",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "type": "free",
+          "status": "active",
+          "start_at": "2026-12-18T21:24:26Z",
+          "end_at": "2027-01-18T21:24:26Z",
+          "next_renewal_at": "2027-01-18T21:24:26Z",
+          "pricing_version": "v5",
+          "plan_cf_category": "free",
+          "addon_features": {
+            "crm_pipeline": {
+              "***": "1",
+              "max_limit": "1",
+              "used": "1"
+            },
+            "crm_deal": {
+              "***": "1",
+              "max_limit": "50",
+              "used": "0"
+            }
+          },
+          "additional_features": null,
+          "sales_users_addon_category": "free"
+        }
+      }
+    }
+  ]
+}

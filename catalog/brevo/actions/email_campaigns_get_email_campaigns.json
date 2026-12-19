@@ -3,7 +3,7 @@
   "name": "Return all your created email campaigns",
   "description": "<Note>The response payload for this endpoint has changed\nYou now need to specify which type of statistics you would like to retrieve. For more information visit [this page](https://developers.brevo.com/changelog/2023/2/7).</Note>",
   "category": "emailCampaigns",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -1188,9 +1188,22 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
       "operation_id": "emailCampaigns_getEmailCampaigns"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_email_campaigns.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 4,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "email_campaigns_get_email_campaigns",
+    "private_endpoint": {
+      "base_url": "https://email-campaigns-backend.brevo.com",
+      "path": "/email-campaign/api/campaigns"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

@@ -235,17 +235,18 @@
     },
     {
       "kind": "capture",
-      "ref": "evidence/brevo/captures/get_categories_app_store_backend.json"
+      "ref": "evidence/brevo/captures/get_categories.json"
     },
     {
       "kind": "capture",
-      "ref": "evidence/brevo/captures/get_categories_events_management_http.json"
+      "ref": "evidence/brevo/captures/get_event_categories.json"
     }
   ],
   "replay_hints": {
-    "calls_seen": 1,
+    "calls_seen": 2,
     "sent_during_capture": true,
     "headers_seen": [],
+    "same_as": "ecommerce_get_categories",
     "private_endpoint": {
       "base_url": "https://events-management-http.brevo.com",
       "path": "/categories"

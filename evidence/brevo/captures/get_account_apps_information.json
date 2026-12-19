@@ -1,9 +1,9 @@
 {
   "action_id": "get_account_apps_information",
   "endpoint": "GET https://account-app.brevo.com/account/apps/information",
-  "captured_at": "2026-12-19T02:33:00+00:00",
-  "origin": "explore",
-  "calls_seen": 1,
+  "captured_at": "2026-12-19T03:50:11+00:00",
+  "origin": "ai-explore",
+  "calls_seen": 7,
   "redacted": true,
   "samples": [
     {
@@ -61,7 +61,86 @@
             "isReseller": false,
             "isProfileComplete": true,
             "selectedLanguage": "pt",
-            "isOwner": true,
+            "is***": true,
+            "hasMultipleOrganizations": false,
+            "isChargebee": true,
+            "isPackagePricing***": false,
+            "localization": "international",
+            "hasApiGranted": true,
+            "canManageOrganizationMembers": true,
+            "isSubAccount": false,
+            "isCorporate": false,
+            "canManagePlans": true,
+            "isSSOUser": true,
+            "isAppleSSOUser": false,
+            "accountCreationDate": "2026-12-18T21:24:11+00:00",
+            "oauth_user": false,
+            "canManageSaml": false,
+            "phoneNumber": "***",
+            "newSignupFlow": true,
+            "isInternalUser": false,
+            "rbacApiKey": true
+          },
+          "newAuthorizedIpUI": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://account-app.brevo.com/account/apps/information",
+        "headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "userId": 13202883,
+          "userTokenId": "***",
+          "userValidationStatus": 1,
+          "isOrganizationValidated": true,
+          "isPremium": false,
+          "pricingVersion": "v5",
+          "isEnterprise": false,
+          "activatedApplications": [
+            "automation",
+            "email-***",
+            "transactional-emails",
+            "... 4 more"
+          ],
+          "isRedirectedFromProfile": false,
+          "isPaidPlan": false,
+          "showAppsDiscoverabilityModal": false,
+          "isClientPagination***": true,
+          "isAgency": false,
+          "dateFormat": "dd-mm-yyyy",
+          "partnerUserClientInvitation": true,
+          "isENTv4SubAccount": false,
+          "isUserRoleManagement***": false,
+          "organization_type": "***",
+          "isPushowlUser": false,
+          "isPartnerForPushowl***": false,
+          "accountInfo": {
+            "id": "***",
+            "email": "***",
+            "organizationName": "***",
+            "isReseller": false,
+            "isProfileComplete": true,
+            "selectedLanguage": "pt",
+            "is***": true,
             "hasMultipleOrganizations": false,
             "isChargebee": true,
             "isPackagePricing***": false,

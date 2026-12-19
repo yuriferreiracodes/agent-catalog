@@ -223,13 +223,14 @@
     },
     {
       "kind": "capture",
-      "ref": "evidence/brevo/captures/get_crm_companies.json"
+      "ref": "evidence/brevo/captures/get_companies.json"
     }
   ],
   "replay_hints": {
     "calls_seen": 1,
     "sent_during_capture": true,
     "headers_seen": [],
+    "same_as": "companies_get_all_companies",
     "private_endpoint": {
       "base_url": "https://crm-backend-api.brevo.com",
       "path": "/crm/backend/companies"

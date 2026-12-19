@@ -1,0 +1,187 @@
+{
+  "id": "get_profile_information",
+  "name": "Get user profile information",
+  "description": "Retrieve detailed information about the user's profile including account ID, email, and company info.",
+  "category": "profile",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://onboarding-backend-api.brevo.com",
+  "path": "/profile/information",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "accountId": {
+              "type": "string"
+            },
+            "accountOrigin": {
+              "type": "integer"
+            },
+            "address": {
+              "type": "object",
+              "properties": {
+                "countryCode": {
+                  "type": "string"
+                },
+                "countryId": {
+                  "type": "integer"
+                },
+                "locality": {
+                  "type": "string"
+                },
+                "postalCode": {
+                  "type": "string"
+                },
+                "stateCode": {
+                  "type": "string"
+                },
+                "streetAddress": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "countryCode",
+                "countryId",
+                "locality",
+                "postalCode",
+                "stateCode",
+                "streetAddress"
+              ]
+            },
+            "askedForNewsletter": {
+              "type": "boolean"
+            },
+            "clientId": {
+              "type": "integer"
+            },
+            "communicationOptions": {
+              "type": "null"
+            },
+            "companyInfo": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "websiteUrl": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "websiteUrl"
+              ]
+            },
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "enterprise": {
+              "type": "boolean"
+            },
+            "fname": {
+              "type": "string"
+            },
+            "isAccessible": {
+              "type": "boolean"
+            },
+            "isConnectedAccount": {
+              "type": "boolean"
+            },
+            "isCorporate": {
+              "type": "boolean"
+            },
+            "isDpaAllowed": {
+              "type": "boolean"
+            },
+            "isOwner": {
+              "type": "boolean"
+            },
+            "isPasswordCreateAllowed": {
+              "type": "boolean"
+            },
+            "isPhoneChanged": {
+              "type": "boolean"
+            },
+            "isProfileComplete": {
+              "type": "boolean"
+            },
+            "isVatRequired": {
+              "type": "boolean"
+            },
+            "lname": {
+              "type": "string"
+            },
+            "localization": {
+              "type": "string"
+            },
+            "newSignupFlow": {
+              "type": "boolean"
+            },
+            "phoneNumber": {
+              "type": "string"
+            },
+            "userUnvalidationStatus": {
+              "type": "integer"
+            },
+            "vatNumber": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "accountId",
+            "accountOrigin",
+            "address",
+            "askedForNewsletter",
+            "clientId",
+            "communicationOptions",
+            "companyInfo",
+            "email",
+            "enterprise",
+            "fname",
+            "isAccessible",
+            "isConnectedAccount",
+            "isCorporate",
+            "isDpaAllowed",
+            "isOwner",
+            "isPasswordCreateAllowed",
+            "isPhoneChanged",
+            "isProfileComplete",
+            "isVatRequired",
+            "lname",
+            "localization",
+            "newSignupFlow",
+            "phoneNumber",
+            "userUnvalidationStatus",
+            "vatNumber"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_profile_information.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

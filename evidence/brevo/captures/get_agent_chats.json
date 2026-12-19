@@ -1,7 +1,7 @@
 {
   "action_id": "get_agent_chats",
   "endpoint": "GET https://agent-insight.brevo.com/api/agent/chats",
-  "captured_at": "2026-12-19T03:20:20+00:00",
+  "captured_at": "2026-12-19T03:50:11+00:00",
   "origin": "ai-explore",
   "calls_seen": 2,
   "redacted": true,

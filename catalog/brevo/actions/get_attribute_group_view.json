@@ -1,0 +1,104 @@
+{
+  "id": "get_attribute_group_view",
+  "name": "Get attribute group view",
+  "description": "Retrieve the view of attribute groups based on the specified object type.",
+  "category": "attributes",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://crm-backend-api.brevo.com",
+  "path": "/crm/backend/object-config/attribute-group-view",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "object_type",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "companies",
+          "deal"
+        ]
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "accountId": {
+                "type": "string"
+              },
+              "groupName": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "component": {
+                "type": "string"
+              },
+              "objectType": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "accountId",
+              "attributes",
+              "component",
+              "createdAt",
+              "description",
+              "groupName",
+              "id",
+              "objectType",
+              "updatedAt"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_attribute_group_view.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 4,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

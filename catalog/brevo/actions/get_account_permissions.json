@@ -1,0 +1,151 @@
+{
+  "id": "get_account_permissions",
+  "name": "Get account permissions",
+  "description": "Retrieve permission settings for the account, including features and limits.",
+  "category": "settings",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://ip-management-api.brevo.com",
+  "path": "/api/account/permissions",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "permissions": {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "email": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sender_ip_domain": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "email",
+                "sender_ip_domain",
+                "template"
+              ]
+            },
+            "sender-ip": {
+              "type": "boolean"
+            },
+            "dedicated_ip": {
+              "type": "boolean"
+            },
+            "transactional_by_shared_ip": {
+              "type": "boolean"
+            },
+            "new_sender_ui": {
+              "type": "boolean"
+            },
+            "new_dedicated_ip_ui": {
+              "type": "boolean"
+            },
+            "pricing_version": {
+              "type": "string"
+            },
+            "enterprise": {
+              "type": "boolean"
+            },
+            "entri_domain_authentication": {
+              "type": "boolean"
+            },
+            "sender_naos_adopted_ui": {
+              "type": "boolean"
+            },
+            "new_dkim_authentication": {
+              "type": "boolean"
+            },
+            "unique_dkim_key_pool": {
+              "type": "boolean"
+            },
+            "new-editor-workflow": {
+              "type": "boolean"
+            },
+            "email_campaign_frequency_cap": {
+              "type": "boolean"
+            },
+            "enforce_sender_verification": {
+              "type": "boolean"
+            },
+            "dmarc_quarantine_policy": {
+              "type": "boolean"
+            },
+            "unified_dkim_api": {
+              "type": "boolean"
+            },
+            "hide_master_domains": {
+              "type": "boolean"
+            },
+            "sdm_backend_feature": {
+              "type": "boolean"
+            },
+            "branded_domain_feature": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "branded_domain_feature",
+            "dedicated_ip",
+            "dmarc_quarantine_policy",
+            "email_campaign_frequency_cap",
+            "enforce_sender_verification",
+            "enterprise",
+            "entri_domain_authentication",
+            "hide_master_domains",
+            "new-editor-workflow",
+            "new_dedicated_ip_ui",
+            "new_dkim_authentication",
+            "new_sender_ui",
+            "permissions",
+            "pricing_version",
+            "sdm_backend_feature",
+            "sender-ip",
+            "sender_naos_adopted_ui",
+            "transactional_by_shared_ip",
+            "unified_dkim_api",
+            "unique_dkim_key_pool"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_account_permissions.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

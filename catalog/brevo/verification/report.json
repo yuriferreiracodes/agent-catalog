@@ -273,14 +273,14 @@
     }
   },
   "catalog": {
-    "actions": 405,
+    "actions": 369,
     "by_visibility": {
-      "both": 3,
-      "public": 321,
-      "private": 81
+      "both": 17,
+      "public": 307,
+      "private": 45
     },
     "by_replay_status": {
-      "not_run": 405
+      "not_run": 369
     }
   },
   "checked": {
@@ -297,19 +297,29 @@
   "duplicates": [
     {
       "kind": "same_name",
-      "key": "get plan",
+      "key": "get account settings",
       "action_ids": [
-        "get_plan_meetings_api",
-        "get_plan_phone_management_api"
+        "get_account_settings_account_management_backend",
+        "get_account_settings_crm_backend_api"
       ],
       "error": false
     },
     {
       "kind": "same_name",
-      "key": "get realtime wizard status",
+      "key": "get all task types",
       "action_ids": [
-        "get_realtime_wizard_status_transactional_app_backend",
-        "get_realtime_wizard_status_transactional_app_backend_sms"
+        "get_all_task_types",
+        "tasks_get_all_task_types"
+      ],
+      "error": false
+    },
+    {
+      "kind": "same_name",
+      "key": "get user information",
+      "action_ids": [
+        "get_user_info_ai_support_saas_api_tickets",
+        "get_user_info_transactional_app_backend",
+        "get_user_info_unified_objects"
       ],
       "error": false
     }

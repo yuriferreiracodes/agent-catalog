@@ -3,7 +3,7 @@
   "name": "Get all the lists",
   "description": "<Note>Ongoing changes for this endpoint.\nWe're dropping support for the response attributes totalSubscribers and totalBlacklisted.\nThese are non breaking changes. The default value for the attributes will be 0.</Note>",
   "category": "contacts",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -185,9 +185,26 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_getLists"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_contact_lists.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_segment_lists.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "contacts_get_lists",
+    "private_endpoint": {
+      "base_url": "https://segments-api.brevo.com",
+      "path": "/segment/lists"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

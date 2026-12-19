@@ -3,7 +3,7 @@
   "name": "Get the list of all sender domains",
   "description": "Retrieves all domains associated with the account.\n\nUse this to:\n- List all domains\n- Verify domain existence\n- Check domain authentication and verification status\n- Monitor domain configuration and provider information\n- Review domain creation history and ownership\n\nKey information returned:\n- Domain details (ID, name, authentication status)\n- Verification and authentication states\n- Associated IP addresses and DNS providers\n- Creator information and creation timestamps\n- Pagination information for large domain lists",
   "category": "domains",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -181,9 +181,22 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "domains_getDomains"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_domains_list.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "domains_get_domains",
+    "private_endpoint": {
+      "base_url": "https://ip-management-api.brevo.com",
+      "path": "/api/domain/list"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

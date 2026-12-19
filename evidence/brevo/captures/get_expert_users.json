@@ -1,0 +1,83 @@
+{
+  "action_id": "get_expert_users",
+  "endpoint": "GET https://meetings-api.brevo.com/users/expert/",
+  "captured_at": "2026-12-19T03:43:13+00:00",
+  "origin": "explore",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://meetings-api.brevo.com/users/expert/",
+        "headers": {
+          "accept": "*/*",
+          "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA",
+          "origin": "https://app.brevo.com",
+          "query_from": "meetings-dashboard-frontend",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "id": 526394,
+          "sib_account_id": "***",
+          "sib_organization_id": "***",
+          "sib_int_organization_id": "***",
+          "hash": "***",
+          "active": 0,
+          "email_step": "***",
+          "google_enabled": 0,
+          "microsoft_enabled": 0,
+          "created": "2026-12-19 02:08:33",
+          "advance": 1,
+          "slug": "***",
+          "is_booking_page_disabled": 0,
+          "page_title": "***",
+          "page_description": "",
+          "use_billing": 1,
+          "currency_code": null,
+          "own_payments": 0,
+          "client_dashboard_color": "#DBD9F7",
+          "remove_brevo_brand": 0,
+          "advance_from": 0,
+          "stripe_payments": 0,
+          "simultanous_meetings_limit": 0,
+          "tax_type_id": null,
+          "tax_type_description": null,
+          "has_priced_services": 0,
+          "teams": [
+            {
+              "hash": "***"
+            }
+          ],
+          "avatar": null,
+          "logo": null,
+          "favicon": null,
+          "email": "***",
+          "first_name": "***",
+          "last_name": "***",
+          "name": "***",
+          "phone": "***",
+          "locale_code": "pt",
+          "long_locale_code": "pt_BR",
+          "timezone": "***",
+          "is_enterprise": false,
+          "pricing_version": "v5",
+          "session_hash": "***",
+          "auth_token": "***"
+        }
+      }
+    }
+  ]
+}
