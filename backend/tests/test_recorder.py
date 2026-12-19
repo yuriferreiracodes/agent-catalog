@@ -56,6 +56,7 @@ def test_auto_explore_records_calls_and_never_sends_writes(app):
     assert ("POST", "/api/v1/contacts") in calls  # found...
     hits = fake_web_app.Handler.hits
     assert "POST /api/v1/contacts" not in hits  # ...but never sent
+    assert not [h for h in hits if h.startswith("WS")]  # a WebSocket never reaches the server either
     assert not [h for h in hits if "logout" in h or "delete" in h]  # risky links are not opened
     assert any("writes held back" in m for m in events)
 
