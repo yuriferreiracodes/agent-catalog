@@ -416,3 +416,28 @@ def test_remove_from_a_list_is_checked_too():
     product.members = ["eduardo@example.com"]
     record = run_membership(product, "lists_remove")
     assert record.status == "passed" and "no longer shows" in record.verification.reason
+
+
+def test_a_settings_change_is_checked_with_a_read_that_has_no_path_values():
+    """PATCH /settings -> GET /settings: the read-back gets no `path` block (its schema does not allow one)."""
+    body = {"type": "object", "properties": {"tracking": {"type": "boolean"}}, "required": ["tracking"]}
+    change = action(
+        "settings_update",
+        "PATCH",
+        "/settings",
+        request_body=RequestBody(required=True, content={"application/json": body}),
+    )
+    read = action("settings_get", "GET", "/settings")
+    state = {"tracking": True}
+
+    def product(request: httpx.Request) -> httpx.Response:
+        if request.method == "PATCH":
+            state.update(json.loads(request.content))
+            return httpx.Response(204)
+        return httpx.Response(200, json={"tracking": state["tracking"], "name": "Acme settings"})
+
+    actions = [change, read]
+    request = RunRequest(inputs={"body": {"tracking": False}}, confirm=True)
+    record = execute("acme", 1, change, actions, executor(product), request, sleep=lambda s: None)
+    assert record.status == "passed", record.verification
+    assert record.verification.action_id == "settings_get" and record.verification.problems == []

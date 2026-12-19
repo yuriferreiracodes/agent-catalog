@@ -62,6 +62,12 @@ def _shape(path: str) -> str:
     return re.sub(r"\{[^}]+\}", "{}", path.rstrip("/"))
 
 
+def _path_inputs(values: dict[str, Any]) -> dict[str, Any]:
+    """Inputs for the read-back: a read with no path values (a settings page: PATCH /settings -> GET /settings)
+    gets no `path` block at all, because its input schema does not allow one."""
+    return {"path": values} if values else {}
+
+
 def _path_params(path: str) -> list[str]:
     return re.findall(r"\{([^}]+)\}", path)
 
@@ -121,7 +127,7 @@ def _membership_check(
     added = verb in ADD_VERBS
     return Check(
         action_id=target.id,
-        inputs={"path": _rename(target, path_values, _path_params(target.path))},
+        inputs=_path_inputs(_rename(target, path_values, _path_params(target.path))),
         route=result.route,
         contains=members if added else [],
         absent=[] if added else members,
@@ -176,7 +182,7 @@ def suggest_check(action: Action, inputs: dict[str, Any], result: Result, action
         values = [*path_values, new_id]
         return Check(
             action_id=target.id,
-            inputs={"path": _rename(target, values, names)},
+            inputs=_path_inputs(_rename(target, values, names)),
             route=result.route,
             contains=_sent_values(inputs),
             reason=f"the new item ({new_id}) can be read back with {target.id}",
@@ -184,7 +190,7 @@ def suggest_check(action: Action, inputs: dict[str, Any], result: Result, action
     target = _read_back(action, actions, shape)
     if target is None or None in path_values:
         return None
-    check_inputs = {"path": _rename(target, path_values, _path_params(target.path))}
+    check_inputs = _path_inputs(_rename(target, path_values, _path_params(target.path)))
     if action.method == "DELETE":
         return Check(
             action_id=target.id, inputs=check_inputs, route=result.route, status=404, reason="the item is gone"
