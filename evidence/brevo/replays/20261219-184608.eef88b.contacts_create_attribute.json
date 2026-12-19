@@ -1,0 +1,55 @@
+{
+  "id": "20261219-184608.eef88b.contacts_create_attribute",
+  "product": "brevo",
+  "catalog_version": 12,
+  "action_id": "contacts_create_attribute",
+  "action_name": "Create contact attribute",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/contacts/attributes/normal/REPLAYTEST12191842X4",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T18:46:08+00:00",
+  "duration_ms": 718,
+  "outcome": "ok",
+  "message": "HTTP 201",
+  "sent": true,
+  "status": "unverified",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "attributeCategory": "normal",
+      "attributeName": "REPLAYTEST12191842X4"
+    },
+    "body": {
+      "type": "text"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/contacts/attributes/normal/REPLAYTEST12191842X4",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "type": "text"
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {}
+      }
+    }
+  ]
+}

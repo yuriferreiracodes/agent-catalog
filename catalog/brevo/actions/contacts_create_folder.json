@@ -124,8 +124,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-171714.f6fbf2.contacts_create_folder.json",
-    "verified_at": "2026-12-19T17:17:14+00:00",
-    "note": "checked with contacts_get_folder: the new item (10) can be read back with contacts_get_folder"
+    "evidence": "evidence/brevo/replays/20261219-184359.7e8450.contacts_create_folder.json",
+    "verified_at": "2026-12-19T18:43:59+00:00",
+    "note": "checked with contacts_get_folder: the new item (13) can be read back with contacts_get_folder"
   }
 }

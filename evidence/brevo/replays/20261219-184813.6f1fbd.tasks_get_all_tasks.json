@@ -1,0 +1,61 @@
+{
+  "id": "20261219-184813.6f1fbd.tasks_get_all_tasks",
+  "product": "brevo",
+  "catalog_version": 13,
+  "action_id": "tasks_get_all_tasks",
+  "action_name": "Get all tasks",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/crm/tasks",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T18:48:13+00:00",
+  "duration_ms": 675,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "limit": 50,
+      "sort": "desc"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/tasks?limit=50&sort=desc",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "items": [],
+          "pager": {
+            "count": 0,
+            "current": 1,
+            "from": 0,
+            "limit": 50,
+            "max": 0,
+            "to": 50,
+            "total": 0,
+            "totalStoredResults": 0
+          }
+        }
+      }
+    }
+  ]
+}

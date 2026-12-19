@@ -219,8 +219,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-184912.b9a618.webhooks_create_webhook.json",
+    "verified_at": "2026-12-19T18:49:12+00:00",
+    "note": "checked with webhooks_get_webhook: the new item (2747646) can be read back with webhooks_get_webhook"
   }
 }

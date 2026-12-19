@@ -1,0 +1,79 @@
+{
+  "id": "20261219-185116.825cfd.tasks_delete_atask",
+  "product": "brevo",
+  "catalog_version": 13,
+  "action_id": "tasks_delete_atask",
+  "action_name": "Delete a task",
+  "visibility": "public",
+  "effect": "delete",
+  "route": "public",
+  "endpoint": "DELETE https://api.brevo.com/v3/crm/tasks/6b26d21eb985253c70ea08b4",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T18:51:16+00:00",
+  "duration_ms": 1301,
+  "outcome": "ok",
+  "message": "HTTP 204",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": {
+    "action_id": "tasks_get_atask",
+    "reason": "the item is gone",
+    "expected_status": 404,
+    "expected_values": 0,
+    "passed": true,
+    "message": "checked with tasks_get_atask: the item is gone",
+    "problems": [],
+    "attempts": 1
+  },
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "id": "***"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.brevo.com/v3/crm/tasks/***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": null
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/tasks/***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "get tasks: task not found"
+        }
+      }
+    }
+  ]
+}

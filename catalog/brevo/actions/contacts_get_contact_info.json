@@ -542,10 +542,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "passed",
+    "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-181533.a32b9e.contacts_get_contact_info.json",
-    "verified_at": "2026-12-19T18:15:33+00:00",
-    "note": "HTTP 200"
+    "evidence": "evidence/brevo/replays/20261219-184425.a65841.contacts_get_contact_info.json",
+    "verified_at": "2026-12-19T18:44:25+00:00",
+    "note": "HTTP 404: Contact does not exist"
   }
 }

@@ -168,8 +168,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-184746.1ee27b.notes_create_anote.json",
+    "verified_at": "2026-12-19T18:47:46+00:00",
+    "note": "checked with notes_get_anote: the new item (6b26d1538ac7d908d3c7d505) can be read back with notes_get_anote"
   }
 }

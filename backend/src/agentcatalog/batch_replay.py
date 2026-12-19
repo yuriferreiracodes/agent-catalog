@@ -1,10 +1,14 @@
-"""Batch replay: fresh agents re-run the catalog's read actions on a real account, through the running
+"""Batch replay: fresh agents re-run the catalog's actions on a real account, through the running
 app's HTTP API only (like the UI and the e2e check). `agentcatalog replay-batch` runs it.
 
 Each batch is a NEW chat (a fresh agent that knows only the catalog). It gets a short list of action ids
 and must load them, fill their inputs from the account (reading a list first when an id is needed) and
 run them. Writes are always declined here, so no data changes. Every run is a replay record with
 `by_fresh_agent`, saved as evidence like any other.
+
+Writes (`--writes FILE`): each scenario from a data file is one plain request to a fresh agent that creates
+a test item, changes it and deletes it. The script approves (the flag is the owner's approval); the app checks
+every write in the product, a delete by reading the item back (404), so nothing is left.
 
 The report (`evidence/<product>/replay-batch/`) gives one line per action with its result and the reason
 when it did not pass, plus the LLM tokens used, so the cost of a full run can be planned.
@@ -43,6 +47,7 @@ class ActionResult:
     message: str = ""
     evidence: str = ""
     chat: str = ""
+    effect: str = "read"
 
 
 @dataclass
@@ -53,6 +58,7 @@ class BatchReport:
     results: list[ActionResult] = field(default_factory=list)
     extra_runs: int = 0  # actions outside the list the agents ran to find ids
     usage: Counter = field(default_factory=Counter)
+    scenarios: list[dict[str, Any]] = field(default_factory=list)  # write scenarios: request, writes, cleanup
 
     def counts(self) -> dict[str, int]:
         return dict(Counter(r.status for r in self.results))
@@ -90,8 +96,7 @@ def run_batch(app: App, product: str, batch: list[dict[str, Any]], report: Batch
         view = app.call("POST", f"/api/chats/{view['id']}/messages", {"text": GO_ON})
         records = app.replays_of(product, view)
     report.model = view.get("model") or report.model
-    for key in TOKEN_FIELDS:
-        report.usage[key] += int((view.get("usage") or {}).get(key) or 0)
+    _add_usage(report, view)
     by_action: dict[str, list[dict[str, Any]]] = {}
     for r in records:
         by_action.setdefault(r["action_id"], []).append(r)
@@ -164,6 +169,70 @@ def run_batches(
     return report
 
 
+def load_scenarios(path: Path) -> list[dict[str, Any]]:
+    """Write scenarios are data (one file per product), never code: the runner knows no product."""
+    return json.loads(path.read_text())["scenarios"]
+
+
+def _add_usage(report: BatchReport, view: dict[str, Any]) -> None:
+    for key in TOKEN_FIELDS:
+        report.usage[key] += int((view.get("usage") or {}).get(key) or 0)
+
+
+def run_scenario(app: App, product: str, scenario: dict[str, Any], tag: str, report: BatchReport, log: Log) -> None:
+    """A fresh agent does one create-change-delete request; the owner's approval is given here (like e2e
+    --allow-writes). Every write is checked in the product by the app, a delete by reading the item back (404)."""
+    text = scenario["request"].replace("{tag}", tag).replace("{TAG}", tag.upper())
+    view = app.chat(product, text, approve=True, answers=[], log=log)
+    report.model = view.get("model") or report.model
+    _add_usage(report, view)
+    writes = [r for r in app.replays_of(product, view) if r["effect"] != "read" and r["by_fresh_agent"]]
+    by_action: dict[str, list[dict[str, Any]]] = {}
+    for r in writes:
+        by_action.setdefault(r["action_id"], []).append(r)
+    chat = view["id"][:8]
+    for action_id, runs in by_action.items():
+        best = _best(runs)
+        report.results.append(
+            ActionResult(
+                action_id,
+                best["visibility"],
+                best["status"],
+                route=best["route"],
+                message=(best.get("verification") or {}).get("message") or best["message"],
+                evidence=f"replays/{best['id']}.json",
+                chat=chat,
+                effect=best["effect"],
+            )
+        )
+    deletes = [r for r in writes if r["effect"] == "delete"]
+    report.scenarios.append(
+        {
+            "name": scenario["name"],
+            "request": text,
+            "writes": {a: _best(runs)["status"] for a, runs in by_action.items()},
+            "cleanup": "checked: gone (404)"
+            if deletes and all(r["status"] == "passed" for r in deletes)
+            else "CHECK BY HAND: a delete did not pass or did not run",
+            "chat": chat,
+        }
+    )
+    log(f"  {scenario['name']}: {report.scenarios[-1]['writes']} -> {report.scenarios[-1]['cleanup']}")
+
+
+def run_scenarios(
+    base_url: str, product: str, path: Path, log: Log = print, app: App | None = None, tag: str = ""
+) -> BatchReport:
+    app = app or App(base_url)
+    report = BatchReport(product, datetime.now(UTC).isoformat(timespec="seconds"))
+    tag = tag or "replaytest" + datetime.now(UTC).strftime("%m%d%H%M")
+    scenarios = load_scenarios(path)
+    log(f"{len(scenarios)} write scenarios, test names start with {tag}")
+    for number, scenario in enumerate(scenarios, 1):
+        run_scenario(app, product, scenario, f"{tag}x{number}", report, log)
+    return report
+
+
 def write_report(directory: Path, report: BatchReport) -> Path:
     """One JSON and one Markdown file per run, so runs over parts of the catalog add up."""
     directory.mkdir(parents=True, exist_ok=True)
@@ -178,6 +247,7 @@ def write_report(directory: Path, report: BatchReport) -> Path:
             "extra_runs": report.extra_runs,
             "usage": dict(report.usage),
             "results": [r.__dict__ for r in report.results],
+            "scenarios": report.scenarios,
         }
     )
     for row, result in zip(data["results"], report.results, strict=True):
@@ -189,7 +259,12 @@ def write_report(directory: Path, report: BatchReport) -> Path:
         f"# Batch replay by fresh agents: {report.product}",
         "",
         f"Run at {report.started_at} on a real account with `{report.model}`, through the app's HTTP API. "
-        "Read actions only; every batch is a new chat that knows only the catalog.",
+        + (
+            "Write scenarios: each is a new chat that knows only the catalog; the owner's approval is given by the "
+            "script, and the app checks every write in the product (a delete: the item reads back 404)."
+            if report.scenarios
+            else "Read actions only; every batch is a new chat that knows only the catalog."
+        ),
         "",
         f"Results: {', '.join(f'{k} {v}' for k, v in sorted(data['counts'].items()))} "
         f"(of {len(report.results)}). Other actions run to find ids: {report.extra_runs}.",
@@ -206,6 +281,19 @@ def write_report(directory: Path, report: BatchReport) -> Path:
         f"{r['evidence']} |"
         for r in data["results"]
     ]
+    if data["scenarios"]:
+        lines += [
+            "",
+            "## Write scenarios",
+            "",
+            "| Scenario | Request | Writes | Cleanup |",
+            "| --- | --- | --- | --- |",
+        ]
+        lines += [
+            f"| {sc['name']} | {_md(sc['request'])} | {_md(', '.join(f'{a}: {st}' for a, st in sc['writes'].items()))}"
+            f" | {sc['cleanup']} |"
+            for sc in data["scenarios"]
+        ]
     path = directory / f"{stamp}.md"
     path.write_text("\n".join(lines) + "\n")
     return path
@@ -224,17 +312,19 @@ def write_summary(directory: Path) -> Path:
     rows = sorted(latest.values(), key=lambda r: r["action_id"])
     by_visibility: dict[str, Counter] = {}
     for row in rows:
-        by_visibility.setdefault(row["visibility"], Counter())[row["status"]] += 1
+        kind = "read" if row.get("effect", "read") == "read" else "write"
+        by_visibility.setdefault(f"{kind}, {row['visibility']}", Counter())[row["status"]] += 1
     statuses = ["passed", "unverified", "failed", "not_run"]
     lines = [
         "# Batch replay by fresh agents: summary",
         "",
-        f"{len(rows)} read actions, latest result of each over {len(runs)} run(s) "
+        f"{len(rows)} actions, latest result of each over {len(runs)} run(s) "
         f"({', '.join(p.stem for p in runs)}). `passed` means a fresh agent ran it on a real account and the "
         "product answered with data; `not_run` gives the agent's reason (most often: the account has no such item, "
-        "so there is no real id to use).",
+        "so there is no real id to use). Writes come from create-change-delete scenarios; a write passes only "
+        "when the app read the change back in the product.",
         "",
-        "| Visibility | " + " | ".join(statuses) + " | total |",
+        "| Kind, visibility | " + " | ".join(statuses) + " | total |",
         "| --- | " + " | ".join("---" for _ in statuses) + " | --- |",
     ]
     for visibility in sorted(by_visibility):

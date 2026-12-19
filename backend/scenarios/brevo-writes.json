@@ -1,0 +1,41 @@
+{
+  "about": "Safe write scenarios for the batch replay on a Brevo account: each one creates a test item, changes it and deletes it, in plain words for a fresh agent. {tag} becomes a unique test name ({TAG} in capitals). The app checks each write in the product: a delete passes only when reading the item back answers 404, so a passed delete proves nothing is left. No scenario sends email or SMS.",
+  "scenarios": [
+    {
+      "name": "folder",
+      "request": "Create a contact folder named {tag}, rename it to {tag}-b, then delete it."
+    },
+    {
+      "name": "list",
+      "request": "Create a contact list named {tag} in my first folder, rename it to {tag}-b, then delete the list."
+    },
+    {
+      "name": "contact in a list",
+      "request": "Create a contact list named {tag} in my first folder. Create the contact {tag}@example.com, add it to that list, then remove it from the list. Then delete the contact and delete the list."
+    },
+    {
+      "name": "contact attribute",
+      "request": "Create a normal text contact attribute named {TAG}, then delete it."
+    },
+    {
+      "name": "company",
+      "request": "Create a company named {tag}, change its name to {tag}-b, then delete the company."
+    },
+    {
+      "name": "deal",
+      "request": "Create a deal named {tag}, change its name to {tag}-b, then delete the deal."
+    },
+    {
+      "name": "note",
+      "request": "Create a company named {tag}. Add a note with the text '{tag} note' to that company, change the note text to '{tag} note b', then delete the note and delete the company."
+    },
+    {
+      "name": "task",
+      "request": "Create a task named {tag} for tomorrow with the task type Email. Change its name to {tag}-b, then delete the task."
+    },
+    {
+      "name": "webhook",
+      "request": "Create a transactional webhook for the url https://example.com/{tag} with the event delivered and the description {tag}. Change its description to {tag}-b, then delete the webhook."
+    }
+  ]
+}

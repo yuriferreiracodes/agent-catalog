@@ -1,0 +1,412 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-19T18:42:43+00:00",
+  "model": "openai:gpt-5.4",
+  "redacted": true,
+  "counts": {
+    "passed": 27,
+    "unverified": 2
+  },
+  "extra_runs": 0,
+  "usage": {
+    "calls": 109,
+    "input_tokens": 760064,
+    "cached_input_tokens": 595584,
+    "output_tokens": 21582,
+    "reasoning_tokens": 13252
+  },
+  "results": [
+    {
+      "action_id": "contacts_create_folder",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_folder: the new item (12) can be read back with contacts_get_folder",
+      "evidence": "replays/20261219-184256.9e0328.contacts_create_folder.json",
+      "chat": "14a03bf3",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_update_folder",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_folder: the item shows the new values",
+      "evidence": "replays/20261219-184258.e7ab7b.contacts_update_folder.json",
+      "chat": "14a03bf3",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_delete_folder",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_folder: the item is gone",
+      "evidence": "replays/20261219-184301.59a808.contacts_delete_folder.json",
+      "chat": "14a03bf3",
+      "effect": "delete"
+    },
+    {
+      "action_id": "contacts_create_folder",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_folder: the new item (13) can be read back with contacts_get_folder",
+      "evidence": "replays/20261219-184359.7e8450.contacts_create_folder.json",
+      "chat": "646a7f87",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_create_list",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_list: the new item (14) can be read back with contacts_get_list",
+      "evidence": "replays/20261219-184402.9a63fe.contacts_create_list.json",
+      "chat": "646a7f87",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_update_list",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_list: the item shows the new values",
+      "evidence": "replays/20261219-184405.1acb05.contacts_update_list.json",
+      "chat": "646a7f87",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_delete_list",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_list: the item is gone",
+      "evidence": "replays/20261219-184407.f0fbab.contacts_delete_list.json",
+      "chat": "646a7f87",
+      "effect": "delete"
+    },
+    {
+      "action_id": "contacts_create_list",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_list: the new item (15) can be read back with contacts_get_list",
+      "evidence": "replays/20261219-184532.9f09ed.contacts_create_list.json",
+      "chat": "5ecc2cde",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_create_contact",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_contact_info: the new item (12) can be read back with contacts_get_contact_info",
+      "evidence": "replays/20261219-184537.7b2bc6.contacts_create_contact.json",
+      "chat": "5ecc2cde",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_add_contact_to_list",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_contacts_from_list: contacts_get_contacts_from_list shows the 1 sent value(s)",
+      "evidence": "replays/20261219-184540.f8dab1.contacts_add_contact_to_list.json",
+      "chat": "5ecc2cde",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_remove_contact_from_list",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_contacts_from_list: contacts_get_contacts_from_list no longer shows the 1 sent value(s)",
+      "evidence": "replays/20261219-184543.23cc7b.contacts_remove_contact_from_list.json",
+      "chat": "5ecc2cde",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_delete_contact",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_contact_info: the item is gone",
+      "evidence": "replays/20261219-184546.6c16a6.contacts_delete_contact.json",
+      "chat": "5ecc2cde",
+      "effect": "delete"
+    },
+    {
+      "action_id": "contacts_delete_list",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_list: the item is gone",
+      "evidence": "replays/20261219-184548.5a0968.contacts_delete_list.json",
+      "chat": "5ecc2cde",
+      "effect": "delete"
+    },
+    {
+      "action_id": "contacts_create_attribute",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 201",
+      "evidence": "replays/20261219-184608.eef88b.contacts_create_attribute.json",
+      "chat": "e899d1fa",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_delete_attribute",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 204",
+      "evidence": "replays/20261219-184610.6fa56e.contacts_delete_attribute.json",
+      "chat": "e899d1fa",
+      "effect": "delete"
+    },
+    {
+      "action_id": "companies_create_acompany",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with companies_get_acompany: the new item (***) can be read back with companies_get_acompany",
+      "evidence": "replays/20261219-184639.34dba9.companies_create_acompany.json",
+      "chat": "f99ce695",
+      "effect": "write"
+    },
+    {
+      "action_id": "companies_update_acompany",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with companies_get_acompany: the item shows the new values",
+      "evidence": "replays/20261219-184641.0f4e2c.companies_update_acompany.json",
+      "chat": "f99ce695",
+      "effect": "write"
+    },
+    {
+      "action_id": "companies_delete_acompany",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with companies_get_acompany: the item is gone",
+      "evidence": "replays/20261219-184644.3e0c32.companies_delete_acompany.json",
+      "chat": "f99ce695",
+      "effect": "delete"
+    },
+    {
+      "action_id": "deals_create_adeal",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with deals_get_adeal: the new item (***) can be read back with deals_get_adeal",
+      "evidence": "replays/20261219-184706.664a08.deals_create_adeal.json",
+      "chat": "4bd64509",
+      "effect": "write"
+    },
+    {
+      "action_id": "deals_update_adeal",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with deals_get_adeal: the item shows the new values",
+      "evidence": "replays/20261219-184709.cd35ec.deals_update_adeal.json",
+      "chat": "4bd64509",
+      "effect": "write"
+    },
+    {
+      "action_id": "deals_delete_adeal",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with deals_get_adeal: the item is gone",
+      "evidence": "replays/20261219-184711.799585.deals_delete_adeal.json",
+      "chat": "4bd64509",
+      "effect": "delete"
+    },
+    {
+      "action_id": "companies_create_acompany",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with companies_get_acompany: the new item (***) can be read back with companies_get_acompany",
+      "evidence": "replays/20261219-184744.32fec8.companies_create_acompany.json",
+      "chat": "8855aa87",
+      "effect": "write"
+    },
+    {
+      "action_id": "notes_create_anote",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with notes_get_anote: the new item (***) can be read back with notes_get_anote",
+      "evidence": "replays/20261219-184746.1ee27b.notes_create_anote.json",
+      "chat": "8855aa87",
+      "effect": "write"
+    },
+    {
+      "action_id": "notes_update_anote",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with notes_get_anote: the item shows the new values",
+      "evidence": "replays/20261219-184749.a6757c.notes_update_anote.json",
+      "chat": "8855aa87",
+      "effect": "write"
+    },
+    {
+      "action_id": "notes_delete_anote",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with notes_get_anote: the item is gone",
+      "evidence": "replays/20261219-184752.1d6dba.notes_delete_anote.json",
+      "chat": "8855aa87",
+      "effect": "delete"
+    },
+    {
+      "action_id": "companies_delete_acompany",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with companies_get_acompany: the item is gone",
+      "evidence": "replays/20261219-184755.f1c68c.companies_delete_acompany.json",
+      "chat": "8855aa87",
+      "effect": "delete"
+    },
+    {
+      "action_id": "webhooks_create_webhook",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with webhooks_get_webhook: the new item (2747646) can be read back with webhooks_get_webhook",
+      "evidence": "replays/20261219-184912.b9a618.webhooks_create_webhook.json",
+      "chat": "efefbe59",
+      "effect": "write"
+    },
+    {
+      "action_id": "webhooks_update_webhook",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with webhooks_get_webhook: the item shows the new values",
+      "evidence": "replays/20261219-184917.952b6e.webhooks_update_webhook.json",
+      "chat": "efefbe59",
+      "effect": "write"
+    },
+    {
+      "action_id": "webhooks_delete_webhook",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with webhooks_get_webhook: the item is gone",
+      "evidence": "replays/20261219-184924.966f1f.webhooks_delete_webhook.json",
+      "chat": "efefbe59",
+      "effect": "delete"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "folder",
+      "request": "Create a contact folder named replaytest12191842x1, rename it to replaytest12191842x1-b, then delete it.",
+      "writes": {
+        "contacts_create_folder": "passed",
+        "contacts_update_folder": "passed",
+        "contacts_delete_folder": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "14a03bf3"
+    },
+    {
+      "name": "list",
+      "request": "Create a contact list named replaytest12191842x2 in my first folder, rename it to replaytest12191842x2-b, then delete the list.",
+      "writes": {
+        "contacts_create_folder": "passed",
+        "contacts_create_list": "passed",
+        "contacts_update_list": "passed",
+        "contacts_delete_list": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "646a7f87"
+    },
+    {
+      "name": "contact in a list",
+      "request": "Create a contact list named replaytest12191842x3 in my first folder. Create the contact ***, add it to that list, then remove it from the list. Then delete the contact and delete the list.",
+      "writes": {
+        "contacts_create_list": "passed",
+        "contacts_create_contact": "passed",
+        "contacts_add_contact_to_list": "passed",
+        "contacts_remove_contact_from_list": "passed",
+        "contacts_delete_contact": "passed",
+        "contacts_delete_list": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "5ecc2cde"
+    },
+    {
+      "name": "contact attribute",
+      "request": "Create a normal text contact attribute named REPLAYTEST12191842X4, then delete it.",
+      "writes": {
+        "contacts_create_attribute": "unverified",
+        "contacts_delete_attribute": "unverified"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "e899d1fa"
+    },
+    {
+      "name": "company",
+      "request": "Create a company named replaytest12191842x5, change its name to replaytest12191842x5-b, then delete the company.",
+      "writes": {
+        "companies_create_acompany": "passed",
+        "companies_update_acompany": "passed",
+        "companies_delete_acompany": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "f99ce695"
+    },
+    {
+      "name": "deal",
+      "request": "Create a deal named replaytest12191842x6, change its name to replaytest12191842x6-b, then delete the deal.",
+      "writes": {
+        "deals_create_adeal": "passed",
+        "deals_update_adeal": "passed",
+        "deals_delete_adeal": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "4bd64509"
+    },
+    {
+      "name": "note",
+      "request": "Create a company named replaytest12191842x7. Add a note with the text 'replaytest12191842x7 note' to that company, change the note text to 'replaytest12191842x7 note b', then delete the note and delete the company.",
+      "writes": {
+        "companies_create_acompany": "passed",
+        "notes_create_anote": "passed",
+        "notes_update_anote": "passed",
+        "notes_delete_anote": "passed",
+        "companies_delete_acompany": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "8855aa87"
+    },
+    {
+      "name": "task",
+      "request": "Create a task named replaytest12191842x8 for tomorrow, using my first task type. Change its name to replaytest12191842x8-b, then delete the task.",
+      "writes": {},
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "dad72a66"
+    },
+    {
+      "name": "webhook",
+      "request": "Create a transactional webhook for the url https://example.com/replaytest12191842x9 with the event delivered and the description replaytest12191842x9. Change its description to replaytest12191842x9-b, then delete the webhook.",
+      "writes": {
+        "webhooks_create_webhook": "passed",
+        "webhooks_update_webhook": "passed",
+        "webhooks_delete_webhook": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "efefbe59"
+    }
+  ]
+}

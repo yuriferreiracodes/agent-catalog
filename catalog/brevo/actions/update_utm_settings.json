@@ -1,0 +1,53 @@
+{
+  "id": "update_utm_settings",
+  "name": "Update UTM settings",
+  "description": "Changes the account's UTM tracking setting. The main input is whether UTM tracking is enabled.",
+  "category": "settings",
+  "visibility": "private",
+  "effect": "write",
+  "method": "PATCH",
+  "base_url": "https://marketing-common-api.brevo.com",
+  "path": "/settings/utm-settings",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": true,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "utmTrackingEnabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "utmTrackingEnabled"
+        ]
+      }
+    }
+  },
+  "responses": {},
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/update_utm_settings.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-185431.887197.update_utm_settings.json",
+    "verified_at": "2026-12-19T18:54:31+00:00",
+    "note": "checked with get_utm_settings: the item shows the new values"
+  }
+}

@@ -2,7 +2,7 @@
   "meta": {
     "product": "Brevo",
     "product_url": "https://brevo.com",
-    "generated_at": "2026-12-19T03:51:29+00:00",
+    "generated_at": "2026-12-19T18:48:03+00:00",
     "spec_sources": [
       "https://developers.brevo.com/openapi.json"
     ],
@@ -33,13 +33,13 @@
       }
     ],
     "counts": {
-      "total": 369,
+      "total": 370,
       "both": 17,
       "public": 307,
-      "private": 45
+      "private": 46
     },
-    "version": 12,
-    "content_hash": "206d10b646bcddc4c252dda2f94184662dca54f2816070cceaac28da4be696f7"
+    "version": 13,
+    "content_hash": "35bd939c0ebaa7f79c898c8eac1e763d714de1a23bcdd756a7e2cb18a3d4aa6c"
   },
   "actions": [
     {
@@ -340,7 +340,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/companies",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "companies_create_acompany_deal_attribute",
@@ -360,7 +360,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/companies/{id}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "companies_get_acompany",
@@ -420,7 +420,7 @@
       "effect": "write",
       "method": "PATCH",
       "path": "/companies/{id}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "consent_groups_create_consent_group",
@@ -490,7 +490,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/contacts/attributes/{attributeCategory}/{attributeName}",
-      "replay": "not_run"
+      "replay": "unverified"
     },
     {
       "id": "contacts_create_contact",
@@ -540,7 +540,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/contacts/attributes/{attributeCategory}/{attributeName}",
-      "replay": "not_run"
+      "replay": "unverified"
     },
     {
       "id": "contacts_delete_contact",
@@ -560,7 +560,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/contacts/folders/{folderId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_delete_list",
@@ -600,7 +600,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/{identifier}",
-      "replay": "passed"
+      "replay": "failed"
     },
     {
       "id": "contacts_get_contact_stats",
@@ -710,7 +710,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/contacts/lists/{listId}/contacts/remove",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_request_contact_export",
@@ -750,7 +750,7 @@
       "effect": "write",
       "method": "PUT",
       "path": "/contacts/folders/{folderId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_update_list",
@@ -760,7 +760,7 @@
       "effect": "write",
       "method": "PUT",
       "path": "/contacts/lists/{listId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "conversations_delete_amessage_sent_by_an_agent",
@@ -960,7 +960,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/crm/deals",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "deals_delete_adeal",
@@ -970,7 +970,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/crm/deals/{id}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "deals_get_adeal",
@@ -1060,7 +1060,7 @@
       "effect": "write",
       "method": "PATCH",
       "path": "/crm/deals/{id}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "domains_authenticate_domain",
@@ -2460,7 +2460,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/crm/notes",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "notes_delete_anote",
@@ -2470,7 +2470,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/crm/notes/{id}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "notes_get_all_notes",
@@ -2500,7 +2500,7 @@
       "effect": "write",
       "method": "PATCH",
       "path": "/crm/notes/{id}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "payments_create_payment_request",
@@ -3020,7 +3020,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/crm/tasks",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "tasks_delete_atask",
@@ -3030,7 +3030,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/crm/tasks/{id}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "tasks_get_all_task_types",
@@ -3070,7 +3070,7 @@
       "effect": "write",
       "method": "PATCH",
       "path": "/crm/tasks/{id}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "tier_add_subscription_to_tier",
@@ -3453,6 +3453,16 @@
       "replay": "not_run"
     },
     {
+      "id": "update_utm_settings",
+      "name": "Update UTM settings",
+      "category": "settings",
+      "visibility": "private",
+      "effect": "write",
+      "method": "PATCH",
+      "path": "/settings/utm-settings",
+      "replay": "passed"
+    },
+    {
       "id": "user_create_custom_role",
       "name": "Create a custom role",
       "category": "user",
@@ -3590,7 +3600,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/webhooks",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "webhooks_delete_webhook",
@@ -3600,7 +3610,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/webhooks/{webhookId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "webhooks_export_webhooks_history",
@@ -3620,7 +3630,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/webhooks/{webhookId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "webhooks_get_webhooks",
@@ -3630,7 +3640,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/webhooks",
-      "replay": "failed"
+      "replay": "passed"
     },
     {
       "id": "webhooks_update_webhook",
@@ -3640,7 +3650,7 @@
       "effect": "write",
       "method": "PUT",
       "path": "/webhooks/{webhookId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "whats_app_campaigns_create_whats_app_campaign",
