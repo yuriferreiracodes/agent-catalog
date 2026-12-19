@@ -78,6 +78,12 @@ class FakeProduct:
             return httpx.Response(200, text="<html>sign in</html>", headers={"content-type": "text/html"})
         if request.url.path == "/web/contacts":
             return httpx.Response(200, json={"items": list(self.contacts.values()), "owner": {"email": OWNER}})
+        if request.method == "POST" and request.url.path == "/web/actions":  # a bulk route, as some web apps have
+            body = json.loads(request.content)
+            if body.get("action") == "CONTACT_DELETE" and not self.hide_created:
+                for contact_id in body["ids"]:
+                    self.contacts.pop(str(contact_id), None)
+            return httpx.Response(200, json={"message": "Process dispatched"})
         if request.url.path == "/web/permissions":
             return httpx.Response(200, json={"canExport": True, "userName": "Owner Person"})
         return httpx.Response(404)
@@ -292,6 +298,42 @@ def test_write_without_a_read_action_is_unverified_unless_a_check_is_given(produ
     check = Check(action_id="account_get", route="private", contains=["B@example.com"], reason="in the list")
     request = RunRequest(inputs={"body": {"email": "b@example.com"}}, confirm=True, check=check)
     assert execute("acme", 1, create, actions, executor(product), request).status == "passed"
+
+
+def bulk_action() -> Action:
+    return action(
+        "contacts_bulk_action",
+        "POST",
+        "/web/actions",
+        visibility="private",
+        category="contacts",
+        base_url="https://app.acme.test",
+        auth=["session"],
+        request_body=RequestBody(required=True, content={"application/json": {"type": "object"}}),
+    )
+
+
+@pytest.mark.parametrize(
+    ("body", "ignored", "status"),
+    [
+        # names a delete and the items: the item must then read 404
+        ({"action": "CONTACT_DELETE", "ids": [15], "searchBy": ""}, False, "passed"),
+        # the product said 200 but kept the item
+        ({"action": "CONTACT_DELETE", "ids": [15]}, True, "failed"),
+        # names something else: no read can tell whether it worked
+        ({"action": "CONTACT_EXPORT", "ids": [15]}, False, "unverified"),
+    ],
+)
+def test_a_bulk_delete_is_checked_by_reading_the_item(product, body, ignored, status):
+    product.contacts["15"] = {"id": 15, "email": "bulk@example.com"}
+    product.hide_created = ignored
+    actions = [*catalog(), bulk_action()]
+    request = RunRequest(inputs={"body": body}, confirm=True)
+    record = execute("acme", 1, actions[-1], actions, executor(product), request, sleep=lambda s: None)
+    assert record.outcome == "ok" and record.status == status
+    if status != "unverified":
+        assert record.verification.action_id == "contacts_get" and record.verification.expected_status == 404
+        assert record.samples[1]["request"]["url"] == "https://api.acme.test/v3/contacts/15"
 
 
 def test_a_check_may_only_read(product):

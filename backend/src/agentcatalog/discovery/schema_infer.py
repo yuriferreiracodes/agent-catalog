@@ -1,7 +1,9 @@
 """Infer a JSON Schema from sample values seen in captured calls.
 
 Only the shape is kept (types, properties, which keys are always there). Values are
-never copied into the schema: they can be the user's personal data.
+not copied into the schema: they can be the user's personal data. One exception,
+`add_examples`: control values, the fixed words a web app sends to choose what happens
+(`"action": "CONTACT_DELETE"`). They are not personal, and an agent cannot guess them.
 """
 
 from __future__ import annotations
@@ -16,6 +18,26 @@ DATE_TIME = re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", re.IGNORECASE)
 URI = re.compile(r"^https?://", re.IGNORECASE)
+# keys whose values can be personal data or credentials (also used by redact.py)
+SENSITIVE_KEY = re.compile(
+    r"pass(word|wd)?|secret|token|auth|cookie|session|csrf|api_?key|^key$|email|e_mail|phone|mobile|sms|whatsapp|"
+    r"(first|last|full|display|user|given|family|middle|nick|sur|account|contact)_?name$|address|street|city|locality|zip_?code|postal|^ip$|ip_?address|iban|card|ssn|birth|company|organi[sz]ation|"
+    r"slug|owner|login|sender|signature",
+    re.IGNORECASE,
+)
+# keys that hold text the user typed (a list name, a subject, a search term): never examples.
+# By the key's last word: `searchTerm` is typed, `searchBy` chooses a field.
+FREE_TEXT_KEY = re.compile(
+    r"(name|title|subject|label|desc|description|text|message|content|comment|note|body|html|query|search|term|"
+    r"keywords?|value)$|^q$",
+    re.IGNORECASE,
+)
+# a control value: UPPER_CASE or lower_case words with _ . - between them.
+# A capitalized word ("Maria") or text with spaces is never one: it can be a name. At most
+# 3 digits: more is an id or a token ("user12345", "a1b2c3d4").
+CONTROL_VALUE = re.compile(r"^(?!(.*\d){4})([A-Z][A-Z0-9]*([_.-][A-Z0-9]+)*|[a-z][a-z0-9]*([_.-][a-z0-9]+)*)$")
+MAX_CONTROL = 40
+MAX_EXAMPLES = 5
 
 
 def _string_format(value: str) -> str | None:
@@ -106,3 +128,30 @@ def scalar_type(values: list[str]) -> str:
     if values and all(v.lower() in ("true", "false") for v in values):
         return "boolean"
     return "string"
+
+
+def is_control_value(value: str) -> bool:
+    """`""` counts: an empty value the app sends on purpose (`"searchBy": ""`) is as hard to guess."""
+    return value == "" or (len(value) <= MAX_CONTROL and bool(CONTROL_VALUE.match(value)))
+
+
+def add_examples(schema: dict[str, Any], values: list[Any], hide: set[str] = frozenset(), depth: int = 0) -> None:
+    """Add `examples` to the string fields of `schema` (in place): the control values seen in
+    `values` (the samples the schema was inferred from). Skipped: fields whose key may hold
+    personal data or typed text, values with a format (email, date, URL), and the `hide`
+    values (the account owner's own words, from `redact.personal_values`)."""
+    if depth >= MAX_DEPTH or not schema:
+        return
+    kinds = _types(schema)
+    for name, child in schema.get("properties", {}).items():
+        if not (SENSITIVE_KEY.search(name) or FREE_TEXT_KEY.search(name)):
+            found = [v[name] for v in values if isinstance(v, dict) and name in v]
+            add_examples(child, found, hide, depth + 1)
+    if "array" in kinds and isinstance(schema.get("items"), dict):
+        items = [i for v in values if isinstance(v, list) for i in v[:MAX_ITEMS]]
+        add_examples(schema["items"], items, hide, depth + 1)
+    if kinds == ["string"] and "format" not in schema:
+        hidden = {h.casefold() for h in hide}
+        seen = {v for v in values if isinstance(v, str) and is_control_value(v) and v.casefold() not in hidden}
+        if seen:
+            schema["examples"] = sorted(seen)[:MAX_EXAMPLES]

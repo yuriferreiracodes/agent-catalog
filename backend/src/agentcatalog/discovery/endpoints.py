@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 
 from agentcatalog.catalog.model import Action, Parameter, RequestBody, Response, Source
 from agentcatalog.discovery.capture import Exchange
-from agentcatalog.discovery.schema_infer import infer_many, scalar_type
+from agentcatalog.discovery.schema_infer import add_examples, infer_many, scalar_type
 
 ID_SEGMENT = re.compile(
     r"""^(
@@ -63,7 +63,16 @@ class Endpoint:
         return set.intersection(*sets) if sets else set()
 
     def request_schema(self) -> dict[str, Any]:
+        """The body's shape only, no values (what the LLM sees)."""
         return infer_many([s.request_body for s in self.samples if s.request_body is not None])
+
+    def request_schema_with_examples(self, hide: set[str] = frozenset()) -> dict[str, Any]:
+        """The body's shape plus the control values seen (`"action": "CONTACT_DELETE"`): the
+        agent cannot guess them. `hide`: the account owner's own words, never examples."""
+        bodies = [s.request_body for s in self.samples if s.request_body is not None]
+        schema = infer_many(bodies)
+        add_examples(schema, bodies, hide)
+        return schema
 
     def response_schema(self) -> dict[str, Any]:
         return infer_many([s.response_body for s in self.samples if s.sent and s.response_body is not None])
@@ -209,8 +218,9 @@ def to_action(
     category: str,
     evidence_ref: str,
     same_as: str | None = None,
+    hide: set[str] = frozenset(),
 ) -> Action:
-    request_schema = endpoint.request_schema()
+    request_schema = endpoint.request_schema_with_examples(hide)
     response_schema = endpoint.response_schema()
     hints: dict[str, Any] = {
         "calls_seen": len(endpoint.samples),
