@@ -43,7 +43,8 @@ backend/   Python 3.12, FastAPI, uv
     settings.py   all config from env vars
     llm.py        LLM client: structured outputs and tool calling (OpenAI), `default_llm()`
     e2e.py        end-to-end check on a real account through the running app's API -> evidence/<product>/e2e/
-    batch_replay.py  fresh agents re-run the read actions in batches -> evidence/<product>/replay-batch/
+    batch_replay.py  fresh agents re-run read actions and write scenarios (scenarios/<product>-writes.json) -> evidence/<product>/replay-batch/
+    seed.py       first start with an empty database: load the committed catalogs and evidence (SEED_CATALOG)
     cli.py        `agentcatalog discover|verify|import|export|versions|diff|record|discover-private|run|e2e|replay-batch`
   tests/
 frontend/  React, TypeScript, Vite, lucide-react icons, Inter font (calls the backend on /api): App.tsx (sidebar, header,

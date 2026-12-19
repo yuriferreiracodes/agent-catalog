@@ -44,6 +44,8 @@ in data (`catalog/brevo`, `evidence/brevo`) and in the end-to-end test scenario.
 | Checks and evidence | `replay/checks.py`, `replay/service.py` | After a write, a catalog read action shows the result (create → read the new id, update → read it, delete → 404). Every sent call becomes a redacted replay record. |
 | Chat agent | `agent/` | A fresh agent with two meta tools (`search_actions`, `use_actions`); loaded actions become LLM tools with their input schema; reads run, writes wait for the user's approval (in code). |
 | End-to-end | `e2e.py` | The whole flow on a real account through the running app's API; report in `evidence/<product>/e2e/`. |
+| Batch replay | `batch_replay.py` | Fresh agents re-run the read actions in batches, and write scenarios (create, change, delete a test item, from a data file); one line per action with its result or reason, and the LLM tokens; `evidence/<product>/replay-batch/`. |
+| First start | `seed.py` | An empty database gets the committed catalogs, captures, replay records and last verification, so a reviewer sees data at once; never runs over existing data. |
 
 ## Data flow of one private action
 
