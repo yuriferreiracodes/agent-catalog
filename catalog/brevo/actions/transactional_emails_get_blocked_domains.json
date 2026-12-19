@@ -107,8 +107,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-182707.70f1c5.transactional_emails_get_blocked_domains.json",
+    "verified_at": "2026-12-19T18:27:07+00:00",
+    "note": "HTTP 200"
   }
 }

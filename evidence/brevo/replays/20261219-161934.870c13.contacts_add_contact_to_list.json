@@ -1,0 +1,67 @@
+{
+  "id": "20261219-161934.870c13.contacts_add_contact_to_list",
+  "product": "brevo",
+  "catalog_version": 12,
+  "action_id": "contacts_add_contact_to_list",
+  "action_name": "Add existing contacts to a list",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/contacts/lists/4/contacts/add",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T16:19:34+00:00",
+  "duration_ms": 699,
+  "outcome": "ok",
+  "message": "HTTP 201",
+  "sent": true,
+  "status": "unverified",
+  "schema_problems": [
+    "contacts/failure: [] is valid under each of {'type': 'array', 'items': {'type': 'integer', 'format': 'int64'}}, {'type': 'array', 'items': {'type': 'string', 'format': 'email'}}"
+  ],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "listId": 4
+    },
+    "body": {
+      "emails": [
+        "***"
+      ]
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/contacts/lists/4/contacts/add",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "emails": [
+            "***"
+          ]
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "contacts": {
+            "success": [
+              "***"
+            ],
+            "failure": []
+          }
+        }
+      }
+    }
+  ]
+}

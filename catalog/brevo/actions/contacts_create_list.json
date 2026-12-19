@@ -130,8 +130,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-171717.07010a.contacts_create_list.json",
+    "verified_at": "2026-12-19T17:17:17+00:00",
+    "note": "checked with contacts_get_list: the new item (11) can be read back with contacts_get_list"
   }
 }

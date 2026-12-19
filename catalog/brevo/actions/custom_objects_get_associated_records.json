@@ -274,8 +274,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-181655.e9ad0c.custom_objects_get_associated_records.json",
+    "verified_at": "2026-12-19T18:16:55+00:00",
+    "note": "HTTP 200"
   }
 }

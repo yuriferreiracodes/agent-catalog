@@ -55,8 +55,10 @@
     "headers_seen": []
   },
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-182245.ff5950.get_ecommerce_onboarding_info.json",
+    "verified_at": "2026-12-19T18:22:45+00:00",
+    "note": "HTTP 200"
   }
 }

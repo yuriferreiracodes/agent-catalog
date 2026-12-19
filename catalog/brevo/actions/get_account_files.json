@@ -140,8 +140,10 @@
     "headers_seen": []
   },
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-182146.5f84f7.get_account_files.json",
+    "verified_at": "2026-12-19T18:21:46+00:00",
+    "note": "HTTP 404"
   }
 }

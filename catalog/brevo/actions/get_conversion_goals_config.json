@@ -47,8 +47,10 @@
     "headers_seen": []
   },
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-182244.691e7e.get_conversion_goals_config.json",
+    "verified_at": "2026-12-19T18:22:44+00:00",
+    "note": "HTTP 200"
   }
 }

@@ -80,8 +80,10 @@
     "headers_seen": []
   },
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-182246.d239a3.get_email_templates.json",
+    "verified_at": "2026-12-19T18:22:46+00:00",
+    "note": "HTTP 424: do request with json response: {\"error\":\"parse request: enter template status from active/inactive\"}\n"
   }
 }

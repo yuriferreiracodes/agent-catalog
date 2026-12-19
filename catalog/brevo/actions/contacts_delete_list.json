@@ -128,8 +128,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
+    "status": "passed",
     "by_fresh_agent": false,
-    "note": ""
+    "evidence": "evidence/brevo/replays/20261219-171237.9e8bf4.contacts_delete_list.json",
+    "verified_at": "2026-12-19T17:12:37+00:00",
+    "note": "checked with contacts_get_list: the item is gone"
   }
 }

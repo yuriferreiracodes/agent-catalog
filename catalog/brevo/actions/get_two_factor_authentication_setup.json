@@ -36,8 +36,10 @@
     "headers_seen": []
   },
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-182323.42c3d0.get_two_factor_authentication_setup.json",
+    "verified_at": "2026-12-19T18:23:23+00:00",
+    "note": "HTTP 200"
   }
 }

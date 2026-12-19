@@ -1,0 +1,44 @@
+{
+  "id": "20261219-181423.51eefb.branding_get_social_icons",
+  "product": "brevo",
+  "catalog_version": 12,
+  "action_id": "branding_get_social_icons",
+  "action_name": "List custom social icons",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/branding/social-icons",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T18:14:23+00:00",
+  "duration_ms": 635,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/branding/social-icons",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {}
+      }
+    }
+  ]
+}

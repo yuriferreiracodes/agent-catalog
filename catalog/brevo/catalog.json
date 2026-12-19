@@ -60,7 +60,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/organization/activities",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "automation_get_workflow",
@@ -90,7 +90,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/automation/workflows",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "balance_begin_transaction",
@@ -290,7 +290,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/branding/brand",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "branding_get_social_icons",
@@ -300,7 +300,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/branding/social-icons",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "branding_update_brand",
@@ -380,7 +380,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/companies",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "companies_get_company_attributes",
@@ -390,7 +390,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/attributes/companies",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "companies_import_companies_creation_and_updation",
@@ -460,7 +460,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/consent-groups",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "consent_groups_update_consent_group",
@@ -480,7 +480,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/contacts/lists/{listId}/contacts/add",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_create_attribute",
@@ -500,7 +500,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/contacts",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_create_doi_contact",
@@ -520,7 +520,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/contacts/folders",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_create_list",
@@ -530,7 +530,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/contacts/lists",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_delete_attribute",
@@ -550,7 +550,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/contacts/{identifier}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_delete_folder",
@@ -570,7 +570,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/contacts/lists/{listId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_delete_multi_attribute_options",
@@ -590,7 +590,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/attributes",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_get_contact_info",
@@ -600,7 +600,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/{identifier}",
-      "replay": "failed"
+      "replay": "passed"
     },
     {
       "id": "contacts_get_contact_stats",
@@ -610,7 +610,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/{identifier}/campaignStats",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_get_contacts",
@@ -630,7 +630,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/lists/{listId}/contacts",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_get_folder",
@@ -640,7 +640,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/folders/{folderId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_get_folder_lists",
@@ -650,7 +650,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/folders/{folderId}/lists",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_get_folders",
@@ -660,7 +660,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/folders",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_get_list",
@@ -670,7 +670,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/lists/{listId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_get_lists",
@@ -690,7 +690,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/segments",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_import_contacts",
@@ -900,7 +900,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/couponCollections",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "coupons_update_coupon_collection",
@@ -930,7 +930,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/objects/{object_type}/associated-records",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "custom_objects_getrecords",
@@ -990,7 +990,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/deals",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "deals_get_all_pipelines",
@@ -1000,7 +1000,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/pipeline/details/all",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "deals_get_apipeline",
@@ -1010,7 +1010,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/pipeline/details/{pipelineID}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "deals_get_deal_attributes",
@@ -1020,7 +1020,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/attributes/deals",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "deals_get_pipeline_stages",
@@ -1030,7 +1030,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/pipeline/details",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "deals_import_deals_creation_and_updation",
@@ -1110,7 +1110,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/senders/domains",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "ecommerce_activate_the_ecommerce_app",
@@ -1270,7 +1270,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/ecommerce/attribution/metrics",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "ecommerce_get_categories",
@@ -1280,7 +1280,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/categories",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "ecommerce_get_category_info",
@@ -1310,7 +1310,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/orders",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "ecommerce_get_product_info",
@@ -1330,7 +1330,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/products",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "ecommerce_get_the_iso4217_compliant_display_currency_code_for_your_brevo_account",
@@ -1340,7 +1340,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/ecommerce/config/displayCurrency",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "ecommerce_get_wishlists",
@@ -1350,7 +1350,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/wishlists",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "ecommerce_remove_wishlist_item",
@@ -1430,7 +1430,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/emailCampaigns",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "email_campaigns_get_shared_template_url",
@@ -1440,7 +1440,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/emailCampaigns/{campaignId}/sharedUrl",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "email_campaigns_send_email_campaign_now",
@@ -1560,7 +1560,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/events",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "external_feeds_create_external_feed",
@@ -1590,7 +1590,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/feeds",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "external_feeds_get_external_feed_by_uuid",
@@ -1640,7 +1640,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/files",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "files_get_file_details",
@@ -1670,7 +1670,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/account/apps/information",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_account_files",
@@ -1680,7 +1680,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/{id}/files",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "get_account_permissions",
@@ -1700,7 +1700,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/api/settings",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_account_settings_crm_backend_api",
@@ -1710,7 +1710,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/backend/account-settings",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_agent_chats",
@@ -1720,7 +1720,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/api/agent/chats",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_agent_organization_info",
@@ -1730,7 +1730,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/api/agent/organization",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_ai_assistant_organization_info",
@@ -1740,7 +1740,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/organization",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_all_accounts",
@@ -1750,7 +1750,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/backend/accounts",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_all_attributes",
@@ -1760,7 +1760,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/backend/attributes",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_all_task_types",
@@ -1770,7 +1770,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/backend/tasktypes",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_attribute_group_view",
@@ -1780,7 +1780,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/backend/object-config/attribute-group-view",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_attribute_rules",
@@ -1790,7 +1790,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/backend/attributes/rules",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "get_auth_info",
@@ -1800,7 +1800,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/auth",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_billing_organization_currency",
@@ -1810,7 +1810,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/billing/api/organization/currency",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_client_info",
@@ -1820,7 +1820,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/client/info",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_conversion_goals_config",
@@ -1830,7 +1830,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/conversions-goals/config",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_ecommerce_onboarding_info",
@@ -1840,7 +1840,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/v1/ecommerce-onboarding",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_email_campaign_config",
@@ -1860,7 +1860,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/email-template/api/templates",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "get_expert_users",
@@ -1870,7 +1870,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/users/expert/",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "get_forms",
@@ -1880,7 +1880,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/forms-api/forms",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_invitation_limit",
@@ -1900,7 +1900,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/loyalty/programs",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_organization_config",
@@ -1910,7 +1910,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/backend/organization/config",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_organization_currency",
@@ -1920,7 +1920,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/billing/api/v2/organization/currency",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_organization_info",
@@ -1930,7 +1930,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/backend/organization-info",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_pipeline_templates",
@@ -1940,7 +1940,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/backend/pipeline/pipeline-template",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_plan_info",
@@ -1950,7 +1950,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/plan",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_plan_manager_info",
@@ -1960,7 +1960,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/backend/plan-manager-info",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_profile_information",
@@ -1980,7 +1980,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/sms/client/{clientId}/status",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_smtp_credentials",
@@ -1990,7 +1990,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/api/email/realtime/smtp/credentials",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_smtp_keys",
@@ -2000,7 +2000,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/api/keys/smtp",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_two_factor_authentication_setup",
@@ -2010,7 +2010,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/account/api/two-factor-authentication/setup",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_user_info_ai_support_saas_api_tickets",
@@ -2020,7 +2020,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/api/v1/userInfo",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_user_info_transactional_app_backend",
@@ -2030,7 +2030,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/api/email/user/info",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_user_info_unified_objects",
@@ -2060,7 +2060,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/marketing/user-privilege",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_utm_settings",
@@ -2080,7 +2080,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/compliance/validation-info",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "inbound_parsing_get_inbound_email_attachment",
@@ -2100,7 +2100,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/inbound/events",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "inbound_parsing_get_inbound_email_events_by_uuid",
@@ -2120,7 +2120,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/settings/ai/agents",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "list_widgets",
@@ -2130,7 +2130,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/homepage/widget/list",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "log_email_activity",
@@ -2300,7 +2300,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/corporate/invited/users",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "master_account_get_corporate_user_permission",
@@ -2340,7 +2340,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/corporate/groups",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "master_account_get_the_details_of_requested_master_account",
@@ -2350,7 +2350,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/corporate/masterAccount",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "master_account_get_the_list_of_all_the_sub_accounts_of_the_master_account",
@@ -2360,7 +2360,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/corporate/subAccount",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "master_account_invite_admin_user",
@@ -2380,7 +2380,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/corporate/ip",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "master_account_list_sub_account_api_keys",
@@ -2480,7 +2480,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/notes",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "notes_get_anote",
@@ -2540,7 +2540,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/processes/{processId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "process_get_processes",
@@ -2550,7 +2550,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/processes",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "program_create_new_lp",
@@ -2610,7 +2610,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/loyalty/config/programs",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "program_get_parameter_subscription_info",
@@ -2810,7 +2810,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/segments/folders",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "segments_list_segments",
@@ -2820,7 +2820,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/segments",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "segments_replace_segment",
@@ -2870,7 +2870,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/senders/ips",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "senders_get_ips_from_sender",
@@ -2880,7 +2880,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/senders/{senderId}/ips",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "senders_get_senders",
@@ -2890,7 +2890,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/senders",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "senders_update_sender",
@@ -2950,7 +2950,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/smsCampaigns",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "sms_campaigns_request_sms_recipient_export",
@@ -3040,7 +3040,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/tasktypes",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "tasks_get_all_tasks",
@@ -3050,7 +3050,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/tasks",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "tasks_get_atask",
@@ -3250,7 +3250,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/smtp/statistics/aggregatedReport",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_emails_get_blocked_domains",
@@ -3260,7 +3260,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/smtp/blockedDomains",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_emails_get_email_event_report",
@@ -3270,7 +3270,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/smtp/statistics/events",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_emails_get_scheduled_email_by_id",
@@ -3290,7 +3290,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/smtp/statistics/reports",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_emails_get_smtp_template",
@@ -3300,7 +3300,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/smtp/templates/{templateId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_emails_get_smtp_templates",
@@ -3310,7 +3310,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/smtp/templates",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_emails_get_transac_blocked_contacts",
@@ -3320,7 +3320,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/smtp/blockedContacts",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_emails_get_transac_email_content",
@@ -3340,7 +3340,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/smtp/emails",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_emails_post_preview_smtp_email_templates",
@@ -3400,7 +3400,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/transactionalSMS/statistics/events",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_sms_get_transac_aggregated_sms_report",
@@ -3410,7 +3410,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/transactionalSMS/statistics/aggregatedReport",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_sms_get_transac_sms_report",
@@ -3420,7 +3420,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/transactionalSMS/statistics/reports",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_sms_send_async_transactional_sms",
@@ -3440,7 +3440,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/whatsapp/statistics/events",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_whats_app_send_whatsapp_message",
@@ -3500,7 +3500,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/organization/roles",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "user_get_invited_users_list",
@@ -3510,7 +3510,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/organization/invited/users",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "user_get_user_permission",
@@ -3520,7 +3520,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/organization/user/{email}/permissions",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "user_inviteuser",
@@ -3630,7 +3630,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/webhooks",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "webhooks_update_webhook",
@@ -3690,7 +3690,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/whatsappCampaigns",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "whats_app_campaigns_get_whats_app_config",
@@ -3700,7 +3700,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/whatsappCampaigns/config",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "whats_app_campaigns_get_whats_app_templates",
@@ -3710,7 +3710,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/whatsappCampaigns/template-list",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "whats_app_campaigns_send_whats_app_template_approval",

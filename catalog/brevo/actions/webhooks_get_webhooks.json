@@ -211,8 +211,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-182856.fe01de.webhooks_get_webhooks.json",
+    "verified_at": "2026-12-19T18:28:56+00:00",
+    "note": "HTTP 400: Webhook record does not exist"
   }
 }

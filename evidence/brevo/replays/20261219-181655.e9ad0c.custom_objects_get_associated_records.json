@@ -1,0 +1,55 @@
+{
+  "id": "20261219-181655.e9ad0c.custom_objects_get_associated_records",
+  "product": "brevo",
+  "catalog_version": 12,
+  "action_id": "custom_objects_get_associated_records",
+  "action_name": "Get the records associated with an object record",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/objects/contact/associated-records",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T18:16:55+00:00",
+  "duration_ms": 654,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "object_type": "contact"
+    },
+    "query": {
+      "email": "***"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/objects/contact/associated-records?email=***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "items": [],
+          "offset": 0,
+          "has_more": false
+        }
+      }
+    }
+  ]
+}

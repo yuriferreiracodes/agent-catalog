@@ -1205,8 +1205,10 @@
     }
   },
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-183207.cf3e90.email_campaigns_get_email_campaigns.json",
+    "verified_at": "2026-12-19T18:32:07+00:00",
+    "note": "HTTP 200"
   }
 }

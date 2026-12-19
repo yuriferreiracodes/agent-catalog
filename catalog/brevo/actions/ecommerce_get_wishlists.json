@@ -239,8 +239,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-181959.dfaded.ecommerce_get_wishlists.json",
+    "verified_at": "2026-12-19T18:19:59+00:00",
+    "note": "the product refused the credential (HTTP 403): check that it is valid and not expired"
   }
 }
