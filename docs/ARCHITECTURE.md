@@ -55,6 +55,29 @@ in data (`catalog/brevo`, `evidence/brevo`) and in the end-to-end test scenario.
 4. The action is saved in a new catalog version; its capture is redacted (cookies dropped, auth headers `***`, values under sensitive keys and inside sensitive objects `***`, emails/tokens hidden, the owner's personal values hidden) and stored.
 5. An agent (or the UI, or the CLI) runs it: the executor sends one HTTP request with the session, checks the answer, and saves a replay record. The end-to-end check calls the same URL once more without credentials: it must refuse.
 
+## Which spec is the reference
+
+Brevo publishes two OpenAPI files, and they are not the same.
+
+- The **current docs** (`developers.brevo.com`) publish 15 specs, one per area, with **324 operations**. The docs' own `llms.txt` points to them (`openapi.json` is a page that lists the 15), and the API Reference has one page per operation (317 + 4 custom objects + 3 payments = 324). The catalog uses these, because they are what the docs show a user today.
+- The **older single file** (`https://api.brevo.com/v3/swagger_definition_v3.yml`, 326 operations) is different: 11 operations are only there (for example `POST /transactionalSMS/sms`, `POST /contacts/batch`, create/update automation workflows, `DELETE`/`PATCH /crm/attributes/{id}`), and 9 are only in the current docs (the `/segments` API and two product-alert deletes). Its schemas are also written another way (`allOf`, examples, other operation ids), so the verifier reports thousands of form differences against it.
+
+To check against the older file: `uv run agentcatalog verify --spec https://api.brevo.com/v3/swagger_definition_v3.yml` (it rewrites `catalog/brevo/verification/`; `git checkout catalog` after). With more time: read both, keep the union, and mark the operations only one of them documents.
+
+## Exploration safety policy
+
+AI-guided exploration (`discovery/safety.py`) is product-agnostic: it reads only what any page shows. The LLM proposes the next step; the policy decides.
+
+- Never types, never touches form fields, never submits a form, never uploads.
+- Never clicks anything whose text or link looks destructive or costly (delete, remove, send, publish, schedule, save, import, export, pay, upgrade, invite, log out...), in English, Portuguese, Spanish, French, German and Italian. Never follows links that leave the product, or go to a login page, a file, or billing / upgrade areas.
+- A navigation item is tried once per run; an element whose click failed is not offered again.
+- Unsafe elements are removed from what the LLM sees, and the answer is checked again (unknown ids, repeats, `open` on a button are refused).
+- Limits: steps, pages, LLM calls, minutes. It stops after 8 steps in a row with no new endpoint or page, and after 3 bad LLM answers in a row.
+- Pop-ups are closed, dialogs dismissed, downloads refused; if a step leaves the app, the browser goes back.
+- The LLM sees page paths, titles and element texts (emails and tokens hidden) and the API paths found so far — never cookies, headers or captured data.
+
+The network guard is the last layer: every write call (POST/PUT/PATCH/DELETE), to any domain and of any kind (fetch, form post, beacon), is **not sent**. WebSockets never connect while writes are held (a real-browser test showed `context.route` does not see them), and service workers are blocked.
+
 ## Decisions and trade-offs
 
 - **HTTP only, no UI automation for actions.** Playwright is used for sign-in and for recording only. Actions run with httpx and the saved credentials: fast, testable, and it proves the action is a real API call.
