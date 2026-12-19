@@ -27,6 +27,7 @@ from agentcatalog.connections.service import ConnectionService, credentials_for,
 from agentcatalog.discovery.evidence import CaptureRepository
 from agentcatalog.discovery.runs import DiscoveryRunRepository
 from agentcatalog.replay.service import ReplayRepository, ReplayService
+from agentcatalog.seed import seed_if_empty
 from agentcatalog.settings import Settings, get_settings
 from agentcatalog.verify.service import VerificationRepository
 
@@ -72,6 +73,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             await app.state.captures.ensure_indexes()
             await app.state.replays.replays.ensure_indexes()
             await app.state.chats.chats.ensure_indexes()
+            if settings.seed_catalog:
+                await seed_if_empty(
+                    settings.catalog_dir,
+                    settings.evidence_dir,
+                    app.state.catalog,
+                    app.state.captures,
+                    app.state.replays.replays,
+                    app.state.verifications,
+                )
         else:
             log.warning("MongoDB not reachable at startup; /api/health will report it")
         yield

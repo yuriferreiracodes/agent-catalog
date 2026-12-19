@@ -19,9 +19,12 @@ services:
     environment:
       MONGODB_URL: mongodb://mongo:27017
       CATALOG_DIR: /catalog
+      EVIDENCE_DIR: /evidence
+      SEED_CATALOG: "true"  # empty database: load the committed catalog and evidence
       CORS_ORIGINS: '["http://localhost:${UI_PORT:-5173}"]'
     volumes:
       - ./catalog:/catalog
+      - ./evidence:/evidence:ro
       - app-data:/data  # encrypted secrets of connected accounts
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"  # only this machine

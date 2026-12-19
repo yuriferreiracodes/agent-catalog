@@ -28,6 +28,8 @@ class Settings(BaseSettings):
     catalog_dir: Path = REPO_ROOT / "catalog"
     evidence_dir: Path = REPO_ROOT / "evidence"  # redacted captures, written by `agentcatalog export`
     cors_origins: list[str] = ["http://localhost:5173"]
+    # first start with an empty database: load the committed catalogs and evidence (on in docker-compose.yml)
+    seed_catalog: bool = False
 
     # used from the agent PR onwards
     llm_provider: str = "openai"
