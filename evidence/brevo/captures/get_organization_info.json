@@ -1,9 +1,9 @@
 {
   "action_id": "get_organization_info",
   "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/organization-info",
-  "captured_at": "2026-12-19T03:50:11+00:00",
-  "origin": "ai-explore",
-  "calls_seen": 9,
+  "captured_at": "2026-12-19T21:26:42+00:00",
+  "origin": "ai-explore-submit",
+  "calls_seen": 5,
   "redacted": true,
   "samples": [
     {
@@ -33,7 +33,7 @@
             "Username": "***",
             "ActivatedApplications": [
               "automation",
-              "email-***",
+              "email-campaigns",
               "transactional-emails",
               "... 4 more"
             ],
@@ -43,23 +43,23 @@
           },
           "featureToggle": {
             "automatic-company-creation": "***",
-            "brevo-navigation-and-settings-v2": "***",
-            "companies-movement-to-contacts": "***",
+            "brevo-navigation-and-settings-v2": "enabled",
+            "companies-movement-to-contacts": "enabled",
             "company-deduplication-check": "***",
             "company-summary-rollout": "***",
-            "contact-summary-rollout": "***",
-            "crm-multi-choice-attribute": "***",
-            "crm-new-task-listing": "***",
-            "crm-task-sequences": "***",
-            "deal-summary-rollout": "***",
-            "domain-duplication-check": "***",
-            "enable-event-filters-ui": "***",
-            "import-engine-report-optimization": "***",
-            "object-export-layout": "***",
-            "object-views-companies": "***",
-            "objects-views": "***",
-            "sales-unified-attributes-crud": "***",
-            "show-nova-agent": "***"
+            "contact-summary-rollout": "enabled",
+            "crm-multi-choice-attribute": "enabled",
+            "crm-new-task-listing": "enabled",
+            "crm-task-sequences": "enabled",
+            "deal-summary-rollout": "enabled",
+            "domain-duplication-check": "enabled",
+            "enable-event-filters-ui": "enabled",
+            "import-engine-report-optimization": "enabled",
+            "object-export-layout": "enabled",
+            "object-views-companies": "enabled",
+            "objects-views": "enabled",
+            "sales-unified-attributes-crud": "enabled",
+            "show-nova-agent": "enabled"
           },
           "IsCRMDBCreated": true,
           "privileges": {},
@@ -112,8 +112,8 @@
             "salesStepper": {
               "watchVideo": false,
               "adaptPipeline": false,
-              "dealCreate": false,
-              "taskCreate": false,
+              "dealCreate": true,
+              "taskCreate": true,
               "salesAutomation": false,
               "reports": false,
               "inviteUsers": false,
@@ -127,7 +127,7 @@
                 "... 2 more"
               ],
               "more": [
-                "attributes.deal_***"
+                "attributes.deal_owner"
               ],
               "hidden": []
             },
@@ -154,6 +154,13 @@
               {
                 "objectType": "deal",
                 "groupOrder": [
+                  "***"
+                ]
+              },
+              {
+                "objectType": "contact",
+                "groupOrder": [
+                  "***",
                   "***"
                 ]
               }
@@ -194,7 +201,7 @@
             "Username": "***",
             "ActivatedApplications": [
               "automation",
-              "email-***",
+              "email-campaigns",
               "transactional-emails",
               "... 4 more"
             ],
@@ -204,23 +211,23 @@
           },
           "featureToggle": {
             "automatic-company-creation": "***",
-            "brevo-navigation-and-settings-v2": "***",
-            "companies-movement-to-contacts": "***",
+            "brevo-navigation-and-settings-v2": "enabled",
+            "companies-movement-to-contacts": "enabled",
             "company-deduplication-check": "***",
             "company-summary-rollout": "***",
-            "contact-summary-rollout": "***",
-            "crm-multi-choice-attribute": "***",
-            "crm-new-task-listing": "***",
-            "crm-task-sequences": "***",
-            "deal-summary-rollout": "***",
-            "domain-duplication-check": "***",
-            "enable-event-filters-ui": "***",
-            "import-engine-report-optimization": "***",
-            "object-export-layout": "***",
-            "object-views-companies": "***",
-            "objects-views": "***",
-            "sales-unified-attributes-crud": "***",
-            "show-nova-agent": "***"
+            "contact-summary-rollout": "enabled",
+            "crm-multi-choice-attribute": "enabled",
+            "crm-new-task-listing": "enabled",
+            "crm-task-sequences": "enabled",
+            "deal-summary-rollout": "enabled",
+            "domain-duplication-check": "enabled",
+            "enable-event-filters-ui": "enabled",
+            "import-engine-report-optimization": "enabled",
+            "object-export-layout": "enabled",
+            "object-views-companies": "enabled",
+            "objects-views": "enabled",
+            "sales-unified-attributes-crud": "enabled",
+            "show-nova-agent": "enabled"
           },
           "IsCRMDBCreated": true,
           "privileges": {},
@@ -273,8 +280,8 @@
             "salesStepper": {
               "watchVideo": false,
               "adaptPipeline": false,
-              "dealCreate": false,
-              "taskCreate": false,
+              "dealCreate": true,
+              "taskCreate": true,
               "salesAutomation": false,
               "reports": false,
               "inviteUsers": false,
@@ -288,7 +295,7 @@
                 "... 2 more"
               ],
               "more": [
-                "attributes.deal_***"
+                "attributes.deal_owner"
               ],
               "hidden": []
             },
@@ -315,6 +322,13 @@
               {
                 "objectType": "deal",
                 "groupOrder": [
+                  "***"
+                ]
+              },
+              {
+                "objectType": "contact",
+                "groupOrder": [
+                  "***",
                   "***"
                 ]
               }

@@ -1,0 +1,52 @@
+{
+  "id": "20261219-220648.a51819.inbound_parsing_get_inbound_email_events",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "inbound_parsing_get_inbound_email_events",
+  "action_name": "Get the list of all the events for the received emails.",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/inbound/events",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T22:06:48+00:00",
+  "duration_ms": 640,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "limit": 10,
+      "offset": 0,
+      "sort": "desc"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/inbound/events?limit=10&offset=0&sort=desc",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "events": []
+        }
+      }
+    }
+  ]
+}

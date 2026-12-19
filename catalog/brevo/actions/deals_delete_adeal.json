@@ -129,8 +129,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184711.799585.deals_delete_adeal.json",
-    "verified_at": "2026-12-19T18:47:11+00:00",
+    "evidence": "evidence/brevo/replays/20261219-221345.c17138.deals_delete_adeal.json",
+    "verified_at": "2026-12-19T22:13:45+00:00",
     "note": "checked with deals_get_adeal: the item is gone"
   }
 }

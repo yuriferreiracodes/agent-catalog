@@ -1,0 +1,65 @@
+{
+  "action_id": "get_segment_properties",
+  "endpoint": "GET https://contacts-api.brevo.com/contact/backend/segment/properties",
+  "captured_at": "2026-12-19T22:34:01+00:00",
+  "origin": "har",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://contacts-api.brevo.com/contact/backend/segment/properties",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": {
+            "attributes": [
+              {
+                "field": "Email",
+                "field_key": "email",
+                "dataType": "email",
+                "isDefault": true,
+                "show": true
+              },
+              {
+                "field": "SOBRENOME",
+                "dataType": "text",
+                "field_key": "lastname",
+                "is_system_generated": true
+              },
+              {
+                "field": "NOME",
+                "dataType": "text",
+                "field_key": "firstname",
+                "is_system_generated": true
+              },
+              "... 21 more"
+            ],
+            "active_channels": [
+              "email_blacklisted",
+              "sms_blacklisted",
+              "whatsapp_blacklisted"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

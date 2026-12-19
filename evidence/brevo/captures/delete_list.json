@@ -1,0 +1,40 @@
+{
+  "action_id": "delete_list",
+  "endpoint": "DELETE https://contacts-api-v2.brevo.com/lists/{listId}",
+  "captured_at": "2026-12-19T22:20:49+00:00",
+  "origin": "har",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "DELETE",
+        "url": "https://contacts-api-v2.brevo.com/lists/19",
+        "headers": {
+          "accept": "*/*",
+          "accept-encoding": "gzip, deflate, br, zstd",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "connection": "keep-alive",
+          "host": "contacts-api-v2.brevo.com",
+          "origin": "https://app.brevo.com",
+          "priority": "u=0",
+          "referer": "https://app.brevo.com/",
+          "sec-fetch-dest": "empty",
+          "sec-fetch-mode": "cors",
+          "sec-fetch-site": "same-site",
+          "te": "trailers",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": null
+      }
+    }
+  ]
+}

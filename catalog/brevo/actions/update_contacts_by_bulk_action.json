@@ -1,0 +1,109 @@
+{
+  "id": "update_contacts_by_bulk_action",
+  "name": "Run bulk action on contacts",
+  "description": "Applies a specified action to selected contacts, using explicit IDs or a filtered selection query with selection flags. Returns a status message for the bulk operation.",
+  "category": "contacts",
+  "visibility": "private",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://contacts-api.brevo.com",
+  "path": "/contact/backend/actions",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": true,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "examples": [
+              "CONTACT_DELETE"
+            ]
+          },
+          "is_all_selected": {
+            "type": "boolean"
+          },
+          "is_anonymous_selected": {
+            "type": "boolean"
+          },
+          "is_wonderpush_anonymous_contact_selected": {
+            "type": "boolean"
+          },
+          "is_conversation_anonymous_contact_selected": {
+            "type": "boolean"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "fe_query": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "searchBy": {
+            "type": "string",
+            "examples": [
+              ""
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "fe_query",
+          "ids",
+          "is_all_selected",
+          "is_anonymous_selected",
+          "is_conversation_anonymous_contact_selected",
+          "is_wonderpush_anonymous_contact_selected",
+          "searchBy"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/update_contacts_by_bulk_action.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-203447.52f2b3.update_contacts_by_bulk_action.json",
+    "verified_at": "2026-12-19T20:34:47+00:00",
+    "note": "checked with contacts_get_contact_info: the item is gone"
+  }
+}

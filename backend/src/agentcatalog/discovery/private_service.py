@@ -25,7 +25,7 @@ from agentcatalog.catalog.repository import CatalogRepository, CatalogVersion
 from agentcatalog.catalog.store import now_iso
 from agentcatalog.discovery.describe import DescribeFn, default_describe
 from agentcatalog.discovery.evidence import CaptureRepository
-from agentcatalog.discovery.private import PrivateResult, discover_private
+from agentcatalog.discovery.private import PrivateResult, discover_private, evidence_ref
 from agentcatalog.discovery.public import product_name
 from agentcatalog.discovery.runs import DiscoveryRunRepository, RunResult
 from agentcatalog.discovery.spec_finder import Emit
@@ -61,9 +61,10 @@ def endpoint_key(method: str, base_url: str, path: str) -> tuple[str, str, str]:
 
 
 def merge_private(old: list[Action], new: list[Action], noise: set[tuple[str, str, str]] | None = None) -> list[Action]:
-    """New captures replace old ones for the same endpoint; other old ones are kept,
-    except endpoints the new run judged to be noise (a better judge, e.g. the LLM)."""
-    replaced = {endpoint_key(a.method, a.base_url, a.path) for a in new} | (noise or set())
+    """New captures replace old ones for the same endpoint; other old ones are kept. A small HAR's
+    "noise" verdict does not remove what another capture found (the LLM called proven segment reads
+    noise once): only "start fresh" does. `noise` stays in the signature for the run's report."""
+    replaced = {endpoint_key(a.method, a.base_url, a.path) for a in new}
     kept = [a for a in old if endpoint_key(a.method, a.base_url, a.path) not in replaced]
     taken = {a.id for a in new}
     for action in kept:
@@ -72,6 +73,26 @@ def merge_private(old: list[Action], new: list[Action], noise: set[tuple[str, st
             action.id, n = f"{base}_{n}", n + 1
         taken.add(action.id)
     return [*new, *kept]
+
+
+def keep_ids(old: list[Action], result: PrivateResult, product: str) -> None:
+    """An endpoint already in the catalog keeps its action id when the LLM names it again: replays,
+    checks and the reviewer's links point at that id. The new name and description still apply."""
+    known = {endpoint_key(a.method, a.base_url, a.path): a.id for a in old}
+    taken = {a.id for a in result.actions}
+    for action in result.actions:
+        old_id = known.get(endpoint_key(action.method, action.base_url, action.path))
+        if old_id is None or old_id == action.id or old_id in taken:
+            continue
+        new_id = action.id
+        taken.discard(new_id)
+        taken.add(old_id)
+        action.id = old_id
+        for source in action.sources:
+            if source.kind == "capture" and source.ref == evidence_ref(product, new_id):
+                source.ref = evidence_ref(product, old_id)
+        if (capture := result.captures.pop(new_id, None)) is not None:
+            result.captures[old_id] = {**capture, "action_id": old_id}
 
 
 async def current_catalog(catalog: CatalogRepository, product_url: str) -> tuple[CatalogMeta, list[Action]]:
@@ -109,6 +130,7 @@ async def save_private(
             f"no business actions in {result.calls_kept} API calls ({result.calls_total} calls captured): "
             "open more pages of the app, or check the session"
         )
+    keep_ids(old_private, result, meta.slug)
     noise = {endpoint_key(*_split_key(k)) for k in result.noise}
     merged = classify(public, merge_private(old_private, result.actions, noise))
     auth = meta.auth_methods + ([SESSION_AUTH] if all(m.id != "session" for m in meta.auth_methods) else [])

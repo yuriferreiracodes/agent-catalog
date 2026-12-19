@@ -165,6 +165,55 @@ def _read_back(action: Action, actions: list[Action], shape: str) -> Action | No
     return None
 
 
+LISTING_WORDS = ("visible", "listing", "list", "all")
+
+
+def _listing_read(action: Action, actions: list[Action]) -> Action | None:
+    """A list of the action's items when there is no read of one item: `POST /view` and
+    `DELETE /view/{id}/order/{o}/remove` -> `GET /view/listing/visible`, on the same host, under the
+    same first path word. A list of what is shown ("visible") first: a removed item may stay hidden."""
+    first = action.path.strip("/").split("/")[0]
+    found = [
+        c
+        for c in actions
+        if c.method == "GET"
+        and c.effect == "read"
+        and c.base_url == action.base_url
+        and not _path_params(c.path)
+        and c.path.strip("/").split("/")[0] == first
+        and c.path.rstrip("/") != action.path.rstrip("/")
+        and any(w in c.path.lower() for w in LISTING_WORDS)
+    ]
+    rank = {w: i for i, w in enumerate(LISTING_WORDS)}
+    found.sort(key=lambda c: (min(rank[w] for w in LISTING_WORDS if w in c.path.lower()), c.path, c.id))
+    return found[0] if found else None
+
+
+def _listing_inputs(listing: Action, inputs: dict[str, Any]) -> dict[str, Any]:
+    """Required query values of the list read: the value sent under the same name (`object_type`
+    for `objectType`), else the example from the capture. Never a guess."""
+
+    def norm(name: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", name.lower())
+
+    sent = {
+        norm(k): v
+        for block in ("body", "query")
+        if isinstance(inputs.get(block), dict)
+        for k, v in inputs[block].items()
+        if isinstance(v, str | int)
+    }
+    query: dict[str, Any] = {}
+    for param in listing.parameters:
+        if param.location != "query" or not param.required:
+            continue
+        examples = param.schema_.get("examples") or ([param.schema_["example"]] if "example" in param.schema_ else [])
+        value = sent.get(norm(param.name), examples[0] if examples else None)
+        if value is not None:
+            query[param.name] = value
+    return {"query": query} if query else {}
+
+
 def _item_read(action: Action, actions: list[Action]) -> Action | None:
     """The read of one item of the action's category (`GET .../contacts/{id}` for `contacts`),
     on the action's own host first: a bulk route has no read of its own path."""
@@ -231,6 +280,14 @@ def suggest_check(action: Action, inputs: dict[str, Any], result: Result, action
     if action.method == "POST":
         new_id = _new_id(result.call.body)
         target = _read_back(action, actions, shape + "/{}")
+        if new_id is not None and target is None and (listing := _listing_read(action, actions)):
+            return Check(
+                action_id=listing.id,
+                inputs=_listing_inputs(listing, inputs),
+                route=result.route,
+                contains=[new_id],
+                reason=f"the new item ({new_id}) is in the list {listing.id}",
+            )
         if target is None or new_id is None:
             return None
         names = _path_params(target.path)
@@ -243,6 +300,18 @@ def suggest_check(action: Action, inputs: dict[str, Any], result: Result, action
             reason=f"the new item ({new_id}) can be read back with {target.id}",
         )
     target = _read_back(action, actions, shape)
+    words = set(re.split(r"[^a-z]+", action.path.lower()))
+    if target is None and action.method == "DELETE" and path_values and None not in path_values:
+        # removed from a list, not deleted (`.../remove`): the list no longer shows it
+        listing = _listing_read(action, actions) if words & DELETE_WORDS else None
+        if listing is not None:
+            return Check(
+                action_id=listing.id,
+                inputs=_listing_inputs(listing, inputs),
+                route=result.route,
+                absent=[path_values[0]],
+                reason=f"the item is no longer in the list {listing.id}",
+            )
     if target is None or None in path_values:
         return None
     check_inputs = _path_inputs(_rename(target, path_values, _path_params(target.path)))

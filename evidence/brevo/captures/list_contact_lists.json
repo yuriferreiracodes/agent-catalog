@@ -1,9 +1,9 @@
 {
   "action_id": "list_contact_lists",
   "endpoint": "GET https://segments-api.brevo.com/segment/lists",
-  "captured_at": "2026-12-19T03:43:13+00:00",
-  "origin": "explore",
-  "calls_seen": 2,
+  "captured_at": "2026-12-19T22:34:01+00:00",
+  "origin": "har",
+  "calls_seen": 1,
   "redacted": true,
   "samples": [
     {
@@ -12,6 +12,7 @@
         "url": "https://segments-api.brevo.com/segment/lists",
         "headers": {
           "accept": "*/*",
+          "accept-language": "pt-BR",
           "origin": "https://app.brevo.com",
           "referer": "https://app.brevo.com/",
           "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
@@ -30,47 +31,24 @@
         "body": {
           "data": [
             {
-              "folderName": "***",
+              "folderName": "first folder",
+              "lists": []
+            },
+            {
+              "folderName": "Partners",
               "lists": [
                 {
-                  "id": 2,
-                  "name": "***"
+                  "id": 11,
+                  "name": "VIP Customers"
                 }
               ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "request": {
-        "method": "GET",
-        "url": "https://segments-api.brevo.com/segment/lists",
-        "headers": {
-          "accept": "*/*",
-          "origin": "https://app.brevo.com",
-          "referer": "https://app.brevo.com/",
-          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
-          "sec-ch-ua-mobile": "?0",
-          "sec-ch-ua-platform": "\"Windows\"",
-          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
-        },
-        "body": null
-      },
-      "sent": true,
-      "response": {
-        "status": 200,
-        "headers": {
-          "content-type": "application/json"
-        },
-        "body": {
-          "data": [
+            },
             {
-              "folderName": "***",
+              "folderName": "Your First Folder",
               "lists": [
                 {
                   "id": 2,
-                  "name": "***"
+                  "name": "Sua primeira lista"
                 }
               ]
             }

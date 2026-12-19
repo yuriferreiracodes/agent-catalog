@@ -170,8 +170,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184924.966f1f.webhooks_delete_webhook.json",
-    "verified_at": "2026-12-19T18:49:24+00:00",
+    "evidence": "evidence/brevo/replays/20261219-221218.3d2908.webhooks_delete_webhook.json",
+    "verified_at": "2026-12-19T22:12:18+00:00",
     "note": "checked with webhooks_get_webhook: the item is gone"
   }
 }

@@ -1,0 +1,66 @@
+{
+  "action_id": "list_email_campaigns",
+  "endpoint": "GET https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns",
+  "captured_at": "2026-12-19T21:26:42+00:00",
+  "origin": "ai-explore-submit",
+  "calls_seen": 2,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns?pageNumber=***&pagingLimit=***&showTotal=true",
+        "headers": {
+          "accept": "*/*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "campaigns": [],
+          "total_records": 0,
+          "total_pages": 0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns?pageNumber=***&status=sent&pagingLimit=***&showTotal=true",
+        "headers": {
+          "accept": "*/*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "campaigns": [],
+          "total_records": 0,
+          "total_pages": 0
+        }
+      }
+    }
+  ]
+}

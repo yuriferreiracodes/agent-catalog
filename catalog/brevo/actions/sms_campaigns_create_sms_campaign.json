@@ -177,8 +177,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-215650.4bf378.sms_campaigns_create_sms_campaign.json",
+    "verified_at": "2026-12-19T21:56:50+00:00",
+    "note": "checked with sms_campaigns_get_sms_campaign: the new item (6) can be read back with sms_campaigns_get_sms_campaign"
   }
 }

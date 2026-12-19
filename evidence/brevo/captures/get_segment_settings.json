@@ -1,0 +1,262 @@
+{
+  "action_id": "get_segment_settings",
+  "endpoint": "GET https://contacts-api.brevo.com/contact/backend/settings/segment",
+  "captured_at": "2026-12-19T22:34:01+00:00",
+  "origin": "har",
+  "calls_seen": 3,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://contacts-api.brevo.com/contact/backend/settings/segment",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "organization_config": {
+            "crmOnboardingDone": false,
+            "organizationName": "***",
+            "crmFolderId": null,
+            "planTag": "***",
+            "dateFormat": "***",
+            "timeFormat": "***",
+            "multiUnsub": null,
+            "isENT": false,
+            "isPro": false,
+            "isAttributeMigratedToObject": true,
+            "isAttributeOrderPreferenceMigratedToObject": false,
+            "isAttributeGroupPreferenceMigratedToObject": false,
+            "isAttributeExportPreferenceMigratedToObject": false,
+            "isInternalAccount": false
+          },
+          "current_account": {
+            "id": "***",
+            "email": "***",
+            "locale": "pt_BR",
+            "timezone": "***",
+            "name": "***",
+            "memberships": [
+              {
+                "rank": "owner",
+                "mongoId": "***",
+                "mySqlId": "***"
+              }
+            ],
+            "rank": "owner",
+            "mySqlId": 13202883
+          },
+          "members_of_organization": [
+            {
+              "id": "***",
+              "email": "***",
+              "name": "***"
+            }
+          ],
+          "activated_applications": [
+            "automation",
+            "email-campaigns",
+            "transactional-emails",
+            "... 4 more"
+          ],
+          "privileges": [],
+          "location_iso_code": "BR",
+          "feature_toggle": {
+            "plan-management-service": true,
+            "companies-movement-to-contacts": true,
+            "cc-properties-or-condition": false,
+            "cc-event-last-occurence": false,
+            "cc-segment-ai": false,
+            "cc-unified-objects": true,
+            "duplicate-identifiers": false,
+            "crm-sync-attribute": false,
+            "cc-segment-split": false,
+            "phone-call-quick-action-ent": false,
+            "objects-management": false,
+            "cc-pagination-cache": true,
+            "object-export-layout": true,
+            "aura-ai-enrichment": false,
+            "contact-attribute-grouping": true,
+            "show-nova-agent": true,
+            "anonymous-contact-display": true,
+            "enable-event-filters-ui": true,
+            "contact-import-ai-mapping": true,
+            "seg-flagged-verification-filter": false,
+            "segment-analytics": true,
+            "contact-attribute-order-preference-object-sync": false,
+            "contact-attribute-group-preference-object-sync": false,
+            "contact-attribute-export-preference-object-sync": false,
+            "domain-duplication-check": true,
+            "list-section-v2": true,
+            "ai-assistant-enabled": false,
+            "segment-query-go-endpoint": true,
+            "seg-new-filter-exp": true,
+            "ent-proximity-filter": false,
+            "contact-permissions-revamp": true,
+            "dedup-customization-enabled": false,
+            "seg-geo-loc": true,
+            "seg-ai-v2": false,
+            "meeting-object-timeline": true
+          },
+          "is_daily_export_enabled": true,
+          "pricing_version": "v5",
+          "segment_limits": {
+            "criteria": 100,
+            "input_values": 50,
+            "max_folders": 300,
+            "max_segments": 1000
+          },
+          "seg_b_unengaged_filter": {
+            "new_unengaged_filter": true,
+            "is_old_default_unengaged": false
+          },
+          "auto_fetch_results": true,
+          "segment_ampp": false,
+          "geo_location_sync": false,
+          "proximity_sync": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://contacts-api.brevo.com/contact/backend/settings/segment",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "organization_config": {
+            "crmOnboardingDone": false,
+            "organizationName": "***",
+            "crmFolderId": null,
+            "planTag": "***",
+            "dateFormat": "***",
+            "timeFormat": "***",
+            "multiUnsub": null,
+            "isENT": false,
+            "isPro": false,
+            "isAttributeMigratedToObject": true,
+            "isAttributeOrderPreferenceMigratedToObject": false,
+            "isAttributeGroupPreferenceMigratedToObject": false,
+            "isAttributeExportPreferenceMigratedToObject": false,
+            "isInternalAccount": false
+          },
+          "current_account": {
+            "id": "***",
+            "email": "***",
+            "locale": "pt_BR",
+            "timezone": "***",
+            "name": "***",
+            "memberships": [
+              {
+                "rank": "owner",
+                "mongoId": "***",
+                "mySqlId": "***"
+              }
+            ],
+            "rank": "owner",
+            "mySqlId": 13202883
+          },
+          "members_of_organization": [
+            {
+              "id": "***",
+              "email": "***",
+              "name": "***"
+            }
+          ],
+          "activated_applications": [
+            "automation",
+            "email-campaigns",
+            "transactional-emails",
+            "... 4 more"
+          ],
+          "privileges": [],
+          "location_iso_code": "BR",
+          "feature_toggle": {
+            "plan-management-service": true,
+            "companies-movement-to-contacts": true,
+            "cc-properties-or-condition": false,
+            "cc-event-last-occurence": false,
+            "cc-segment-ai": false,
+            "cc-unified-objects": true,
+            "duplicate-identifiers": false,
+            "crm-sync-attribute": false,
+            "cc-segment-split": false,
+            "phone-call-quick-action-ent": false,
+            "objects-management": false,
+            "cc-pagination-cache": true,
+            "object-export-layout": true,
+            "aura-ai-enrichment": false,
+            "contact-attribute-grouping": true,
+            "show-nova-agent": true,
+            "anonymous-contact-display": true,
+            "enable-event-filters-ui": true,
+            "contact-import-ai-mapping": true,
+            "seg-flagged-verification-filter": false,
+            "segment-analytics": true,
+            "contact-attribute-order-preference-object-sync": false,
+            "contact-attribute-group-preference-object-sync": false,
+            "contact-attribute-export-preference-object-sync": false,
+            "domain-duplication-check": true,
+            "list-section-v2": true,
+            "ai-assistant-enabled": false,
+            "segment-query-go-endpoint": true,
+            "seg-new-filter-exp": true,
+            "ent-proximity-filter": false,
+            "contact-permissions-revamp": true,
+            "dedup-customization-enabled": false,
+            "seg-geo-loc": true,
+            "seg-ai-v2": false,
+            "meeting-object-timeline": true
+          },
+          "is_daily_export_enabled": true,
+          "pricing_version": "v5",
+          "segment_limits": {
+            "criteria": 100,
+            "input_values": 50,
+            "max_folders": 300,
+            "max_segments": 1000
+          },
+          "seg_b_unengaged_filter": {
+            "new_unengaged_filter": true,
+            "is_old_default_unengaged": false
+          },
+          "auto_fetch_results": true,
+          "segment_ampp": true,
+          "geo_location_sync": false,
+          "proximity_sync": false
+        }
+      }
+    }
+  ]
+}

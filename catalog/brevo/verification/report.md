@@ -56,9 +56,9 @@
 
 ## Catalog
 
-- Actions: 370
-- By visibility: both 17, private 46, public 307
-- By replay status: failed 24, not_run 221, passed 122, unverified 3
+- Actions: 400
+- By visibility: both 20, private 76, public 304
+- By replay status: failed 31, not_run 209, passed 156, unverified 4
 
 ## What was compared
 
@@ -89,6 +89,4 @@
 
 ## Duplicates
 
-- warning same_name `get account settings`: get_account_settings_account_management_backend, get_account_settings_crm_backend_api
-- warning same_name `get all task types`: get_all_task_types, tasks_get_all_task_types
-- warning same_name `get user information`: get_user_info_ai_support_saas_api_tickets, get_user_info_transactional_app_backend, get_user_info_unified_objects
+- warning same_name `get organization currency`: get_organization_currency, get_organization_currency_2

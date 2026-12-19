@@ -1,15 +1,15 @@
 {
   "action_id": "list_segments",
   "endpoint": "GET https://segments-api.brevo.com/segment/listing",
-  "captured_at": "2026-12-19T03:43:13+00:00",
-  "origin": "explore",
+  "captured_at": "2026-12-19T21:26:42+00:00",
+  "origin": "ai-explore-submit",
   "calls_seen": 1,
   "redacted": true,
   "samples": [
     {
       "request": {
         "method": "GET",
-        "url": "https://segments-api.brevo.com/segment/listing?page=***&limit=***&sort_key=updated&sort_order=desc",
+        "url": "https://segments-api.brevo.com/segment/listing?page=1&limit=20&sort_key=updated&sort_order=desc",
         "headers": {
           "accept": "*/*",
           "origin": "https://app.brevo.com",

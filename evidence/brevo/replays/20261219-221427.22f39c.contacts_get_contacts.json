@@ -1,0 +1,69 @@
+{
+  "id": "20261219-221427.22f39c.contacts_get_contacts",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "contacts_get_contacts",
+  "action_name": "Get all the contacts",
+  "visibility": "both",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/contacts",
+  "by_fresh_agent": false,
+  "started_at": "2026-12-19T22:14:27+00:00",
+  "duration_ms": 578,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [
+    "contacts/0/listUnsubscribed: None is not of type 'array'"
+  ],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "limit": 1
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/contacts?limit=1",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "contacts": [
+            {
+              "id": 1,
+              "emailBlacklisted": false,
+              "smsBlacklisted": false,
+              "whatsappBlacklisted": false,
+              "createdAt": "2026-12-18T22:24:25.895+01:00",
+              "modifiedAt": "2026-12-18T22:24:25.895+01:00",
+              "email": "***",
+              "listIds": [
+                2
+              ],
+              "listUnsubscribed": null,
+              "attributes": {},
+              "subscriptions": {}
+            }
+          ],
+          "count": 1
+        }
+      }
+    }
+  ]
+}

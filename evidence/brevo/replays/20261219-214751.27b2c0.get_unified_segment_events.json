@@ -1,0 +1,162 @@
+{
+  "id": "20261219-214751.27b2c0.get_unified_segment_events",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "get_unified_segment_events",
+  "action_name": "Get unified segment events",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://segments-api.brevo.com/segment/events/unified",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:47:51+00:00",
+  "duration_ms": 673,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://segments-api.brevo.com/segment/events/unified",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "source": {
+                "name": "Meetings"
+              },
+              "events": [
+                {
+                  "name": "meeting_booked",
+                  "properties": [
+                    {
+                      "name": "account_email",
+                      "type": "string"
+                    },
+                    {
+                      "name": "meeting_address",
+                      "type": "string"
+                    },
+                    {
+                      "name": "meeting_name",
+                      "type": "string"
+                    },
+                    "... 3 more"
+                  ]
+                },
+                {
+                  "name": "meeting_canceled",
+                  "properties": [
+                    {
+                      "name": "meeting_name",
+                      "type": "string"
+                    },
+                    {
+                      "name": "meeting_location",
+                      "type": "string"
+                    },
+                    {
+                      "name": "meeting_address",
+                      "type": "string"
+                    },
+                    "... 3 more"
+                  ]
+                },
+                {
+                  "name": "meeting_started",
+                  "properties": [
+                    {
+                      "name": "meeting_location",
+                      "type": "string"
+                    },
+                    {
+                      "name": "meeting_address",
+                      "type": "string"
+                    },
+                    {
+                      "name": "meeting_name",
+                      "type": "string"
+                    },
+                    "... 3 more"
+                  ]
+                }
+              ]
+            },
+            {
+              "source": {
+                "name": "Phone"
+              },
+              "events": [
+                {
+                  "name": "call_finished",
+                  "properties": [
+                    {
+                      "name": "phone_number",
+                      "type": "string"
+                    },
+                    {
+                      "name": "phone_line",
+                      "type": "string"
+                    },
+                    {
+                      "name": "phone_line_name",
+                      "type": "string"
+                    },
+                    "... 5 more"
+                  ]
+                }
+              ]
+            },
+            {
+              "source": {
+                "name": "coupon"
+              },
+              "events": [
+                {
+                  "name": "unique_coupon_sent",
+                  "properties": [
+                    {
+                      "name": "couponCode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "couponCollection.id",
+                      "type": "string"
+                    },
+                    {
+                      "name": "couponCollection.name",
+                      "type": "string"
+                    },
+                    "... 5 more"
+                  ]
+                }
+              ]
+            },
+            "... 1 more"
+          ]
+        }
+      }
+    }
+  ]
+}

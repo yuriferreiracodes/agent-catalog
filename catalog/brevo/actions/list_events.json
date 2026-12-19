@@ -1,0 +1,128 @@
+{
+  "id": "list_events",
+  "name": "List events",
+  "description": "Returns a filtered list of events in items. The main inputs are date, startAt, endAt, eventType, status, sort, and limit.",
+  "category": "events",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://onboarding-backend-api.brevo.com",
+  "path": "/events/list",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "date",
+      "in": "query",
+      "required": false,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "endAt",
+      "in": "query",
+      "required": false,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "eventType",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "all",
+          "campaign"
+        ]
+      }
+    },
+    {
+      "name": "limit",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "asc",
+          "desc"
+        ]
+      }
+    },
+    {
+      "name": "startAt",
+      "in": "query",
+      "required": false,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "status",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "sent",
+          "sent_queued"
+        ]
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "items"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_events.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214932.db06ee.list_events.json",
+    "verified_at": "2026-12-19T21:49:32+00:00",
+    "note": "HTTP 200"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "list_active_senders",
+  "name": "List active senders",
+  "description": "Returns the active sender identities available for marketing campaigns in senders_details. It takes no inputs.",
+  "category": "senders",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://marketing-campaign-api.brevo.com",
+  "path": "/marketing-campaign/api/senders/active",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "senders_details": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "unique_id": {
+                    "type": "string"
+                  },
+                  "mongo_id": {
+                    "type": "string"
+                  },
+                  "from_name": {
+                    "type": "string"
+                  },
+                  "from_email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "sign_domain": {
+                    "type": "string"
+                  },
+                  "dmarc_compliance": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dmarc_compliance",
+                  "from_email",
+                  "from_name",
+                  "mongo_id",
+                  "sign_domain",
+                  "unique_id"
+                ]
+              }
+            }
+          },
+          "required": [
+            "senders_details"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_active_senders.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-215637.a99c65.list_active_senders.json",
+    "verified_at": "2026-12-19T21:56:37+00:00",
+    "note": "HTTP 200"
+  }
+}

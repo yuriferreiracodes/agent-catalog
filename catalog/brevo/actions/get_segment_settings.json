@@ -1,0 +1,424 @@
+{
+  "id": "get_segment_settings",
+  "name": "Get segment settings",
+  "description": "Returns segment-related account settings, limits, privileges, and feature toggles for the contacts area. It takes no inputs.",
+  "category": "settings",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://contacts-api.brevo.com",
+  "path": "/contact/backend/settings/segment",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "organization_config": {
+              "type": "object",
+              "properties": {
+                "crmOnboardingDone": {
+                  "type": "boolean"
+                },
+                "organizationName": {
+                  "type": "string"
+                },
+                "crmFolderId": {
+                  "type": "null"
+                },
+                "planTag": {
+                  "type": "string"
+                },
+                "dateFormat": {
+                  "type": "string"
+                },
+                "timeFormat": {
+                  "type": "string"
+                },
+                "multiUnsub": {
+                  "type": "null"
+                },
+                "isENT": {
+                  "type": "boolean"
+                },
+                "isPro": {
+                  "type": "boolean"
+                },
+                "isAttributeMigratedToObject": {
+                  "type": "boolean"
+                },
+                "isAttributeOrderPreferenceMigratedToObject": {
+                  "type": "boolean"
+                },
+                "isAttributeGroupPreferenceMigratedToObject": {
+                  "type": "boolean"
+                },
+                "isAttributeExportPreferenceMigratedToObject": {
+                  "type": "boolean"
+                },
+                "isInternalAccount": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "crmFolderId",
+                "crmOnboardingDone",
+                "dateFormat",
+                "isAttributeExportPreferenceMigratedToObject",
+                "isAttributeGroupPreferenceMigratedToObject",
+                "isAttributeMigratedToObject",
+                "isAttributeOrderPreferenceMigratedToObject",
+                "isENT",
+                "isInternalAccount",
+                "isPro",
+                "multiUnsub",
+                "organizationName",
+                "planTag",
+                "timeFormat"
+              ]
+            },
+            "current_account": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "locale": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "memberships": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "rank": {
+                        "type": "string"
+                      },
+                      "mongoId": {
+                        "type": "string"
+                      },
+                      "mySqlId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "mongoId",
+                      "mySqlId",
+                      "rank"
+                    ]
+                  }
+                },
+                "rank": {
+                  "type": "string"
+                },
+                "mySqlId": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "email",
+                "id",
+                "locale",
+                "memberships",
+                "mySqlId",
+                "name",
+                "rank",
+                "timezone"
+              ]
+            },
+            "members_of_organization": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email",
+                  "id",
+                  "name"
+                ]
+              }
+            },
+            "activated_applications": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "privileges": {
+              "type": "array",
+              "items": {}
+            },
+            "location_iso_code": {
+              "type": "string"
+            },
+            "feature_toggle": {
+              "type": "object",
+              "properties": {
+                "plan-management-service": {
+                  "type": "boolean"
+                },
+                "companies-movement-to-contacts": {
+                  "type": "boolean"
+                },
+                "cc-properties-or-condition": {
+                  "type": "boolean"
+                },
+                "cc-event-last-occurence": {
+                  "type": "boolean"
+                },
+                "cc-segment-ai": {
+                  "type": "boolean"
+                },
+                "cc-unified-objects": {
+                  "type": "boolean"
+                },
+                "duplicate-identifiers": {
+                  "type": "boolean"
+                },
+                "crm-sync-attribute": {
+                  "type": "boolean"
+                },
+                "cc-segment-split": {
+                  "type": "boolean"
+                },
+                "phone-call-quick-action-ent": {
+                  "type": "boolean"
+                },
+                "objects-management": {
+                  "type": "boolean"
+                },
+                "cc-pagination-cache": {
+                  "type": "boolean"
+                },
+                "object-export-layout": {
+                  "type": "boolean"
+                },
+                "aura-ai-enrichment": {
+                  "type": "boolean"
+                },
+                "contact-attribute-grouping": {
+                  "type": "boolean"
+                },
+                "show-nova-agent": {
+                  "type": "boolean"
+                },
+                "anonymous-contact-display": {
+                  "type": "boolean"
+                },
+                "enable-event-filters-ui": {
+                  "type": "boolean"
+                },
+                "contact-import-ai-mapping": {
+                  "type": "boolean"
+                },
+                "seg-flagged-verification-filter": {
+                  "type": "boolean"
+                },
+                "segment-analytics": {
+                  "type": "boolean"
+                },
+                "contact-attribute-order-preference-object-sync": {
+                  "type": "boolean"
+                },
+                "contact-attribute-group-preference-object-sync": {
+                  "type": "boolean"
+                },
+                "contact-attribute-export-preference-object-sync": {
+                  "type": "boolean"
+                },
+                "domain-duplication-check": {
+                  "type": "boolean"
+                },
+                "list-section-v2": {
+                  "type": "boolean"
+                },
+                "ai-assistant-enabled": {
+                  "type": "boolean"
+                },
+                "segment-query-go-endpoint": {
+                  "type": "boolean"
+                },
+                "seg-new-filter-exp": {
+                  "type": "boolean"
+                },
+                "ent-proximity-filter": {
+                  "type": "boolean"
+                },
+                "contact-permissions-revamp": {
+                  "type": "boolean"
+                },
+                "dedup-customization-enabled": {
+                  "type": "boolean"
+                },
+                "seg-geo-loc": {
+                  "type": "boolean"
+                },
+                "seg-ai-v2": {
+                  "type": "boolean"
+                },
+                "meeting-object-timeline": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "ai-assistant-enabled",
+                "anonymous-contact-display",
+                "aura-ai-enrichment",
+                "cc-event-last-occurence",
+                "cc-pagination-cache",
+                "cc-properties-or-condition",
+                "cc-segment-ai",
+                "cc-segment-split",
+                "cc-unified-objects",
+                "companies-movement-to-contacts",
+                "contact-attribute-export-preference-object-sync",
+                "contact-attribute-group-preference-object-sync",
+                "contact-attribute-grouping",
+                "contact-attribute-order-preference-object-sync",
+                "contact-import-ai-mapping",
+                "contact-permissions-revamp",
+                "crm-sync-attribute",
+                "dedup-customization-enabled",
+                "domain-duplication-check",
+                "duplicate-identifiers",
+                "enable-event-filters-ui",
+                "ent-proximity-filter",
+                "list-section-v2",
+                "meeting-object-timeline",
+                "object-export-layout",
+                "objects-management",
+                "phone-call-quick-action-ent",
+                "plan-management-service",
+                "seg-ai-v2",
+                "seg-flagged-verification-filter",
+                "seg-geo-loc",
+                "seg-new-filter-exp",
+                "segment-analytics",
+                "segment-query-go-endpoint",
+                "show-nova-agent"
+              ]
+            },
+            "is_daily_export_enabled": {
+              "type": "boolean"
+            },
+            "pricing_version": {
+              "type": "string"
+            },
+            "segment_limits": {
+              "type": "object",
+              "properties": {
+                "criteria": {
+                  "type": "integer"
+                },
+                "input_values": {
+                  "type": "integer"
+                },
+                "max_folders": {
+                  "type": "integer"
+                },
+                "max_segments": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "criteria",
+                "input_values",
+                "max_folders",
+                "max_segments"
+              ]
+            },
+            "seg_b_unengaged_filter": {
+              "type": "object",
+              "properties": {
+                "new_unengaged_filter": {
+                  "type": "boolean"
+                },
+                "is_old_default_unengaged": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "is_old_default_unengaged",
+                "new_unengaged_filter"
+              ]
+            },
+            "auto_fetch_results": {
+              "type": "boolean"
+            },
+            "segment_ampp": {
+              "type": "boolean"
+            },
+            "geo_location_sync": {
+              "type": "boolean"
+            },
+            "proximity_sync": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "activated_applications",
+            "auto_fetch_results",
+            "current_account",
+            "feature_toggle",
+            "geo_location_sync",
+            "is_daily_export_enabled",
+            "location_iso_code",
+            "members_of_organization",
+            "organization_config",
+            "pricing_version",
+            "privileges",
+            "proximity_sync",
+            "seg_b_unengaged_filter",
+            "segment_ampp",
+            "segment_limits"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_segment_settings.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 3,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-223518.429dfe.get_segment_settings.json",
+    "verified_at": "2026-12-19T22:35:18+00:00",
+    "note": "HTTP 200"
+  }
+}

@@ -1192,6 +1192,10 @@
     {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_email_campaigns.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_email_campaigns.json"
     }
   ],
   "replay_hints": {
@@ -1207,8 +1211,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-183207.cf3e90.email_campaigns_get_email_campaigns.json",
-    "verified_at": "2026-12-19T18:32:07+00:00",
+    "evidence": "evidence/brevo/replays/20261219-221300.9d201d.email_campaigns_get_email_campaigns.json",
+    "verified_at": "2026-12-19T22:13:00+00:00",
     "note": "HTTP 200"
   }
 }

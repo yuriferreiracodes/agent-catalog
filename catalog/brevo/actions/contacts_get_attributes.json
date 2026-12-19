@@ -195,6 +195,10 @@
     {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_contact_attributes.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_contact_attributes_contacts_api.json"
     }
   ],
   "replay_hints": {
@@ -203,15 +207,15 @@
     "headers_seen": [],
     "same_as": "contacts_get_attributes",
     "private_endpoint": {
-      "base_url": "https://crm-backend-api.brevo.com",
-      "path": "/crm/backend/contact-attributes"
+      "base_url": "https://contacts-api.brevo.com",
+      "path": "/contact/backend/settings/get-attributes"
     }
   },
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184614.2445e1.contacts_get_attributes.json",
-    "verified_at": "2026-12-19T18:46:14+00:00",
+    "evidence": "evidence/brevo/replays/20261219-215145.d5e5bf.contacts_get_attributes.json",
+    "verified_at": "2026-12-19T21:51:45+00:00",
     "note": "HTTP 200"
   }
 }

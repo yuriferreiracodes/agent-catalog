@@ -1,0 +1,106 @@
+{
+  "id": "20261219-203447.52f2b3.update_contacts_by_bulk_action",
+  "product": "brevo",
+  "catalog_version": 17,
+  "action_id": "update_contacts_by_bulk_action",
+  "action_name": "Run bulk action on contacts",
+  "visibility": "private",
+  "effect": "write",
+  "route": "private",
+  "endpoint": "POST https://contacts-api.brevo.com/contact/backend/actions",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T20:34:47+00:00",
+  "duration_ms": 1521,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": {
+    "action_id": "contacts_get_contact_info",
+    "reason": "the item is gone",
+    "expected_status": 404,
+    "expected_values": 0,
+    "passed": true,
+    "message": "checked with contacts_get_contact_info: the item is gone",
+    "problems": [],
+    "attempts": 1
+  },
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "action": "CONTACT_DELETE",
+      "is_all_selected": false,
+      "is_anonymous_selected": false,
+      "is_wonderpush_anonymous_contact_selected": false,
+      "is_conversation_anonymous_contact_selected": false,
+      "ids": [
+        17
+      ],
+      "fe_query": {},
+      "searchBy": ""
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://contacts-api.brevo.com/contact/backend/actions",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "content-type": "application/json",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": {
+          "action": "CONTACT_DELETE",
+          "is_all_selected": false,
+          "is_anonymous_selected": false,
+          "is_wonderpush_anonymous_contact_selected": false,
+          "is_conversation_anonymous_contact_selected": false,
+          "ids": [
+            17
+          ],
+          "fe_query": {},
+          "searchBy": ""
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "Process dispachted successfully"
+        }
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/contacts/17",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "document_not_found",
+          "message": "Contact does not exist"
+        }
+      }
+    }
+  ]
+}

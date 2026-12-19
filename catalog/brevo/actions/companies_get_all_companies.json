@@ -224,6 +224,10 @@
     {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_companies.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_companies.json"
     }
   ],
   "replay_hints": {
@@ -239,8 +243,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184731.99fef3.companies_get_all_companies.json",
-    "verified_at": "2026-12-19T18:47:31+00:00",
+    "evidence": "evidence/brevo/replays/20261219-221355.f03352.companies_get_all_companies.json",
+    "verified_at": "2026-12-19T22:13:55+00:00",
     "note": "HTTP 200"
   }
 }

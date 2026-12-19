@@ -1,9 +1,9 @@
 {
   "action_id": "get_plan_manager_info",
   "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/plan-manager-info",
-  "captured_at": "2026-12-19T03:50:11+00:00",
-  "origin": "ai-explore",
-  "calls_seen": 6,
+  "captured_at": "2026-12-19T21:26:42+00:00",
+  "origin": "ai-explore-submit",
+  "calls_seen": 3,
   "redacted": true,
   "samples": [
     {
@@ -37,12 +37,12 @@
           "plan_cf_category": "free",
           "addon_features": {
             "crm_pipeline": {
-              "***": "1",
+              "enabled": "1",
               "max_limit": "1",
               "used": "1"
             },
             "crm_deal": {
-              "***": "1",
+              "enabled": "1",
               "max_limit": "50",
               "used": "0"
             }
@@ -83,12 +83,12 @@
           "plan_cf_category": "free",
           "addon_features": {
             "crm_pipeline": {
-              "***": "1",
+              "enabled": "1",
               "max_limit": "1",
               "used": "1"
             },
             "crm_deal": {
-              "***": "1",
+              "enabled": "1",
               "max_limit": "50",
               "used": "0"
             }

@@ -1,0 +1,78 @@
+{
+  "id": "list_pipeline_templates",
+  "name": "List pipeline templates",
+  "description": "Retrieve available pipeline templates that can be used when setting up CRM pipelines.",
+  "category": "deals",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://crm-backend-api.brevo.com",
+  "path": "/crm/backend/pipeline/pipeline-template",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "templates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "stages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "name",
+                  "stages"
+                ]
+              }
+            }
+          },
+          "required": [
+            "templates"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_pipeline_templates.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214935.07433c.list_pipeline_templates.json",
+    "verified_at": "2026-12-19T21:49:35+00:00",
+    "note": "HTTP 200"
+  }
+}

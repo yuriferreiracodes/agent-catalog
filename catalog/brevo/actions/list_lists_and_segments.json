@@ -1,0 +1,203 @@
+{
+  "id": "list_lists_and_segments",
+  "name": "List contact lists and segments",
+  "description": "Returns available contact lists, segments, folders, and categories in one response. It takes no inputs.",
+  "category": "contacts",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://contacts-api.brevo.com",
+  "path": "/contact/backend/contacts/lists_and_segments",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "folder": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "_id": {
+                    "type": "object",
+                    "properties": {
+                      "timestamp": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "timestamp"
+                    ]
+                  },
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "entered": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "listorder": {
+                    "type": "integer"
+                  },
+                  "list_parent": {
+                    "type": "integer"
+                  },
+                  "clientid": {
+                    "type": "integer"
+                  },
+                  "is_folder": {
+                    "type": "integer"
+                  },
+                  "blacklisted": {
+                    "type": "integer"
+                  },
+                  "count": {
+                    "type": "integer"
+                  },
+                  "is_default_folder": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "_id",
+                  "blacklisted",
+                  "clientid",
+                  "count",
+                  "entered",
+                  "id",
+                  "is_folder",
+                  "list_parent",
+                  "listorder",
+                  "name"
+                ]
+              }
+            },
+            "list": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "_id": {
+                    "type": "object",
+                    "properties": {
+                      "timestamp": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "timestamp"
+                    ]
+                  },
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "entered": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "listorder": {
+                    "type": "integer"
+                  },
+                  "list_parent": {
+                    "type": "integer"
+                  },
+                  "parent_name": {
+                    "type": "string"
+                  },
+                  "clientid": {
+                    "type": "integer"
+                  },
+                  "is_folder": {
+                    "type": "integer"
+                  },
+                  "blacklisted": {
+                    "type": "integer"
+                  },
+                  "count": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "_id",
+                  "blacklisted",
+                  "clientid",
+                  "count",
+                  "entered",
+                  "id",
+                  "is_folder",
+                  "list_parent",
+                  "listorder",
+                  "name",
+                  "parent_name"
+                ]
+              }
+            },
+            "segment": {
+              "type": "array",
+              "items": {}
+            },
+            "category": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "default": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "default",
+                  "id",
+                  "name"
+                ]
+              }
+            }
+          },
+          "required": [
+            "category",
+            "folder",
+            "list",
+            "segment"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_lists_and_segments.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214934.08f1b8.list_lists_and_segments.json",
+    "verified_at": "2026-12-19T21:49:34+00:00",
+    "note": "HTTP 200"
+  }
+}

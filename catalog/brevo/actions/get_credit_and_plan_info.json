@@ -1,0 +1,189 @@
+{
+  "id": "get_credit_and_plan_info",
+  "name": "Get credit and plan info",
+  "description": "Returns account credit, plan, usage, and pricing information, optionally filtered by apps. Main input is the apps query parameter.",
+  "category": "billing",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://sidebar-backend.brevo.com",
+  "path": "/sidebar/api/v2/credit",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "apps",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "email"
+        ]
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "isChargebeeUser": {
+              "type": "boolean"
+            },
+            "newPricingEnabled": {
+              "type": "boolean"
+            },
+            "oldPricingEnabled": {
+              "type": "boolean"
+            },
+            "pricingVersion": {
+              "type": "string"
+            },
+            "pricingSubVersion": {
+              "type": "integer"
+            },
+            "email": {
+              "type": "object",
+              "properties": {
+                "planName": {
+                  "type": "string"
+                },
+                "remainingEmailPd": {
+                  "type": "integer"
+                },
+                "emailMaxLimit": {
+                  "type": "integer"
+                },
+                "smsCredits": {
+                  "type": "integer"
+                },
+                "whatsappCredits": {
+                  "type": "integer"
+                },
+                "impressionsLimit": {
+                  "type": "integer"
+                },
+                "consumptionQuotaHour": {
+                  "type": "integer"
+                },
+                "impressionsConsumed": {
+                  "type": "integer"
+                },
+                "timezone": {
+                  "type": "string"
+                },
+                "dateFormat": {
+                  "type": "string"
+                },
+                "remainingPagCredits": {
+                  "type": "integer"
+                },
+                "renewalTime": {
+                  "type": "integer"
+                },
+                "smsEnabled": {
+                  "type": "boolean"
+                },
+                "whatsappEnabled": {
+                  "type": "boolean"
+                },
+                "planStatus": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "consumptionQuotaHour",
+                "dateFormat",
+                "emailMaxLimit",
+                "impressionsConsumed",
+                "impressionsLimit",
+                "planName",
+                "planStatus",
+                "remainingEmailPd",
+                "remainingPagCredits",
+                "renewalTime",
+                "smsCredits",
+                "smsEnabled",
+                "timezone",
+                "whatsappCredits",
+                "whatsappEnabled"
+              ]
+            },
+            "marketingContactsUsed": {
+              "type": "integer"
+            },
+            "marketingContactsLimit": {
+              "type": "integer"
+            },
+            "isPricingAlertVisible": {
+              "type": "boolean"
+            },
+            "isEligibleForNewPricing": {
+              "type": "boolean"
+            },
+            "salesDealsLeft": {
+              "type": "integer"
+            },
+            "salesRenewalDate": {
+              "type": "integer"
+            },
+            "salesPlanName": {
+              "type": "string"
+            },
+            "isManagePlanEnabled": {
+              "type": "boolean"
+            },
+            "salesPlanStatus": {
+              "type": "string"
+            },
+            "customObjectsAvailable": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "customObjectsAvailable",
+            "email",
+            "isChargebeeUser",
+            "isEligibleForNewPricing",
+            "isManagePlanEnabled",
+            "isPricingAlertVisible",
+            "marketingContactsLimit",
+            "marketingContactsUsed",
+            "newPricingEnabled",
+            "oldPricingEnabled",
+            "pricingSubVersion",
+            "pricingVersion",
+            "salesDealsLeft",
+            "salesPlanName",
+            "salesPlanStatus",
+            "salesRenewalDate"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_credit_and_plan_info.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-215106.02a086.get_credit_and_plan_info.json",
+    "verified_at": "2026-12-19T21:51:06+00:00",
+    "note": "HTTP 200"
+  }
+}

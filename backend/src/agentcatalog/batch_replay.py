@@ -215,6 +215,8 @@ def run_scenario(
         cleanup = f"kept on purpose: sample data, delete later with the same --tag {base or tag}"
     elif deletes and all(r["status"] == "passed" for r in deletes):
         cleanup = "checked: gone (404)"
+    elif not deletes and not any(r["endpoint"].startswith("POST ") for r in writes):
+        cleanup = "nothing to clean: only changes, no item was created"  # a settings change (PATCH /settings)
     else:
         cleanup = "CHECK BY HAND: a delete did not pass or did not run"
     report.scenarios.append(

@@ -1,0 +1,66 @@
+{
+  "id": "list_visible_views",
+  "name": "List visible views",
+  "description": "Returns visible saved views for a given object type. Main input is the objectType query parameter.",
+  "category": "views",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://views-manager-service.brevo.com",
+  "path": "/view/listing/visible",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "objectType",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "contact"
+        ]
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {}
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_visible_views.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-223951.95c32e.list_visible_views.json",
+    "verified_at": "2026-12-19T22:39:51+00:00",
+    "note": "HTTP 200"
+  }
+}

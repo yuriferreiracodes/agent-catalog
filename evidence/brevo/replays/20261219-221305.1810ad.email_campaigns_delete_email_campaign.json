@@ -1,0 +1,80 @@
+{
+  "id": "20261219-221305.1810ad.email_campaigns_delete_email_campaign",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "email_campaigns_delete_email_campaign",
+  "action_name": "Delete an email campaign",
+  "visibility": "public",
+  "effect": "delete",
+  "route": "public",
+  "endpoint": "DELETE https://api.brevo.com/v3/emailCampaigns/5",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T22:13:05+00:00",
+  "duration_ms": 1247,
+  "outcome": "ok",
+  "message": "HTTP 204",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": {
+    "action_id": "email_campaigns_get_email_campaign",
+    "reason": "the item is gone",
+    "expected_status": 404,
+    "expected_values": 0,
+    "passed": true,
+    "message": "checked with email_campaigns_get_email_campaign: the item is gone",
+    "problems": [],
+    "attempts": 1
+  },
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "campaignId": 5
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.brevo.com/v3/emailCampaigns/5",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": null
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/emailCampaigns/5",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "document_not_found",
+          "message": "Campaign id not found"
+        }
+      }
+    }
+  ]
+}

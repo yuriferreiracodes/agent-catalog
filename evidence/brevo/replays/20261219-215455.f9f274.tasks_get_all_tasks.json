@@ -1,0 +1,52 @@
+{
+  "id": "20261219-215455.f9f274.tasks_get_all_tasks",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "tasks_get_all_tasks",
+  "action_name": "Get all tasks",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/crm/tasks",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:54:55+00:00",
+  "duration_ms": 580,
+  "outcome": "http_error",
+  "message": "HTTP 400: Invalid data : sortby does not contain valid value",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "limit": 100,
+      "sort": "desc",
+      "sortBy": "createdAt"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/tasks?limit=100&sort=desc&sortBy=createdAt",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "Invalid data : sortby does not contain valid value"
+        }
+      }
+    }
+  ]
+}

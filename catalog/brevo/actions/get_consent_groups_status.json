@@ -1,0 +1,72 @@
+{
+  "id": "get_consent_groups_status",
+  "name": "Get consent group status",
+  "description": "Returns consent-group feature status and related account capabilities, such as whether consent groups are enabled and multi-unsubscribe settings. It takes no inputs.",
+  "category": "contacts",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://contact-service-api.brevo.com",
+  "path": "/v1/consent-groups/status",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "consent_group_enabled": {
+              "type": "boolean"
+            },
+            "has_ent_plan": {
+              "type": "boolean"
+            },
+            "is_pro": {
+              "type": "boolean"
+            },
+            "config_enabled": {
+              "type": "boolean"
+            },
+            "cdt_consent_group": {
+              "type": "boolean"
+            },
+            "multi_unsub": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "cdt_consent_group",
+            "config_enabled",
+            "consent_group_enabled",
+            "has_ent_plan",
+            "is_pro",
+            "multi_unsub"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_consent_groups_status.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-220033.78b18f.get_consent_groups_status.json",
+    "verified_at": "2026-12-19T22:00:33+00:00",
+    "note": "HTTP 200"
+  }
+}

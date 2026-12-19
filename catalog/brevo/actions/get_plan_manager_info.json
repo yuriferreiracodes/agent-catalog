@@ -1,8 +1,8 @@
 {
   "id": "get_plan_manager_info",
-  "name": "Get plan manager information",
-  "description": "Retrieve details about the current plan, including features and renewal dates.",
-  "category": "settings",
+  "name": "Get plan manager info",
+  "description": "Retrieve subscription and plan details such as status, type, renewal dates, pricing version, and enabled add-on features.",
+  "category": "billing",
   "visibility": "private",
   "effect": "read",
   "method": "GET",
@@ -121,15 +121,15 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 6,
+    "calls_seen": 3,
     "sent_during_capture": true,
     "headers_seen": []
   },
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-185935.896ba6.get_plan_manager_info.json",
-    "verified_at": "2026-12-19T18:59:35+00:00",
+    "evidence": "evidence/brevo/replays/20261219-214602.cb2c28.get_plan_manager_info.json",
+    "verified_at": "2026-12-19T21:46:02+00:00",
     "note": "HTTP 200"
   }
 }

@@ -1,0 +1,278 @@
+{
+  "id": "20261219-215611.b4ad72.email_campaigns_get_email_campaign",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "email_campaigns_get_email_campaign",
+  "action_name": "Get an email campaign report",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/emailCampaigns/5",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:56:11+00:00",
+  "duration_ms": 660,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [
+    "statistics/globalStats/opensRate: 0 is not of type 'string', 'null'",
+    "statistics/globalStats/trackableViewsRate: 0 is not of type 'string'"
+  ],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "campaignId": 5
+    },
+    "query": {
+      "excludeHtmlContent": false
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/emailCampaigns/5?excludeHtmlContent=false",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": 5,
+          "name": "***",
+          "subject": "sample1219",
+          "previewText": "",
+          "type": "classic",
+          "status": "draft",
+          "scheduledAt": "",
+          "testSent": false,
+          "header": "[DEFAULT_HEADER]",
+          "footer": "[DEFAULT_FOOTER]",
+          "sender": {
+            "email": "***",
+            "name": "***",
+            "id": "***"
+          },
+          "replyTo": "[DEFAULT_REPLY_TO]",
+          "toField": "",
+          "htmlContent": "<p>sample1219</p>",
+          "shareLink": "Share link not available for classic campaigns which are not sent",
+          "tag": "",
+          "utmCampaignValue": "sample1219-campaign",
+          "utmSource": "sendinblue",
+          "utmMedium": "email",
+          "createdAt": "2026-12-19T18:56:08.000-03:00",
+          "modifiedAt": "2026-12-19T18:56:08.000-03:00",
+          "inlineImageActivation": false,
+          "mirrorActive": false,
+          "recipients": {
+            "lists": [],
+            "exclusionLists": [],
+            "segments": [],
+            "excludedSegments": []
+          },
+          "statistics": {
+            "globalStats": {
+              "uniqueClicks": 0,
+              "clickers": 0,
+              "complaints": 0,
+              "delivered": 0,
+              "sent": 0,
+              "softBounces": 0,
+              "hardBounces": 0,
+              "uniqueViews": 0,
+              "unsubscriptions": 0,
+              "viewed": 0,
+              "trackableViews": 0,
+              "trackableViewsRate": 0,
+              "estimatedViews": 0,
+              "opensRate": 0,
+              "appleMppOpens": 0
+            },
+            "campaignStats": [],
+            "mirrorClick": 0,
+            "remaining": 0,
+            "linksStats": {},
+            "statsByDomain": {},
+            "statsByDevice": {
+              "desktop": {
+                "mac": {
+                  "clickers": 0,
+                  "uniqueClicks": 0,
+                  "viewed": 0,
+                  "uniqueViews": 0,
+                  "trackableViews": 0
+                },
+                "othersystem": {
+                  "clickers": 0,
+                  "uniqueClicks": 0,
+                  "viewed": 0,
+                  "uniqueViews": 0,
+                  "trackableViews": 0
+                },
+                "windows": {
+                  "clickers": 0,
+                  "uniqueClicks": 0,
+                  "viewed": 0,
+                  "uniqueViews": 0,
+                  "trackableViews": 0
+                }
+              },
+              "mobile": {
+                "androidmobile": {
+                  "clickers": "***",
+                  "uniqueClicks": "***",
+                  "viewed": "***",
+                  "uniqueViews": "***",
+                  "trackableViews": "***"
+                },
+                "iphone": {
+                  "clickers": "***",
+                  "uniqueClicks": "***",
+                  "viewed": "***",
+                  "uniqueViews": "***",
+                  "trackableViews": "***"
+                }
+              },
+              "tablet": {
+                "androidtablet": {
+                  "clickers": 0,
+                  "uniqueClicks": 0,
+                  "viewed": 0,
+                  "uniqueViews": 0,
+                  "trackableViews": 0
+                },
+                "appleipad": {
+                  "clickers": 0,
+                  "uniqueClicks": 0,
+                  "viewed": 0,
+                  "uniqueViews": 0,
+                  "trackableViews": 0
+                }
+              }
+            },
+            "statsByBrowser": {
+              "android": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "chrome": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "edge": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "electron": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "firefox": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "internetexplorer": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "mailchannelsscanner": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "microsoft": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "mozilla": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "opera": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "outlookexpress": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "safari": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "thunderbird": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "unknown": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              },
+              "yahoomailproxy": {
+                "clickers": 0,
+                "uniqueClicks": 0,
+                "viewed": 0,
+                "uniqueViews": 0,
+                "trackableViews": 0
+              }
+            }
+          },
+          "abTesting": false,
+          "sendAtBestTime": false
+        }
+      }
+    }
+  ]
+}

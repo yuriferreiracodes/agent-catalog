@@ -1,0 +1,1122 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-19T21:59:36+00:00",
+  "model": "openai:gpt-5.4",
+  "redacted": true,
+  "counts": {
+    "failed": 22,
+    "not_run": 43,
+    "passed": 45
+  },
+  "extra_runs": 35,
+  "usage": {
+    "calls": 141,
+    "input_tokens": 2958966,
+    "cached_input_tokens": 2218752,
+    "output_tokens": 40308,
+    "reasoning_tokens": 24559
+  },
+  "results": [
+    {
+      "action_id": "account_get_account_activity",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400: Upgrade to Enterprise plan to access this API.",
+      "evidence": "replays/20261219-220002.3e6d1c.account_get_account_activity.json",
+      "chat": "3cd638fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "automation_get_workflow",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "automation_list_workflows returned no workflows, so there was no real workflowId to use.",
+      "evidence": "",
+      "chat": "3cd638fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "automation_get_workflow_metrics",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "automation_list_workflows returned no workflows, so there was no real workflowId to use.",
+      "evidence": "",
+      "chat": "3cd638fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "automation_list_workflows",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-215957.c0f65a.automation_list_workflows.json",
+      "chat": "3cd638fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_active_balances_api",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "program_get_lplist returned no loyalty programs, so there was no real pid/balanceDefinitionId to use.",
+      "evidence": "",
+      "chat": "3cd638fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_balance_definition",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "program_get_lplist returned no loyalty programs, so there was no real pid/bdid to use.",
+      "evidence": "",
+      "chat": "3cd638fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_balance_definition_list",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "program_get_lplist returned no loyalty programs, so there was no real pid to use.",
+      "evidence": "",
+      "chat": "3cd638fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_balance_limit",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no loyalty program existed, so no real pid, bdid, or blid could be sourced.",
+      "evidence": "",
+      "chat": "3cd638fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_contact_balances",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no loyalty program existed, so no real pid/balanceDefinitionId could be sourced.",
+      "evidence": "",
+      "chat": "3cd638fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_subscription_balances",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "although a real contact ID 1 exists, program_get_lplist returned no loyalty programs, so there was no real pid to use.",
+      "evidence": "",
+      "chat": "3cd638fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_transaction_history_api",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "program_get_lplist returned 0 loyalty programs, so there was no real pid to use.",
+      "evidence": "",
+      "chat": "b1b307fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "branding_get_brand",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220102.be9fc3.branding_get_brand.json",
+      "chat": "b1b307fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "branding_get_social_icons",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220102.c6b99e.branding_get_social_icons.json",
+      "chat": "b1b307fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "companies_get_acompany",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220103.fc1422.companies_get_acompany.json",
+      "chat": "b1b307fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "companies_get_company_attributes",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220045.f876ff.companies_get_company_attributes.json",
+      "chat": "b1b307fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "consent_groups_get_consent_group",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "get_consent_groups_status showed consent groups disabled, and no real consent-group id was available to use.",
+      "evidence": "",
+      "chat": "b1b307fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "consent_groups_get_consent_groups",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220046.a42673.consent_groups_get_consent_groups.json",
+      "chat": "b1b307fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_contact_info",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220045.77f93c.contacts_get_contact_info.json",
+      "chat": "b1b307fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_contact_stats",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220050.37a9ec.contacts_get_contact_stats.json",
+      "chat": "b1b307fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_contacts_from_list",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220047.ad6bd5.contacts_get_contacts_from_list.json",
+      "chat": "b1b307fb",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_folder",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "real folder IDs were found from contacts_get_folders, but this loaded action was not callable in this session",
+      "evidence": "",
+      "chat": "c73e3b09",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_folder_lists",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "real folder IDs were found from contacts_get_folders, but this loaded action was not callable in this session",
+      "evidence": "",
+      "chat": "c73e3b09",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_folders",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220136.ff06a9.contacts_get_folders.json",
+      "chat": "c73e3b09",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_list",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220158.935e62.contacts_get_list.json",
+      "chat": "c73e3b09",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_segments",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220137.8acfb1.contacts_get_segments.json",
+      "chat": "c73e3b09",
+      "effect": "read"
+    },
+    {
+      "action_id": "conversations_get_amessage",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "list_agent_chats returned no chats, so no real message ID was available",
+      "evidence": "",
+      "chat": "c73e3b09",
+      "effect": "read"
+    },
+    {
+      "action_id": "conversations_get_an_automated_message",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no real automated message ID was available from the account/session",
+      "evidence": "",
+      "chat": "c73e3b09",
+      "effect": "read"
+    },
+    {
+      "action_id": "coupons_get_coupon_collection",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "prerequisite coupons_get_coupon_collections failed with HTTP 403, so no real collection ID was available",
+      "evidence": "",
+      "chat": "c73e3b09",
+      "effect": "read"
+    },
+    {
+      "action_id": "coupons_get_coupon_collections",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220138.fb3525.coupons_get_coupon_collections.json",
+      "chat": "c73e3b09",
+      "effect": "read"
+    },
+    {
+      "action_id": "custom_objects_get_associated_records",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220202.6129b8.custom_objects_get_associated_records.json",
+      "chat": "c73e3b09",
+      "effect": "read"
+    },
+    {
+      "action_id": "custom_objects_getrecords",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220522.41643b.custom_objects_getrecords.json",
+      "chat": "dc5d6e43",
+      "effect": "read"
+    },
+    {
+      "action_id": "deals_get_adeal",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220515.9eda06.deals_get_adeal.json",
+      "chat": "dc5d6e43",
+      "effect": "read"
+    },
+    {
+      "action_id": "deals_get_apipeline",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220518.765db9.deals_get_apipeline.json",
+      "chat": "dc5d6e43",
+      "effect": "read"
+    },
+    {
+      "action_id": "domains_get_domain_configuration",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "domains_get_domains returned count 0, so there was no real domain name to use.",
+      "evidence": "",
+      "chat": "dc5d6e43",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_attributed_product_sales_for_asingle_brevo_campaign_or_workflow",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220531.57f5c2.ecommerce_get_attributed_product_sales_for_asingle_brevo_campaign_or_workflow.json",
+      "chat": "dc5d6e43",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_attribution_metrics_for_one_or_more_brevo_campaigns_or_workflows",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220532.782e2e.ecommerce_get_attribution_metrics_for_one_or_more_brevo_campaigns_or_workflows.json",
+      "chat": "dc5d6e43",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_category_info",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "ecommerce_get_categories returned 403 (Your eCommerce section is not yet activated), so no real category id was available.",
+      "evidence": "",
+      "chat": "dc5d6e43",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_detailed_attribution_metrics_for_asingle_brevo_campaign_or_workflow",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220532.9ed612.ecommerce_get_detailed_attribution_metrics_for_asingle_brevo_campaign_or_workflow.json",
+      "chat": "dc5d6e43",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_orders",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220406.651d6e.ecommerce_get_orders.json",
+      "chat": "dc5d6e43",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_product_info",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "ecommerce_get_products returned 403 (Your eCommerce section is not yet activated), so no real product id was available.",
+      "evidence": "",
+      "chat": "dc5d6e43",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_products",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220607.5d58a4.ecommerce_get_products.json",
+      "chat": "efa282b7",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_the_iso4217_compliant_display_currency_code_for_your_brevo_account",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220608.06c2b4.ecommerce_get_the_iso4217_compliant_display_currency_code_for_your_brevo_account.json",
+      "chat": "efa282b7",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_wishlists",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220617.5b9fc3.ecommerce_get_wishlists.json",
+      "chat": "efa282b7",
+      "effect": "read"
+    },
+    {
+      "action_id": "email_campaigns_get_ab_test_campaign_result",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400: Campaign is not an A/B test campaign",
+      "evidence": "replays/20261219-220619.0579df.email_campaigns_get_ab_test_campaign_result.json",
+      "chat": "efa282b7",
+      "effect": "read"
+    },
+    {
+      "action_id": "email_campaigns_get_email_campaign",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220618.5765b3.email_campaigns_get_email_campaign.json",
+      "chat": "efa282b7",
+      "effect": "read"
+    },
+    {
+      "action_id": "email_campaigns_get_shared_template_url",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220618.226ddd.email_campaigns_get_shared_template_url.json",
+      "chat": "efa282b7",
+      "effect": "read"
+    },
+    {
+      "action_id": "external_feeds_get_all_external_feeds",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220609.f5e546.external_feeds_get_all_external_feeds.json",
+      "chat": "efa282b7",
+      "effect": "read"
+    },
+    {
+      "action_id": "external_feeds_get_external_feed_by_uuid",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "could not run because no real feed UUID was available after the list endpoint was refused.",
+      "evidence": "",
+      "chat": "efa282b7",
+      "effect": "read"
+    },
+    {
+      "action_id": "files_download_afile",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "could not run because files_get_all_files returned no file IDs.",
+      "evidence": "",
+      "chat": "efa282b7",
+      "effect": "read"
+    },
+    {
+      "action_id": "files_get_all_files",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220610.806a03.files_get_all_files.json",
+      "chat": "efa282b7",
+      "effect": "read"
+    },
+    {
+      "action_id": "files_get_file_details",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "files_get_all_files returned HTTP 200 with no files, so there was no real file id to use.",
+      "evidence": "",
+      "chat": "d5bd4241",
+      "effect": "read"
+    },
+    {
+      "action_id": "inbound_parsing_get_inbound_email_attachment",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "inbound_parsing_get_inbound_email_events returned HTTP 200 with events: [], so there was no real attachment downloadToken.",
+      "evidence": "",
+      "chat": "d5bd4241",
+      "effect": "read"
+    },
+    {
+      "action_id": "inbound_parsing_get_inbound_email_events",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220648.a51819.inbound_parsing_get_inbound_email_events.json",
+      "chat": "d5bd4241",
+      "effect": "read"
+    },
+    {
+      "action_id": "inbound_parsing_get_inbound_email_events_by_uuid",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "inbound events listing returned no events, so there was no real uuid to use.",
+      "evidence": "",
+      "chat": "d5bd4241",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_agroup_details",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "master_account_get_sub_account_groups was refused with HTTP 403 (Current account is not a corporate user), so no real group id was available.",
+      "evidence": "",
+      "chat": "d5bd4241",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_corporate_invited_users_list",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220647.a6316b.master_account_get_corporate_invited_users_list.json",
+      "chat": "d5bd4241",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_corporate_user_permission",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220709.4ff69f.master_account_get_corporate_user_permission.json",
+      "chat": "d5bd4241",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_sub_account_api_key",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "sub-account listing was refused with HTTP 403 (Current account is not a corporate user), so there was no real subAccountId, and therefore no real keyId to use.",
+      "evidence": "",
+      "chat": "d5bd4241",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_sub_account_details",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "sub-account listing was refused with HTTP 403 (Current account is not a corporate user), so there was no real sub-account id.",
+      "evidence": "",
+      "chat": "d5bd4241",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_sub_account_groups",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220646.a67764.master_account_get_sub_account_groups.json",
+      "chat": "d5bd4241",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_the_details_of_requested_master_account",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220745.b79b59.master_account_get_the_details_of_requested_master_account.json",
+      "chat": "9a6a11dd",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_the_list_of_all_the_sub_accounts_of_the_master_account",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220745.d9f839.master_account_get_the_list_of_all_the_sub_accounts_of_the_master_account.json",
+      "chat": "9a6a11dd",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_list_of_all_ips",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-220746.6f83a0.master_account_list_of_all_ips.json",
+      "chat": "9a6a11dd",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_list_sub_account_api_keys",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "needs a real subAccountId, but the sub-account list action was refused with 403 so no real ID was available.",
+      "evidence": "",
+      "chat": "9a6a11dd",
+      "effect": "read"
+    },
+    {
+      "action_id": "notes_get_all_notes",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220747.012ac2.notes_get_all_notes.json",
+      "chat": "9a6a11dd",
+      "effect": "read"
+    },
+    {
+      "action_id": "notes_get_anote",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220802.a99bb1.notes_get_anote.json",
+      "chat": "9a6a11dd",
+      "effect": "read"
+    },
+    {
+      "action_id": "payments_get_payment_request",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "needs a real payment request ID, and no catalog list/read action exposed payment request IDs to source one from your account.",
+      "evidence": "",
+      "chat": "9a6a11dd",
+      "effect": "read"
+    },
+    {
+      "action_id": "process_get_process",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220802.dbec77.process_get_process.json",
+      "chat": "9a6a11dd",
+      "effect": "read"
+    },
+    {
+      "action_id": "process_get_processes",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220747.21e17c.process_get_processes.json",
+      "chat": "9a6a11dd",
+      "effect": "read"
+    },
+    {
+      "action_id": "program_get_loyalty_program_info",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "loyalty program list returned 0 items, so no real pid was available.",
+      "evidence": "",
+      "chat": "9a6a11dd",
+      "effect": "read"
+    },
+    {
+      "action_id": "program_get_lplist",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220851.184a56.program_get_lplist.json",
+      "chat": "85a36f9d",
+      "effect": "read"
+    },
+    {
+      "action_id": "program_get_parameter_subscription_info",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "needs a real pid, but both loyalty-program list reads returned no programs in the account.",
+      "evidence": "",
+      "chat": "85a36f9d",
+      "effect": "read"
+    },
+    {
+      "action_id": "reward_get_code_count",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "needs real pid and cpid, but there is no loyalty program to source them from.",
+      "evidence": "",
+      "chat": "85a36f9d",
+      "effect": "read"
+    },
+    {
+      "action_id": "reward_get_reward_information",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "needs real pid and rid, but there is no loyalty program/reward to source them from.",
+      "evidence": "",
+      "chat": "85a36f9d",
+      "effect": "read"
+    },
+    {
+      "action_id": "reward_get_reward_page_api",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "needs a real pid, but no loyalty program exists in the account.",
+      "evidence": "",
+      "chat": "85a36f9d",
+      "effect": "read"
+    },
+    {
+      "action_id": "reward_get_voucher_for_acontact",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "I found a real contact id 1, but the action also needs a real loyalty program pid, and none exist.",
+      "evidence": "",
+      "chat": "85a36f9d",
+      "effect": "read"
+    },
+    {
+      "action_id": "segments_get_segment",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "needs a real segmentId, but segment listing returned 0 segments.",
+      "evidence": "",
+      "chat": "85a36f9d",
+      "effect": "read"
+    },
+    {
+      "action_id": "senders_get_ips",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220841.37ff59.senders_get_ips.json",
+      "chat": "85a36f9d",
+      "effect": "read"
+    },
+    {
+      "action_id": "senders_get_ips_from_sender",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220848.3dd106.senders_get_ips_from_sender.json",
+      "chat": "85a36f9d",
+      "effect": "read"
+    },
+    {
+      "action_id": "senders_get_senders",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220839.aea9de.senders_get_senders.json",
+      "chat": "85a36f9d",
+      "effect": "read"
+    },
+    {
+      "action_id": "sms_campaigns_get_sms_campaign",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220927.a9049f.sms_campaigns_get_sms_campaign.json",
+      "chat": "321ea262",
+      "effect": "read"
+    },
+    {
+      "action_id": "sms_campaigns_get_sms_campaigns",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220917.fb7c9b.sms_campaigns_get_sms_campaigns.json",
+      "chat": "321ea262",
+      "effect": "read"
+    },
+    {
+      "action_id": "tasks_get_all_tasks",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220918.0027c3.tasks_get_all_tasks.json",
+      "chat": "321ea262",
+      "effect": "read"
+    },
+    {
+      "action_id": "tasks_get_atask",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220927.2e8c4f.tasks_get_atask.json",
+      "chat": "321ea262",
+      "effect": "read"
+    },
+    {
+      "action_id": "tier_get_list_of_tier_groups",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "requires real pid, but program_get_lplist returned no loyalty programs.",
+      "evidence": "",
+      "chat": "321ea262",
+      "effect": "read"
+    },
+    {
+      "action_id": "tier_get_loyalty_program_tier",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "requires real pid, but program_get_lplist returned no loyalty programs.",
+      "evidence": "",
+      "chat": "321ea262",
+      "effect": "read"
+    },
+    {
+      "action_id": "tier_get_tier_group",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "requires real pid and gid, but no loyalty program existed to list tier groups from.",
+      "evidence": "",
+      "chat": "321ea262",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_aggregated_smtp_report",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220919.4362dc.transactional_emails_get_aggregated_smtp_report.json",
+      "chat": "321ea262",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_blocked_domains",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220920.bcb8b8.transactional_emails_get_blocked_domains.json",
+      "chat": "321ea262",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_email_event_report",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220921.964bfc.transactional_emails_get_email_event_report.json",
+      "chat": "321ea262",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_scheduled_email_by_id",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no real scheduled email batchId/messageId could be found from account reads",
+      "evidence": "",
+      "chat": "97e2ac8e",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_smtp_report",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220956.e016ac.transactional_emails_get_smtp_report.json",
+      "chat": "97e2ac8e",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_smtp_template",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-221001.320263.transactional_emails_get_smtp_template.json",
+      "chat": "97e2ac8e",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_smtp_templates",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220955.275914.transactional_emails_get_smtp_templates.json",
+      "chat": "97e2ac8e",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_transac_blocked_contacts",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220957.d0def7.transactional_emails_get_transac_blocked_contacts.json",
+      "chat": "97e2ac8e",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_transac_email_content",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no real transactional email uuid was available from account reads",
+      "evidence": "",
+      "chat": "97e2ac8e",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_transac_emails_list",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-221002.c7c413.transactional_emails_get_transac_emails_list.json",
+      "chat": "97e2ac8e",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_sms_get_sms_events",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220957.d0007a.transactional_sms_get_sms_events.json",
+      "chat": "97e2ac8e",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_sms_get_transac_aggregated_sms_report",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220958.4b13ea.transactional_sms_get_transac_aggregated_sms_report.json",
+      "chat": "97e2ac8e",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_sms_get_transac_sms_report",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-220958.40d24c.transactional_sms_get_transac_sms_report.json",
+      "chat": "97e2ac8e",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_whats_app_get_whatsapp_event_report",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-221101.b778cb.transactional_whats_app_get_whatsapp_event_report.json",
+      "chat": "d8449a74",
+      "effect": "read"
+    },
+    {
+      "action_id": "user_get_custom_role",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "Needs a real roleId, but user_get_custom_roles was refused with HTTP 403 (“custom roles are only available for enterprise sub-accounts”), so no roleId could be sourced.",
+      "evidence": "",
+      "chat": "d8449a74",
+      "effect": "read"
+    },
+    {
+      "action_id": "user_get_custom_roles",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-221102.092519.user_get_custom_roles.json",
+      "chat": "d8449a74",
+      "effect": "read"
+    },
+    {
+      "action_id": "user_get_user_permission",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400",
+      "evidence": "replays/20261219-221114.593680.user_get_user_permission.json",
+      "chat": "d8449a74",
+      "effect": "read"
+    },
+    {
+      "action_id": "wallet_get_wallet_pass_install_url",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "Needs both a real passId and contactId; I found contactId 1 via contacts_get_contacts, but the catalog exposed no wallet pass listing/read action to source a real passId.",
+      "evidence": "",
+      "chat": "d8449a74",
+      "effect": "read"
+    },
+    {
+      "action_id": "webhooks_get_webhook",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-221115.0004ce.webhooks_get_webhook.json",
+      "chat": "d8449a74",
+      "effect": "read"
+    },
+    {
+      "action_id": "webhooks_get_webhooks",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261219-221104.642a73.webhooks_get_webhooks.json",
+      "chat": "d8449a74",
+      "effect": "read"
+    },
+    {
+      "action_id": "whats_app_campaigns_get_whats_app_campaign",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "Needs a real campaignId, but whats_app_campaigns_get_whats_app_campaigns was refused with HTTP 403 (“plan not eligible for using whatsapp”), so no campaignId could be sourced.",
+      "evidence": "",
+      "chat": "d8449a74",
+      "effect": "read"
+    },
+    {
+      "action_id": "whats_app_campaigns_get_whats_app_campaigns",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-221105.b96d97.whats_app_campaigns_get_whats_app_campaigns.json",
+      "chat": "d8449a74",
+      "effect": "read"
+    },
+    {
+      "action_id": "whats_app_campaigns_get_whats_app_templates",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261219-221105.0fdaca.whats_app_campaigns_get_whats_app_templates.json",
+      "chat": "d8449a74",
+      "effect": "read"
+    }
+  ],
+  "scenarios": []
+}

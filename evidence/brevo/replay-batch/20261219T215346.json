@@ -1,0 +1,219 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-19T21:53:46+00:00",
+  "model": "openai:gpt-5.4",
+  "redacted": true,
+  "counts": {
+    "passed": 7,
+    "failed": 3
+  },
+  "extra_runs": 0,
+  "usage": {
+    "calls": 101,
+    "input_tokens": 586500,
+    "cached_input_tokens": 392064,
+    "output_tokens": 18513,
+    "reasoning_tokens": 12735
+  },
+  "results": [
+    {
+      "action_id": "companies_create_acompany",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with companies_get_acompany: the new item (***) can be read back with companies_get_acompany",
+      "evidence": "replays/20261219-215356.36d206.companies_create_acompany.json",
+      "chat": "6fadcd03",
+      "effect": "write"
+    },
+    {
+      "action_id": "deals_create_adeal",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with deals_get_adeal: the new item (***) can be read back with deals_get_adeal",
+      "evidence": "replays/20261219-215416.08e217.deals_create_adeal.json",
+      "chat": "cc3ee3f2",
+      "effect": "write"
+    },
+    {
+      "action_id": "notes_create_anote",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with notes_get_anote: the new item (***) can be read back with notes_get_anote",
+      "evidence": "replays/20261219-215438.dd57f1.notes_create_anote.json",
+      "chat": "21cd0859",
+      "effect": "write"
+    },
+    {
+      "action_id": "tasks_create_atask",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with tasks_get_atask: the new item (***) can be read back with tasks_get_atask",
+      "evidence": "replays/20261219-215506.aec26f.tasks_create_atask.json",
+      "chat": "fa16c2ce",
+      "effect": "write"
+    },
+    {
+      "action_id": "email_campaigns_create_email_campaign",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with email_campaigns_get_email_campaign: the new item (5) can be read back with email_campaigns_get_email_campaign",
+      "evidence": "replays/20261219-215608.b8e0ef.email_campaigns_create_email_campaign.json",
+      "chat": "4ff6523a",
+      "effect": "write"
+    },
+    {
+      "action_id": "sms_campaigns_create_sms_campaign",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with sms_campaigns_get_sms_campaign: the new item (6) can be read back with sms_campaigns_get_sms_campaign",
+      "evidence": "replays/20261219-215650.4bf378.sms_campaigns_create_sms_campaign.json",
+      "chat": "d5c9a95b",
+      "effect": "write"
+    },
+    {
+      "action_id": "webhooks_create_webhook",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with webhooks_get_webhook: the new item (2747708) can be read back with webhooks_get_webhook",
+      "evidence": "replays/20261219-215802.214bc3.webhooks_create_webhook.json",
+      "chat": "cd13c7a9",
+      "effect": "write"
+    },
+    {
+      "action_id": "program_create_new_lp",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 401): check that it is valid and not expired",
+      "evidence": "replays/20261219-215818.78111e.program_create_new_lp.json",
+      "chat": "ea24c5be",
+      "effect": "write"
+    },
+    {
+      "action_id": "program_create_new_lp",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 401): check that it is valid and not expired",
+      "evidence": "replays/20261219-215900.f68465.program_create_new_lp.json",
+      "chat": "fa02818c",
+      "effect": "write"
+    },
+    {
+      "action_id": "program_create_new_lp",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 401): check that it is valid and not expired",
+      "evidence": "replays/20261219-215925.c9fa6c.program_create_new_lp.json",
+      "chat": "f4d8edad",
+      "effect": "write"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "company",
+      "request": "Create a company named sample1219-company.",
+      "writes": {
+        "companies_create_acompany": "passed"
+      },
+      "cleanup": "kept on purpose: sample data, delete later with the same --tag sample1219",
+      "chat": "6fadcd03"
+    },
+    {
+      "name": "deal",
+      "request": "Create a deal named sample1219-deal.",
+      "writes": {
+        "deals_create_adeal": "passed"
+      },
+      "cleanup": "kept on purpose: sample data, delete later with the same --tag sample1219",
+      "chat": "cc3ee3f2"
+    },
+    {
+      "name": "note",
+      "request": "Add a note with the text 'sample1219 note' to the company named sample1219-company.",
+      "writes": {
+        "notes_create_anote": "passed"
+      },
+      "cleanup": "kept on purpose: sample data, delete later with the same --tag sample1219",
+      "chat": "21cd0859"
+    },
+    {
+      "name": "task",
+      "request": "Create a task named sample1219-task for tomorrow with the task type Email.",
+      "writes": {
+        "tasks_create_atask": "passed"
+      },
+      "cleanup": "kept on purpose: sample data, delete later with the same --tag sample1219",
+      "chat": "fa16c2ce"
+    },
+    {
+      "name": "email campaign draft",
+      "request": "Create an email campaign named sample1219-campaign with the subject 'sample1219' and the HTML content '<p>sample1219</p>', from my first sender. Only create the draft: do not send it, do not schedule it, do not send a test.",
+      "writes": {
+        "email_campaigns_create_email_campaign": "passed"
+      },
+      "cleanup": "kept on purpose: sample data, delete later with the same --tag sample1219",
+      "chat": "4ff6523a"
+    },
+    {
+      "name": "sms campaign draft",
+      "request": "Create an SMS campaign named sample1219-sms with the sender 'Test' and the content 'sample1219'. Only create the draft: do not send it, do not schedule it, do not send a test.",
+      "writes": {
+        "sms_campaigns_create_sms_campaign": "passed"
+      },
+      "cleanup": "kept on purpose: sample data, delete later with the same --tag sample1219",
+      "chat": "d5c9a95b"
+    },
+    {
+      "name": "segment",
+      "request": "Create a contact segment named sample1219-segment for contacts whose email contains example.com.",
+      "writes": {},
+      "cleanup": "kept on purpose: sample data, delete later with the same --tag sample1219",
+      "chat": "1dc38c26"
+    },
+    {
+      "name": "webhook",
+      "request": "Create a marketing webhook for the url https://example.com/sample1219 with the event unsubscribed and the description sample1219-webhook.",
+      "writes": {
+        "webhooks_create_webhook": "passed"
+      },
+      "cleanup": "kept on purpose: sample data, delete later with the same --tag sample1219",
+      "chat": "cd13c7a9"
+    },
+    {
+      "name": "loyalty program",
+      "request": "Create a loyalty program named sample1219-loyalty.",
+      "writes": {
+        "program_create_new_lp": "failed"
+      },
+      "cleanup": "kept on purpose: sample data, delete later with the same --tag sample1219",
+      "chat": "ea24c5be"
+    },
+    {
+      "name": "loyalty balance and tiers",
+      "request": "In the loyalty program named sample1219-loyalty, create a balance definition named sample1219-points with the unit POINTS, then create a tier group named sample1219-tiers.",
+      "writes": {
+        "program_create_new_lp": "failed"
+      },
+      "cleanup": "kept on purpose: sample data, delete later with the same --tag sample1219",
+      "chat": "fa02818c"
+    },
+    {
+      "name": "loyalty reward",
+      "request": "In the loyalty program named sample1219-loyalty, create a reward named sample1219-reward.",
+      "writes": {
+        "program_create_new_lp": "failed"
+      },
+      "cleanup": "kept on purpose: sample data, delete later with the same --tag sample1219",
+      "chat": "f4d8edad"
+    }
+  ]
+}

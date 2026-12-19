@@ -1,0 +1,44 @@
+{
+  "id": "20261219-220958.40d24c.transactional_sms_get_transac_sms_report",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "transactional_sms_get_transac_sms_report",
+  "action_name": "Get your SMS activity aggregated per day",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/transactionalSMS/statistics/reports",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T22:09:58+00:00",
+  "duration_ms": 569,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/transactionalSMS/statistics/reports",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {}
+      }
+    }
+  ]
+}

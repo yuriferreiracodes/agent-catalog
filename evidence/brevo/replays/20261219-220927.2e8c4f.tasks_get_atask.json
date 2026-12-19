@@ -1,0 +1,64 @@
+{
+  "id": "20261219-220927.2e8c4f.tasks_get_atask",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "tasks_get_atask",
+  "action_name": "Get a task",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/crm/tasks/6b26fd3a0ef269f595e0c4cb",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T22:09:27+00:00",
+  "duration_ms": 617,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [
+    "assignToId: None is not of type 'string'",
+    "updatedAt: None is not of type 'string'"
+  ],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "id": "***"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/tasks/***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "***",
+          "taskTypeId": "***",
+          "name": "sample1219-task",
+          "companiesIds": [],
+          "contactsIds": [],
+          "assignToId": null,
+          "date": "2026-12-20T00:00:00Z",
+          "notes": "",
+          "done": false,
+          "createdAt": "2026-12-19T21:55:06.523Z",
+          "updatedAt": null,
+          "priority": false
+        }
+      }
+    }
+  ]
+}

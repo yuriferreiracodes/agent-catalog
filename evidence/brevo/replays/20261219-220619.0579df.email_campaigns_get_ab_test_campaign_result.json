@@ -1,0 +1,51 @@
+{
+  "id": "20261219-220619.0579df.email_campaigns_get_ab_test_campaign_result",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "email_campaigns_get_ab_test_campaign_result",
+  "action_name": "Get an A/B test email campaign results",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/emailCampaigns/5/abTestCampaignResult",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T22:06:19+00:00",
+  "duration_ms": 620,
+  "outcome": "http_error",
+  "message": "HTTP 400: Campaign is not an A/B test campaign",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "campaignId": 5
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/emailCampaigns/5/abTestCampaignResult",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "invalid_parameter",
+          "message": "Campaign is not an A/B test campaign"
+        }
+      }
+    }
+  ]
+}

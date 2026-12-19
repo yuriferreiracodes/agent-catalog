@@ -129,8 +129,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184755.f1c68c.companies_delete_acompany.json",
-    "verified_at": "2026-12-19T18:47:55+00:00",
+    "evidence": "evidence/brevo/replays/20261219-221409.8c8bba.companies_delete_acompany.json",
+    "verified_at": "2026-12-19T22:14:09+00:00",
     "note": "checked with companies_get_acompany: the item is gone"
   }
 }

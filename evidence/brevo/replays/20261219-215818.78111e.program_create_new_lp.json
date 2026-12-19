@@ -1,0 +1,53 @@
+{
+  "id": "20261219-215818.78111e.program_create_new_lp",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "program_create_new_lp",
+  "action_name": "Create loyalty program",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/loyalty/config/programs",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:58:18+00:00",
+  "duration_ms": 612,
+  "outcome": "auth_failed",
+  "message": "the product refused the credential (HTTP 401): check that it is valid and not expired",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "name": "sample1219-loyalty"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/loyalty/config/programs",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "sample1219-loyalty"
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "error": "Loyalty application is inactive"
+        }
+      }
+    }
+  ]
+}

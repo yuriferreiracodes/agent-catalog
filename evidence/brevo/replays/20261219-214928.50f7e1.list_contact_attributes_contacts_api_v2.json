@@ -1,0 +1,122 @@
+{
+  "id": "20261219-214928.50f7e1.list_contact_attributes_contacts_api_v2",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "list_contact_attributes_contacts_api_v2",
+  "action_name": "List contact attributes",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://contacts-api-v2.brevo.com/v3/app/objects/contact/attributes",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:49:28+00:00",
+  "duration_ms": 652,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [
+    "(root): 'special_attributes' is a required property"
+  ],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "includeCalculated": false,
+      "includeSpecial": false,
+      "includeTypes": "tag"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://contacts-api-v2.brevo.com/v3/app/objects/contact/attributes?includeCalculated=false&includeSpecial=false&includeTypes=tag",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "attributes": [
+            {
+              "key": "***",
+              "label": "SOBRENOME",
+              "type": "text",
+              "owner": "***",
+              "modification_metadata": {
+                "is_read_only": true,
+                "is_options_read_only": false,
+                "is_value_read_only": false
+              },
+              "additional_metadata": {
+                "field_key": "lastname"
+              },
+              "created_at": "2026-12-18T21:24:25.711424Z",
+              "updated_at": "2026-12-18T21:24:25.711424Z",
+              "is_system": true
+            },
+            {
+              "key": "***",
+              "label": "NOME",
+              "type": "text",
+              "owner": "***",
+              "modification_metadata": {
+                "is_read_only": true,
+                "is_options_read_only": false,
+                "is_value_read_only": false
+              },
+              "additional_metadata": {
+                "field_key": "firstname"
+              },
+              "created_at": "2026-12-18T21:24:25.657739Z",
+              "updated_at": "2026-12-18T21:24:25.657739Z",
+              "is_system": true
+            },
+            {
+              "key": "***",
+              "label": "Detected Timezone",
+              "type": "category",
+              "options": [
+                {
+                  "label": "Pacific/Midway",
+                  "key": "***"
+                },
+                {
+                  "label": "Pacific/Niue",
+                  "key": "***"
+                },
+                {
+                  "label": "Pacific/Pago_Pago",
+                  "key": "***"
+                },
+                "... 414 more"
+              ],
+              "modification_metadata": {
+                "is_read_only": true,
+                "is_options_read_only": true,
+                "is_value_read_only": true
+              },
+              "additional_metadata": {},
+              "created_at": "2026-10-22T11:01:07.990569Z",
+              "updated_at": "2026-10-22T12:26:34.352336Z",
+              "is_system": true
+            },
+            "... 17 more"
+          ]
+        }
+      }
+    }
+  ]
+}

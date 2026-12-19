@@ -1,0 +1,84 @@
+{
+  "id": "20261219-215106.02a086.get_credit_and_plan_info",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "get_credit_and_plan_info",
+  "action_name": "Get credit and plan info",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://sidebar-backend.brevo.com/sidebar/api/v2/credit",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:51:06+00:00",
+  "duration_ms": 710,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "apps": "email"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://sidebar-backend.brevo.com/sidebar/api/v2/credit?apps=email",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "isChargebeeUser": true,
+          "newPricingEnabled": true,
+          "oldPricingEnabled": false,
+          "pricingVersion": "v5",
+          "pricingSubVersion": 1,
+          "email": {
+            "planName": "***",
+            "remainingEmailPd": "***",
+            "emailMaxLimit": "***",
+            "smsCredits": "***",
+            "whatsappCredits": "***",
+            "impressionsLimit": "***",
+            "consumptionQuotaHour": "***",
+            "impressionsConsumed": "***",
+            "timezone": "***",
+            "dateFormat": "***",
+            "remainingPagCredits": "***",
+            "renewalTime": "***",
+            "smsEnabled": false,
+            "whatsappEnabled": false,
+            "planStatus": "***"
+          },
+          "marketingContactsUsed": 0,
+          "marketingContactsLimit": 100000,
+          "isPricingAlertVisible": true,
+          "isEligibleForNewPricing": false,
+          "salesDealsLeft": 0,
+          "salesRenewalDate": 0,
+          "salesPlanName": "",
+          "isManagePlanEnabled": true,
+          "salesPlanStatus": "",
+          "customObjectsAvailable": false
+        }
+      }
+    }
+  ]
+}

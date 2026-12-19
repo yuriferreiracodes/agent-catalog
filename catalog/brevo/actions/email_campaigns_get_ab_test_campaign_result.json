@@ -363,8 +363,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-220619.0579df.email_campaigns_get_ab_test_campaign_result.json",
+    "verified_at": "2026-12-19T22:06:19+00:00",
+    "note": "HTTP 400: Campaign is not an A/B test campaign"
   }
 }

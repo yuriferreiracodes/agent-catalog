@@ -1,15 +1,15 @@
 {
   "action_id": "get_email_campaign_config",
   "endpoint": "GET https://email-campaigns-backend.brevo.com/email-campaign/api/config",
-  "captured_at": "2026-12-19T03:50:11+00:00",
-  "origin": "ai-explore",
-  "calls_seen": 4,
+  "captured_at": "2026-12-19T21:26:42+00:00",
+  "origin": "ai-explore-submit",
+  "calls_seen": 2,
   "redacted": true,
   "samples": [
     {
       "request": {
         "method": "GET",
-        "url": "https://email-***-backend.brevo.com/email-campaign/api/config",
+        "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/config",
         "headers": {
           "accept": "*/*",
           "origin": "https://app.brevo.com",
@@ -32,10 +32,10 @@
           "delay": 0,
           "plan_info": {
             "type": "FREE",
-            "name": "***",
+            "name": "MARKETING",
             "ab_test_addon": false,
             "marketing_contact": {
-              "***": "1",
+              "enabled": "1",
               "max_limit": "100000",
               "used": "0"
             }
@@ -74,10 +74,10 @@
             }
           },
           "is_chargebee_user": true,
-          "new_pricing_***": false,
+          "new_pricing_enabled": false,
           "pricing_version": "v5",
           "remaining_email_pd": "***",
-          "no_limitation_***": false,
+          "no_limitation_enabled": false,
           "timezone": "***",
           "time_format": 24,
           "date_format": "dd-mm-yyyy",
@@ -86,7 +86,7 @@
           "is_premium_user": false,
           "is_dedicated_user": false,
           "template_language": 2,
-          "is_ax_campaign_***": false,
+          "is_ax_campaign_enabled": false,
           "is_enterprise": false,
           "default_from_email": "***",
           "default_from_name": "***",
@@ -109,9 +109,9 @@
     {
       "request": {
         "method": "GET",
-        "url": "https://email-***-backend.brevo.com/email-campaign/api/config",
+        "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/config",
         "headers": {
-          "accept": "*/*",
+          "accept": "application/json, text/plain, */*",
           "origin": "https://app.brevo.com",
           "referer": "https://app.brevo.com/",
           "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
@@ -132,10 +132,10 @@
           "delay": 0,
           "plan_info": {
             "type": "FREE",
-            "name": "***",
+            "name": "MARKETING",
             "ab_test_addon": false,
             "marketing_contact": {
-              "***": "1",
+              "enabled": "1",
               "max_limit": "100000",
               "used": "0"
             }
@@ -174,10 +174,10 @@
             }
           },
           "is_chargebee_user": true,
-          "new_pricing_***": false,
+          "new_pricing_enabled": false,
           "pricing_version": "v5",
           "remaining_email_pd": "***",
-          "no_limitation_***": false,
+          "no_limitation_enabled": false,
           "timezone": "***",
           "time_format": 24,
           "date_format": "dd-mm-yyyy",
@@ -186,7 +186,7 @@
           "is_premium_user": false,
           "is_dedicated_user": false,
           "template_language": 2,
-          "is_ax_campaign_***": false,
+          "is_ax_campaign_enabled": false,
           "is_enterprise": false,
           "default_from_email": "***",
           "default_from_name": "***",

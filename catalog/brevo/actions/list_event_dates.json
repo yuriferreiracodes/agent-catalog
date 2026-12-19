@@ -1,0 +1,76 @@
+{
+  "id": "list_event_dates",
+  "name": "List event dates",
+  "description": "Returns event dates within a date range, likely for filtering or calendar views. The main inputs are startDate, endDate, and timezone.",
+  "category": "events",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://onboarding-backend-api.brevo.com",
+  "path": "/events/dates",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "endDate",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "startDate",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "timezone",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "UTC"
+        ]
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {}
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_event_dates.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 3,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214932.192745.list_event_dates.json",
+    "verified_at": "2026-12-19T21:49:32+00:00",
+    "note": "HTTP 200"
+  }
+}

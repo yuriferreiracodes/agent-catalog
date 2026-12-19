@@ -1,0 +1,151 @@
+{
+  "id": "20261219-215438.dd57f1.notes_create_anote",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "notes_create_anote",
+  "action_name": "Create a note",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/crm/notes",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T21:54:38+00:00",
+  "duration_ms": 1355,
+  "outcome": "ok",
+  "message": "HTTP 201",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": {
+    "action_id": "notes_get_anote",
+    "reason": "the new item (6b26fd1e3f954784ff3d0591) can be read back with notes_get_anote",
+    "expected_status": null,
+    "expected_values": 1,
+    "passed": true,
+    "message": "checked with notes_get_anote: the new item (6b26fd1e3f954784ff3d0591) can be read back with notes_get_anote",
+    "problems": [],
+    "attempts": 1
+  },
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "companyIds": [
+        "***"
+      ],
+      "text": "sample1219 note"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/crm/notes",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "companyIds": [
+            "***"
+          ],
+          "text": "sample1219 note"
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "***",
+          "text": "sample1219 note",
+          "contactIds": [],
+          "companyIds": [
+            "***"
+          ],
+          "dealIds": [],
+          "authorId": "***",
+          "author": {
+            "_id": "***",
+            "email": "***",
+            "name": {
+              "familyName": "***",
+              "givenName": "***"
+            },
+            "timezone": "***",
+            "locale": "***",
+            "memberships": [
+              {
+                "organization": "***",
+                "rank": "***"
+              }
+            ],
+            "loginStatus": false
+          },
+          "createdAt": "2026-12-19T21:54:38.544866202Z",
+          "updatedAt": "0001-01-01T00:00:00Z",
+          "gtm": {
+            "event": "",
+            "eventCategory": "",
+            "eventAction": "",
+            "eventLabel": "",
+            "eventValue": 0,
+            "source": "V3"
+          }
+        }
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/notes/***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "***",
+          "text": "sample1219 note",
+          "contactIds": [],
+          "companyIds": [
+            "***"
+          ],
+          "dealIds": [],
+          "authorId": "***",
+          "author": {
+            "id": "***",
+            "email": "***",
+            "name": {
+              "fullName": "***"
+            },
+            "timezone": "***",
+            "locale": "***",
+            "memberships": [
+              {
+                "organization": {
+                  "mySqlId": "***",
+                  "mongoId": "***"
+                },
+                "rank": "***"
+              }
+            ]
+          },
+          "createdAt": "2026-12-19T21:54:38.544Z",
+          "updatedAt": "0001-01-01T00:00:00Z"
+        }
+      }
+    }
+  ]
+}

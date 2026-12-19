@@ -1,0 +1,129 @@
+{
+  "id": "list_attribute_rules",
+  "name": "List attribute rules",
+  "description": "Returns attribute rules for a given object type, including important attributes and related metadata. The main input is the objectType query parameter.",
+  "category": "settings",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://crm-backend-api.brevo.com",
+  "path": "/crm/backend/attributes/rules",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "objectType",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "deals"
+        ]
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "objectType": {
+                "type": "string"
+              },
+              "attributeInternalName": {
+                "type": "string"
+              },
+              "attributeId": {
+                "type": "string"
+              },
+              "attributeKey": {
+                "type": "string"
+              },
+              "attributeType": {
+                "type": "string"
+              },
+              "createdBy": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "lastUpdatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "importantAttributes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "attributeInternalName": {
+                      "type": "string"
+                    },
+                    "isRequired": {
+                      "type": "boolean"
+                    },
+                    "isSystemRule": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "attributeInternalName",
+                    "id",
+                    "isRequired",
+                    "isSystemRule"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "attributeId",
+              "attributeInternalName",
+              "attributeKey",
+              "attributeType",
+              "createdAt",
+              "createdBy",
+              "id",
+              "importantAttributes",
+              "lastUpdatedAt",
+              "objectType"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_attribute_rules.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214910.242594.list_attribute_rules.json",
+    "verified_at": "2026-12-19T21:49:10+00:00",
+    "note": "HTTP 200"
+  }
+}

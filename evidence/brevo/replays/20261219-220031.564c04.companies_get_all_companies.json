@@ -1,0 +1,79 @@
+{
+  "id": "20261219-220031.564c04.companies_get_all_companies",
+  "product": "brevo",
+  "catalog_version": 19,
+  "action_id": "companies_get_all_companies",
+  "action_name": "Get all Companies",
+  "visibility": "both",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/companies",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T22:00:31+00:00",
+  "duration_ms": 598,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "limit": 1,
+      "page": 1
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/companies?limit=1&page=1",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "items": [
+            {
+              "id": "***",
+              "attributes": {
+                "created_at": "***",
+                "last_updated_at": "***",
+                "name": "***",
+                "number_of_activities": 1,
+                "number_of_contacts": 0,
+                "owner": "***",
+                "owner_assign_date": "***"
+              },
+              "linkedContactsIds": [],
+              "createdBy": "***",
+              "linkedDealsIds": []
+            }
+          ],
+          "pager": {
+            "current": 1,
+            "limit": 1,
+            "from": 0,
+            "to": 1,
+            "count": 1,
+            "total": 1,
+            "max": 1
+          },
+          "refs": {
+            "linkedContacts": []
+          }
+        }
+      }
+    }
+  ]
+}

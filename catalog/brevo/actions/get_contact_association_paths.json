@@ -1,0 +1,177 @@
+{
+  "id": "get_contact_association_paths",
+  "name": "Get contact association paths",
+  "description": "Returns association paths for the contact unified object used in segmentation. No inputs are shown.",
+  "category": "segments",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://segments-api.brevo.com",
+  "path": "/segment/unified_object/paths/contact/associations",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "object_type": {
+                  "type": "string"
+                },
+                "associations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "object_type": {
+                        "type": "string"
+                      },
+                      "cardinality": {
+                        "type": "string"
+                      },
+                      "singular_label": {
+                        "type": "string"
+                      },
+                      "plural_label": {
+                        "type": "string"
+                      },
+                      "associations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "object_type": {
+                              "type": "string"
+                            },
+                            "cardinality": {
+                              "type": "string"
+                            },
+                            "singular_label": {
+                              "type": "string"
+                            },
+                            "plural_label": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "cardinality",
+                            "object_type",
+                            "plural_label",
+                            "singular_label"
+                          ]
+                        }
+                      },
+                      "attributes": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "key": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            },
+                            "object_type": {
+                              "type": "string"
+                            },
+                            "is_system": {
+                              "type": "boolean"
+                            },
+                            "options": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "key": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "label"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "is_system",
+                            "key",
+                            "label",
+                            "object_type",
+                            "type"
+                          ]
+                        }
+                      },
+                      "application_name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "attributes",
+                      "cardinality",
+                      "object_type",
+                      "plural_label",
+                      "singular_label"
+                    ]
+                  }
+                },
+                "singular_label": {
+                  "type": "string"
+                },
+                "plural_label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "associations",
+                "object_type",
+                "plural_label",
+                "singular_label"
+              ]
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_contact_association_paths.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-214434.ab51e5.get_contact_association_paths.json",
+    "verified_at": "2026-12-19T21:44:34+00:00",
+    "note": "HTTP 200"
+  }
+}

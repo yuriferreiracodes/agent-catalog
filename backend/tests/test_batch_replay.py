@@ -149,3 +149,18 @@ def test_sample_data_is_kept_and_a_cleanup_file_with_the_same_tag_deletes_it(cli
 
     cleaned = batch_replay.run_scenarios("", "acme", clean, print, app, tag="sample1")
     assert cleaned.scenarios[0]["cleanup"] == "checked: gone (404)" and product.contacts == {}
+
+
+def test_a_settings_change_needs_no_cleanup(client, product, tmp_path):  # noqa: F811
+    """No item created, so no delete: the report must not ask to check a delete by hand."""
+    scenarios = tmp_path / "writes.json"
+    scenarios.write_text(json.dumps({"scenarios": [{"name": "contact", "request": "Change the contact 1."}]}))
+    product.contacts["1"] = {"id": 1, "email": "old@example.com"}
+    llm = ScriptedLLM(
+        say(call("use_actions", {"action_ids": ["contacts_update"]})),
+        say(call("contacts_update", {"path": {"identifier": "1"}, "body": {"email": "new@example.com"}})),
+        say(text="Changed."),
+    )
+    client.app.dependency_overrides[get_chat_llm] = lambda: llm
+    report = batch_replay.run_scenarios("", "acme", scenarios, print, e2e.App("", client), tag="replaytest")
+    assert report.scenarios[0]["cleanup"] == "nothing to clean: only changes, no item was created"

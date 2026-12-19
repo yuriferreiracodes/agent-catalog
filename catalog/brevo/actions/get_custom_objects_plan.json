@@ -1,0 +1,84 @@
+{
+  "id": "get_custom_objects_plan",
+  "name": "Get custom objects plan",
+  "description": "Retrieve plan and feature availability information for custom objects, including limits, status, and association capabilities. Returns account-level plan details for the objects feature.",
+  "category": "custom_objects",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://unified-objects.brevo.com",
+  "path": "/app/objects/plan",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "plan_type": {
+              "type": "string"
+            },
+            "plan_status": {
+              "type": "string"
+            },
+            "object_limit": {
+              "type": "integer"
+            },
+            "pricing_version": {
+              "type": "string"
+            },
+            "custom_object_status": {
+              "type": "boolean"
+            },
+            "crud_release": {
+              "type": "boolean"
+            },
+            "crud_associations": {
+              "type": "boolean"
+            },
+            "custom_objects_addon_eligible": {
+              "type": "boolean"
+            },
+            "labeled_associations": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "crud_associations",
+            "crud_release",
+            "custom_object_status",
+            "custom_objects_addon_eligible",
+            "labeled_associations",
+            "object_limit",
+            "plan_status",
+            "plan_type",
+            "pricing_version"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_custom_objects_plan.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-220405.9286b6.get_custom_objects_plan.json",
+    "verified_at": "2026-12-19T22:04:05+00:00",
+    "note": "HTTP 200"
+  }
+}
