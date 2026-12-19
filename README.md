@@ -163,6 +163,8 @@ Assumption: the brief does not say whether the "Newsletter" list exists. A new f
 
 Every write is checked before it reaches **Approve** (`agent/grounding.py`): each id it sends must come from a result in the chat, and when the user names a kind of item ("the Newsletter **list**"), the id must point to the item with that name. Otherwise the call goes back to the model once. This is not product-specific (lists, folders, segments, templates...). It exists because a real run put Eduardo in "Sua primeira lista" and said "Newsletter".
 
+The plan is checked the same way before the user sees it: each step names its catalog action, the items it needs and the item it creates. A step that needs an item no result showed and no earlier step creates (so "create Newsletter" must come before "add to Newsletter"), or that uses another item than the one the user named, sends the plan back to the model. An approved plan runs only its own actions and stops at the first failed step.
+
 ## Catalog format
 
 One folder per product, so the same tool can hold catalogs of several products:
