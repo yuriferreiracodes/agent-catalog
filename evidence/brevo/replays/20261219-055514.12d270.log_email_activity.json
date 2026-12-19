@@ -1,0 +1,66 @@
+{
+  "id": "20261219-055514.12d270.log_email_activity",
+  "product": "brevo",
+  "catalog_version": 12,
+  "action_id": "log_email_activity",
+  "action_name": "Log email activity",
+  "visibility": "private",
+  "effect": "write",
+  "route": "private",
+  "endpoint": "POST https://transactional-app-backend.brevo.com/api/email/logs",
+  "by_fresh_agent": false,
+  "started_at": "2026-12-19T05:55:14+00:00",
+  "duration_ms": 763,
+  "outcome": "ok",
+  "message": "HTTP 201",
+  "sent": true,
+  "status": "unverified",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "startDate": "2026-12-12T00:00:00.000Z",
+      "endDate": "2026-12-19T23:59:59.000Z",
+      "limit": 10,
+      "page": 1
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://transactional-app-backend.brevo.com/api/email/logs",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "content-type": "application/json",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": {
+          "startDate": "2026-12-12T00:00:00.000Z",
+          "endDate": "2026-12-19T23:59:59.000Z",
+          "limit": 10,
+          "page": 1
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": null,
+          "limit": 10,
+          "skip": 0,
+          "page": 1,
+          "totalCount": 0
+        }
+      }
+    }
+  ]
+}

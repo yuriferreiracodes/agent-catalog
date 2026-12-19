@@ -1850,7 +1850,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/email-campaign/api/config",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_email_templates",
@@ -1890,7 +1890,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/user/invitation/limit",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_loyalty_programs",
@@ -2040,7 +2040,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/app/objects/user/info",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_user_permissions",
@@ -2050,7 +2050,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/loyalty/get-user-permissions",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_user_privileges",
@@ -2070,7 +2070,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/settings/utm-settings",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_validation_info",
@@ -2140,7 +2140,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/api/email/logs",
-      "replay": "not_run"
+      "replay": "unverified"
     },
     {
       "id": "master_account_associate_an_ip_to_sub_accounts",

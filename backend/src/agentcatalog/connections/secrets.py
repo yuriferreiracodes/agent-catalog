@@ -24,6 +24,14 @@ from cryptography.fernet import Fernet, InvalidToken
 
 REDACTED = "***"
 MIN_SECRET_LENGTH = 6  # shorter values would redact normal words
+# a short plain word (a cookie like `selected_app=campaigns`) is a setting, not a credential:
+# hiding it would hide that word everywhere (`email-campaigns-backend.brevo.com`)
+PLAIN_WORD = re.compile(r"[A-Za-z]+([_-][A-Za-z]+)*")
+PLAIN_WORD_MAX = 20
+
+
+def _plain_word(value: str) -> bool:
+    return len(value) <= PLAIN_WORD_MAX and PLAIN_WORD.fullmatch(value) is not None
 
 
 class Redactor:
@@ -33,7 +41,7 @@ class Redactor:
 
     def add(self, *values: str | None) -> None:
         with self._lock:
-            self._secrets.update(v for v in values if v and len(v) >= MIN_SECRET_LENGTH)
+            self._secrets.update(v for v in values if v and len(v) >= MIN_SECRET_LENGTH and not _plain_word(v))
 
     def redact(self, text: str) -> str:
         with self._lock:

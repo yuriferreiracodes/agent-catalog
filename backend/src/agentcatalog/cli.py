@@ -8,6 +8,7 @@ uv run agentcatalog versions [--product brevo]
 uv run agentcatalog diff OLD NEW [--product brevo]
 uv run agentcatalog record https://app.brevo.com --url https://www.brevo.com [--explore 30 | --ai-steps 40] [--cdp URL]
 uv run agentcatalog discover-private FILE.har --url https://www.brevo.com
+uv run agentcatalog e2e [--api http://localhost:8000] [--allow-writes] [--cleanup]
 uv run agentcatalog run ACTION_ID [--product brevo] [--inputs JSON] [--route public|private] [--yes] [--check JSON]
 """
 
@@ -272,6 +273,26 @@ def cmd_run(args: argparse.Namespace) -> int:
     return asyncio.run(_with_repo(work))
 
 
+def cmd_e2e(args: argparse.Namespace) -> int:
+    """The full flow on a real account through the running app, then the evidence export."""
+    from agentcatalog.e2e import run_e2e, write_report
+
+    product = _store(args.product).dir.name
+    try:
+        report = run_e2e(args.api, product, args.allow_writes, args.cleanup)
+    except (RuntimeError, OSError) as exc:
+        raise CliError(f"end-to-end check stopped: {exc}") from None
+    write_report(get_settings().evidence_dir / product / "e2e", report)
+
+    async def work(repo: CatalogRepository) -> int:
+        await _export(repo, product, _store(product))
+        return 0
+
+    asyncio.run(_with_repo(work))
+    print(f"report: evidence/{product}/e2e/report.md -> {'PASS' if report.ok else 'FAIL'}")
+    return 0 if report.ok else 1
+
+
 def cmd_versions(args: argparse.Namespace) -> int:
     product = _store(args.product).dir.name
 
@@ -350,6 +371,13 @@ def main() -> None:
     rn.add_argument("--fresh-agent", action="store_true", help="mark the replay as done by a fresh agent")
     rn.add_argument("--show", action="store_true", help="print the redacted answer")
     rn.set_defaults(func=cmd_run)
+
+    ee = sub.add_parser("e2e", help="end-to-end check on a real account through the running app, then export")
+    ee.add_argument("--product")
+    ee.add_argument("--api", default="http://localhost:8000", help="the running app (Docker: http://localhost:8000)")
+    ee.add_argument("--allow-writes", action="store_true", help="run the Eduardo request: creates a contact and a list")
+    ee.add_argument("--cleanup", action="store_true", help="delete the test contact and list afterwards")
+    ee.set_defaults(func=cmd_e2e)
 
     dp = sub.add_parser("discover-private", help="find private actions in a HAR file from DevTools")
     dp.add_argument("har", help="HAR file (DevTools > Network > Save all as HAR)")

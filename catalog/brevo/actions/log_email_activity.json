@@ -58,8 +58,10 @@
     "headers_seen": []
   },
   "replay": {
-    "status": "not_run",
+    "status": "unverified",
     "by_fresh_agent": false,
-    "note": ""
+    "evidence": "evidence/brevo/replays/20261219-055514.12d270.log_email_activity.json",
+    "verified_at": "2026-12-19T05:55:14+00:00",
+    "note": "HTTP 201"
   }
 }
