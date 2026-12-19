@@ -190,6 +190,17 @@ def test_nothing_is_sent_when_the_request_is_not_right(product, action_id, input
     assert product.sent == []
 
 
+def test_not_connected_says_what_to_connect(product):
+    actions = by_id(catalog())
+    both = executor(product, key=False, session=False).run(actions["account_get"])
+    assert both.message == (
+        "not connected: account_get needs an API key or a signed-in session (connect it in Connections)"
+    )
+    private = executor(product, key=True, session=False).run(actions["web_permissions"])
+    assert private.message.endswith("needs a signed-in session (connect it in Connections)")
+    assert product.sent == []
+
+
 def test_product_errors_are_explained(product):
     actions = by_id(catalog())
     bad_key = Executor(

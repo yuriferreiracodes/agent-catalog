@@ -64,3 +64,12 @@ def test_health_does_not_leak_paths_and_survives_a_broken_catalog(tmp_path, monk
         body = c.get("/api/health").json()
     assert body["catalog"] == {"products": {"broken": "unreadable"}}
     assert str(tmp_path) not in str(body)
+
+
+def test_env_example_has_no_comment_after_a_value():
+    """Docker Compose's env_file keeps `# ...` after a value as part of it (LLM_MODEL became "# default ...")."""
+    from agentcatalog.settings import REPO_ROOT
+
+    lines = (REPO_ROOT / ".env.example").read_text().splitlines()
+    bad = [line for line in lines if not line.startswith("#") and "=" in line and "#" in line.split("=", 1)[1]]
+    assert bad == []

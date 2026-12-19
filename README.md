@@ -17,7 +17,7 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 
 ## Review it
 
-1. `cp .env.example .env`, add `OPENAI_API_KEY` (for the explorer and the chat agent), then `docker compose up --build` and open http://localhost:5173.
+1. `cp .env.example .env`, add `OPENAI_API_KEY` (for the explorer and the chat agent), then `docker compose up --build` and open http://localhost:5173. On the first start the backend loads the committed Brevo catalog (370 actions), the private captures, the replay records and the last verification, so every page has data at once. A discovery you run makes a new version; it never mixes with the loaded one.
 2. **Overview**: catalog counts, public API coverage, the public / private / both split, and the private actions a fresh agent replayed (with evidence). **Verify now** downloads the official specs again.
 3. **Connections**: enter `https://www.brevo.com`. The app finds the login page and shows how to connect a **browser session** (sign in at app.brevo.com, DevTools > Network, copy one Fetch/XHR GET as cURL, paste it). This works before any discovery: the product's domain comes from the URL.
 4. **Discovery > Start discovery**: public discovery from `https://www.brevo.com` with live progress (about a minute). Back in **Connections**, the API login method from the spec now shows: add an API key from your own Brevo account (Settings > SMTP & API).
@@ -225,6 +225,7 @@ docker compose up --build
 
 - UI: http://localhost:5173
 - API health: http://localhost:8000/api/health (MongoDB + catalog status)
+- First start: with an empty database, the committed catalogs and evidence are loaded (`SEED_CATALOG=true` in `docker-compose.yml`). To start from nothing instead, set `SEED_CATALOG=false`, or run `docker compose down -v` to drop the data and start again.
 
 Ports busy? Set other host ports: `API_PORT=8100 UI_PORT=5273 docker compose up --build`.
 
@@ -299,13 +300,24 @@ Discovery only calls public internet addresses. Every request, redirects include
 - **Private writes**: exploration never submits forms, so it does not change data by itself; private write actions come from the requests the web app *tried* to send (held back, not sent, so their answers are unknown) or from a HAR where the user makes the change on purpose. In Brevo one private write was captured that way (`update_utm_settings`, `PATCH /settings/utm-settings`): a fresh agent runs it from a plain request and the app checks it with `get_utm_settings`, no CSRF token needed. Other private writes need the same step (one HAR per change); `log_email_activity` is really a search (`POST /api/email/logs`) and stays `unverified`.
 - **Effect by method**: an action's effect (read / write / delete) comes from its HTTP method, so a `POST` search is a "write" and asks for approval.
 - **`both` actions through the web app** send path values only: the web app's own query and body fields are not known well enough to send the public inputs there.
-- **Read-back checks** need REST-like paths (`POST /things` + `GET /things/{id}`); otherwise the caller gives its own check, or the result is `unverified`.
+- **Read-back checks** need REST-like paths (`POST /things` + `GET /things/{id}`, or a settings page: `PATCH /settings` + `GET /settings`); otherwise the caller gives its own check, or the result is `unverified` (for example a Brevo contact attribute: there is no read action for one attribute).
 - **Sessions** come from a copied cURL and expire (1 to 24 hours); apps that keep their token in browser storage instead of cookies need the HAR or the recorder. No automated login (2FA, captchas).
 - **Exploration** finds what pages load and what clicks reveal; deep flows (wizards, pages behind a form) need a recording. The safety policy is word- and URL-based in several languages: it is a strong filter, and the network guard (writes held back) is the last layer.
 - **Redaction is conservative**: it hides more than needed (every value inside an `address` or `organization` object, a cookie value used as a word), so some evidence is harder to read. A few replay records made before a fix show `email-***-backend` in a host name.
-- **LLM**: OpenAI only (`gpt-5.4` by default; smaller models were too weak for the agent; `gpt-5.5` needs the default temperature, and the client sends `temperature: 0`). Without a key, exploration and naming use rules and the chat agent is off.
+- **LLM**: OpenAI only (`gpt-5.4` by default; smaller models were too weak for the agent). The chat agent uses the Responses API with reasoning (`LLM_REASONING_EFFORT`, default `medium`); exploration and naming use structured outputs with `temperature: 0`. Without a key, exploration and naming use rules and the chat agent is off.
+- **Replay numbers depend on the account**: a new free account has no workflows, deals, loyalty programs or campaigns, so 53 public reads had no real id to use, and the free plan refuses about 20 more. A test account with sample data would raise the number; I did not create data only to inflate it.
 - **One product at a time** in the UI (the backend and the CLI are multi-product).
 - **Spec quirks are kept**: an empty `oneOf` in the Brevo spec is ignored only when inputs are validated; the catalog keeps the spec as it is.
+
+## What I would do with more time
+
+- **Private writes at scale**: today one private write is captured from a HAR made on purpose. Next: a "record one change" flow in the UI (start, do the change in the product, stop), CSRF token handling for products that need one, and a check that the captured write is the one the user meant.
+- **Sessions without copying cURL**: a sign-in flow in a browser the app controls, with refresh before the session expires, and OAuth where the product offers it.
+- **More replay coverage**: create sample data first (a workflow, a deal, a campaign draft) so the reads that need an id can run, and generate write scenarios from the catalog (create + read back + delete) instead of writing them by hand.
+- **Plan and execute**: the app runs the approved plan and fills the ids from each step's result, instead of the model calling every step.
+- **`both` actions through the web app** with their full query and body, learned from more captures.
+- **More LLM providers** (the client is one small module) and the token cost of each chat in the UI (the API already returns it).
+- **Several products in the UI** (the backend and the CLI already handle more than one).
 
 ## Configuration
 
