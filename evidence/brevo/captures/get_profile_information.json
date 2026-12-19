@@ -32,11 +32,11 @@
           "accountId": "***",
           "accountOrigin": 2,
           "address": {
-            "countryCode": "BR",
-            "countryId": 33,
-            "locality": "Pelotas",
+            "countryCode": "***",
+            "countryId": "***",
+            "locality": "***",
             "postalCode": "***",
-            "stateCode": "",
+            "stateCode": "***",
             "streetAddress": "***"
           },
           "askedForNewsletter": false,
@@ -44,7 +44,7 @@
           "communicationOptions": null,
           "companyInfo": {
             "name": "***",
-            "websiteUrl": ""
+            "websiteUrl": "***"
           },
           "email": "***",
           "enterprise": false,

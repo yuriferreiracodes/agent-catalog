@@ -50,7 +50,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/account",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "account_get_account_activity",
@@ -600,7 +600,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/{identifier}",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "contacts_get_contact_stats",
@@ -620,7 +620,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_get_contacts_from_list",
@@ -680,7 +680,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/lists",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_get_segments",
@@ -1690,7 +1690,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/api/account/permissions",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_account_settings_account_management_backend",
@@ -1970,7 +1970,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/profile/information",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_sms_client_status",

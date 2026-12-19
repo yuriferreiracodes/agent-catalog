@@ -389,8 +389,10 @@
     }
   },
   "replay": {
-    "status": "not_run",
+    "status": "passed",
     "by_fresh_agent": false,
-    "note": ""
+    "evidence": "evidence/brevo/replays/20261219-042255.0ade3a.account_get_account.json",
+    "verified_at": "2026-12-19T04:22:55+00:00",
+    "note": "HTTP 200"
   }
 }

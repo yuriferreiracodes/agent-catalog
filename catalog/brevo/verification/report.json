@@ -280,7 +280,9 @@
       "private": 45
     },
     "by_replay_status": {
-      "not_run": 369
+      "passed": 5,
+      "not_run": 363,
+      "failed": 1
     }
   },
   "checked": {
