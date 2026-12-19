@@ -1,9 +1,9 @@
 {
   "action_id": "get_paginated_segment_count",
   "endpoint": "POST https://segments-api.brevo.com/segment/paginated_count",
-  "captured_at": "2026-12-19T21:26:42+00:00",
-  "origin": "ai-explore-submit",
-  "calls_seen": 2,
+  "captured_at": "2026-12-19T22:33:41+00:00",
+  "origin": "har",
+  "calls_seen": 1,
   "redacted": true,
   "samples": [
     {
@@ -12,6 +12,7 @@
         "url": "https://segments-api.brevo.com/segment/paginated_count",
         "headers": {
           "accept": "*/*",
+          "accept-language": "pt-BR",
           "content-type": "text/plain;charset=UTF-8",
           "origin": "https://app.brevo.com",
           "referer": "https://app.brevo.com/",
@@ -31,31 +32,11 @@
         "headers": {
           "content-type": "application/json"
         },
-        "body": {}
-      }
-    },
-    {
-      "request": {
-        "method": "POST",
-        "url": "https://segments-api.brevo.com/segment/paginated_count",
-        "headers": {
-          "accept": "*/*",
-          "content-type": "text/plain;charset=UTF-8",
-          "origin": "https://app.brevo.com",
-          "referer": "https://app.brevo.com/",
-          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
-          "sec-ch-ua-mobile": "?0",
-          "sec-ch-ua-platform": "\"Windows\"",
-          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
-        },
         "body": {
-          "fe_query": {},
-          "searchBy": ""
+          "cache_ready": true,
+          "count": 1
         }
-      },
-      "sent": false,
-      "response": null,
-      "note": "not sent: the recorder stops writes during auto-explore, so no data was changed"
+      }
     }
   ]
 }

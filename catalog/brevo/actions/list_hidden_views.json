@@ -1,7 +1,7 @@
 {
   "id": "list_hidden_views",
   "name": "List hidden views",
-  "description": "Returns hidden saved views for a given object type. The main input is the objectType query parameter.",
+  "description": "Returns hidden saved views for a given object type. Main input is the objectType query parameter.",
   "category": "views",
   "visibility": "private",
   "effect": "read",
@@ -20,7 +20,6 @@
       "schema": {
         "type": "string",
         "examples": [
-          "company",
           "contact"
         ]
       }
@@ -87,15 +86,15 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 2,
+    "calls_seen": 1,
     "sent_during_capture": true,
     "headers_seen": []
   },
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-214933.2766c9.list_hidden_views.json",
-    "verified_at": "2026-12-19T21:49:33+00:00",
+    "evidence": "evidence/brevo/replays/20261219-224011.08c676.list_hidden_views.json",
+    "verified_at": "2026-12-19T22:40:11+00:00",
     "note": "HTTP 200"
   }
 }

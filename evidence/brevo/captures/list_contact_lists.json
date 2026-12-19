@@ -1,17 +1,18 @@
 {
   "action_id": "list_contact_lists",
-  "endpoint": "GET https://contacts-api-v2.brevo.com/lists/get-lists",
-  "captured_at": "2026-12-19T21:26:42+00:00",
-  "origin": "ai-explore-submit",
+  "endpoint": "GET https://segments-api.brevo.com/segment/lists",
+  "captured_at": "2026-12-19T22:34:01+00:00",
+  "origin": "har",
   "calls_seen": 1,
   "redacted": true,
   "samples": [
     {
       "request": {
         "method": "GET",
-        "url": "https://contacts-api-v2.brevo.com/lists/get-lists?folder_id=***&limit=20&offset=1&sort_key=entered&sort_order=desc",
+        "url": "https://segments-api.brevo.com/segment/lists",
         "headers": {
           "accept": "*/*",
+          "accept-language": "pt-BR",
           "origin": "https://app.brevo.com",
           "referer": "https://app.brevo.com/",
           "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
@@ -30,23 +31,28 @@
         "body": {
           "data": [
             {
-              "id": 11,
-              "name": "VIP Customers",
-              "count": 0,
-              "list_parent": 10,
-              "entered": "19-12-2026 18:17:17",
-              "isDynamicList": 0
+              "folderName": "first folder",
+              "lists": []
             },
             {
-              "id": 2,
-              "name": "Sua primeira lista",
-              "count": 1,
-              "list_parent": 1,
-              "entered": "18-12-2026 21:24:24",
-              "isDynamicList": 0
+              "folderName": "Partners",
+              "lists": [
+                {
+                  "id": 11,
+                  "name": "VIP Customers"
+                }
+              ]
+            },
+            {
+              "folderName": "Your First Folder",
+              "lists": [
+                {
+                  "id": 2,
+                  "name": "Sua primeira lista"
+                }
+              ]
             }
-          ],
-          "total_count": 2
+          ]
         }
       }
     }

@@ -1,0 +1,35 @@
+{
+  "id": "update_apple_mpp_setting",
+  "name": "Update Apple MPP setting",
+  "description": "Updates the Apple Mail Privacy Protection setting used by segmentation. It takes no query parameters; the changed setting is implied by the endpoint.",
+  "category": "segments",
+  "visibility": "private",
+  "effect": "write",
+  "method": "PATCH",
+  "base_url": "https://segments-api.brevo.com",
+  "path": "/segment/settings/apple-mpp",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {},
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/update_apple_mpp_setting.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "unverified",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-223521.2b6f3b.update_apple_mpp_setting.json",
+    "verified_at": "2026-12-19T22:35:21+00:00",
+    "note": "HTTP 204"
+  }
+}

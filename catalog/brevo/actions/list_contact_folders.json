@@ -1,7 +1,7 @@
 {
   "id": "list_contact_folders",
   "name": "List contact folders",
-  "description": "Gets contact folders along with total list and dynamic list counts. No inputs are required.",
+  "description": "Returns contact list folders along with aggregate counts such as total lists and dynamic lists. Use this to browse available folders before viewing their lists.",
   "category": "contacts",
   "visibility": "private",
   "effect": "read",

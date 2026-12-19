@@ -1,17 +1,17 @@
 # Batch replay by fresh agents: summary
 
-241 actions, latest result of each over 9 run(s) (20261219T181304, 20261219T183149, 20261219T184243, 20261219T185044, 20261219T214407, 20261219T215314, 20261219T215346, 20261219T215936, 20261219T221137). `passed` means a fresh agent ran it on a real account and the product answered with data; `not_run` gives the agent's reason (most often: the account has no such item, so there is no real id to use). Writes come from create-change-delete scenarios; a write passes only when the app read the change back in the product.
+244 actions, latest result of each over 12 run(s) (20261219T181304, 20261219T183149, 20261219T184243, 20261219T185044, 20261219T214407, 20261219T215314, 20261219T215346, 20261219T215936, 20261219T221137, 20261219T223438, 20261219T223835, 20261219T223943). `passed` means a fresh agent ran it on a real account and the product answered with data; `not_run` gives the agent's reason (most often: the account has no such item, so there is no real id to use). Writes come from create-change-delete scenarios; a write passes only when the app read the change back in the product.
 
 | Kind, visibility | passed | unverified | failed | not_run | total |
 | --- | --- | --- | --- | --- | --- |
 | read, both | 14 | 0 | 2 | 0 | 16 |
 | read, private | 73 | 0 | 6 | 1 | 80 |
 | read, public | 47 | 0 | 22 | 43 | 112 |
-| write, private | 1 | 0 | 0 | 0 | 1 |
+| write, private | 3 | 1 | 0 | 0 | 4 |
 | write, public | 29 | 2 | 1 | 0 | 32 |
-| **all** | **164** | **2** | **31** | **44** | **241** |
+| **all** | **166** | **3** | **31** | **44** | **244** |
 
-LLM use over all runs: 674 calls, 8960557 input tokens (6651520 cached), 165435 output tokens.
+LLM use over all runs: 717 calls, 9140399 input tokens (6772608 cached), 172154 output tokens.
 
 | Action | Visibility | Result | Route | Reason / check | Evidence | Run |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -64,6 +64,7 @@ LLM use over all runs: 674 calls, 8960557 input tokens (6651520 cached), 165435 
 | conversations_get_an_automated_message | public | not_run |  | no real automated message ID was available from the account/session |  | 20261219T215936 |
 | coupons_get_coupon_collection | public | not_run |  | prerequisite coupons_get_coupon_collections failed with HTTP 403, so no real collection ID was available |  | 20261219T215936 |
 | coupons_get_coupon_collections | public | failed | public | the product refused the credential (HTTP 403): check that it is valid and not expired | replays/20261219-220138.fb3525.coupons_get_coupon_collections.json | 20261219T215936 |
+| create_view | private | passed | private | checked with list_visible_views: the new item (109582) is in the list list_visible_views | replays/20261219-224003.7fb151.create_view.json | 20261219T223943 |
 | custom_objects_get_associated_records | public | passed | public | HTTP 200 | replays/20261219-220202.6129b8.custom_objects_get_associated_records.json | 20261219T215936 |
 | custom_objects_getrecords | public | passed | public | HTTP 200 | replays/20261219-220522.41643b.custom_objects_getrecords.json | 20261219T215936 |
 | deals_create_adeal | public | passed | public | checked with deals_get_adeal: the new item (***) can be read back with deals_get_adeal | replays/20261219-215416.08e217.deals_create_adeal.json | 20261219T215346 |
@@ -75,6 +76,7 @@ LLM use over all runs: 674 calls, 8960557 input tokens (6651520 cached), 165435 
 | deals_get_deal_attributes | both | passed | public | HTTP 200 | replays/20261219-181914.f1deee.deals_get_deal_attributes.json | 20261219T181304 |
 | deals_get_pipeline_stages | public | passed | public | HTTP 200 | replays/20261219-181915.518fc5.deals_get_pipeline_stages.json | 20261219T181304 |
 | deals_update_adeal | public | passed | public | checked with deals_get_adeal: the item shows the new values | replays/20261219-184709.cd35ec.deals_update_adeal.json | 20261219T184243 |
+| delete_view_order | private | passed | private | checked with list_visible_views: the item is no longer in the list list_visible_views | replays/20261219-224006.6dd759.delete_view_order.json | 20261219T223943 |
 | domains_get_domain_configuration | public | not_run |  | domains_get_domains returned count 0, so there was no real domain name to use. |  | 20261219T215936 |
 | domains_get_domains | both | passed | public | HTTP 200 | replays/20261219-181750.2a312d.domains_get_domains.json | 20261219T181304 |
 | ecommerce_get_attributed_product_sales_for_asingle_brevo_campaign_or_workflow | public | failed | public | the product refused the credential (HTTP 403): check that it is valid and not expired | replays/20261219-220531.57f5c2.ecommerce_get_attributed_product_sales_for_asingle_brevo_campaign_or_workflow.json | 20261219T215936 |
@@ -241,7 +243,8 @@ LLM use over all runs: 674 calls, 8960557 input tokens (6651520 cached), 165435 
 | transactional_sms_get_transac_aggregated_sms_report | public | passed | public | HTTP 200 | replays/20261219-220958.4b13ea.transactional_sms_get_transac_aggregated_sms_report.json | 20261219T215936 |
 | transactional_sms_get_transac_sms_report | public | passed | public | HTTP 200 | replays/20261219-220958.40d24c.transactional_sms_get_transac_sms_report.json | 20261219T215936 |
 | transactional_whats_app_get_whatsapp_event_report | public | passed | public | HTTP 200 | replays/20261219-221101.b778cb.transactional_whats_app_get_whatsapp_event_report.json | 20261219T215936 |
-| update_utm_settings | private | passed | private | checked with get_utm_settings: the item shows the 1 new value(s) | replays/20261219-215329.5adab0.update_utm_settings.json | 20261219T215314 |
+| update_apple_mpp_setting | private | unverified | private | HTTP 204 | replays/20261219-223516.780e5c.update_apple_mpp_setting.json | 20261219T223438 |
+| update_utm_settings | private | passed | private | checked with get_utm_settings: the item shows the 1 new value(s) | replays/20261219-223453.6d3ddb.update_utm_settings.json | 20261219T223438 |
 | user_get_custom_role | public | not_run |  | Needs a real roleId, but user_get_custom_roles was refused with HTTP 403 (“custom roles are only available for enterprise sub-accounts”), so no roleId could be sourced. |  | 20261219T215936 |
 | user_get_custom_roles | public | failed | public | the product refused the credential (HTTP 403): check that it is valid and not expired | replays/20261219-221102.092519.user_get_custom_roles.json | 20261219T215936 |
 | user_get_invited_users_list | both | passed | public | HTTP 200 | replays/20261219-182839.eb1d93.user_get_invited_users_list.json | 20261219T181304 |

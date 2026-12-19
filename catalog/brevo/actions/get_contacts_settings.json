@@ -1,7 +1,7 @@
 {
   "id": "get_contacts_settings",
-  "name": "Get contacts settings",
-  "description": "Gets contacts-module settings and account configuration, including feature toggles, privileges, currency, organization config, and sync options. No inputs are required.",
+  "name": "Get contact settings",
+  "description": "Returns contact-module account settings, privileges, organization configuration, feature toggles, and sync-related options. It takes no inputs.",
   "category": "settings",
   "visibility": "private",
   "effect": "read",
@@ -483,7 +483,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 2,
+    "calls_seen": 3,
     "sent_during_capture": true,
     "headers_seen": []
   },

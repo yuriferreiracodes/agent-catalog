@@ -1,0 +1,47 @@
+{
+  "action_id": "create_view",
+  "endpoint": "POST https://views-manager-service.brevo.com/view",
+  "captured_at": "2026-12-19T22:33:21+00:00",
+  "origin": "har",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://views-manager-service.brevo.com/view",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR",
+          "content-type": "application/json",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": {
+          "name": "harview1",
+          "object_type": "contact",
+          "resource": null,
+          "config": {},
+          "query": {}
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": {
+            "id": 109579,
+            "order_id": 202708
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "list_ai_agents_settings",
   "name": "List AI agents settings",
-  "description": "Returns AI agent settings or agent entries under settings, including agent, parent, and status fields. No inputs are shown.",
+  "description": "Returns AI agent settings or status entries from onboarding, including agent, parent, and status information. It takes no inputs.",
   "category": "settings",
   "visibility": "private",
   "effect": "read",
@@ -72,7 +72,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 5,
+    "calls_seen": 1,
     "sent_during_capture": true,
     "headers_seen": []
   },

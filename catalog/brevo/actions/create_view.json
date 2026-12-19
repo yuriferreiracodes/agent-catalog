@@ -1,0 +1,105 @@
+{
+  "id": "create_view",
+  "name": "Create saved view",
+  "description": "Create a saved view with a name, object type, query, resource, and config. This lets a user save a custom view definition.",
+  "category": "views",
+  "visibility": "private",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://views-manager-service.brevo.com",
+  "path": "/view",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": true,
+    "description": "",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "object_type": {
+            "type": "string",
+            "examples": [
+              "contact"
+            ]
+          },
+          "resource": {
+            "type": "null"
+          },
+          "config": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "query": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          }
+        },
+        "required": [
+          "config",
+          "name",
+          "object_type",
+          "query",
+          "resource"
+        ]
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "order_id": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "order_id"
+              ]
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/create_view.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-224003.7fb151.create_view.json",
+    "verified_at": "2026-12-19T22:40:03+00:00",
+    "note": "checked with list_visible_views: the new item (109582) is in the list list_visible_views"
+  }
+}

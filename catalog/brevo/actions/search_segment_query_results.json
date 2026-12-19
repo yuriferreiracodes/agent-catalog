@@ -1,7 +1,7 @@
 {
   "id": "search_segment_query_results",
-  "name": "Search segment query results",
-  "description": "Returns paginated results for a segment query, with support for page, limit, and optional force_refresh. The main input is fe_query.",
+  "name": "Search segments",
+  "description": "Searches and paginates segments using a frontend query, with optional refresh control and page size inputs. Returns matching segment data and metadata.",
   "category": "segments",
   "visibility": "private",
   "effect": "write",
@@ -50,8 +50,144 @@
       "content": {
         "application/json": {
           "type": "object",
-          "properties": {},
-          "required": []
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "attributes": {
+                    "type": "array",
+                    "items": {}
+                  },
+                  "entered": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "last_modified": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "blacklisted": {
+                    "type": "integer"
+                  },
+                  "sc": {
+                    "type": "integer"
+                  },
+                  "sib_order": {
+                    "type": "integer"
+                  },
+                  "sib_revenue": {
+                    "type": "integer"
+                  },
+                  "pushSubscribed": {
+                    "type": "null"
+                  },
+                  "is_anonymous": {
+                    "type": "boolean"
+                  },
+                  "subscriptions": {
+                    "type": "object",
+                    "properties": {
+                      "email": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "email"
+                    ]
+                  },
+                  "assignTo": {
+                    "type": "null"
+                  },
+                  "nextTaskStartAt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "assignTo",
+                  "attributes",
+                  "blacklisted",
+                  "email",
+                  "entered",
+                  "id",
+                  "is_anonymous",
+                  "last_modified",
+                  "nextTaskStartAt",
+                  "pushSubscribed",
+                  "sc",
+                  "sib_order",
+                  "sib_revenue",
+                  "subscriptions"
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object",
+              "properties": {
+                "contact_count": {
+                  "type": "integer"
+                },
+                "total_count": {
+                  "type": "integer"
+                },
+                "segmentation": {
+                  "type": "object",
+                  "properties": {
+                    "first_values": {
+                      "type": "object",
+                      "properties": {
+                        "bucket_number": {
+                          "type": "integer"
+                        },
+                        "durations": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          }
+                        },
+                        "max_duration": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "bucket_number",
+                        "durations",
+                        "max_duration"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "first_values"
+                  ]
+                }
+              },
+              "required": [
+                "contact_count",
+                "segmentation",
+                "total_count"
+              ]
+            }
+          },
+          "required": [
+            "data",
+            "metadata"
+          ]
         }
       }
     }
@@ -64,7 +200,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 2,
+    "calls_seen": 1,
     "sent_during_capture": true,
     "headers_seen": []
   },

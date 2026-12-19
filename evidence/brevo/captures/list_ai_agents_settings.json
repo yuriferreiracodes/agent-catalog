@@ -1,9 +1,9 @@
 {
   "action_id": "list_ai_agents_settings",
   "endpoint": "GET https://onboarding-backend-api.brevo.com/settings/ai/agents",
-  "captured_at": "2026-12-19T21:26:42+00:00",
-  "origin": "ai-explore-submit",
-  "calls_seen": 5,
+  "captured_at": "2026-12-19T22:34:01+00:00",
+  "origin": "har",
+  "calls_seen": 1,
   "redacted": true,
   "samples": [
     {
@@ -12,56 +12,7 @@
         "url": "https://onboarding-backend-api.brevo.com/settings/ai/agents",
         "headers": {
           "accept": "*/*",
-          "origin": "https://app.brevo.com",
-          "referer": "https://app.brevo.com/",
-          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
-          "sec-ch-ua-mobile": "?0",
-          "sec-ch-ua-platform": "\"Windows\"",
-          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
-        },
-        "body": null
-      },
-      "sent": true,
-      "response": {
-        "status": 200,
-        "headers": {
-          "content-type": "application/json"
-        },
-        "body": [
-          {
-            "parent": "nova_ai",
-            "status": true,
-            "agents": [
-              {
-                "name": "marketing",
-                "badge_name": "free",
-                "app_enabled": true,
-                "status": true
-              },
-              {
-                "name": "sales",
-                "badge_name": "pro",
-                "app_enabled": false,
-                "status": true
-              },
-              {
-                "name": "conversations",
-                "badge_name": "free",
-                "app_enabled": false,
-                "status": true
-              },
-              "... 1 more"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "request": {
-        "method": "GET",
-        "url": "https://onboarding-backend-api.brevo.com/settings/ai/agents",
-        "headers": {
-          "accept": "application/json, text/plain, */*",
+          "accept-language": "pt-BR",
           "origin": "https://app.brevo.com",
           "referer": "https://app.brevo.com/",
           "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",

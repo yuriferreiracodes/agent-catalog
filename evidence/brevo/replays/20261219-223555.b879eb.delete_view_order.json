@@ -1,0 +1,52 @@
+{
+  "id": "20261219-223555.b879eb.delete_view_order",
+  "product": "brevo",
+  "catalog_version": 23,
+  "action_id": "delete_view_order",
+  "action_name": "Delete a saved view order",
+  "visibility": "private",
+  "effect": "delete",
+  "route": "private",
+  "endpoint": "DELETE https://views-manager-service.brevo.com/view/109580/order/202709/remove",
+  "by_fresh_agent": true,
+  "started_at": "2026-12-19T22:35:55+00:00",
+  "duration_ms": 613,
+  "outcome": "ok",
+  "message": "HTTP 204",
+  "sent": true,
+  "status": "unverified",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "viewId": 109580,
+      "orderId": 202709
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "DELETE",
+        "url": "https://views-manager-service.brevo.com/view/109580/order/202709/remove",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": null
+      }
+    }
+  ]
+}

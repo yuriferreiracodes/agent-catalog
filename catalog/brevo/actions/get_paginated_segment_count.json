@@ -1,7 +1,7 @@
 {
   "id": "get_paginated_segment_count",
-  "name": "Get paginated segment count",
-  "description": "Returns a count for records matching a segment-style filter query in a paginated counting flow. The main inputs are fe_query and searchBy.",
+  "name": "Count segment contacts with cache status",
+  "description": "Returns a count for a segment query along with whether the cached result is ready. Main inputs are fe_query and searchBy.",
   "category": "segments",
   "visibility": "private",
   "effect": "write",
@@ -45,8 +45,18 @@
       "content": {
         "application/json": {
           "type": "object",
-          "properties": {},
-          "required": []
+          "properties": {
+            "cache_ready": {
+              "type": "boolean"
+            },
+            "count": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cache_ready",
+            "count"
+          ]
         }
       }
     }
@@ -59,7 +69,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 2,
+    "calls_seen": 1,
     "sent_during_capture": true,
     "headers_seen": []
   },

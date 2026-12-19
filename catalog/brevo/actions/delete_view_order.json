@@ -1,0 +1,54 @@
+{
+  "id": "delete_view_order",
+  "name": "Delete a saved view order",
+  "description": "Removes an order entry from a saved view using the view ID and order ID.",
+  "category": "views",
+  "visibility": "private",
+  "effect": "delete",
+  "method": "DELETE",
+  "base_url": "https://views-manager-service.brevo.com",
+  "path": "/view/{viewId}/order/{orderId}/remove",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "viewId",
+      "in": "path",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "orderId",
+      "in": "path",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    }
+  ],
+  "responses": {},
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/delete_view_order.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261219-224006.6dd759.delete_view_order.json",
+    "verified_at": "2026-12-19T22:40:06+00:00",
+    "note": "checked with list_visible_views: the item is no longer in the list list_visible_views"
+  }
+}

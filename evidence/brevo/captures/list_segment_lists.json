@@ -1,8 +1,8 @@
 {
   "action_id": "list_segment_lists",
   "endpoint": "GET https://segments-api.brevo.com/segment/lists",
-  "captured_at": "2026-12-19T21:26:42+00:00",
-  "origin": "ai-explore-submit",
+  "captured_at": "2026-12-19T22:33:41+00:00",
+  "origin": "har",
   "calls_seen": 1,
   "redacted": true,
   "samples": [
@@ -12,6 +12,7 @@
         "url": "https://segments-api.brevo.com/segment/lists",
         "headers": {
           "accept": "*/*",
+          "accept-language": "pt-BR",
           "origin": "https://app.brevo.com",
           "referer": "https://app.brevo.com/",
           "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",

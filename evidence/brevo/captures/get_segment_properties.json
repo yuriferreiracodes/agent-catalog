@@ -1,8 +1,8 @@
 {
   "action_id": "get_segment_properties",
   "endpoint": "GET https://contacts-api.brevo.com/contact/backend/segment/properties",
-  "captured_at": "2026-12-19T21:26:42+00:00",
-  "origin": "ai-explore-submit",
+  "captured_at": "2026-12-19T22:34:01+00:00",
+  "origin": "har",
   "calls_seen": 1,
   "redacted": true,
   "samples": [
@@ -12,6 +12,7 @@
         "url": "https://contacts-api.brevo.com/contact/backend/segment/properties",
         "headers": {
           "accept": "*/*",
+          "accept-language": "pt-BR",
           "origin": "https://app.brevo.com",
           "referer": "https://app.brevo.com/",
           "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",

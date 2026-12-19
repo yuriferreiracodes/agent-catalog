@@ -1,0 +1,51 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-19T22:39:43+00:00",
+  "model": "openai:gpt-5.4",
+  "redacted": true,
+  "counts": {
+    "passed": 2
+  },
+  "extra_runs": 0,
+  "usage": {
+    "calls": 8,
+    "input_tokens": 35240,
+    "cached_input_tokens": 24320,
+    "output_tokens": 1491,
+    "reasoning_tokens": 1026
+  },
+  "results": [
+    {
+      "action_id": "create_view",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "checked with list_visible_views: the new item (109582) is in the list list_visible_views",
+      "evidence": "replays/20261219-224003.7fb151.create_view.json",
+      "chat": "da487d3e",
+      "effect": "write"
+    },
+    {
+      "action_id": "delete_view_order",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "checked with list_visible_views: the item is no longer in the list list_visible_views",
+      "evidence": "replays/20261219-224006.6dd759.delete_view_order.json",
+      "chat": "da487d3e",
+      "effect": "delete"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "contacts table view",
+      "request": "Use only the web app's private actions (visibility private). Create a contacts table view named replaytest12192239x1, then remove it from my visible tabs.",
+      "writes": {
+        "create_view": "passed",
+        "delete_view_order": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "da487d3e"
+    }
+  ]
+}

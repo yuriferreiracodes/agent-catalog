@@ -1,7 +1,7 @@
 {
   "id": "list_contact_attributes_contacts_api_v2",
-  "name": "List contact attributes",
-  "description": "Gets contact attributes, including optional calculated, special, and typed attributes. Main inputs are includeCalculated, includeSpecial, and includeTypes.",
+  "name": "List contact object attributes",
+  "description": "Returns contact object attributes, including optional calculated, special, and typed attributes depending on query parameters. Main inputs are includeCalculated, includeSpecial, and includeTypes.",
   "category": "contacts",
   "visibility": "private",
   "effect": "read",

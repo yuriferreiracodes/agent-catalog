@@ -1,0 +1,51 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-19T22:38:35+00:00",
+  "model": "openai:gpt-5.4",
+  "redacted": true,
+  "counts": {
+    "failed": 2
+  },
+  "extra_runs": 0,
+  "usage": {
+    "calls": 8,
+    "input_tokens": 34488,
+    "cached_input_tokens": 23808,
+    "output_tokens": 1359,
+    "reasoning_tokens": 871
+  },
+  "results": [
+    {
+      "action_id": "create_view",
+      "visibility": "private",
+      "status": "failed",
+      "route": "private",
+      "message": "check with list_visible_views failed",
+      "evidence": "replays/20261219-223852.49845e.create_view.json",
+      "chat": "c016af11",
+      "effect": "write"
+    },
+    {
+      "action_id": "delete_view_order",
+      "visibility": "private",
+      "status": "failed",
+      "route": "private",
+      "message": "check with list_visible_views failed",
+      "evidence": "replays/20261219-223854.c58206.delete_view_order.json",
+      "chat": "c016af11",
+      "effect": "delete"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "contacts table view",
+      "request": "Use only the web app's private actions (visibility private). Create a contacts table view named replaytest12192238x1, then remove it from my visible tabs.",
+      "writes": {
+        "create_view": "failed",
+        "delete_view_order": "failed"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "c016af11"
+    }
+  ]
+}

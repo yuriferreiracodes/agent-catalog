@@ -1,7 +1,7 @@
 {
   "id": "list_lists_and_segments",
-  "name": "List lists and segments",
-  "description": "Gets a combined view of contact folders, lists, segments, and categories. No inputs are required.",
+  "name": "List contact lists and segments",
+  "description": "Returns available contact lists, segments, folders, and categories in one response. It takes no inputs.",
   "category": "contacts",
   "visibility": "private",
   "effect": "read",

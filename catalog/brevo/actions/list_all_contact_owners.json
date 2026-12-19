@@ -1,8 +1,8 @@
 {
   "id": "list_all_contact_owners",
-  "name": "List all contact owners",
-  "description": "Returns the available contact owners for segmentation-related use. No inputs are shown.",
-  "category": "segments",
+  "name": "List contact owners",
+  "description": "Returns the available contact owners used in segmentation. It takes no inputs.",
+  "category": "contacts",
   "visibility": "private",
   "effect": "read",
   "method": "GET",

@@ -2,7 +2,7 @@
   "meta": {
     "product": "Brevo",
     "product_url": "https://brevo.com",
-    "generated_at": "2026-12-19T21:27:34+00:00",
+    "generated_at": "2026-12-19T22:34:21+00:00",
     "spec_sources": [
       "https://developers.brevo.com/openapi.json"
     ],
@@ -33,13 +33,13 @@
       }
     ],
     "counts": {
-      "total": 395,
-      "both": 19,
-      "public": 305,
-      "private": 71
+      "total": 400,
+      "both": 20,
+      "public": 304,
+      "private": 76
     },
-    "version": 19,
-    "content_hash": "960f8bf0e8685e33c5fd7aa45bbd2c04d7873f9b551028e92d5c7c24c0827b8c"
+    "version": 24,
+    "content_hash": "33718eeba6909f817d7d70c3f1eac066a76c083c1c951c65646c38b02e1b3b3f"
   },
   "actions": [
     {
@@ -566,7 +566,7 @@
       "id": "contacts_delete_list",
       "name": "Delete a list",
       "category": "contacts",
-      "visibility": "public",
+      "visibility": "both",
       "effect": "delete",
       "method": "DELETE",
       "path": "/contacts/lists/{listId}",
@@ -913,6 +913,16 @@
       "replay": "not_run"
     },
     {
+      "id": "create_view",
+      "name": "Create saved view",
+      "category": "views",
+      "visibility": "private",
+      "effect": "write",
+      "method": "POST",
+      "path": "/view",
+      "replay": "passed"
+    },
+    {
       "id": "custom_objects_batch_delete_object_records",
       "name": "Delete multiple object records (up to 1000) asynchronously",
       "category": "customObjects",
@@ -1060,6 +1070,16 @@
       "effect": "write",
       "method": "PATCH",
       "path": "/crm/deals/{id}",
+      "replay": "passed"
+    },
+    {
+      "id": "delete_view_order",
+      "name": "Delete a saved view order",
+      "category": "views",
+      "visibility": "private",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/view/{viewId}/order/{orderId}/remove",
       "replay": "passed"
     },
     {
@@ -1744,7 +1764,7 @@
     },
     {
       "id": "get_consent_groups_status",
-      "name": "Get consent groups status",
+      "name": "Get consent group status",
       "category": "contacts",
       "visibility": "private",
       "effect": "read",
@@ -1774,7 +1794,7 @@
     },
     {
       "id": "get_contacts_settings",
-      "name": "Get contacts settings",
+      "name": "Get contact settings",
       "category": "settings",
       "visibility": "private",
       "effect": "read",
@@ -1944,7 +1964,7 @@
     },
     {
       "id": "get_paginated_segment_count",
-      "name": "Get paginated segment count",
+      "name": "Count segment contacts with cache status",
       "category": "segments",
       "visibility": "private",
       "effect": "write",
@@ -1984,7 +2004,7 @@
     },
     {
       "id": "get_segment_count",
-      "name": "Get segment count",
+      "name": "Count segment contacts",
       "category": "segments",
       "visibility": "private",
       "effect": "write",
@@ -1995,11 +2015,21 @@
     {
       "id": "get_segment_properties",
       "name": "Get segment properties",
-      "category": "contacts",
+      "category": "segments",
       "visibility": "private",
       "effect": "read",
       "method": "GET",
       "path": "/contact/backend/segment/properties",
+      "replay": "passed"
+    },
+    {
+      "id": "get_segment_settings",
+      "name": "Get segment settings",
+      "category": "settings",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contact/backend/settings/segment",
       "replay": "passed"
     },
     {
@@ -2094,8 +2124,8 @@
     },
     {
       "id": "get_user_privileges",
-      "name": "Get user privileges",
-      "category": "users",
+      "name": "Get marketing user privileges",
+      "category": "settings",
       "visibility": "private",
       "effect": "read",
       "method": "GET",
@@ -2184,8 +2214,8 @@
     },
     {
       "id": "list_all_contact_owners",
-      "name": "List all contact owners",
-      "category": "segments",
+      "name": "List contact owners",
+      "category": "contacts",
       "visibility": "private",
       "effect": "read",
       "method": "GET",
@@ -2214,7 +2244,7 @@
     },
     {
       "id": "list_contact_attributes_contacts_api_v2",
-      "name": "List contact attributes",
+      "name": "List contact object attributes",
       "category": "contacts",
       "visibility": "private",
       "effect": "read",
@@ -2231,6 +2261,16 @@
       "method": "GET",
       "path": "/lists/get-folders",
       "replay": "passed"
+    },
+    {
+      "id": "list_contact_settings_attributes",
+      "name": "List contact settings attributes",
+      "category": "contacts",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contact/backend/settings/get-attributes",
+      "replay": "not_run"
     },
     {
       "id": "list_crm_accounts",
@@ -2294,7 +2334,7 @@
     },
     {
       "id": "list_lists_and_segments",
-      "name": "List lists and segments",
+      "name": "List contact lists and segments",
       "category": "contacts",
       "visibility": "private",
       "effect": "read",
@@ -3004,7 +3044,7 @@
     },
     {
       "id": "search_segment_query_results",
-      "name": "Search segment query results",
+      "name": "Search segments",
       "category": "segments",
       "visibility": "private",
       "effect": "write",
@@ -3691,6 +3731,16 @@
       "method": "POST",
       "path": "/whatsapp/sendMessage",
       "replay": "not_run"
+    },
+    {
+      "id": "update_apple_mpp_setting",
+      "name": "Update Apple MPP setting",
+      "category": "segments",
+      "visibility": "private",
+      "effect": "write",
+      "method": "PATCH",
+      "path": "/segment/settings/apple-mpp",
+      "replay": "unverified"
     },
     {
       "id": "update_contacts_by_bulk_action",

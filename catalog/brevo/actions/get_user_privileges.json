@@ -1,8 +1,8 @@
 {
   "id": "get_user_privileges",
-  "name": "Get user privileges",
-  "description": "Returns the current account context and user privileges for the marketing area. It takes no inputs.",
-  "category": "users",
+  "name": "Get marketing user privileges",
+  "description": "Returns the current account and user privilege information for the marketing area. It takes no inputs.",
+  "category": "settings",
   "visibility": "private",
   "effect": "read",
   "method": "GET",
@@ -186,7 +186,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 9,
+    "calls_seen": 1,
     "sent_during_capture": true,
     "headers_seen": []
   },

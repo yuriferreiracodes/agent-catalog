@@ -201,8 +201,8 @@
     "headers_seen": [],
     "same_as": "contacts_get_lists",
     "private_endpoint": {
-      "base_url": "https://contacts-api-v2.brevo.com",
-      "path": "/lists/get-lists"
+      "base_url": "https://segments-api.brevo.com",
+      "path": "/segment/lists"
     }
   },
   "replay": {

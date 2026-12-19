@@ -1,8 +1,8 @@
 {
   "id": "get_segment_properties",
   "name": "Get segment properties",
-  "description": "Gets available segment properties used for segmentation or filtering. No inputs are required.",
-  "category": "contacts",
+  "description": "Returns metadata or available properties used for contact segmentation. It takes no inputs.",
+  "category": "segments",
   "visibility": "private",
   "effect": "read",
   "method": "GET",
