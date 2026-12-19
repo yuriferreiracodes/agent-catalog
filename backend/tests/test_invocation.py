@@ -112,3 +112,30 @@ def test_empty_one_of_options_do_not_block_every_input():
     )
     with pytest.raises(InvocationError):
         validate_inputs(strict, {"body": {"emails": []}})
+
+
+def test_input_example_fills_the_required_fields():
+    from agentcatalog.catalog.invocation import input_example
+
+    create, get, _ = contact_actions()
+    assert input_example(create) == {"body": {"email": ""}}
+    assert input_example(get) == {"path": {"identifier": ""}}
+    typed = action(
+        "x",
+        request_body=RequestBody(
+            content={
+                "application/json": {
+                    "type": "object",
+                    "required": ["name", "folderId", "kind", "tags"],
+                    "properties": {
+                        "name": {"type": "string", "example": "Newsletter"},
+                        "folderId": {"type": "integer"},
+                        "kind": {"enum": ["a", "b"]},
+                        "tags": {"type": "array"},
+                        "optional": {"type": "string"},
+                    },
+                }
+            }
+        ),
+    )
+    assert input_example(typed) == {"body": {"name": "Newsletter", "folderId": 0, "kind": "a", "tags": []}}

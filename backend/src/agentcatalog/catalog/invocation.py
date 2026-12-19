@@ -105,6 +105,42 @@ def input_schema(action: Action) -> dict[str, Any]:
     return {"type": "object", "properties": properties, "required": required, "additionalProperties": False}
 
 
+PLACEHOLDERS = {"string": "", "integer": 0, "number": 0, "boolean": False, "array": [], "object": {}}
+
+
+def _example(schema: dict[str, Any], depth: int = 0) -> Any:
+    """A value to start from: the spec's example, the first enum value, or a blank of the right
+    type, with the required fields of objects filled in."""
+    if "example" in schema:
+        return schema["example"]
+    if schema.get("enum"):
+        return schema["enum"][0]
+    for key in ("oneOf", "anyOf", "allOf"):
+        options = [o for o in schema.get(key, []) if isinstance(o, dict) and set(o) - ANNOTATIONS]
+        if options:
+            return _example(options[0], depth)
+    kind = schema.get("type")
+    kind = next((k for k in kind if k != "null"), None) if isinstance(kind, list) else kind
+    if (kind == "object" or "properties" in schema) and depth < 4:
+        props = schema.get("properties", {})
+        return {name: _example(props.get(name, {}), depth + 1) for name in schema.get("required", []) if name in props}
+    return PLACEHOLDERS.get(kind or "", "")
+
+
+def input_example(action: Action) -> dict[str, Any]:
+    """The required inputs of an action, ready to fill in (for the UI's run form)."""
+    example: dict[str, Any] = {}
+    for group in INPUT_GROUPS:
+        required = {p.name: _example(p.schema_) for p in action.parameters if p.location == group and p.required}
+        if required:
+            example[group] = required
+    if action.request_body is not None:
+        body = action.request_body.content.get(action.request_body.content_type, {})
+        value = _example(body)
+        example["body"] = {} if value == "" and "type" not in body else value  # unknown shape: most bodies are objects
+    return example
+
+
 def success_schema(action: Action) -> dict[str, Any] | None:
     """Schema of the first 2xx response with a body, to check what came back."""
     for status in sorted(action.responses):

@@ -44,7 +44,8 @@ backend/   Python 3.12, FastAPI, uv
     llm.py        LLM client: structured outputs and tool calling (OpenAI), `default_llm()`
     cli.py        `agentcatalog discover|verify|import|export|versions|diff|record|discover-private|run`
   tests/
-frontend/  React, TypeScript, Vite (calls the backend on /api)
+frontend/  React, TypeScript, Vite (calls the backend on /api): pages Overview (Dashboard.tsx), Connect, Discovery,
+           Catalog, Chat; App.tsx switches pages by the URL hash
 catalog/   the generated catalogs (committed), one folder per product: <product>/catalog.json, actions/, verification/
 evidence/  redacted captures and replay records (committed); evidence/raw/ is git-ignored
 docker-compose.yml   mongo + backend + frontend

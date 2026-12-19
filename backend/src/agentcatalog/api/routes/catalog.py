@@ -7,6 +7,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from agentcatalog.api.deps import get_catalog_repo, get_fetch_official, get_verification_repo
+from agentcatalog.catalog.invocation import input_example, input_schema
 from agentcatalog.catalog.model import Action, ActionSummary, Visibility
 from agentcatalog.catalog.repository import CatalogRepository, CatalogVersion, NotFound
 from agentcatalog.discovery.service import verify_version
@@ -53,6 +54,21 @@ async def get_action(product: str, action_id: str, repo: Repo, version: int | No
         return await repo.get_action(product, action_id, version)
     except NotFound as exc:
         raise _not_found(exc) from None
+
+
+@router.get("/{product}/actions/{action_id}/inputs")
+async def action_inputs(product: str, action_id: str, repo: Repo) -> dict[str, Any]:
+    """What to send to run the action: its input JSON Schema and a skeleton with the required fields."""
+    try:
+        action = await repo.get_action(product, action_id)
+    except NotFound as exc:
+        raise _not_found(exc) from None
+    return {
+        "schema": input_schema(action),
+        "example": input_example(action),
+        "requires_confirmation": action.requires_confirmation,
+        "routes": ["public", "private"] if action.replay_hints.get("private_endpoint") else [],
+    }
 
 
 @router.post("/{product}/verifications")

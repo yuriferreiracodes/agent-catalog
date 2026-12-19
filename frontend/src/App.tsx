@@ -1,63 +1,67 @@
 import { useEffect, useState } from 'react'
+import { api } from './api'
+import Catalog from './Catalog'
 import Chat from './Chat'
 import Connect from './Connect'
-import PrivateDiscovery from './PrivateDiscovery'
+import Dashboard from './Dashboard'
+import Discovery from './Discovery'
+import type { CatalogVersion } from './types'
 
-type Health = {
-  status: string
-  env: string
-  mongodb: string
-  // actions per product, or "unreadable" when a catalog file is broken
-  catalog: { products: Record<string, number | 'unreadable'> }
-}
+type Page = 'overview' | 'connect' | 'discovery' | 'catalog' | 'chat'
+const PAGES: { id: Page; label: string }[] = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'connect', label: 'Connect' },
+  { id: 'discovery', label: 'Discovery' },
+  { id: 'catalog', label: 'Catalog' },
+  { id: 'chat', label: 'Chat agent' },
+]
 
-function catalogText(catalog: Health['catalog'] | undefined): string {
-  const products = Object.entries(catalog?.products ?? {})
-  if (products.length === 0) return 'no catalog yet'
-  return products
-    .map(([name, count]) => (count === 'unreadable' ? `${name}: cannot be read` : `${name}: ${count} actions`))
-    .join(', ')
+// The page lives in the URL hash (#/catalog), so reload and back/forward work without a router.
+function pageFromHash(): Page {
+  const id = window.location.hash.replace(/^#\/?/, '')
+  return PAGES.some((p) => p.id === id) ? (id as Page) : 'overview'
 }
 
 export default function App() {
-  const [health, setHealth] = useState<Health | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [page, setPage] = useState<Page>(pageFromHash)
+  const [product, setProduct] = useState<string | null>(null)
 
   useEffect(() => {
-    const controller = new AbortController()
-    // /api/health answers 503 with a JSON body when MongoDB is down, so we read the body either way
-    fetch('/api/health', { signal: controller.signal })
-      .then((r) => r.json() as Promise<Health>)
-      .then(setHealth)
-      .catch((e: unknown) => {
-        if (!controller.signal.aborted) setError(e instanceof Error ? e.message : String(e))
-      })
-    return () => controller.abort()
+    const onHash = () => setPage(pageFromHash())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
+  useEffect(() => {
+    api<CatalogVersion[]>('/api/catalogs')
+      .then((found) => setProduct(found[0]?.product ?? null))
+      .catch(() => setProduct(null))
+  }, [page]) // a discovery may have made the first catalog
+
+  const go = (next: Page) => {
+    window.location.hash = `/${next}`
+  }
+
   return (
-    <main className="page">
-      <h1>Agent Catalog</h1>
-      <p className="muted">Discover what users can do in a product and turn it into actions an AI agent can run.</p>
-      <section className="card" aria-live="polite">
-        <h2>System status</h2>
-        {error && <p className="bad">Backend not reachable: {error}</p>}
-        {!health && !error && <p className="muted">Checking…</p>}
-        {health && (
-          <ul>
-            <li>
-              API: <strong className={health.status === 'ok' ? 'good' : 'bad'}>{health.status}</strong> ({health.env})
-            </li>
-            <li>
-              MongoDB: <strong className={health.mongodb === 'ok' ? 'good' : 'bad'}>{health.mongodb}</strong>
-            </li>
-            <li>Catalog: {catalogText(health.catalog)}</li>
-          </ul>
-        )}
-      </section>
-      <Connect />
-      <PrivateDiscovery />
-      <Chat />
-    </main>
+    <>
+      <header className="top">
+        <strong>Agent Catalog</strong>
+        <nav>
+          {PAGES.map((p) => (
+            <a key={p.id} href={`#/${p.id}`} className={page === p.id ? 'active' : ''} aria-current={page === p.id ? 'page' : undefined}>
+              {p.label}
+            </a>
+          ))}
+        </nav>
+        {product && <span className="muted">product: {product}</span>}
+      </header>
+      <main className="page">
+        {page === 'overview' && <Dashboard go={go} />}
+        {page === 'connect' && <Connect />}
+        {page === 'discovery' && <Discovery onOpenCatalog={() => go('catalog')} />}
+        {page === 'catalog' && <Catalog product={product} />}
+        {page === 'chat' && <Chat product={product} />}
+      </main>
+    </>
   )
 }
