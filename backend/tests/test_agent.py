@@ -213,6 +213,28 @@ def test_search_and_tools():
     assert tool["function"]["parameters"]["properties"]["body"]["type"] == "object"
 
 
+@pytest.mark.parametrize("visibility", [None, "any", "both", "public"])
+def test_search_filter_never_hides_public_writes(visibility):
+    """A model sent visibility='both' meaning 'everything' and lost every public write (create contact, create list)."""
+    found = [a["id"] for a in search(catalog(), "create contact", visibility)]
+    assert "contacts_create" in found
+
+
+def test_search_filter_includes_both_on_each_route():
+    actions = [
+        action("contacts_create"),
+        action("contacts_get_lists", "GET", "/contacts/lists", visibility="both"),
+        action("account_permissions", "GET", "/account/permissions", visibility="private", name="contacts permissions"),
+    ]
+
+    def by(visibility):
+        return sorted(a["id"] for a in search(actions, "contacts", visibility))
+
+    assert by("public") == ["contacts_create", "contacts_get_lists"]
+    assert by("private") == ["account_permissions", "contacts_get_lists"]
+    assert by(None) == by("any") == ["account_permissions", "contacts_create", "contacts_get_lists"]
+
+
 def test_openai_chat_sends_tools_and_reads_tool_calls():
     seen = {}
 
