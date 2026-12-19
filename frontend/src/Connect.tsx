@@ -1,6 +1,11 @@
-import { useState } from 'react'
-import type { FormEvent } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import type { FormEvent, ReactNode } from 'react'
+import { Cookie, KeyRound, RefreshCw, Trash } from 'lucide-react'
 import { api, errorText } from './api'
+import type { Workspace } from './App'
+import type { CheckInfo, ConnectionStatus } from './types'
+import { ago, when } from './format'
+import { Alert, Badge, ErrorAlert, Loading, PageHead, Panel } from './ui'
 
 type ApiAuthOption = { id: string; kind: string; location: string; name: string; description: string; docs_url: string | null }
 type AuthOptions = {
@@ -10,20 +15,25 @@ type AuthOptions = {
   api: ApiAuthOption[]
   browser: { login_url: string | null; steps: string[] }
 }
-type CheckInfo = { ok: boolean; status_code: number | null; detail: string; target: string; tested_at: string }
-type ConnectionStatus = {
-  product: string
-  api_key: { method_id: string; hint: string; source: string; test: CheckInfo } | null
-  session: { cookie_names: string[]; header_names: string[]; expires_at: string; expired: boolean; test: CheckInfo } | null
-  env_api_key_available: boolean
+
+function Validation({ test }: { test: CheckInfo }) {
+  return (
+    <>
+      <dt>Last validation</dt>
+      <dd>
+        <span className={test.ok ? 'good' : 'bad'}>{test.ok ? 'Working' : `Failed: ${test.detail}`}</span>{' '}
+        <span className="muted">({ago(test.tested_at)})</span>
+      </dd>
+      <dt>Tested with</dt>
+      <dd className="mono small wrap-any">{test.target}</dd>
+    </>
+  )
 }
 
-function Check({ test }: { test: CheckInfo }) {
-  return (
-    <span className={test.ok ? 'good' : 'bad'}>
-      {test.ok ? 'working' : `failed: ${test.detail}`} <span className="muted">({test.target}, {new Date(test.tested_at).toLocaleString()})</span>
-    </span>
-  )
+function StateBadge({ ok, expired, connected }: { ok: boolean; expired?: boolean; connected: boolean }) {
+  if (!connected) return <Badge>Not connected</Badge>
+  if (expired) return <Badge tone="warning">Expired</Badge>
+  return ok ? <Badge tone="success">Connected</Badge> : <Badge tone="danger">Failing</Badge>
 }
 
 function ApiKeyForm({ option, status, onSaved }: { option: ApiAuthOption; status: ConnectionStatus; onSaved: (s: ConnectionStatus) => void }) {
@@ -52,19 +62,44 @@ function ApiKeyForm({ option, status, onSaved }: { option: ApiAuthOption; status
 
   return (
     <form onSubmit={submit} className="stack">
-      <label>
-        API key (sent as {option.location} <code>{option.name}</code>)
+      <label className="field">
+        {status.api_key ? 'Replace the API key' : 'API key'}
         <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Paste your API key" />
       </label>
       <div className="row">
-        <button type="submit" disabled={busy || !key.trim()}>Test and save</button>
+        <button type="submit" className="btn primary" disabled={busy || !key.trim()}>
+          {busy ? 'Testing…' : 'Test and save'}
+        </button>
         {status.env_api_key_available && (
-          <button type="button" disabled={busy} onClick={() => void save(true)}>Use the key from the server environment</button>
+          <button type="button" className="btn" disabled={busy} onClick={() => void save(true)}>
+            Use the key from the server environment
+          </button>
         )}
-        {option.docs_url && <a href={option.docs_url} target="_blank" rel="noreferrer">How to get a key</a>}
       </div>
-      {busy && <p className="muted">Testing with a read-only call…</p>}
-      {error && <p className="bad">{error}</p>}
+      <ErrorAlert error={error} />
+      <details className="box">
+        <summary>Technical details</summary>
+        <dl className="kv small">
+          <dt>Method</dt>
+          <dd>{option.id}</dd>
+          <dt>Sent as</dt>
+          <dd>
+            {option.location} <code>{option.name}</code>
+          </dd>
+          <dt>Test</dt>
+          <dd>One read-only call from the catalog, before the key is saved.</dd>
+          {option.docs_url && (
+            <>
+              <dt>Docs</dt>
+              <dd>
+                <a href={option.docs_url} target="_blank" rel="noreferrer">
+                  How to get a key
+                </a>
+              </dd>
+            </>
+          )}
+        </dl>
+      </details>
     </form>
   )
 }
@@ -91,51 +126,147 @@ function SessionForm({ options, status, onSaved }: { options: AuthOptions; statu
 
   return (
     <form onSubmit={submit} className="stack">
-      <ol>
-        {options.browser.steps.map((step, i) =>
-          i === 0 && options.browser.login_url ? (
-            <li key={step}>
-              Open the <a href={options.browser.login_url} target="_blank" rel="noreferrer">login page</a> and sign in with your own account.
-            </li>
-          ) : (
-            <li key={step}>{step}</li>
-          ),
-        )}
-      </ol>
-      <label>
+      <details className="box">
+        <summary>How to copy a signed-in request</summary>
+        <ol className="small" style={{ margin: 0, paddingLeft: 18 }}>
+          {options.browser.steps.map((step, i) =>
+            i === 0 && options.browser.login_url ? (
+              <li key={step}>
+                Open the{' '}
+                <a href={options.browser.login_url} target="_blank" rel="noreferrer">
+                  login page
+                </a>{' '}
+                and sign in with your own account.
+              </li>
+            ) : (
+              <li key={step}>{step}</li>
+            ),
+          )}
+        </ol>
+      </details>
+      <label className="field">
         Copied request (cURL)
-        <textarea rows={5} value={curl} onChange={(e) => setCurl(e.target.value)} placeholder="curl 'https://app.example.com/api/...' -H ... -b ..." spellCheck={false} />
+        <textarea rows={4} value={curl} onChange={(e) => setCurl(e.target.value)} placeholder="curl 'https://app.example.com/api/...' -H ... -b ..." spellCheck={false} autoComplete="off" />
+        <span className="hint">Only cookies and auth headers are kept, encrypted. The text is cleared after saving.</span>
       </label>
       <div className="row">
-        <label className="inline">
-          Forget the session after
+        <label className="check">
+          Forget after
           <select value={hours} onChange={(e) => setHours(Number(e.target.value))}>
-            {[1, 8, 24].map((h) => <option key={h} value={h}>{h} h</option>)}
+            {[1, 8, 24].map((h) => (
+              <option key={h} value={h}>
+                {h} h
+              </option>
+            ))}
           </select>
         </label>
-        <button type="submit" disabled={busy || !curl.trim()}>Test and save</button>
+        <button type="submit" className="btn primary" disabled={busy || !curl.trim()}>
+          {busy ? 'Testing…' : 'Test and save'}
+        </button>
       </div>
-      {busy && <p className="muted">Sending the same GET request again…</p>}
-      {error && <p className="bad">{error}</p>}
+      <ErrorAlert error={error} />
+      <details className="box">
+        <summary>Technical details</summary>
+        <p className="small muted">
+          The app sends the same GET request again with the cookies and headers, and once without them. It accepts the session only if
+          the request returns data with them and fails without them. No clicks in the product are automated.
+        </p>
+      </details>
     </form>
   )
 }
 
-export default function Connect() {
-  const [productUrl, setProductUrl] = useState('https://www.brevo.com')
+function ConnectionPanels({ options, status, setStatus, busy }: { options: AuthOptions; status: ConnectionStatus; setStatus: (s: ConnectionStatus) => void; busy: boolean }) {
+  const key = status.api_key
+  const session = status.session
+  const apiKeyOptions = options.api.filter((o) => o.kind === 'apiKey')
+  const other = options.api.filter((o) => o.kind !== 'apiKey')
+  let apiBody: ReactNode
+  if (!options.catalog_found) apiBody = <Alert>No catalog for this product yet: run a public discovery first to see its API login methods.</Alert>
+  else if (options.api.length === 0) apiBody = <Alert>The product&apos;s API spec lists no login method.</Alert>
+  else
+    apiBody = (
+      <>
+        {apiKeyOptions.map((option) => (
+          <ApiKeyForm key={option.id} option={option} status={status} onSaved={setStatus} />
+        ))}
+        {other.map((o) => (
+          <p key={o.id} className="muted small">
+            {o.id} ({o.kind}): found in the spec, not supported yet.
+          </p>
+        ))}
+      </>
+    )
+
+  return (
+    <div className="grid cols-2">
+      <Panel title="API key" icon={<KeyRound size={16} />} actions={<StateBadge connected={!!key} ok={key?.test.ok ?? false} />}>
+        {key && (
+          <dl className="kv">
+            <dt>Key</dt>
+            <dd>
+              <code>{key.hint}</code> <span className="muted small">masked · from {key.source}</span>
+            </dd>
+            <Validation test={key.test} />
+          </dl>
+        )}
+        {!busy && apiBody}
+      </Panel>
+      <Panel
+        title="Browser session"
+        icon={<Cookie size={16} />}
+        actions={<StateBadge connected={!!session} expired={session?.expired} ok={session?.test.ok ?? false} />}
+      >
+        {session && (
+          <dl className="kv">
+            <dt>Expires</dt>
+            <dd className={session.expired ? 'warn' : ''}>
+              {when(session.expires_at)} {session.expired && '(connect again)'}
+            </dd>
+            <dt>Stored</dt>
+            <dd>
+              {session.cookie_names.length} cookies, {session.header_names.length} auth headers <span className="muted small">· values never shown</span>
+            </dd>
+            <Validation test={session.test} />
+          </dl>
+        )}
+        {options.catalog_found ? <SessionForm options={options} status={status} onSaved={setStatus} /> : <Alert>Run a public discovery first.</Alert>}
+      </Panel>
+    </div>
+  )
+}
+
+async function fetchConnection(url: string): Promise<[AuthOptions, ConnectionStatus]> {
+  const found = await api<AuthOptions>(`/api/connections/options?product_url=${encodeURIComponent(url)}`)
+  return [found, await api<ConnectionStatus>(`/api/connections/${found.product}`)]
+}
+
+export default function Connections({ ws }: { ws: Workspace }) {
+  const known = ws.version?.meta.product_url ?? ''
+  const [typed, setProductUrl] = useState<string | null>(null)
+  const productUrl = typed ?? known
   const [options, setOptions] = useState<AuthOptions | null>(null)
-  const [status, setStatus] = useState<ConnectionStatus | null>(null)
+  const [status, setStatusState] = useState<ConnectionStatus | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const { refresh } = ws
 
-  async function load(e?: FormEvent) {
-    e?.preventDefault()
+  const setStatus = useCallback(
+    (next: ConnectionStatus) => {
+      setStatusState(next)
+      refresh() // the header shows the connection too
+    },
+    [refresh],
+  )
+
+  async function load(url: string) {
+    if (!url.trim()) return
     setBusy(true)
     setError(null)
     try {
-      const found = await api<AuthOptions>(`/api/connections/options?product_url=${encodeURIComponent(productUrl)}`)
+      const [found, current] = await fetchConnection(url)
       setOptions(found)
-      setStatus(await api<ConnectionStatus>(`/api/connections/${found.product}`))
+      setStatusState(current)
     } catch (e) {
       setError(errorText(e))
     } finally {
@@ -143,12 +274,26 @@ export default function Connect() {
     }
   }
 
-  async function run(action: () => Promise<ConnectionStatus | undefined>) {
+  useEffect(() => {
+    if (!known) return
+    let stop = false
+    fetchConnection(known)
+      .then(([found, current]) => {
+        if (stop) return
+        setOptions(found)
+        setStatusState(current)
+      })
+      .catch((e: unknown) => !stop && setError(errorText(e)))
+    return () => {
+      stop = true
+    }
+  }, [known])
+
+  async function run(action: () => Promise<ConnectionStatus>) {
     setBusy(true)
     setError(null)
     try {
-      const next = await action()
-      if (next) setStatus(next)
+      setStatus(await action())
     } catch (e) {
       setError(errorText(e))
     } finally {
@@ -157,81 +302,51 @@ export default function Connect() {
   }
 
   const product = options?.product ?? ''
+  const connected = !!(status?.api_key || status?.session)
   const retest = () => run(() => api<ConnectionStatus>(`/api/connections/${product}/test`, { method: 'POST' }))
-  const disconnect = () =>
-    run(async () => {
+  const disconnect = () => {
+    if (!window.confirm('Delete the saved API key and browser session for this product?')) return
+    void run(async () => {
       await api<void>(`/api/connections/${product}`, { method: 'DELETE' })
       return api<ConnectionStatus>(`/api/connections/${product}`)
     })
+  }
 
   return (
-    <section className="card">
-      <h2>Connect your account</h2>
-      <form onSubmit={(e) => void load(e)} className="row">
-        <input value={productUrl} onChange={(e) => setProductUrl(e.target.value)} aria-label="Product URL" />
-        <button type="submit" disabled={busy}>Show login methods</button>
-      </form>
-      {error && <p className="bad">{error}</p>}
-
-      {options && status && (
-        <>
-          <h3>Status for {options.product}</h3>
-          <ul>
-            <li>
-              API key:{' '}
-              {status.api_key ? (
-                <>
-                  <code>{status.api_key.hint}</code> ({status.api_key.source}) — <Check test={status.api_key.test} />
-                </>
-              ) : (
-                'not connected'
-              )}
-            </li>
-            <li>
-              Browser session:{' '}
-              {status.session ? (
-                status.session.expired ? (
-                  <span className="bad">expired, connect again</span>
-                ) : (
-                  <>
-                    cookies {status.session.cookie_names.join(', ')}, until {new Date(status.session.expires_at).toLocaleString()} —{' '}
-                    <Check test={status.session.test} />
-                  </>
-                )
-              ) : (
-                'not connected'
-              )}
-            </li>
-          </ul>
-          {(status.api_key || status.session) && (
-            <div className="row">
-              <button onClick={() => void retest()} disabled={busy}>Test again</button>
-              <button onClick={() => void disconnect()} disabled={busy}>Disconnect (delete secrets)</button>
-            </div>
-          )}
-
-          <h3>Option 1: API key</h3>
-          {!options.catalog_found && <p className="muted">No catalog for this product yet: run discovery first to see its API login methods.</p>}
-          {options.catalog_found && options.api.length === 0 && <p className="muted">The product's API spec lists no login method.</p>}
-          {options.api.map((option) =>
-            option.kind === 'apiKey' ? (
-              <ApiKeyForm key={option.id} option={option} status={status} onSaved={setStatus} />
-            ) : (
-              <p key={option.id} className="muted">
-                {option.id} ({option.kind}{option.name ? ` ${option.name}` : ''}): found in the spec, not supported yet.
-              </p>
-            ),
-          )}
-
-          <h3>Option 2: browser login</h3>
-          {options.catalog_found ? (
-            <SessionForm options={options} status={status} onSaved={setStatus} />
-          ) : (
-            <p className="muted">Run discovery first.</p>
-          )}
-          <p className="muted">Secrets are stored encrypted on the server, never in the catalog, logs or evidence. Only masked hints are shown here.</p>
-        </>
-      )}
-    </section>
+    <>
+      <PageHead
+        title="Connections"
+        text="Connect your own account. Secrets are stored encrypted on the server, never in the catalog, logs or evidence; this page shows masked hints only."
+        actions={
+          connected && (
+            <>
+              <button type="button" className="btn" onClick={() => void retest()} disabled={busy}>
+                <RefreshCw size={16} className={busy ? 'spin' : ''} /> Test connections
+              </button>
+              <button type="button" className="btn danger" onClick={disconnect} disabled={busy}>
+                <Trash size={16} /> Disconnect all
+              </button>
+            </>
+          )
+        }
+      />
+      <div className="stack">
+        <form
+          className="row"
+          onSubmit={(e) => {
+            e.preventDefault()
+            void load(productUrl)
+          }}
+        >
+          <input className="grow" value={productUrl} onChange={(e) => setProductUrl(e.target.value)} placeholder="https://www.example.com" aria-label="Product URL" style={{ maxWidth: 480 }} />
+          <button type="submit" className="btn" disabled={busy || !productUrl.trim()}>
+            Show login methods
+          </button>
+        </form>
+        <ErrorAlert error={error} />
+        {!options && !error && (busy || known) && <Loading text="Looking for login methods…" />}
+        {options && status && <ConnectionPanels options={options} status={status} setStatus={setStatus} busy={busy && !status} />}
+      </div>
+    </>
   )
 }

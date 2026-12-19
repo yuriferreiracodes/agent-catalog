@@ -45,8 +45,9 @@ backend/   Python 3.12, FastAPI, uv
     e2e.py        end-to-end check on a real account through the running app's API -> evidence/<product>/e2e/
     cli.py        `agentcatalog discover|verify|import|export|versions|diff|record|discover-private|run|e2e`
   tests/
-frontend/  React, TypeScript, Vite (calls the backend on /api): pages Overview (Dashboard.tsx), Connect, Discovery,
-           Catalog, Chat; App.tsx switches pages by the URL hash
+frontend/  React, TypeScript, Vite, lucide-react icons, Inter font (calls the backend on /api): App.tsx (sidebar, header,
+           page by URL hash), pages Dashboard.tsx (Overview), Connect.tsx (Connections), Discovery, Catalog, Chat,
+           Verification; ui.tsx (shared components), format.ts, index.css (design tokens). Show only real API data.
 catalog/   the generated catalogs (committed), one folder per product: <product>/catalog.json, actions/, verification/
 evidence/  redacted captures, replay records and the e2e report (committed); evidence/raw/ is git-ignored
 docs/      ARCHITECTURE.md (components, data flow, decisions), screenshots

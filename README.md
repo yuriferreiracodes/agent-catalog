@@ -17,12 +17,12 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 ## Review it
 
 1. `cp .env.example .env`, add `OPENAI_API_KEY` (for the explorer and the chat agent), then `docker compose up --build` and open http://localhost:5173.
-2. **Overview**: catalog counts, public API coverage (**Verify now** downloads the official specs again), actions run for real.
+2. **Overview**: catalog counts, public API coverage and verified replays. **Verification > Verify now** downloads the official specs again.
 3. **Discovery > Start discovery**: public discovery from `https://www.brevo.com` with live progress (about a minute).
-4. **Connect**: an API key from your own Brevo account (Settings > SMTP & API), and a browser session (sign in at app.brevo.com, DevTools > Network, copy one Fetch/XHR GET as cURL, paste it).
+4. **Connections**: an API key from your own Brevo account (Settings > SMTP & API), and a browser session (sign in at app.brevo.com, DevTools > Network, copy one Fetch/XHR GET as cURL, paste it).
 5. **Discovery > Private discovery > Explore with my session** (AI-guided): watch the explorer, see the private actions it finds. Writes are held back, so your data does not change.
-6. **Catalog**: filter **Public / Private / Both**, open an action, **Run this action** (for example a private one such as `get_account_permissions`).
-7. **Chat agent > New chat**: *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*. The agent reads first, asks before any change, runs the actions after **Approve**, and shows how each result was checked.
+6. **Action Catalog**: filter **Public / Private / Both**, open an action, **Run this action** (for example a private one such as `get_account_permissions`).
+7. **Agent Chat > New chat**: *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*. The agent reads first, asks before any change, runs the actions after **Approve**, and shows how each result was checked.
 8. Or all at once: `cd backend && uv run agentcatalog e2e --api http://localhost:8000` (add `--allow-writes --cleanup` for the Eduardo request).
 
 ## End-to-end check
@@ -48,21 +48,24 @@ Report: [evidence/brevo/e2e/report.md](evidence/brevo/e2e/report.md) (redacted; 
 
 ## Web UI
 
-Everything can be done in the browser (http://localhost:5173 with Docker). The page is in the URL (`#/catalog`), so reload and back work.
+Everything can be done in the browser (http://localhost:5173 with Docker). A collapsible left sidebar holds the pages; the header shows the product and its connection status. The page is in the URL (`#/catalog`), so reload and back work. Every number on the screen comes from the API: nothing is estimated or made up.
 
 | Page | What you can do |
 | --- | --- |
-| **Overview** | API, MongoDB and connection status; actions per label (public / both / private); **coverage of the public API** from the independent verifier (coverage, exact matches, mismatches, missing/extra, duplicates, per category) with **Verify now**; how many actions were **run for real** (passed / failed / unverified / not run per label) and the latest runs. |
-| **Connect** | Find the product's login methods; connect an API key and/or a browser session (tested before it is saved, encrypted, masked). |
-| **Discovery** | **Start discovery** (public, from the product URL or a spec URL) and **private discovery** (AI-guided or follow links with your session, or a HAR upload). Both show **live progress** (Server-Sent Events) and the result. |
-| **Catalog** | All actions with **Public / Private / Both** filters (with counts), search, effect and last-run filters. Click an action: the call, parameters, request and response schemas, sources, the web app endpoint of `both` actions, its last run with the evidence, and **Run this action** (inputs prefilled with the required fields, route for `both`, a checkbox to confirm writes) with the result: outcome, check in the product, schema notes, redacted request and answer. |
-| **Chat agent** | New chat (fresh agent); every search, loaded tool and action run is shown, with **show result** for the evidence; writes wait in an **Approve and run / Decline** box. |
+| **Overview** | Main numbers: catalog actions, **public API coverage**, **verified replays**, failed or unverified runs; the public / private / both split; the latest discovery and verification; the latest runs. API and MongoDB status are in a details panel. |
+| **Connections** | **API key** and **browser session** in separate panels: status, expiry, last validation, and masked hints only (never keys, cookies or tokens). Test, replace or disconnect. Instructions and technical details are in expandable sections. |
+| **Discovery** | Tabs for **public** (product URL; spec URL under Advanced settings) and **private** discovery (**AI-guided exploration** and **HAR import** in separate panels; the safety policy is shown). **Live progress** (Server-Sent Events) with the real stages, elapsed time, actions found and events; recent runs. |
+| **Action Catalog** | Full-width table with search, **Public / Private / Both**, category, effect and replay status filters, and pages. Click a row: a side drawer with the call, the web app endpoint of `both` actions, auth, OpenAPI and capture sources, parameters, collapsible schemas, the last run with its evidence, and **Run this action** (inputs prefilled, route for `both`, a checkbox to confirm writes). |
+| **Agent Chat** | **New chat** starts a fresh agent. Every search, loaded tool and action run is shown, with the route (**public API** or **web app session**), the result, the check and the redacted evidence. Writes wait in an **Approve and run / Decline** box. |
+| **Verification** | Official OpenAPI coverage by category, what was compared and every schema difference; **captured / replayed / verified** actions; **private actions replayed by a fresh agent**; sanitized request and response evidence in a drawer. **Verify now** runs the independent verifier again. |
 
-| Overview | Catalog |
+| Overview | Action Catalog (drawer) |
 | --- | --- |
 | ![Overview](docs/screenshots/overview.png) | ![Catalog](docs/screenshots/catalog.png) |
-| **Discovery (live progress)** | **Chat agent** |
+| **Discovery (live progress)** | **Agent Chat** |
 | ![Discovery](docs/screenshots/discovery.png) | ![Chat](docs/screenshots/chat.png) |
+| **Verification** | |
+| ![Verification](docs/screenshots/verification.png) | |
 
 ## Connect your account
 
@@ -147,7 +150,7 @@ Known gaps: the private route of a `both` action sends path values only (the web
 
 ## Chat agent
 
-In the UI, **Chat agent > New chat (fresh agent)**. A new chat knows only the catalog: no discovery context, no memory of other chats. Its replays are marked `by_fresh_agent: true`.
+In the UI, **Agent Chat > New chat**. A new chat knows only the catalog: no discovery context, no memory of other chats. Its replays are marked `by_fresh_agent: true`.
 
 - **Catalog actions become tools while the chat goes on.** A catalog has hundreds of actions, too many tools for one LLM call. The agent starts with two tools: `search_actions(query)` (ranked by words in the name, id, category and description) and `use_actions(ids)`. Each action it loads becomes a real tool (OpenAI tool calling) whose parameters are the action's input JSON Schema (up to 12 at a time; very large body schemas are shortened, and the inputs are still validated when the action runs).
 - **It runs several actions per request**: up to 12 LLM steps per message. A read the agent repeats with the same inputs is not sent again.

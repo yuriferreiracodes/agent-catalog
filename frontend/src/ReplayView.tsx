@@ -1,65 +1,75 @@
 import { useEffect, useState } from 'react'
+import { ExternalLink } from 'lucide-react'
 import { api, errorText } from './api'
 import type { ReplayRecord } from './types'
-
-const statusClass = (status: string) => (status === 'passed' ? 'good' : status === 'failed' ? 'bad' : 'muted')
+import { routeLabel, when } from './format'
+import { Badge, ErrorAlert, Json, Loading, ReplayBadge, VisibilityBadge } from './ui'
 
 // The result of one action run: outcome, how it was checked in the product, and the redacted calls.
 export function ReplayCard({ record }: { record: ReplayRecord }) {
   const check = record.verification
   return (
-    <div className="replay stack">
-      <div>
-        <strong className={statusClass(record.status)}>{record.status}</strong> · {record.action_name}{' '}
-        <span className={`tag ${record.visibility}`}>{record.visibility}</span>{' '}
-        <span className="muted">
-          via {record.route} · {record.outcome}: {record.message} · {record.duration_ms} ms
-          {record.by_fresh_agent && ' · fresh agent'}
-        </span>
+    <div className="replay">
+      <div className="row">
+        <ReplayBadge status={record.status} />
+        <strong>{record.action_name}</strong>
+        <VisibilityBadge value={record.visibility} />
+        <Badge tone={record.route === 'private' ? 'primary' : 'neutral'}>via {routeLabel(record.route)}</Badge>
+        {record.by_fresh_agent && <Badge>fresh agent</Badge>}
       </div>
-      {record.endpoint && <code className="muted">{record.endpoint}</code>}
-      {check ? (
-        <div>
-          Check in the product:{' '}
-          <span className={check.passed ? 'good' : 'bad'}>
-            {check.passed ? 'passed' : 'failed'} ({check.message})
-          </span>
-          {check.problems.length > 0 && (
-            <ul>
-              {check.problems.map((p) => (
-                <li key={p} className="bad">
-                  {p}
-                </li>
-              ))}
-            </ul>
+      {record.endpoint && <div className="endpoint wrap-any">{record.endpoint}</div>}
+      <dl className="kv small">
+        <dt>Outcome</dt>
+        <dd>
+          {record.outcome}: {record.message} <span className="muted">· {record.duration_ms} ms · {when(record.started_at)}</span>
+        </dd>
+        <dt>Check in product</dt>
+        <dd>
+          {check ? (
+            <span className={check.passed ? 'good' : 'bad'}>
+              {check.passed ? 'Passed' : 'Failed'}: {check.message}
+            </span>
+          ) : record.sent && record.effect !== 'read' ? (
+            <span className="warn">No read action could check this change.</span>
+          ) : (
+            <span className="muted">A read: the answer itself is the result.</span>
           )}
-        </div>
-      ) : (
-        record.sent &&
-        record.effect !== 'read' && <div className="muted">No read action could check this change in the product.</div>
-      )}
-      {record.schema_problems.length > 0 && (
-        <div className="muted">
-          The answer differs from the documented schema: {record.schema_problems.join('; ')}
-        </div>
-      )}
+        </dd>
+        {check && check.problems.length > 0 && (
+          <>
+            <dt>Problems</dt>
+            <dd className="bad">{check.problems.join('; ')}</dd>
+          </>
+        )}
+        {record.schema_problems.length > 0 && (
+          <>
+            <dt>Schema notes</dt>
+            <dd className="warn">The answer differs from the documented schema: {record.schema_problems.join('; ')}</dd>
+          </>
+        )}
+      </dl>
       {record.samples.map((s) => (
-        <details key={s.role}>
-          <summary>
-            {s.role === 'action' ? 'Request and answer' : 'Check request and answer'} ({s.request.method} → {s.response?.status ?? 'not sent'})
-            <span className="muted"> · redacted</span>
-          </summary>
-          <pre>{JSON.stringify(s, null, 2)}</pre>
-        </details>
+        <Json
+          key={s.role}
+          value={s}
+          label={
+            <>
+              {s.role === 'action' ? 'Request and response' : 'Check request and response'}{' '}
+              <span className="muted small">
+                {s.request.method} → {s.response?.status ?? 'not sent'} · redacted
+              </span>
+            </>
+          }
+        />
       ))}
-      <a href={`/api/replays/${record.product}/${record.id}`} target="_blank" rel="noreferrer" className="muted">
-        evidence {record.id}
+      <a href={`/api/replays/${record.product}/${record.id}`} target="_blank" rel="noreferrer" className="small row" style={{ gap: 4 }}>
+        Evidence record <ExternalLink size={12} />
       </a>
     </div>
   )
 }
 
-// Loads a replay record by id (from the chat or the catalog) and shows it.
+// Loads a replay record by id (from the chat, the catalog or verification) and shows it.
 export function ReplayById({ product, id }: { product: string; id: string }) {
   const [record, setRecord] = useState<ReplayRecord | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -68,7 +78,7 @@ export function ReplayById({ product, id }: { product: string; id: string }) {
       .then(setRecord)
       .catch((e: unknown) => setError(errorText(e)))
   }, [product, id])
-  if (error) return <p className="bad">{error}</p>
-  if (!record) return <p className="muted">Loading…</p>
+  if (error) return <ErrorAlert error={error} />
+  if (!record) return <Loading />
   return <ReplayCard record={record} />
 }
