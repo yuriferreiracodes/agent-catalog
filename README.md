@@ -18,8 +18,8 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 
 1. `cp .env.example .env`, add `OPENAI_API_KEY` (for the explorer and the chat agent), then `docker compose up --build` and open http://localhost:5173.
 2. **Overview**: catalog counts, public API coverage, the public / private / both split, and the private actions a fresh agent replayed (with evidence). **Verify now** downloads the official specs again.
-3. **Discovery > Start discovery**: public discovery from `https://www.brevo.com` with live progress (about a minute).
-4. **Connections**: an API key from your own Brevo account (Settings > SMTP & API), and a browser session (sign in at app.brevo.com, DevTools > Network, copy one Fetch/XHR GET as cURL, paste it).
+3. **Connections**: enter `https://www.brevo.com`. The app finds the login page and shows how to connect a **browser session** (sign in at app.brevo.com, DevTools > Network, copy one Fetch/XHR GET as cURL, paste it). This works before any discovery: the product's domain comes from the URL.
+4. **Discovery > Start discovery**: public discovery from `https://www.brevo.com` with live progress (about a minute). Back in **Connections**, the API login method from the spec now shows: add an API key from your own Brevo account (Settings > SMTP & API).
 5. **Discovery > Private discovery > Explore with my session** (AI-guided): watch the explorer, see the private actions it finds. Writes are held back, so your data does not change.
 6. **Action Catalog**: filter **Public / Private / Both**, open an action, **Run this action** (for example a private one such as `get_account_permissions`).
 7. **Agent Chat > New chat**: *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*. The agent reads first, shows its plan (for example: create the Newsletter list, then create Eduardo in it), runs it after one **Approve**, and shows how each result was checked.
@@ -258,7 +258,7 @@ npm run dev                                         # UI on :5173
 | `GET` | `/api/connections/options?product_url=` | Login methods for a product: API methods and the browser login page. |
 | `GET` | `/api/connections/{product}` | Connection status (no secrets: masked hint, cookie names, expiry, last test). |
 | `PUT` | `/api/connections/{product}/api-key` | `{method_id, api_key}` or `{method_id, use_env: true}`: test, then save encrypted. |
-| `PUT` | `/api/connections/{product}/session` | `{curl, hours}`: a GET request copied from the signed-in app; test, then save encrypted. |
+| `PUT` | `/api/connections/{product}/session` | `{curl, hours, product_url?}`: a GET request copied from the signed-in app; test, then save encrypted. With no catalog yet, `product_url` gives the product's domain. |
 | `POST` | `/api/connections/{product}/test` | Test the saved credentials again. |
 | `DELETE` | `/api/connections/{product}` | Disconnect: delete the saved secrets. |
 | `POST` | `/api/discoveries/private` | `{product_url, mode: "ai"\|"links", max_steps, max_pages, max_minutes, replace}`: explore the web app with the connected session. Returns the run (`202`). |

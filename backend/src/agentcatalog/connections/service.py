@@ -178,15 +178,22 @@ class ConnectionService:
 
     # -- browser session ------------------------------------------------------------
 
-    async def connect_session(self, product: str, curl: str, hours: int = SESSION_HOURS_DEFAULT) -> ConnectionStatus:
-        version = await self._catalog(product)
+    async def connect_session(
+        self, product: str, curl: str, hours: int = SESSION_HOURS_DEFAULT, product_url: str | None = None
+    ) -> ConnectionStatus:
+        """No catalog is needed: it only gives the product's domain, and so does the URL the user typed."""
+        found = await self.catalog.latest(product)
+        if found is not None:
+            product_url = found.meta.product_url
+        elif not product_url:
+            raise NotFound(f"no catalog for {product}: enter the product URL first")
         try:
             copied = parse_curl(curl)
         except CurlError as exc:
             raise ConnectError(str(exc)) from None
         if copied.method != "GET":
             raise ConnectError("copy a GET request: the test sends the request again, and only GET is safe to repeat")
-        domain = registrable_domain(version.meta.product_url)
+        domain = registrable_domain(product_url)
         host = urlparse(copied.url).hostname or ""
         if not (host == domain or host.endswith("." + domain)):
             raise ConnectError(f"the request goes to {host}, not to {domain}: cookies are only sent to the product")
