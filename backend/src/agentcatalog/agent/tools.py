@@ -65,7 +65,24 @@ USE_TOOL = {
         },
     },
 }
-META_TOOLS = [SEARCH_TOOL, USE_TOOL]
+PLAN_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "plan_writes",
+        "description": (
+            "Before the first change of a request, list every change you will make, in order, in plain words "
+            "with names (e.g. 'Create the list Newsletter', 'Create the contact eduardo@example.com in Newsletter'). "
+            "The user approves the whole plan once; then call the write actions directly."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {"steps": {"type": "array", "items": {"type": "string"}, "minItems": 1}},
+            "required": ["steps"],
+            "additionalProperties": False,
+        },
+    },
+}
+META_TOOLS = [SEARCH_TOOL, USE_TOOL, PLAN_TOOL]
 
 
 def _stem(word: str) -> str:

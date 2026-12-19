@@ -322,3 +322,28 @@ def test_replay_evidence_has_no_credentials_or_personal_data(product, tmp_path):
     assert headers["api-key"] == "***" and "cookie" not in {h.lower() for h in headers}
     assert write_replays(tmp_path / "replays", records) == 4
     assert scan_evidence(tmp_path) == []
+
+
+class Lists(FakeProduct):
+    """Lists with integer ids, like many products: `GET /contacts/lists/{listId}` wants an integer."""
+
+    def api(self, request):
+        if request.headers.get("api-key") == KEY and request.method == "POST" and request.url.path == "/v3/lists":
+            return httpx.Response(201, json={"id": 3})
+        if request.headers.get("api-key") == KEY and request.url.path == "/v3/lists/3":
+            return httpx.Response(200, json={"id": 3, "name": "Newsletter", "folderId": 1})
+        return super().api(request)
+
+
+def test_a_new_integer_id_is_read_back_as_an_integer():
+    """A real run failed its own check: the new list id was sent as '3' to an integer path parameter."""
+    body = RequestBody(content={"application/json": {"type": "object", "properties": {"name": {"type": "string"}}}})
+    create = action("lists_create", "POST", "/lists", request_body=body)
+    list_id = Parameter(name="listId", location="path", required=True, schema={"type": "integer"})
+    get = action("lists_get", "GET", "/lists/{listId}", parameters=[list_id])
+    actions = [create, get]
+    request = RunRequest(inputs={"body": {"name": "Newsletter"}}, confirm=True)
+    record = execute("acme", 1, create, actions, executor(Lists()), request, sleep=lambda s: None)
+    assert record.verification.problems == []
+    assert record.status == "passed" and record.verification.action_id == "lists_get"
+    assert record.samples[1]["request"]["url"] == "https://api.acme.test/v3/lists/3"

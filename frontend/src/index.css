@@ -278,6 +278,7 @@ td.name strong { display: block; overflow: hidden; text-overflow: ellipsis; whit
 .approve { margin-left: 38px; border: 1px solid #fde68a; background: var(--warning-soft); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; max-width: 842px; }
 .toolcall.blocked { border-color: #fde68a; background: var(--warning-soft); }
 .methods { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.approve .plan { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
 .approve .refs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 .approve .refs li.warn { color: var(--danger); }
 .approve pre { background: var(--bg); max-height: 12rem; }

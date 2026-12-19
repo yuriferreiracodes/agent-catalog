@@ -22,7 +22,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 from pymongo.asynchronous.database import AsyncDatabase
 
-from agentcatalog.agent.grounding import ChatItems, Ref, check, problems
+from agentcatalog.agent.grounding import ChatItems, Ref, check, problems, summarize
 from agentcatalog.agent.tools import MAX_LOADED, META_TOOLS, action_tool, search, summary
 from agentcatalog.catalog.model import Action
 from agentcatalog.catalog.repository import CatalogRepository, NotFound
@@ -52,8 +52,9 @@ How to work:
    (for example a person's first name in the account's first-name attribute).
 6. Before a write, the app checks every id you send against what this chat has read. If it answers
    "blocked", fix the ids (read, or create the missing item) instead of sending the same call again.
-7. Call actions that change data directly. The app asks the user to approve them; do not ask in text first.
-   If the user declines, do not try again unless they ask.
+7. Before the first change of a request, call plan_writes once with every change in order, in plain words
+   and with names. Do not ask in text first: the app shows the plan and the user approves it once. Then call
+   the write actions directly. If the user declines, do not try again unless they ask.
 8. If an action fails, read the message, fix the inputs and try again, or explain the problem.
 9. At the end, say in a few short sentences what you did, and how the result was checked
    (the "check" field of each result). Name items as the results name them ("ids_used"), never as you expected.
@@ -71,12 +72,14 @@ class Pending(BaseModel):
     path: str
     inputs: dict[str, Any]
     refs: list[Ref] = Field(default_factory=list)  # the ids it sends, with names and warnings
+    summary: str = ""  # one plain line, built from the call
+    steps: list[str] = Field(default_factory=list)  # a plan (action_id "plan_writes"): the changes, in words
 
 
 class Step(BaseModel):
     """What the user sees: messages and every tool call with its outcome."""
 
-    kind: Literal["user", "assistant", "search", "load", "action", "declined", "blocked", "error"]
+    kind: Literal["user", "assistant", "search", "load", "action", "plan", "declined", "blocked", "error"]
     text: str = ""
     action_id: str | None = None
     outcome: str | None = None
@@ -102,6 +105,7 @@ class Chat(BaseModel):
     steps: list[Step] = Field(default_factory=list)
     waiting: Waiting | None = None
     blocked: list[str] = Field(default_factory=list)  # writes sent back once for bad ids
+    plan_approved: bool = False  # the user approved this request's plan: its writes run without a new click
 
 
 class ChatView(BaseModel):
@@ -182,6 +186,7 @@ class Agent:
     async def send(self, chat: Chat, text: str) -> None:
         if chat.waiting:
             await self._resolve(chat, approve=False, reason="the user wrote a new message instead of approving")
+        chat.plan_approved = False  # a plan covers one request only
         chat.messages.append({"role": "user", "content": text})
         chat.steps.append(Step(kind="user", text=text))
         await self._loop(chat)
@@ -241,6 +246,25 @@ class Agent:
             waiting.results[call_id] = _json({"actions": found})
         elif name == "use_actions":
             waiting.results[call_id] = self._use(chat, [str(i) for i in args.get("action_ids", [])])
+        elif name == "plan_writes":
+            steps = [str(s) for s in args.get("steps", []) if str(s).strip()]
+            if not steps:
+                waiting.results[call_id] = _json({"error": "a plan needs at least one step"})
+                return
+            waiting.pending.append(
+                Pending(
+                    call_id=call_id,
+                    action_id="plan_writes",
+                    name="Plan",
+                    effect="write",
+                    visibility="",
+                    method="",
+                    path="",
+                    inputs={},
+                    summary=f"{len(steps)} changes",
+                    steps=steps,
+                )
+            )
         elif (action := self.by_id.get(name)) is None:
             waiting.results[call_id] = _json({"error": f"unknown tool {name}: use search_actions"})
         elif action.requires_confirmation:
@@ -253,6 +277,10 @@ class Agent:
                     {"outcome": "blocked", "message": "not run, not shown to the user: fix the ids", "problems": found}
                 )
                 return
+            if chat.plan_approved and action.effect == "write" and not problems(refs):
+                # covered by the approved plan; a delete, or a call with a warning, still asks
+                waiting.results[call_id] = await self._run_action(chat, action, args, confirmed=True, refs=refs)
+                return
             waiting.pending.append(
                 Pending(
                     call_id=call_id,
@@ -264,6 +292,7 @@ class Agent:
                     path=action.path,
                     inputs=args,
                     refs=refs,
+                    summary=summarize(action.name, args, refs),
                 )
             )
         else:
@@ -286,7 +315,19 @@ class Agent:
         waiting = chat.waiting
         assert waiting is not None
         for item in waiting.pending:
-            if approve:
+            if item.action_id == "plan_writes":
+                chat.plan_approved = approve
+                chat.steps.append(
+                    Step(
+                        kind="plan" if approve else "declined",
+                        action_id="plan_writes",
+                        text=" / ".join(item.steps) if approve else reason,
+                    )
+                )
+                message = "approved: run these writes now, no need to ask again" if approve else f"{reason}: not run"
+                outcome = "approved" if approve else "declined"
+                waiting.results[item.call_id] = _json({"outcome": outcome, "message": message})
+            elif approve:
                 waiting.results[item.call_id] = await self._run_action(
                     chat, self.by_id[item.action_id], item.inputs, confirmed=True, refs=item.refs
                 )

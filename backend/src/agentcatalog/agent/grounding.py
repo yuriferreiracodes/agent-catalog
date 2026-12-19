@@ -162,3 +162,25 @@ def check(inputs: dict[str, Any], items: ChatItems, user_text: str) -> list[Ref]
 
 def problems(refs: list[Ref]) -> list[str]:
     return [r.warning for r in refs if r.warning]
+
+
+def summarize(action_name: str, inputs: dict[str, Any], refs: list[Ref]) -> str:
+    """One plain line for the approval card: the action and what it sends, ids as names.
+    Built from the call itself (not written by the model), so it is what will run."""
+    named = {(r.field, r.id): r for r in refs}
+    parts = []
+    for part in ("path", "body"):
+        values = inputs.get(part)
+        if not isinstance(values, dict):
+            continue
+        for key, value in values.items():
+            if ID_FIELD.search(key):
+                ids = value if isinstance(value, list) else [value]
+                shown = []
+                for v in ids:
+                    ref = named.get((key, str(v)))
+                    shown.append(f"{ref.name} ({v})" if ref and ref.name else str(v))
+                parts.append(f"{_noun(key) or key}: {', '.join(shown)}")
+            elif isinstance(value, str | int | float) and not isinstance(value, bool) and str(value):
+                parts.append(f"{key}: {value}")
+    return f"{action_name} · " + " · ".join(parts[:6]) if parts else action_name

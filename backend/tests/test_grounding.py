@@ -10,7 +10,7 @@ import httpx
 import pytest
 
 from agentcatalog.agent.chat import new_chat
-from agentcatalog.agent.grounding import ChatItems, check, problems, references
+from agentcatalog.agent.grounding import ChatItems, check, problems, references, summarize
 
 from .test_agent import ScriptedLLM, agent, call, catalog, say
 from .test_replay import KEY, FakeProduct
@@ -180,3 +180,87 @@ async def test_the_same_call_again_goes_to_the_user_with_the_warning():
     # the model is told which list it really used, by name
     used = llm.last_tool_results(4)[-1]["ids_used"]
     assert used == [{"field": "listIds", "id": "2", "name": "Sua primeira lista"}]
+
+
+# -- the approval card and the plan ---------------------------------------------------------
+
+
+def test_the_summary_says_what_will_run_with_names():
+    seen = items(read("a", {"folders": [{"id": 1, "name": "Your first folder"}]}))
+    inputs = {"body": {"name": "Newsletter", "folderId": 1}}
+    line = summarize("Create a list", inputs, check(inputs, seen, "Create the Newsletter list"))
+    assert line == "Create a list · name: Newsletter · folder: Your first folder (1)"
+
+
+def plan_script(*after):
+    return [
+        say(call("use_actions", {"action_ids": ["contacts_create", "contacts_get_lists"]})),
+        say(call("contacts_get_lists", {})),
+        say(call("plan_writes", {"steps": ["Create the contact eduardo@example.com in Newsletter"]}, "p1")),
+        *after,
+    ]
+
+
+class Newsletter(FakeProduct):
+    def api(self, request):
+        if request.url.path == "/v3/contacts/lists" and request.headers.get("api-key") == KEY:
+            return httpx.Response(200, json={"lists": [{"id": 7, "name": "Newsletter"}], "count": 1})
+        return super().api(request)
+
+
+RIGHT = {"body": {"email": "eduardo@example.com", "listIds": [7]}}
+
+
+@pytest.mark.anyio
+async def test_one_approval_for_the_whole_plan():
+    product = Newsletter()
+    llm = ScriptedLLM(*plan_script(say(call("contacts_create", RIGHT, "w1")), say(text="Done.")))
+    bot = agent(llm, product)
+    chat = new_chat("Acme", catalog(), llm.name)
+    await bot.send(chat, ASK)
+
+    plan = chat.waiting.pending[0]
+    assert plan.action_id == "plan_writes" and plan.steps == ["Create the contact eduardo@example.com in Newsletter"]
+    assert writes(product) == []  # nothing runs before the plan is approved
+    await bot.confirm(chat, approve=True)
+    assert chat.waiting is None and len(writes(product)) == 1  # the write ran without a second click
+    assert [s.kind for s in chat.steps if s.kind in ("plan", "action")] == ["action", "plan", "action"]
+
+
+@pytest.mark.anyio
+async def test_an_approved_plan_still_stops_a_wrong_id():
+    product = OneList()
+    llm = ScriptedLLM(*plan_script(say(call("contacts_create", WRONG, "w1")), say(text="No Newsletter list.")))
+    bot = agent(llm, product)
+    chat = new_chat("Acme", catalog(), llm.name)
+    await bot.send(chat, ASK)
+    await bot.confirm(chat, approve=True)
+    assert writes(product) == [] and any(s.kind == "blocked" for s in chat.steps)
+
+
+@pytest.mark.anyio
+async def test_a_plan_covers_one_request_only():
+    product = Newsletter()
+    llm = ScriptedLLM(
+        *plan_script(say(call("contacts_create", RIGHT, "w1")), say(text="Done.")),
+        say(call("contacts_create", {"body": {"email": "ana@example.com", "listIds": [7]}}, "w2")),
+    )
+    bot = agent(llm, product)
+    chat = new_chat("Acme", catalog(), llm.name)
+    await bot.send(chat, ASK)
+    await bot.confirm(chat, approve=True)
+    await bot.send(chat, "Also add Ana (ana@example.com) to the Newsletter list")
+    assert chat.waiting.pending[0].action_id == "contacts_create"  # a new request asks again
+    assert chat.waiting.pending[0].summary.startswith("contacts create · email: ana@example.com")
+
+
+@pytest.mark.anyio
+async def test_a_declined_plan_runs_nothing():
+    product = Newsletter()
+    llm = ScriptedLLM(*plan_script(say(text="OK, I did not change anything.")))
+    bot = agent(llm, product)
+    chat = new_chat("Acme", catalog(), llm.name)
+    await bot.send(chat, ASK)
+    await bot.confirm(chat, approve=False)
+    assert writes(product) == [] and not chat.plan_approved
+    assert llm.last_tool_results(3)[-1]["outcome"] == "declined"

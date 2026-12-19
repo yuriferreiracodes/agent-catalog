@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Bot, CircleX, Hand, ShieldAlert, LoaderCircle, MessageSquare, Plus, Search, Send, ShieldCheck, User, Wrench, Zap } from 'lucide-react'
+import { Bot, CircleX, Hand, ListChecks, ShieldAlert, LoaderCircle, MessageSquare, Plus, Search, Send, ShieldCheck, User, Wrench, Zap } from 'lucide-react'
 import { api, errorText } from './api'
 import type { Workspace } from './App'
 import { routeLabel } from './format'
@@ -8,7 +8,7 @@ import { ReplayById } from './ReplayView'
 import { Badge, Empty, ErrorAlert, MethodBadge, PageHead, ReplayBadge, VisibilityBadge } from './ui'
 
 type Step = {
-  kind: 'user' | 'assistant' | 'search' | 'load' | 'action' | 'declined' | 'blocked' | 'error'
+  kind: 'user' | 'assistant' | 'search' | 'load' | 'action' | 'plan' | 'declined' | 'blocked' | 'error'
   text: string
   action_id: string | null
   outcome: string | null
@@ -27,6 +27,8 @@ type Pending = {
   path: string
   inputs: Record<string, unknown>
   refs: Ref[]
+  summary: string
+  steps: string[]
 }
 type Ref = { field: string; id: string; name: string | null; warning: string | null }
 type ChatView = { id: string; product: string; model: string; loaded: string[]; steps: Step[]; pending: Pending[] }
@@ -107,6 +109,14 @@ function StepView({ step, product }: { step: Step; product: string }) {
         <div className="toolcall declined">
           <div className="line">
             <Hand size={14} /> <code>{step.action_id}</code> not run: {step.text}
+          </div>
+        </div>
+      )
+    case 'plan':
+      return (
+        <div className="toolcall">
+          <div className="line">
+            <ListChecks size={14} /> <span className="muted">Plan approved:</span> {step.text}
           </div>
         </div>
       )
@@ -232,10 +242,22 @@ export default function Chat({ ws }: { ws: Workspace }) {
                 {chat.pending.length > 0 && (
                   <div className="approve" role="alertdialog" aria-label="Approval needed">
                     <strong>
-                      Approve {chat.pending.length === 1 ? 'this action' : `these ${chat.pending.length} actions`}? They change data in your
-                      account.
+                      {chat.pending.some((p) => p.steps.length > 0)
+                        ? 'Approve this plan? The changes below run one after the other, without asking again.'
+                        : `Approve ${chat.pending.length === 1 ? 'this action' : `these ${chat.pending.length} actions`}? They change data in your account.`}
                     </strong>
-                    {chat.pending.map((p) => (
+                    {chat.pending
+                      .filter((p) => p.steps.length > 0)
+                      .map((p) => (
+                        <ol key={p.call_id} className="plan">
+                          {p.steps.map((s, i) => (
+                            <li key={i}>{s}</li>
+                          ))}
+                        </ol>
+                      ))}
+                    {chat.pending
+                      .filter((p) => p.steps.length === 0)
+                      .map((p) => (
                       <div key={p.call_id} className="stack tight">
                         <div className="row">
                           <VisibilityBadge value={p.visibility} />
@@ -245,9 +267,11 @@ export default function Chat({ ws }: { ws: Workspace }) {
                             <span className="wrap-any">{p.path}</span>
                           </span>
                         </div>
-                        {p.refs.length > 0 && (
+                        {p.refs.some((r) => r.warning) && (
                           <ul className="refs">
-                            {p.refs.map((r) => (
+                            {p.refs
+                              .filter((r) => r.warning)
+                              .map((r) => (
                               <li key={`${r.field}:${r.id}`} className={r.warning ? 'warn' : undefined}>
                                 <code>
                                   {r.field} {r.id}
@@ -258,7 +282,11 @@ export default function Chat({ ws }: { ws: Workspace }) {
                             ))}
                           </ul>
                         )}
-                        <pre>{JSON.stringify(p.inputs, null, 2)}</pre>
+                        {p.summary && <div>{p.summary}</div>}
+                        <details>
+                          <summary className="small muted">Request details</summary>
+                          <pre>{JSON.stringify(p.inputs, null, 2)}</pre>
+                        </details>
                       </div>
                     ))}
                     <div className="row">

@@ -118,10 +118,11 @@ async def test_fresh_agent_finds_actions_asks_before_writing_runs_and_checks(pro
     assert [m["role"] for m in chat.messages] == ["system"]  # fresh: nothing from discovery
     await bot.send(chat, "Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list")
 
-    # only the two meta tools at first; the loaded actions became tools afterwards
-    assert llm.tool_names(0) == ["search_actions", "use_actions"]
-    assert llm.tool_names(2) == ["search_actions", "use_actions", "contacts_create", "contacts_get_lists"]
-    create_tool = llm.seen[2][1][2]["function"]
+    # only the meta tools at first; the loaded actions became tools afterwards
+    meta_tools = ["search_actions", "use_actions", "plan_writes"]
+    assert llm.tool_names(0) == meta_tools
+    assert llm.tool_names(2) == [*meta_tools, "contacts_create", "contacts_get_lists"]
+    create_tool = llm.seen[2][1][3]["function"]
     assert create_tool["parameters"]["properties"]["body"]["required"] == ["email"]
     assert "approves" in create_tool["description"]
     found = llm.last_tool_results(1)

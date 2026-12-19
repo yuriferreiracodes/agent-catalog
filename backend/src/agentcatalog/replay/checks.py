@@ -99,8 +99,20 @@ def _read_back(action: Action, actions: list[Action], shape: str) -> Action | No
     return None
 
 
-def _rename(values: list[Any], names: list[str]) -> dict[str, Any]:
-    return dict(zip(names, values, strict=False))
+def _typed(action: Action, name: str, value: Any) -> Any:
+    """A path value in the type the read action declares: `listId` is an integer in one
+    product, `{id}` a string in another. A wrong type fails our own input check."""
+    kind = next((p.schema_.get("type") for p in action.parameters if p.location == "path" and p.name == name), None)
+    text = str(value)
+    if kind == "integer" and re.fullmatch(r"-?\d+", text):
+        return int(text)
+    if kind == "number" and re.fullmatch(r"-?\d+(\.\d+)?", text):
+        return float(text)
+    return text  # a string, or no type: path values are text in a URL
+
+
+def _rename(target: Action, values: list[Any], names: list[str]) -> dict[str, Any]:
+    return {name: _typed(target, name, value) for name, value in zip(names, values, strict=False)}
 
 
 def suggest_check(action: Action, inputs: dict[str, Any], result: Result, actions: list[Action]) -> Check | None:
@@ -115,10 +127,10 @@ def suggest_check(action: Action, inputs: dict[str, Any], result: Result, action
         if target is None or new_id is None:
             return None
         names = _path_params(target.path)
-        values = [*path_values, str(new_id)]  # path values are text in a URL
+        values = [*path_values, new_id]
         return Check(
             action_id=target.id,
-            inputs={"path": _rename(values, names)},
+            inputs={"path": _rename(target, values, names)},
             route=result.route,
             contains=_sent_values(inputs),
             reason=f"the new item ({new_id}) can be read back with {target.id}",
@@ -126,7 +138,7 @@ def suggest_check(action: Action, inputs: dict[str, Any], result: Result, action
     target = _read_back(action, actions, shape)
     if target is None or None in path_values:
         return None
-    check_inputs = {"path": _rename(path_values, _path_params(target.path))}
+    check_inputs = {"path": _rename(target, path_values, _path_params(target.path))}
     if action.method == "DELETE":
         return Check(
             action_id=target.id, inputs=check_inputs, route=result.route, status=404, reason="the item is gone"
