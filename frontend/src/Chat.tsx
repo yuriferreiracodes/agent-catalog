@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { api, errorText } from './api'
+import { ReplayById } from './ReplayView'
 
 type Step = {
   kind: 'user' | 'assistant' | 'search' | 'load' | 'action' | 'declined' | 'error'
@@ -23,11 +24,11 @@ type Pending = {
   inputs: Record<string, unknown>
 }
 type ChatView = { id: string; product: string; model: string; loaded: string[]; steps: Step[]; pending: Pending[] }
-type CatalogVersion = { product: string }
 
 const EXAMPLE = 'Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list'
 
 function StepLine({ step, product }: { step: Step; product: string }) {
+  const [open, setOpen] = useState(false)
   switch (step.kind) {
     case 'user':
       return <p className="bubble user">{step.text}</p>
@@ -43,7 +44,7 @@ function StepLine({ step, product }: { step: Step; product: string }) {
       return <p className="tool bad">⚠ {step.text}</p>
     case 'action':
       return (
-        <p className="tool">
+        <div className="tool">
           <span className={step.status === 'passed' ? 'good' : step.status === 'unverified' ? 'muted' : 'bad'}>
             ▶ {step.action_id}
           </span>{' '}
@@ -54,29 +55,29 @@ function StepLine({ step, product }: { step: Step; product: string }) {
           {step.replay_id && (
             <>
               {' '}
-              · <a href={`/api/replays/${product}/${step.replay_id}`} target="_blank" rel="noreferrer">evidence</a>
+              ·{' '}
+              <button type="button" className="link" onClick={() => setOpen(!open)}>
+                {open ? 'hide result' : 'show result'}
+              </button>
             </>
           )}
-        </p>
+          {open && step.replay_id && <ReplayById product={product} id={step.replay_id} />}
+        </div>
       )
   }
 }
 
-export default function Chat() {
-  const [product, setProduct] = useState<string | null>(null)
+export default function Chat({ product }: { product: string | null }) {
   const [chat, setChat] = useState<ChatView | null>(null)
   const [text, setText] = useState(EXAMPLE)
   const [busy, setBusy] = useState(false)
+  const [sending, setSending] = useState<string | null>(null) // shown at once, before the agent answers
   const [error, setError] = useState<string | null>(null)
   const end = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    api<CatalogVersion[]>('/api/catalogs')
-      .then((found) => setProduct(found[0]?.product ?? null))
-      .catch((e: unknown) => setError(errorText(e)))
-  }, [])
-
-  useEffect(() => end.current?.scrollIntoView({ block: 'nearest' }), [chat])
+    void end.current?.scrollIntoView({ block: 'nearest' })
+  }, [chat, sending])
 
   async function call(work: () => Promise<ChatView>) {
     setBusy(true)
@@ -87,6 +88,7 @@ export default function Chat() {
       setError(errorText(e))
     } finally {
       setBusy(false)
+      setSending(null)
     }
   }
 
@@ -97,6 +99,7 @@ export default function Chat() {
     if (!chat || !text.trim()) return
     const message = text
     setText('')
+    setSending(message)
     void call(() => api<ChatView>(`/api/chats/${chat.id}/messages`, { method: 'POST', body: JSON.stringify({ text: message }) }))
   }
 
@@ -151,7 +154,8 @@ export default function Chat() {
               </div>
             </div>
           )}
-          {busy && <p className="muted">The agent is working…</p>}
+          {sending && <p className="bubble user">{sending}</p>}
+          {busy && <p className="muted working">The agent is working…</p>}
           <div ref={end} />
           <form className="row" onSubmit={send}>
             <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Ask the agent" disabled={busy} />

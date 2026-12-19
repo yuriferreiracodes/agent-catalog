@@ -31,13 +31,41 @@ class NothingFound(RuntimeError):
     pass
 
 
+WEB_APP_HINTS = {"same_as", "calls_seen", "sent_during_capture", "headers_seen"}
+
+
+def web_app_side(action: Action) -> Action | None:
+    """The private half of a `both` action: the web app's own endpoint and its capture,
+    pointing (`same_as`) to the public action, so `classify` folds it in again."""
+    endpoint = action.replay_hints.get("private_endpoint")
+    captures = [s for s in action.sources if s.kind == "capture"]
+    if action.visibility != "both" or not endpoint or not captures:
+        return None
+    hints = {k: v for k, v in action.replay_hints.items() if k in WEB_APP_HINTS}
+    return action.model_copy(
+        update={
+            "visibility": "private",
+            "base_url": endpoint["base_url"],
+            "path": endpoint["path"],
+            "auth": ["session"],
+            "sources": captures,
+            "replay_hints": {**hints, "same_as": action.id},
+            "parameters": [],
+            "request_body": None,
+            "responses": {},
+        }
+    )
+
+
 async def known_private_actions(catalog: CatalogRepository, product: str) -> list[Action]:
-    """Private actions of the current version, so a new public discovery keeps them."""
+    """What the web app showed us in the current version (private actions, and the web app
+    half of `both` actions), so a new public discovery keeps them."""
     try:
         _, actions = await catalog.load_all(product)
     except NotFound:
         return []
-    return [a for a in actions if a.visibility == "private"]
+    private = [a for a in actions if a.visibility == "private"]
+    return private + [side for a in actions if (side := web_app_side(a)) is not None]
 
 
 async def verify_version(

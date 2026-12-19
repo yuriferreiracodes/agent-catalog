@@ -4,7 +4,7 @@ An AI-powered system that discovers public APIs and private product actions, val
 
 Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system used to develop and test it.
 
-> Status: work in progress. Public discovery, verification, account connection, private discovery, the action executor (replay) and the chat agent work; the full UI and the final delivery are next.
+> Status: work in progress. Public discovery, verification, account connection, private discovery, the action executor (replay), the chat agent and the web UI work; the final end-to-end delivery is next.
 
 ## How it works (so far)
 
@@ -15,6 +15,24 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 4. **Private discovery** (see below): records the signed-in web app's own network calls and turns them into `private` actions (or marks public ones `both`), with a redacted capture for each one in `evidence/`.
 
 Current result for Brevo: 324/324 documented operations, 100% exact, 0 mismatches, 0 duplicates ([report](catalog/brevo/verification/report.md)); 45 private actions from the web app and 17 public actions the web app also uses (`both`), named and classified by an LLM, each with a redacted capture.
+
+## Web UI
+
+Everything can be done in the browser (http://localhost:5173 with Docker). The page is in the URL (`#/catalog`), so reload and back work.
+
+| Page | What you can do |
+| --- | --- |
+| **Overview** | API, MongoDB and connection status; actions per label (public / both / private); **coverage of the public API** from the independent verifier (coverage, exact matches, mismatches, missing/extra, duplicates, per category) with **Verify now**; how many actions were **run for real** (passed / failed / unverified / not run per label) and the latest runs. |
+| **Connect** | Find the product's login methods; connect an API key and/or a browser session (tested before it is saved, encrypted, masked). |
+| **Discovery** | **Start discovery** (public, from the product URL or a spec URL) and **private discovery** (AI-guided or follow links with your session, or a HAR upload). Both show **live progress** (Server-Sent Events) and the result. |
+| **Catalog** | All actions with **Public / Private / Both** filters (with counts), search, effect and last-run filters. Click an action: the call, parameters, request and response schemas, sources, the web app endpoint of `both` actions, its last run with the evidence, and **Run this action** (inputs prefilled with the required fields, route for `both`, a checkbox to confirm writes) with the result: outcome, check in the product, schema notes, redacted request and answer. |
+| **Chat agent** | New chat (fresh agent); every search, loaded tool and action run is shown, with **show result** for the evidence; writes wait in an **Approve and run / Decline** box. |
+
+| Overview | Catalog |
+| --- | --- |
+| ![Overview](docs/screenshots/overview.png) | ![Catalog](docs/screenshots/catalog.png) |
+| **Discovery (live progress)** | **Chat agent** |
+| ![Discovery](docs/screenshots/discovery.png) | ![Chat](docs/screenshots/chat.png) |
 
 ## Connect your account
 
@@ -193,6 +211,7 @@ npm run dev                                         # UI on :5173
 | `GET` | `/api/catalogs/{product}/versions` | All versions of a product. |
 | `GET` | `/api/catalogs/{product}/actions?visibility=&q=&version=` | Search actions (filter by public/private/both, text search). |
 | `GET` | `/api/catalogs/{product}/actions/{id}` | One full action with its schemas. |
+| `GET` | `/api/catalogs/{product}/actions/{id}/inputs` | The action's input JSON Schema and a skeleton with the required fields (for the run form). |
 | `POST` | `/api/catalogs/{product}/verifications?version=` | Compare a version with the official spec now; saves and returns the report. |
 | `GET` | `/api/catalogs/{product}/verifications/latest` | Latest report (also made at the end of every discovery run). |
 | `GET` | `/api/connections/options?product_url=` | Login methods for a product: API methods and the browser login page. |

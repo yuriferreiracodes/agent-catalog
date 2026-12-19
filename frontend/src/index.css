@@ -4,7 +4,7 @@
   background: #f6f7f9;
 }
 body { margin: 0; }
-.page { max-width: 720px; margin: 48px auto; padding: 0 16px; }
+.page { max-width: 1040px; margin: 24px auto 48px; padding: 0 16px; }
 .card { background: #fff; border: 1px solid #e3e6ea; border-radius: 8px; padding: 16px 20px; }
 .muted { color: #5f6670; }
 .good { color: #1a7f37; }
@@ -62,3 +62,28 @@ table.actions td {
 .tool { margin: 0; font-size: 13px; }
 .approve { border: 1px solid #e0b000; background: #fffbea; border-radius: 8px; padding: 10px 12px; }
 .approve pre { margin: 4px 0 0; font-size: 12px; background: #fff; padding: 6px; border-radius: 4px; overflow: auto; }
+
+.top { display: flex; gap: 20px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #e3e6ea; position: sticky; top: 0; z-index: 1; flex-wrap: wrap; }
+.top nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.top nav a { padding: 6px 10px; border-radius: 6px; color: #1c1f24; text-decoration: none; }
+.top nav a.active { background: #1c1f24; color: #fff; }
+.top > .muted { margin-left: auto; font-size: 14px; }
+.chip { background: #fff; color: #1c1f24; border-color: #c9ced6; border-radius: 999px; }
+.chip.active { background: #1c1f24; color: #fff; border-color: #1c1f24; }
+table.clickable tbody tr { cursor: pointer; }
+table.clickable tbody tr:hover, tr.selected { background: #f0f2f5; }
+.detail { border: 1px solid #c9ced6; border-radius: 8px; padding: 12px 16px; margin: 12px 0; background: #fcfcfd; }
+.description { white-space: pre-wrap; max-height: 14rem; overflow: auto; font-size: 14px; margin: 0; }
+pre { font-size: 12px; background: #f6f7f9; padding: 8px; border-radius: 6px; overflow: auto; max-height: 24rem; }
+.replay { border-left: 3px solid #c9ced6; padding: 6px 10px; margin: 6px 0; font-size: 14px; background: #fff; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.stat { display: flex; flex-direction: column; min-width: 120px; padding: 8px 12px; border: 1px solid #e3e6ea; border-radius: 8px; }
+.stat .value { font-size: 22px; font-weight: 600; }
+.stat .muted { font-size: 12px; }
+.bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #eee; }
+.bar .seg.public { background: #9aa5b1; }
+.bar .seg.both { background: #2f9e57; }
+.bar .seg.private { background: #d64545; }
+.tag.public { background: #eef0f3; }
+ul.plain { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+button.link { background: none; border: none; padding: 0; color: #2457c5; text-decoration: underline; cursor: pointer; font-size: inherit; }

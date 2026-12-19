@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 from agentcatalog.api.app import create_app
 from agentcatalog.api.deps import get_discover, get_fetch_official
+from agentcatalog.catalog.model import Source
 from agentcatalog.discovery.openapi_extract import merge_public
 from agentcatalog.discovery.spec_finder import FoundSpec
 
@@ -126,6 +127,33 @@ def test_private_actions_survive_a_new_public_discovery(api, mongo_settings):
         assert run["result"]["counts"] == {"total": 5, "public": 4, "private": 1}
         # private actions are not compared with the public spec
         assert run["result"]["verification_ok"] is True
+
+
+def test_both_actions_stay_both_after_a_new_public_discovery(api):
+    with api() as client:
+        start(client)
+        repo = client.app.state.catalog
+        _, actions = client.portal.call(repo.load_all, "acme")
+        first = actions[0]
+        both = first.model_copy(
+            update={
+                "visibility": "both",
+                "sources": [*first.sources, Source(kind="capture", ref="evidence/acme/captures/web_list.json")],
+                "replay_hints": {
+                    "calls_seen": 3,
+                    "same_as": first.id,
+                    "private_endpoint": {"base_url": "https://app.acme.test", "path": "/web/list"},
+                },
+            }
+        )
+        client.portal.call(repo.save, acme_meta(), [both, *actions[1:]], "manual")
+        run = start(client)  # the spec alone knows nothing about the web app
+        assert run["result"]["counts"] == {"total": 4, "public": 3, "both": 1}
+        kept = client.get(f"/api/catalogs/acme/actions/{first.id}").json()
+        assert kept["replay_hints"]["private_endpoint"] == {"base_url": "https://app.acme.test", "path": "/web/list"}
+        assert [s["kind"] for s in kept["sources"]] == ["openapi", "capture"]
+        again = start(client)
+        assert again["result"]["new_version"] is False  # stable: no new version for the same content
 
 
 @pytest.mark.parametrize(
