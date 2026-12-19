@@ -1,0 +1,54 @@
+{
+  "id": "get_conversions_goals_config",
+  "name": "Get conversions goals config",
+  "description": "Web app call GET /conversions-goals/config (named by rules, not reviewed by an LLM).",
+  "category": "conversions_goals",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://conversions-backend.brevo.com",
+  "path": "/conversions-goals/config",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "user_type": {
+              "type": "string"
+            },
+            "excluded_conversion_user": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "excluded_conversion_user",
+            "user_type"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_conversions_goals_config.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

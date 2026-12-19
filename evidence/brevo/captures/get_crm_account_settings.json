@@ -1,0 +1,87 @@
+{
+  "action_id": "get_crm_account_settings",
+  "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/account-settings",
+  "captured_at": "2026-12-19T02:33:00+00:00",
+  "origin": "explore",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://crm-backend-api.brevo.com/crm/backend/account-settings",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "ID": "***",
+          "attributes": [],
+          "account": "***",
+          "LastAssignedAt": "0001-01-01T00:00:00Z",
+          "NotificationSettings": {
+            "ContactAssignedNotification": false,
+            "TaskAssignedNotification": false,
+            "TaskEmailNotification": false,
+            "TaskPushNotification": false,
+            "WeeklyTasksReport": false,
+            "DailyTasksReport": false,
+            "WeeklyTasksReportTimeShift": 0
+          },
+          "welcomeDone": false,
+          "companyAttributesListView": [
+            "***",
+            "***",
+            "***",
+            "... 1 more"
+          ],
+          "companyAttributesPageView": null,
+          "dealCardView": null,
+          "dealAttributesPageView": null,
+          "dealAttributesListView": null,
+          "taskAttributesListView": null,
+          "salesStepper": {
+            "watchVideo": false,
+            "adaptPipeline": false,
+            "dealCreate": false,
+            "taskCreate": false,
+            "salesAutomation": false,
+            "reports": false,
+            "inviteUsers": false,
+            "doNotShow": false
+          },
+          "dealAttributesNewPageView": null,
+          "companyAttributesNewPageView": null,
+          "importHubDone": false,
+          "componentGroupOrder": [
+            {
+              "objectType": "companies",
+              "groupOrder": [
+                "***"
+              ]
+            },
+            {
+              "objectType": "deal",
+              "groupOrder": [
+                "***"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

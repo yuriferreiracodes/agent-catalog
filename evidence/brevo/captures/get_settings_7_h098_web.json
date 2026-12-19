@@ -1,0 +1,456 @@
+{
+  "action_id": "get_settings_7_h098_web",
+  "endpoint": "GET https://fsrelay.brevo.com/s/settings/7H098/v1/web",
+  "captured_at": "2026-12-19T02:33:00+00:00",
+  "origin": "explore",
+  "calls_seen": 18,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://fsrelay.brevo.com/s/settings/7H098/v1/web",
+        "headers": {
+          "accept": "*/*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "AjaxWatches": [],
+          "BehaviorSignalSettings": {
+            "ElementBlocks": [
+              {
+                "Selector": "body.page__body div#root div div.childAppContent div div.false.page__strut main.page__content div#content.campaign-page-content div.row div span div#mappingData div.text-center div.text-left button#co...",
+                "Signals": [
+                  2
+                ]
+              },
+              {
+                "Selector": "div#__next main#page-content div div div div div button.false.marketing-button.undefined[data-testid=\"marketing-button\"][type=\"button\"]",
+                "Signals": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "Selector": "div.fulHeight div div div.editor div.editorSectionGroup.editorSectionGroup__sibdebarOpen aside.editorSection.editorSection-left div.editorSection-left__inner div.editorSection-left__settings app-node-...",
+                "Signals": [
+                  1,
+                  2
+                ]
+              },
+              "... 15 more"
+            ]
+          },
+          "Domains": {
+            "OnlyKnownDomains": false
+          },
+          "ElementBlocks": [
+            {
+              "Selector": "input[type=password]",
+              "Consent": false,
+              "Type": 1,
+              "GroupId": 0
+            },
+            {
+              "Selector": "[autocomplete=\"cc-name\"]",
+              "Consent": false,
+              "Type": 1,
+              "GroupId": 0
+            },
+            {
+              "Selector": "[autocomplete=\"cc-given-name\"]",
+              "Consent": false,
+              "Type": 1,
+              "GroupId": 0
+            },
+            "... 21 more"
+          ],
+          "NamedElementBlocks": [
+            {
+              "Name": "***",
+              "Consent": false,
+              "BlockType": 1,
+              "Platforms": [
+                1,
+                2,
+                3
+              ],
+              "TargetedSelectorsForCapture": [
+                {
+                  "Selector": "input[type=password]",
+                  "Platforms": null,
+                  "MinVersion": null,
+                  "MaxVersion": null
+                }
+              ],
+              "GroupId": 0
+            },
+            {
+              "Name": "***",
+              "Consent": false,
+              "BlockType": 1,
+              "Platforms": [
+                1,
+                2,
+                3
+              ],
+              "TargetedSelectorsForCapture": [
+                {
+                  "Selector": "[autocomplete=\"cc-name\"]",
+                  "Platforms": null,
+                  "MinVersion": null,
+                  "MaxVersion": null
+                }
+              ],
+              "GroupId": 0
+            },
+            {
+              "Name": "***",
+              "Consent": false,
+              "BlockType": 1,
+              "Platforms": [
+                1,
+                2,
+                3
+              ],
+              "TargetedSelectorsForCapture": [
+                {
+                  "Selector": "[autocomplete=\"cc-given-name\"]",
+                  "Platforms": null,
+                  "MinVersion": null,
+                  "MaxVersion": null
+                }
+              ],
+              "GroupId": 0
+            },
+            "... 21 more"
+          ],
+          "ElementDeferreds": [],
+          "ElementKeeps": null,
+          "ElementWatches": [
+            {
+              "Selector": "[id=\"ai_tab_nav\"]"
+            },
+            {
+              "Selector": "body.page__body div#root div div.childAppContent div div.false.page__strut main.page__content section.content__body section.false.flex.justify-content-space-between a#contImp__import-options__option-c..."
+            },
+            {
+              "Selector": "body.page__body div#root div div div.childAppContent div.page__strut main.page__content div div.outerContainer div div.contactDetail_body div.contact_detail_container div div div.overViewContainer div"
+            },
+            "... 60 more"
+          ],
+          "OrgSettings": {
+            "AttributeBlocklist": [
+              {
+                "Target": 0,
+                "Tag": "*",
+                "Name": "***",
+                "Action": 2
+              },
+              {
+                "Target": 0,
+                "Tag": "iframe",
+                "Name": "***",
+                "Action": 0
+              },
+              {
+                "Target": 0,
+                "Tag": "frame",
+                "Name": "***",
+                "Action": 2
+              },
+              "... 23 more"
+            ],
+            "HttpRequestHeadersAllowlist": [
+              "a-im",
+              "accept",
+              "accept-charset",
+              "... 39 more"
+            ],
+            "HttpResponseHeadersAllowlist": [
+              "access-control-allow-origin",
+              "***",
+              "access-control-expose-headers",
+              "... 54 more"
+            ],
+            "MaxAjaxPayloadLength": 16384,
+            "MaxConsoleLogPerPage": 1024,
+            "MaxPagesPerSession": "***",
+            "MaxPerfMarksPerPage": 16384,
+            "MaxUrlLength": 2048,
+            "RecordPerformanceResourceImg": true,
+            "RecordPerformanceResourceTiming": true,
+            "UrlPathBlocklist": [],
+            "UrlPrivacyConfig": [
+              {
+                "Exclude": {
+                  "Hash": [
+                    {
+                      "Expression": "#access_token.*"
+                    }
+                  ],
+                  "QueryParam": [
+                    {
+                      "Expression": "(password.*=)(.*)"
+                    },
+                    {
+                      "Expression": "(token.*=)(.*)"
+                    },
+                    {
+                      "Expression": "^(code=)(.*)"
+                    },
+                    "... 1 more"
+                  ]
+                }
+              }
+            ],
+            "UrlQueryStringBlocklist": [
+              "(password.*=)(.*)",
+              "(token.*=)(.*)",
+              "^(code=)(.*)",
+              "... 1 more"
+            ]
+          },
+          "UrlKeeps": null,
+          "DwellTime": 0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://fsrelay.brevo.com/s/settings/7H098/v1/web",
+        "headers": {
+          "accept": "*/*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "AjaxWatches": [],
+          "BehaviorSignalSettings": {
+            "ElementBlocks": [
+              {
+                "Selector": "body.page__body div#root div div.childAppContent div div.false.page__strut main.page__content div#content.campaign-page-content div.row div span div#mappingData div.text-center div.text-left button#co...",
+                "Signals": [
+                  2
+                ]
+              },
+              {
+                "Selector": "div#__next main#page-content div div div div div button.false.marketing-button.undefined[data-testid=\"marketing-button\"][type=\"button\"]",
+                "Signals": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "Selector": "div.fulHeight div div div.editor div.editorSectionGroup.editorSectionGroup__sibdebarOpen aside.editorSection.editorSection-left div.editorSection-left__inner div.editorSection-left__settings app-node-...",
+                "Signals": [
+                  1,
+                  2
+                ]
+              },
+              "... 15 more"
+            ]
+          },
+          "Domains": {
+            "OnlyKnownDomains": false
+          },
+          "ElementBlocks": [
+            {
+              "Selector": "input[type=password]",
+              "Consent": false,
+              "Type": 1,
+              "GroupId": 0
+            },
+            {
+              "Selector": "[autocomplete=\"cc-name\"]",
+              "Consent": false,
+              "Type": 1,
+              "GroupId": 0
+            },
+            {
+              "Selector": "[autocomplete=\"cc-given-name\"]",
+              "Consent": false,
+              "Type": 1,
+              "GroupId": 0
+            },
+            "... 21 more"
+          ],
+          "NamedElementBlocks": [
+            {
+              "Name": "***",
+              "Consent": false,
+              "BlockType": 1,
+              "Platforms": [
+                1,
+                2,
+                3
+              ],
+              "TargetedSelectorsForCapture": [
+                {
+                  "Selector": "input[type=password]",
+                  "Platforms": null,
+                  "MinVersion": null,
+                  "MaxVersion": null
+                }
+              ],
+              "GroupId": 0
+            },
+            {
+              "Name": "***",
+              "Consent": false,
+              "BlockType": 1,
+              "Platforms": [
+                1,
+                2,
+                3
+              ],
+              "TargetedSelectorsForCapture": [
+                {
+                  "Selector": "[autocomplete=\"cc-name\"]",
+                  "Platforms": null,
+                  "MinVersion": null,
+                  "MaxVersion": null
+                }
+              ],
+              "GroupId": 0
+            },
+            {
+              "Name": "***",
+              "Consent": false,
+              "BlockType": 1,
+              "Platforms": [
+                1,
+                2,
+                3
+              ],
+              "TargetedSelectorsForCapture": [
+                {
+                  "Selector": "[autocomplete=\"cc-given-name\"]",
+                  "Platforms": null,
+                  "MinVersion": null,
+                  "MaxVersion": null
+                }
+              ],
+              "GroupId": 0
+            },
+            "... 21 more"
+          ],
+          "ElementDeferreds": [],
+          "ElementKeeps": null,
+          "ElementWatches": [
+            {
+              "Selector": "[id=\"ai_tab_nav\"]"
+            },
+            {
+              "Selector": "body.page__body div#root div div.childAppContent div div.false.page__strut main.page__content section.content__body section.false.flex.justify-content-space-between a#contImp__import-options__option-c..."
+            },
+            {
+              "Selector": "body.page__body div#root div div div.childAppContent div.page__strut main.page__content div div.outerContainer div div.contactDetail_body div.contact_detail_container div div div.overViewContainer div"
+            },
+            "... 60 more"
+          ],
+          "OrgSettings": {
+            "AttributeBlocklist": [
+              {
+                "Target": 0,
+                "Tag": "*",
+                "Name": "***",
+                "Action": 2
+              },
+              {
+                "Target": 0,
+                "Tag": "iframe",
+                "Name": "***",
+                "Action": 0
+              },
+              {
+                "Target": 0,
+                "Tag": "frame",
+                "Name": "***",
+                "Action": 2
+              },
+              "... 23 more"
+            ],
+            "HttpRequestHeadersAllowlist": [
+              "a-im",
+              "accept",
+              "accept-charset",
+              "... 39 more"
+            ],
+            "HttpResponseHeadersAllowlist": [
+              "access-control-allow-origin",
+              "***",
+              "access-control-expose-headers",
+              "... 54 more"
+            ],
+            "MaxAjaxPayloadLength": 16384,
+            "MaxConsoleLogPerPage": 1024,
+            "MaxPagesPerSession": "***",
+            "MaxPerfMarksPerPage": 16384,
+            "MaxUrlLength": 2048,
+            "RecordPerformanceResourceImg": true,
+            "RecordPerformanceResourceTiming": true,
+            "UrlPathBlocklist": [],
+            "UrlPrivacyConfig": [
+              {
+                "Exclude": {
+                  "Hash": [
+                    {
+                      "Expression": "#access_token.*"
+                    }
+                  ],
+                  "QueryParam": [
+                    {
+                      "Expression": "(password.*=)(.*)"
+                    },
+                    {
+                      "Expression": "(token.*=)(.*)"
+                    },
+                    {
+                      "Expression": "^(code=)(.*)"
+                    },
+                    "... 1 more"
+                  ]
+                }
+              }
+            ],
+            "UrlQueryStringBlocklist": [
+              "(password.*=)(.*)",
+              "(token.*=)(.*)",
+              "^(code=)(.*)",
+              "... 1 more"
+            ]
+          },
+          "UrlKeeps": null,
+          "DwellTime": 0
+        }
+      }
+    }
+  ]
+}

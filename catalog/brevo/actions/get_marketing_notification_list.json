@@ -1,0 +1,81 @@
+{
+  "id": "get_marketing_notification_list",
+  "name": "Get marketing notification list",
+  "description": "Web app call GET /marketing/notification-list (named by rules, not reviewed by an LLM).",
+  "category": "marketing",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://marketing-notification.brevo.com",
+  "path": "/marketing/notification-list",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "number",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "page",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "mailinIp": {
+              "type": "boolean"
+            },
+            "userTimeZone": {
+              "type": "string"
+            },
+            "timezoneOffset": {
+              "type": "integer"
+            },
+            "result": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "mailinIp",
+            "result",
+            "timezoneOffset",
+            "userTimeZone"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_marketing_notification_list.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 20,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

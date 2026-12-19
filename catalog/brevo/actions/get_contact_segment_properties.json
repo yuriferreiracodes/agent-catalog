@@ -1,0 +1,698 @@
+{
+  "id": "get_contact_segment_properties",
+  "name": "Get contact segment properties",
+  "description": "Web app call GET /contact/backend/segment/properties (named by rules, not reviewed by an LLM).",
+  "category": "contact",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://contacts-api.brevo.com",
+  "path": "/contact/backend/segment/properties",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string"
+                      },
+                      "field_key": {
+                        "type": "string"
+                      },
+                      "dataType": {
+                        "type": "string"
+                      },
+                      "isDefault": {
+                        "type": "boolean"
+                      },
+                      "show": {
+                        "type": "boolean"
+                      },
+                      "is_system_generated": {
+                        "type": "boolean"
+                      },
+                      "catAttrib": {
+                        "type": "object",
+                        "properties": {
+                          "africa_abidjan": {
+                            "type": "string"
+                          },
+                          "africa_accra": {
+                            "type": "string"
+                          },
+                          "africa_addis_ababa": {
+                            "type": "string"
+                          },
+                          "africa_algiers": {
+                            "type": "string"
+                          },
+                          "africa_asmara": {
+                            "type": "string"
+                          },
+                          "africa_bamako": {
+                            "type": "string"
+                          },
+                          "africa_bangui": {
+                            "type": "string"
+                          },
+                          "africa_banjul": {
+                            "type": "string"
+                          },
+                          "africa_bissau": {
+                            "type": "string"
+                          },
+                          "africa_blantyre": {
+                            "type": "string"
+                          },
+                          "africa_brazzaville": {
+                            "type": "string"
+                          },
+                          "africa_bujumbura": {
+                            "type": "string"
+                          },
+                          "africa_cairo": {
+                            "type": "string"
+                          },
+                          "africa_casablanca": {
+                            "type": "string"
+                          },
+                          "africa_ceuta": {
+                            "type": "string"
+                          },
+                          "africa_conakry": {
+                            "type": "string"
+                          },
+                          "africa_dakar": {
+                            "type": "string"
+                          },
+                          "africa_dar_es_salaam": {
+                            "type": "string"
+                          },
+                          "africa_djibouti": {
+                            "type": "string"
+                          },
+                          "africa_douala": {
+                            "type": "string"
+                          },
+                          "africa_el_aaiun": {
+                            "type": "string"
+                          },
+                          "africa_freetown": {
+                            "type": "string"
+                          },
+                          "africa_gaborone": {
+                            "type": "string"
+                          },
+                          "africa_harare": {
+                            "type": "string"
+                          },
+                          "africa_johannesburg": {
+                            "type": "string"
+                          },
+                          "africa_juba": {
+                            "type": "string"
+                          },
+                          "africa_kampala": {
+                            "type": "string"
+                          },
+                          "africa_khartoum": {
+                            "type": "string"
+                          },
+                          "africa_kigali": {
+                            "type": "string"
+                          },
+                          "africa_kinshasa": {
+                            "type": "string"
+                          },
+                          "africa_lagos": {
+                            "type": "string"
+                          },
+                          "africa_libreville": {
+                            "type": "string"
+                          },
+                          "africa_lome": {
+                            "type": "string"
+                          },
+                          "africa_luanda": {
+                            "type": "string"
+                          },
+                          "africa_lubumbashi": {
+                            "type": "string"
+                          },
+                          "africa_lusaka": {
+                            "type": "string"
+                          },
+                          "africa_malabo": {
+                            "type": "string"
+                          },
+                          "africa_maputo": {
+                            "type": "string"
+                          },
+                          "africa_maseru": {
+                            "type": "string"
+                          },
+                          "africa_mbabane": {
+                            "type": "string"
+                          },
+                          "africa_mogadishu": {
+                            "type": "string"
+                          },
+                          "africa_monrovia": {
+                            "type": "string"
+                          },
+                          "africa_nairobi": {
+                            "type": "string"
+                          },
+                          "africa_ndjamena": {
+                            "type": "string"
+                          },
+                          "africa_niamey": {
+                            "type": "string"
+                          },
+                          "africa_nouakchott": {
+                            "type": "string"
+                          },
+                          "africa_ouagadougou": {
+                            "type": "string"
+                          },
+                          "africa_porto-novo": {
+                            "type": "string"
+                          },
+                          "africa_sao_tome": {
+                            "type": "string"
+                          },
+                          "africa_tripoli": {
+                            "type": "string"
+                          },
+                          "africa_tunis": {
+                            "type": "string"
+                          },
+                          "africa_windhoek": {
+                            "type": "string"
+                          },
+                          "america_adak": {
+                            "type": "string"
+                          },
+                          "america_anchorage": {
+                            "type": "string"
+                          },
+                          "america_anguilla": {
+                            "type": "string"
+                          },
+                          "america_antigua": {
+                            "type": "string"
+                          },
+                          "america_araguaina": {
+                            "type": "string"
+                          },
+                          "america_argentina_buenos_aires": {
+                            "type": "string"
+                          },
+                          "america_argentina_catamarca": {
+                            "type": "string"
+                          },
+                          "america_argentina_cordoba": {
+                            "type": "string"
+                          },
+                          "america_argentina_jujuy": {
+                            "type": "string"
+                          },
+                          "america_argentina_la_rioja": {
+                            "type": "string"
+                          },
+                          "america_argentina_mendoza": {
+                            "type": "string"
+                          },
+                          "america_argentina_rio_gallegos": {
+                            "type": "string"
+                          },
+                          "america_argentina_salta": {
+                            "type": "string"
+                          },
+                          "america_argentina_san_juan": {
+                            "type": "string"
+                          },
+                          "america_argentina_san_luis": {
+                            "type": "string"
+                          },
+                          "america_argentina_tucuman": {
+                            "type": "string"
+                          },
+                          "america_argentina_ushuaia": {
+                            "type": "string"
+                          },
+                          "america_aruba": {
+                            "type": "string"
+                          },
+                          "america_asuncion": {
+                            "type": "string"
+                          },
+                          "america_atikokan": {
+                            "type": "string"
+                          },
+                          "america_bahia": {
+                            "type": "string"
+                          },
+                          "america_bahia_banderas": {
+                            "type": "string"
+                          },
+                          "america_barbados": {
+                            "type": "string"
+                          },
+                          "america_belem": {
+                            "type": "string"
+                          },
+                          "america_belize": {
+                            "type": "string"
+                          },
+                          "america_blanc-sablon": {
+                            "type": "string"
+                          },
+                          "america_boa_vista": {
+                            "type": "string"
+                          },
+                          "america_bogota": {
+                            "type": "string"
+                          },
+                          "america_boise": {
+                            "type": "string"
+                          },
+                          "america_cambridge_bay": {
+                            "type": "string"
+                          },
+                          "america_campo_grande": {
+                            "type": "string"
+                          },
+                          "america_cancun": {
+                            "type": "string"
+                          },
+                          "america_caracas": {
+                            "type": "string"
+                          },
+                          "america_cayenne": {
+                            "type": "string"
+                          },
+                          "america_cayman": {
+                            "type": "string"
+                          },
+                          "america_chicago": {
+                            "type": "string"
+                          },
+                          "america_chihuahua": {
+                            "type": "string"
+                          },
+                          "america_ciudad_juarez": {
+                            "type": "string"
+                          },
+                          "america_costa_rica": {
+                            "type": "string"
+                          },
+                          "america_creston": {
+                            "type": "string"
+                          },
+                          "america_cuiaba": {
+                            "type": "string"
+                          },
+                          "america_curacao": {
+                            "type": "string"
+                          },
+                          "america_danmarkshavn": {
+                            "type": "string"
+                          },
+                          "america_dawson": {
+                            "type": "string"
+                          },
+                          "america_dawson_creek": {
+                            "type": "string"
+                          },
+                          "america_denver": {
+                            "type": "string"
+                          },
+                          "america_detroit": {
+                            "type": "string"
+                          },
+                          "america_dominica": {
+                            "type": "string"
+                          },
+                          "america_edmonton": {
+                            "type": "string"
+                          },
+                          "america_eirunepe": {
+                            "type": "string"
+                          },
+                          "america_el_salvador": {
+                            "type": "string"
+                          },
+                          "america_fortaleza": {
+                            "type": "string"
+                          },
+                          "america_fort_nelson": {
+                            "type": "string"
+                          },
+                          "america_glace_bay": {
+                            "type": "string"
+                          },
+                          "america_goose_bay": {
+                            "type": "string"
+                          },
+                          "america_grand_turk": {
+                            "type": "string"
+                          },
+                          "america_grenada": {
+                            "type": "string"
+                          },
+                          "america_guadeloupe": {
+                            "type": "string"
+                          },
+                          "america_guatemala": {
+                            "type": "string"
+                          },
+                          "america_guayaquil": {
+                            "type": "string"
+                          },
+                          "america_guyana": {
+                            "type": "string"
+                          },
+                          "america_halifax": {
+                            "type": "string"
+                          },
+                          "america_havana": {
+                            "type": "string"
+                          },
+                          "america_hermosillo": {
+                            "type": "string"
+                          },
+                          "america_indiana_indianapolis": {
+                            "type": "string"
+                          },
+                          "america_indiana_knox": {
+                            "type": "string"
+                          },
+                          "america_indiana_marengo": {
+                            "type": "string"
+                          },
+                          "america_indiana_petersburg": {
+                            "type": "string"
+                          },
+                          "america_indiana_tell_city": {
+                            "type": "string"
+                          },
+                          "america_indiana_vevay": {
+                            "type": "string"
+                          },
+                          "america_indiana_vincennes": {
+                            "type": "string"
+                          },
+                          "america_indiana_winamac": {
+                            "type": "string"
+                          },
+                          "america_inuvik": {
+                            "type": "string"
+                          },
+                          "america_iqaluit": {
+                            "type": "string"
+                          },
+                          "america_jamaica": {
+                            "type": "string"
+                          },
+                          "america_juneau": {
+                            "type": "string"
+                          },
+                          "america_kentucky_louisville": {
+                            "type": "string"
+                          },
+                          "america_kentucky_monticello": {
+                            "type": "string"
+                          },
+                          "america_kralendijk": {
+                            "type": "string"
+                          },
+                          "america_la_paz": {
+                            "type": "string"
+                          },
+                          "america_lima": {
+                            "type": "string"
+                          },
+                          "america_los_angeles": {
+                            "type": "string"
+                          },
+                          "america_lower_princes": {
+                            "type": "string"
+                          },
+                          "america_maceio": {
+                            "type": "string"
+                          },
+                          "america_managua": {
+                            "type": "string"
+                          },
+                          "america_manaus": {
+                            "type": "string"
+                          },
+                          "america_marigot": {
+                            "type": "string"
+                          },
+                          "america_martinique": {
+                            "type": "string"
+                          },
+                          "america_matamoros": {
+                            "type": "string"
+                          },
+                          "america_mazatlan": {
+                            "type": "string"
+                          },
+                          "america_menominee": {
+                            "type": "string"
+                          },
+                          "america_merida": {
+                            "type": "string"
+                          },
+                          "america_metlakatla": {
+                            "type": "string"
+                          },
+                          "america_mexico_city": {
+                            "type": "string"
+                          },
+                          "america_miquelon": {
+                            "type": "string"
+                          },
+                          "america_moncton": {
+                            "type": "string"
+                          },
+                          "america_monterrey": {
+                            "type": "string"
+                          },
+                          "america_montevideo": {
+                            "type": "string"
+                          },
+                          "america_montserrat": {
+                            "type": "string"
+                          },
+                          "america_nassau": {
+                            "type": "string"
+                          },
+                          "america_new_york": {
+                            "type": "string"
+                          },
+                          "america_nome": {
+                            "type": "string"
+                          },
+                          "america_noronha": {
+                            "type": "string"
+                          },
+                          "america_north_dakota_beulah": {
+                            "type": "string"
+                          },
+                          "america_north_dakota_center": {
+                            "type": "string"
+                          },
+                          "america_north_dakota_new_salem": {
+                            "type": "string"
+                          },
+                          "america_nuuk": {
+                            "type": "string"
+                          },
+                          "america_ojinaga": {
+                            "type": "string"
+                          },
+                          "america_panama": {
+                            "type": "string"
+                          },
+                          "america_paramaribo": {
+                            "type": "string"
+                          },
+                          "america_phoenix": {
+                            "type": "string"
+                          },
+                          "america_port-au-prince": {
+                            "type": "string"
+                          },
+                          "america_porto_velho": {
+                            "type": "string"
+                          },
+                          "america_port_of_spain": {
+                            "type": "string"
+                          },
+                          "america_puerto_rico": {
+                            "type": "string"
+                          },
+                          "america_punta_arenas": {
+                            "type": "string"
+                          },
+                          "america_rankin_inlet": {
+                            "type": "string"
+                          },
+                          "america_recife": {
+                            "type": "string"
+                          },
+                          "america_regina": {
+                            "type": "string"
+                          },
+                          "america_resolute": {
+                            "type": "string"
+                          },
+                          "america_rio_branco": {
+                            "type": "string"
+                          },
+                          "america_santarem": {
+                            "type": "string"
+                          },
+                          "america_santiago": {
+                            "type": "string"
+                          },
+                          "america_santo_domingo": {
+                            "type": "string"
+                          },
+                          "america_sao_paulo": {
+                            "type": "string"
+                          },
+                          "america_scoresbysund": {
+                            "type": "string"
+                          },
+                          "america_sitka": {
+                            "type": "string"
+                          },
+                          "america_st_barthelemy": {
+                            "type": "string"
+                          },
+                          "america_st_johns": {
+                            "type": "string"
+                          },
+                          "america_st_kitts": {
+                            "type": "string"
+                          },
+                          "america_st_lucia": {
+                            "type": "string"
+                          },
+                          "america_st_thomas": {
+                            "type": "string"
+                          },
+                          "america_st_vincent": {
+                            "type": "string"
+                          },
+                          "america_swift_current": {
+                            "type": "string"
+                          },
+                          "america_tegucigalpa": {
+                            "type": "string"
+                          },
+                          "america_thule": {
+                            "type": "string"
+                          },
+                          "america_tijuana": {
+                            "type": "string"
+                          },
+                          "america_toronto": {
+                            "type": "string"
+                          },
+                          "america_tortola": {
+                            "type": "string"
+                          },
+                          "america_vancouver": {
+                            "type": "string"
+                          },
+                          "america_whitehorse": {
+                            "type": "string"
+                          },
+                          "america_winnipeg": {
+                            "type": "string"
+                          },
+                          "america_yakutat": {
+                            "type": "string"
+                          },
+                          "antarctica_casey": {
+                            "type": "string"
+                          },
+                          "antarctica_davis": {
+                            "type": "string"
+                          },
+                          "antarctica_dumontdurville": {
+                            "type": "string"
+                          },
+                          "antarctica_macquarie": {
+                            "type": "string"
+                          },
+                          "antarctica_mawson": {
+                            "type": "string"
+                          }
+                        },
+                        "required": []
+                      }
+                    },
+                    "required": [
+                      "dataType",
+                      "field"
+                    ]
+                  }
+                },
+                "active_channels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "active_channels",
+                "attributes"
+              ]
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_contact_segment_properties.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

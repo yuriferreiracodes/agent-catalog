@@ -1,0 +1,82 @@
+{
+  "id": "get_plan_meetings_api",
+  "name": "Get plan",
+  "description": "Web app call GET /plan/ (named by rules, not reviewed by an LLM).",
+  "category": "plan",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://meetings-api.brevo.com",
+  "path": "/plan/",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "has_paid_plan": {
+              "type": "boolean"
+            },
+            "features": {
+              "type": "object",
+              "properties": {
+                "remove_brevo_brand": {
+                  "type": "boolean"
+                },
+                "round_robin": {
+                  "type": "boolean"
+                },
+                "unrestricted_calendars": {
+                  "type": "boolean"
+                },
+                "add_more_calendars": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "add_more_calendars",
+                "remove_brevo_brand",
+                "round_robin",
+                "unrestricted_calendars"
+              ]
+            },
+            "pricing_version": {
+              "type": "string"
+            },
+            "permissions_invalid": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "features",
+            "has_paid_plan",
+            "permissions_invalid",
+            "pricing_version"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_plan_meetings_api.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

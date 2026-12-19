@@ -1,0 +1,332 @@
+{
+  "action_id": "get_crm_organization_info",
+  "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/organization-info",
+  "captured_at": "2026-12-19T02:33:00+00:00",
+  "origin": "explore",
+  "calls_seen": 5,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://crm-backend-api.brevo.com/crm/backend/organization-info",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "activatedApplications": {
+            "ID": "***",
+            "Username": "***",
+            "ActivatedApplications": [
+              "automation",
+              "email-***",
+              "transactional-emails",
+              "... 4 more"
+            ],
+            "ClientID": 0,
+            "DateFormat": "",
+            "Locked": false
+          },
+          "featureToggle": {
+            "automatic-company-creation": "***",
+            "brevo-navigation-and-settings-v2": "***",
+            "companies-movement-to-contacts": "***",
+            "company-deduplication-check": "***",
+            "company-summary-rollout": "***",
+            "contact-summary-rollout": "***",
+            "crm-multi-choice-attribute": "***",
+            "crm-new-task-listing": "***",
+            "crm-task-sequences": "***",
+            "deal-summary-rollout": "***",
+            "domain-duplication-check": "***",
+            "enable-event-filters-ui": "***",
+            "import-engine-report-optimization": "***",
+            "object-export-layout": "***",
+            "object-views-companies": "***",
+            "objects-views": "***",
+            "sales-unified-attributes-crud": "***",
+            "show-nova-agent": "***"
+          },
+          "IsCRMDBCreated": true,
+          "privileges": {},
+          "mySQLID": 13202883,
+          "resellerParent": false,
+          "ID": "***",
+          "auth_token": "***",
+          "welcomeDone": false,
+          "accountSettings": {
+            "ID": "***",
+            "attributes": [],
+            "account": "***",
+            "LastAssignedAt": "0001-01-01T00:00:00Z",
+            "NotificationSettings": {
+              "ContactAssignedNotification": false,
+              "TaskAssignedNotification": false,
+              "TaskEmailNotification": false,
+              "TaskPushNotification": false,
+              "WeeklyTasksReport": false,
+              "DailyTasksReport": false,
+              "WeeklyTasksReportTimeShift": 0
+            },
+            "welcomeDone": false,
+            "companyAttributesListView": [
+              "***",
+              "***",
+              "***",
+              "... 1 more"
+            ],
+            "companyAttributesPageView": [
+              "***",
+              "***",
+              "***",
+              "... 3 more"
+            ],
+            "dealCardView": null,
+            "dealAttributesPageView": [
+              "attributes.deal_name",
+              "attributes.amount",
+              "attributes.close_date",
+              "... 3 more"
+            ],
+            "dealAttributesListView": [
+              "attributes.deal_name",
+              "attributes.amount",
+              "attributes.deal_stage",
+              "... 6 more"
+            ],
+            "taskAttributesListView": null,
+            "salesStepper": {
+              "watchVideo": false,
+              "adaptPipeline": false,
+              "dealCreate": false,
+              "taskCreate": false,
+              "salesAutomation": false,
+              "reports": false,
+              "inviteUsers": false,
+              "doNotShow": false
+            },
+            "dealAttributesNewPageView": {
+              "visible": [
+                "attributes.deal_name",
+                "attributes.amount",
+                "attributes.close_date",
+                "... 2 more"
+              ],
+              "more": [
+                "attributes.deal_owner"
+              ],
+              "hidden": []
+            },
+            "companyAttributesNewPageView": {
+              "visible": [
+                "owner",
+                "name",
+                "domain",
+                "... 2 more"
+              ],
+              "more": [
+                "last_updated_at"
+              ],
+              "hidden": []
+            },
+            "importHubDone": false,
+            "componentGroupOrder": [
+              {
+                "objectType": "companies",
+                "groupOrder": [
+                  "***"
+                ]
+              },
+              {
+                "objectType": "deal",
+                "groupOrder": [
+                  "***"
+                ]
+              }
+            ]
+          },
+          "userOnboardingDate": "2026-12-19T01:58:02Z",
+          "phoneOnboardingDone": false,
+          "countryCode": "BR",
+          "isEnterprise": false,
+          "missionOnboardingDone": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://crm-backend-api.brevo.com/crm/backend/organization-info",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "activatedApplications": {
+            "ID": "***",
+            "Username": "***",
+            "ActivatedApplications": [
+              "automation",
+              "email-***",
+              "transactional-emails",
+              "... 4 more"
+            ],
+            "ClientID": 0,
+            "DateFormat": "",
+            "Locked": false
+          },
+          "featureToggle": {
+            "automatic-company-creation": "***",
+            "brevo-navigation-and-settings-v2": "***",
+            "companies-movement-to-contacts": "***",
+            "company-deduplication-check": "***",
+            "company-summary-rollout": "***",
+            "contact-summary-rollout": "***",
+            "crm-multi-choice-attribute": "***",
+            "crm-new-task-listing": "***",
+            "crm-task-sequences": "***",
+            "deal-summary-rollout": "***",
+            "domain-duplication-check": "***",
+            "enable-event-filters-ui": "***",
+            "import-engine-report-optimization": "***",
+            "object-export-layout": "***",
+            "object-views-companies": "***",
+            "objects-views": "***",
+            "sales-unified-attributes-crud": "***",
+            "show-nova-agent": "***"
+          },
+          "IsCRMDBCreated": true,
+          "privileges": {},
+          "mySQLID": 13202883,
+          "resellerParent": false,
+          "ID": "***",
+          "auth_token": "***",
+          "welcomeDone": false,
+          "accountSettings": {
+            "ID": "***",
+            "attributes": [],
+            "account": "***",
+            "LastAssignedAt": "0001-01-01T00:00:00Z",
+            "NotificationSettings": {
+              "ContactAssignedNotification": false,
+              "TaskAssignedNotification": false,
+              "TaskEmailNotification": false,
+              "TaskPushNotification": false,
+              "WeeklyTasksReport": false,
+              "DailyTasksReport": false,
+              "WeeklyTasksReportTimeShift": 0
+            },
+            "welcomeDone": false,
+            "companyAttributesListView": [
+              "***",
+              "***",
+              "***",
+              "... 1 more"
+            ],
+            "companyAttributesPageView": [
+              "***",
+              "***",
+              "***",
+              "... 3 more"
+            ],
+            "dealCardView": null,
+            "dealAttributesPageView": [
+              "attributes.deal_name",
+              "attributes.amount",
+              "attributes.close_date",
+              "... 3 more"
+            ],
+            "dealAttributesListView": [
+              "attributes.deal_name",
+              "attributes.amount",
+              "attributes.deal_stage",
+              "... 6 more"
+            ],
+            "taskAttributesListView": null,
+            "salesStepper": {
+              "watchVideo": false,
+              "adaptPipeline": false,
+              "dealCreate": false,
+              "taskCreate": false,
+              "salesAutomation": false,
+              "reports": false,
+              "inviteUsers": false,
+              "doNotShow": false
+            },
+            "dealAttributesNewPageView": {
+              "visible": [
+                "attributes.deal_name",
+                "attributes.amount",
+                "attributes.close_date",
+                "... 2 more"
+              ],
+              "more": [
+                "attributes.deal_owner"
+              ],
+              "hidden": []
+            },
+            "companyAttributesNewPageView": {
+              "visible": [
+                "owner",
+                "name",
+                "domain",
+                "... 2 more"
+              ],
+              "more": [
+                "last_updated_at"
+              ],
+              "hidden": []
+            },
+            "importHubDone": false,
+            "componentGroupOrder": [
+              {
+                "objectType": "companies",
+                "groupOrder": [
+                  "***"
+                ]
+              },
+              {
+                "objectType": "deal",
+                "groupOrder": [
+                  "***"
+                ]
+              }
+            ]
+          },
+          "userOnboardingDate": "2026-12-19T01:58:02Z",
+          "phoneOnboardingDone": false,
+          "countryCode": "BR",
+          "isEnterprise": false,
+          "missionOnboardingDone": false
+        }
+      }
+    }
+  ]
+}

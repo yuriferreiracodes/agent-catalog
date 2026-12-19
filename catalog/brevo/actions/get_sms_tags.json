@@ -1,0 +1,74 @@
+{
+  "id": "get_sms_tags",
+  "name": "Get sms tags",
+  "description": "Web app call GET /api/sms/tags (named by rules, not reviewed by an LLM).",
+  "category": "sms",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://transactional-app-backend-sms.brevo.com",
+  "path": "/api/sms/tags",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "tags": {
+              "type": "null"
+            },
+            "metaData": {
+              "type": "object",
+              "properties": {
+                "limit": {
+                  "type": "integer"
+                },
+                "skip": {
+                  "type": "integer"
+                },
+                "page": {
+                  "type": "integer"
+                },
+                "totalCount": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "limit",
+                "page",
+                "skip",
+                "totalCount"
+              ]
+            }
+          },
+          "required": [
+            "metaData",
+            "tags"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_sms_tags.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

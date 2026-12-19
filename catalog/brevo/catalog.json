@@ -1,8 +1,8 @@
 {
   "meta": {
     "product": "Brevo",
-    "product_url": "https://www.brevo.com",
-    "generated_at": "2026-12-18T21:42:14+00:00",
+    "product_url": "https://brevo.com",
+    "generated_at": "2026-12-19T02:27:03+00:00",
     "spec_sources": [
       "https://developers.brevo.com/openapi.json"
     ],
@@ -22,21 +22,31 @@
         "name": "",
         "description": "OAuth 2.0 client_credentials (machine-to-machine) grant. Exchange your app's client_id/client_secret for a short-lived Bearer token.",
         "how_to_get": ""
+      },
+      {
+        "id": "session",
+        "kind": "session",
+        "location": "cookie",
+        "name": "",
+        "description": "The user's signed-in browser session (cookies). Private actions need it.",
+        "how_to_get": "Connect your account > Option 2: browser login."
       }
     ],
     "counts": {
-      "total": 324,
-      "public": 324
+      "total": 405,
+      "both": 3,
+      "public": 321,
+      "private": 81
     },
-    "version": 1,
-    "content_hash": "3eda47a063ad3e3c45b60e23449727514657bcb0b402c0a31582afbacc1d1063"
+    "version": 5,
+    "content_hash": "d8dfbe348119910cb11b2ff036017dd4d2a294bf97b68a26b8f25ec13ee3a405"
   },
   "actions": [
     {
       "id": "account_get_account",
       "name": "Get account details",
       "category": "account",
-      "visibility": "public",
+      "visibility": "both",
       "effect": "read",
       "method": "GET",
       "path": "/account",
@@ -366,7 +376,7 @@
       "id": "companies_get_all_companies",
       "name": "Get all Companies",
       "category": "companies",
-      "visibility": "public",
+      "visibility": "both",
       "effect": "read",
       "method": "GET",
       "path": "/companies",
@@ -903,6 +913,36 @@
       "replay": "not_run"
     },
     {
+      "id": "create_dt_brevo_com",
+      "name": "Create dt brevo com",
+      "category": "general",
+      "visibility": "private",
+      "effect": "write",
+      "method": "POST",
+      "path": "/",
+      "replay": "not_run"
+    },
+    {
+      "id": "create_segment_count",
+      "name": "Create segment count",
+      "category": "segment",
+      "visibility": "private",
+      "effect": "write",
+      "method": "POST",
+      "path": "/segment/count",
+      "replay": "not_run"
+    },
+    {
+      "id": "create_segment_query",
+      "name": "Create segment query",
+      "category": "segment",
+      "visibility": "private",
+      "effect": "write",
+      "method": "POST",
+      "path": "/segment/query",
+      "replay": "not_run"
+    },
+    {
       "id": "custom_objects_batch_delete_object_records",
       "name": "Delete multiple object records (up to 1000) asynchronously",
       "category": "customObjects",
@@ -1266,7 +1306,7 @@
       "id": "ecommerce_get_categories",
       "name": "Return all your categories",
       "category": "ecommerce",
-      "visibility": "public",
+      "visibility": "both",
       "effect": "read",
       "method": "GET",
       "path": "/categories",
@@ -1653,6 +1693,716 @@
       "replay": "not_run"
     },
     {
+      "id": "get_account_apps_information",
+      "name": "Get account apps information",
+      "category": "account",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/account/apps/information",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_agent_chats",
+      "name": "Get agent chats",
+      "category": "agent",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/agent/chats",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_agent_organization",
+      "name": "Get agent organization",
+      "category": "agent",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/agent/organization",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_app_objects_plan",
+      "name": "Get app objects plan",
+      "category": "app",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/app/objects/plan",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_app_objects_view",
+      "name": "Get app objects view",
+      "category": "app",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/app/objects/view",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_apps",
+      "name": "Get apps",
+      "category": "apps",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/apps",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_array_config",
+      "name": "Get array config",
+      "category": "array",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/array/{arrayId}/config",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_auth",
+      "name": "Get auth",
+      "category": "auth",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/auth",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_billing_organization_currency",
+      "name": "Get billing organization currency",
+      "category": "billing",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/billing/api/organization/currency",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_campaigns_calendar",
+      "name": "Get campaigns calendar",
+      "category": "campaigns",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/campaigns/calendar",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_campaigns_statistics",
+      "name": "Get campaigns statistics",
+      "category": "campaigns",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/campaigns/statistics",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_client_info",
+      "name": "Get client info",
+      "category": "client",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/client/info",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_client_upgrade_flags",
+      "name": "Get client upgrade flags",
+      "category": "client",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/client/upgrade-flags",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_contact_contacts_lists_and_segments",
+      "name": "Get contact contacts lists and segments",
+      "category": "contact",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contact/backend/contacts/lists_and_segments",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_contact_segment_properties",
+      "name": "Get contact segment properties",
+      "category": "contact",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contact/backend/segment/properties",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_contact_settings",
+      "name": "Get contact settings",
+      "category": "contact",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contact/backend/settings",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_contact_settings_segment",
+      "name": "Get contact settings segment",
+      "category": "contact",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contact/backend/settings/segment",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_conversions_goals_config",
+      "name": "Get conversions goals config",
+      "category": "conversions_goals",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/conversions-goals/config",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_crm_account_settings",
+      "name": "Get crm account settings",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/account-settings",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_crm_contact_attributes",
+      "name": "Get crm contact attributes",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/contact-attributes",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_crm_feature_accessibility",
+      "name": "Get crm feature accessibility",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/feature-accessibility",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_crm_organization_config",
+      "name": "Get crm organization config",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/organization/config",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_crm_organization_info",
+      "name": "Get crm organization info",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/organization-info",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_crm_pipeline_details",
+      "name": "Get crm pipeline details",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/pipeline/details",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_crm_pipeline_pipeline_template",
+      "name": "Get crm pipeline pipeline template",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/pipeline/pipeline-template",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_crm_plan_manager_info",
+      "name": "Get crm plan manager info",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/plan-manager-info",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_domain_list",
+      "name": "Get domain list",
+      "category": "domain",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/domain/list",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_editor_api_localization_languages",
+      "name": "Get editor api localization languages",
+      "category": "editor_api",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/editor-api/localization/languages",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_email_campaign_campaigns",
+      "name": "Get email campaign campaigns",
+      "category": "email_campaign",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/email-campaign/api/campaigns",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_email_campaign_config",
+      "name": "Get email campaign config",
+      "category": "email_campaign",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/email-campaign/api/config",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_email_template_templates",
+      "name": "Get email template templates",
+      "category": "email_template",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/email-template/api/templates",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_email_user_info",
+      "name": "Get email user info",
+      "category": "email",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/email/user/info",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_files",
+      "name": "Get files",
+      "category": "files",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/{id}/files",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_forms_api_forms",
+      "name": "Get forms api forms",
+      "category": "forms_api",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/forms-api/forms",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_get_total_users_config",
+      "name": "Get get total users config",
+      "category": "get_total_users_config",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/getTotalUsersConfig",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_lists_get_folders",
+      "name": "Get lists get folders",
+      "category": "lists",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/lists/get-folders",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_lists_get_lists",
+      "name": "Get lists get lists",
+      "category": "lists",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/lists/get-lists",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_logs_filters_data",
+      "name": "Get logs filters data",
+      "category": "email",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/email/logs/filters/data",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_loyalty_get_user_permissions",
+      "name": "Get loyalty get user permissions",
+      "category": "loyalty",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/get-user-permissions",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_loyalty_programs",
+      "name": "Get loyalty programs",
+      "category": "loyalty",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/loyalty/programs",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_marketing_campaign_client_toggle_features",
+      "name": "Get marketing campaign client toggle features",
+      "category": "marketing_campaign",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/marketing-campaign/api/client/toggle-features",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_marketing_notification_list",
+      "name": "Get marketing notification list",
+      "category": "marketing",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/marketing/notification-list",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_marketing_user_privilege",
+      "name": "Get marketing user privilege",
+      "category": "marketing",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/marketing/user-privilege",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_notifications",
+      "name": "Get notifications",
+      "category": "notifications",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/notifications",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_objects_contact_attributes",
+      "name": "Get objects contact attributes",
+      "category": "app",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/v3/app/objects/contact/attributes",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_objects_user_info",
+      "name": "Get objects user info",
+      "category": "app",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/app/objects/user/info",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_organization",
+      "name": "Get organization",
+      "category": "organization",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/organization",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_paths_contact_associations",
+      "name": "Get paths contact associations",
+      "category": "segment",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/segment/unified_object/paths/contact/associations",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_plan_meetings_api",
+      "name": "Get plan",
+      "category": "plan",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/plan/",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_plan_phone_management_api",
+      "name": "Get plan",
+      "category": "plan",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/plan",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_processing_details",
+      "name": "Get processing details",
+      "category": "processing_details",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/processing-details",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_realtime_smtp_credentials",
+      "name": "Get realtime smtp credentials",
+      "category": "email",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/email/realtime/smtp/credentials",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_realtime_wizard_status_transactional_app_backend",
+      "name": "Get realtime wizard status",
+      "category": "email",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/email/realtime/wizard/status",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_realtime_wizard_status_transactional_app_backend_sms",
+      "name": "Get realtime wizard status",
+      "category": "sms",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/sms/realtime/wizard/status",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_segment_all_contact_owners",
+      "name": "Get segment all contact owners",
+      "category": "segment",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/segment/all-contact-owners",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_segment_events_status",
+      "name": "Get segment events status",
+      "category": "segment",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/segment/events/status",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_segment_events_unified",
+      "name": "Get segment events unified",
+      "category": "segment",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/segment/events/unified",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_segment_folder_listing",
+      "name": "Get segment folder listing",
+      "category": "segment",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/segment/folder/listing",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_segment_listing",
+      "name": "Get segment listing",
+      "category": "segment",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/segment/listing",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_segment_lists",
+      "name": "Get segment lists",
+      "category": "segment",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/segment/lists",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_settings",
+      "name": "Get settings",
+      "category": "settings",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/settings",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_settings_7_h098_web",
+      "name": "Get settings 7 h098 web",
+      "category": "s",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/s/settings/7H098/v1/web",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_settings_list_timezone",
+      "name": "Get settings list timezone",
+      "category": "settings",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/settings/list-timezone",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_sms_tags",
+      "name": "Get sms tags",
+      "category": "sms",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/sms/tags",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_user_info",
+      "name": "Get user info",
+      "category": "user_info",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/api/v1/userInfo",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_users_expert",
+      "name": "Get users expert",
+      "category": "users",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/users/expert/",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_view_listing_hidden",
+      "name": "Get view listing hidden",
+      "category": "view",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/view/listing/hidden",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_view_listing_visible",
+      "name": "Get view listing visible",
+      "category": "view",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/view/listing/visible",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_whatsapp_campaign_client_info",
+      "name": "Get whatsapp campaign client info",
+      "category": "whatsapp_campaign",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/whatsapp-campaign/api/client/info",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_workflow_meta_info",
+      "name": "Get workflow meta info",
+      "category": "workflow",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/v1/workflow/metaInfo",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_workflow_show_deferred_notification",
+      "name": "Get workflow show deferred notification",
+      "category": "workflow",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/v1/workflow/showDeferredNotification",
+      "replay": "not_run"
+    },
+    {
       "id": "inbound_parsing_get_inbound_email_attachment",
       "name": "Retrieve inbound attachment with download token.",
       "category": "inboundParsing",
@@ -1680,6 +2430,76 @@
       "effect": "read",
       "method": "GET",
       "path": "/inbound/events/{uuid}",
+      "replay": "not_run"
+    },
+    {
+      "id": "list_contact_settings_get_attributes",
+      "name": "List contact settings get attributes",
+      "category": "contact",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/contact/backend/settings/get-attributes",
+      "replay": "not_run"
+    },
+    {
+      "id": "list_crm_accounts",
+      "name": "List crm accounts",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/accounts",
+      "replay": "not_run"
+    },
+    {
+      "id": "list_crm_attributes",
+      "name": "List crm attributes",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/attributes",
+      "replay": "not_run"
+    },
+    {
+      "id": "list_crm_attributes_rules",
+      "name": "List crm attributes rules",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/attributes/rules",
+      "replay": "not_run"
+    },
+    {
+      "id": "list_crm_object_config_attribute_group_view",
+      "name": "List crm object config attribute group view",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/object-config/attribute-group-view",
+      "replay": "not_run"
+    },
+    {
+      "id": "list_crm_tasktypes",
+      "name": "List crm tasktypes",
+      "category": "crm",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/crm/backend/tasktypes",
+      "replay": "not_run"
+    },
+    {
+      "id": "list_tags",
+      "name": "List tags",
+      "category": "tags",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/tags",
       "replay": "not_run"
     },
     {

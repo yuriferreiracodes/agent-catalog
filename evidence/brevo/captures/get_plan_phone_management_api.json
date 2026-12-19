@@ -1,0 +1,50 @@
+{
+  "action_id": "get_plan_phone_management_api",
+  "endpoint": "GET https://phone-management-api.brevo.com/plan",
+  "captured_at": "2026-12-19T02:33:00+00:00",
+  "origin": "explore",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://phone-management-api.brevo.com/plan",
+        "headers": {
+          "accept": "*/*",
+          "content-type": "undefined",
+          "origin": "https://app.brevo.com",
+          "query_from": "phone-dashboard-frontend",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "has_no_plan": false,
+          "plan": "no_plan",
+          "features": {
+            "can_use_phone": false,
+            "call_report": false,
+            "phone_line_advanced_settings": false,
+            "geo_permission": false,
+            "call_transfer": false
+          },
+          "is_pro_trial": false,
+          "is_ent": false,
+          "pricing_version": "v5",
+          "nb_available_free_slots_phone_lines": "***"
+        }
+      }
+    }
+  ]
+}

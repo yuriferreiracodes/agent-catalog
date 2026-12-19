@@ -273,12 +273,14 @@
     }
   },
   "catalog": {
-    "actions": 324,
+    "actions": 405,
     "by_visibility": {
-      "public": 324
+      "both": 3,
+      "public": 321,
+      "private": 81
     },
     "by_replay_status": {
-      "not_run": 324
+      "not_run": 405
     }
   },
   "checked": {
@@ -292,7 +294,26 @@
   "missing": [],
   "extra": [],
   "mismatches": [],
-  "duplicates": [],
+  "duplicates": [
+    {
+      "kind": "same_name",
+      "key": "get plan",
+      "action_ids": [
+        "get_plan_meetings_api",
+        "get_plan_phone_management_api"
+      ],
+      "error": false
+    },
+    {
+      "kind": "same_name",
+      "key": "get realtime wizard status",
+      "action_ids": [
+        "get_realtime_wizard_status_transactional_app_backend",
+        "get_realtime_wizard_status_transactional_app_backend_sms"
+      ],
+      "error": false
+    }
+  ],
   "official_repeats": [],
   "sources": [
     "https://developers.brevo.com/openapi/email-api.json",

@@ -3,7 +3,7 @@
   "name": "Get account details",
   "description": "Retrieves details of your Brevo account.\n\n**Use this to:**\n- Get account information (email, name, company, address)\n- Check plan details (type, credits, expiration)\n- Get relay information (for transactional emails)\n- Check Marketing Automation status\n- Access organization and user identifiers\n\n**Key information returned:**\n- Complete account details (organization ID, user ID, company information)\n- Address and contact information\n- Plan configurations and credit allocations across different verticals\n- Marketing Automation settings and tracker key (when enabled)\n- SMTP relay configuration for transactional emails\n- Enterprise features availability status\n\n**Important considerations:**\n- Provides comprehensive account overview for billing and configuration management\n- Essential for understanding current plan limitations and feature availability\n- Marketing Automation key is only returned when Marketing Automation is enabled on the account\n- Plan verticals show detailed breakdown across Marketing, Chat, and CRM categories (only returned when plan verticals are available)\n- Relay configuration crucial for transactional email setup and deliverability\n- Enterprise status determines access to advanced features and sub-account management\n",
   "category": "account",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -348,9 +348,25 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "account_getAccount"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_account.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_forms_api_account.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "private_endpoint": {
+      "base_url": "https://forms-api.brevo.com",
+      "path": "/forms-api/account"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

@@ -1,0 +1,50 @@
+{
+  "id": "get_billing_organization_currency",
+  "name": "Get billing organization currency",
+  "description": "Web app call GET /billing/api/organization/currency (named by rules, not reviewed by an LLM).",
+  "category": "billing",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://billing.brevo.com",
+  "path": "/billing/api/organization/currency",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "currency_code": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "currency_code"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_billing_organization_currency.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

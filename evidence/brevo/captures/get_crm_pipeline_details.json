@@ -1,0 +1,282 @@
+{
+  "action_id": "get_crm_pipeline_details",
+  "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/pipeline/details",
+  "captured_at": "2026-12-19T02:33:00+00:00",
+  "origin": "explore",
+  "calls_seen": 2,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/details",
+        "headers": {
+          "accept": "application/json",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "pipelines": [
+            {
+              "id": "***",
+              "name": "***",
+              "stages": [
+                {
+                  "id": "***",
+                  "name": "***",
+                  "probability": 100,
+                  "isDeletable": true,
+                  "createdAt": "2026-12-18T21:24:24.357Z"
+                },
+                {
+                  "id": "***",
+                  "name": "***",
+                  "probability": 100,
+                  "isDeletable": true,
+                  "createdAt": "2026-12-18T21:24:24.357Z"
+                },
+                {
+                  "id": "***",
+                  "name": "***",
+                  "probability": 100,
+                  "isDeletable": true,
+                  "createdAt": "2026-12-18T21:24:24.357Z"
+                },
+                "... 4 more"
+              ],
+              "rottingSettings": null
+            }
+          ],
+          "config": {
+            "id": "***",
+            "canonicalId": 1,
+            "createCompanyFormAttributes": [
+              {
+                "internalName": "***",
+                "isRequired": true,
+                "isVisible": true
+              },
+              {
+                "internalName": "***",
+                "isRequired": true,
+                "isVisible": true
+              },
+              {
+                "internalName": "***",
+                "isRequired": false,
+                "isVisible": true
+              },
+              "... 2 more"
+            ],
+            "defaultPipeline": "***",
+            "dealCurrency": "",
+            "salesProSync": true,
+            "translationsSync": false,
+            "dealCardView": null,
+            "pipelineAttributeVisibility": null,
+            "isDefaultAttributesSynced_new": true,
+            "newClientAttributeCrud": "2026-12-19T02:07:37.603Z",
+            "taskSynced": false,
+            "noteSynced": false,
+            "fileSynced": false,
+            "exchange_rates": {},
+            "automaticCompanyEnrichment": true,
+            "automaticCompanyCreation": false,
+            "reconciliationStatus": "completed",
+            "reconciliationEntityStatus": {
+              "company": {
+                "status": "",
+                "stats": {
+                  "attr_created": 0,
+                  "attr_deleted": 0,
+                  "attr_updated": 0,
+                  "synced": 0
+                }
+              },
+              "deal": {
+                "status": "",
+                "stats": {
+                  "attr_created": 1,
+                  "attr_deleted": 0,
+                  "attr_updated": 0,
+                  "synced": 0
+                }
+              }
+            }
+          },
+          "phoneOnboardingDone": false,
+          "userConfigDate": "2026-12-19T01:58:07Z",
+          "currencies": [
+            "AED",
+            "AFN",
+            "ALL",
+            "... 175 more"
+          ],
+          "supported_currencies": [
+            {
+              "key": "***",
+              "value": "AED"
+            },
+            {
+              "key": "***",
+              "value": "AFN"
+            },
+            {
+              "key": "***",
+              "value": "ALL"
+            },
+            "... 175 more"
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/details",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "pipelines": [
+            {
+              "id": "***",
+              "name": "***",
+              "stages": [
+                {
+                  "id": "***",
+                  "name": "***",
+                  "probability": 100,
+                  "isDeletable": true,
+                  "createdAt": "2026-12-18T21:24:24.357Z"
+                },
+                {
+                  "id": "***",
+                  "name": "***",
+                  "probability": 100,
+                  "isDeletable": true,
+                  "createdAt": "2026-12-18T21:24:24.357Z"
+                },
+                {
+                  "id": "***",
+                  "name": "***",
+                  "probability": 100,
+                  "isDeletable": true,
+                  "createdAt": "2026-12-18T21:24:24.357Z"
+                },
+                "... 4 more"
+              ],
+              "rottingSettings": null
+            }
+          ],
+          "config": {
+            "id": "***",
+            "canonicalId": 1,
+            "createCompanyFormAttributes": [
+              {
+                "internalName": "***",
+                "isRequired": true,
+                "isVisible": true
+              },
+              {
+                "internalName": "***",
+                "isRequired": true,
+                "isVisible": true
+              },
+              {
+                "internalName": "***",
+                "isRequired": false,
+                "isVisible": true
+              },
+              "... 2 more"
+            ],
+            "defaultPipeline": "***",
+            "dealCurrency": "",
+            "salesProSync": true,
+            "translationsSync": false,
+            "dealCardView": null,
+            "pipelineAttributeVisibility": null,
+            "isDefaultAttributesSynced_new": true,
+            "newClientAttributeCrud": "2026-12-19T02:07:37.603Z",
+            "taskSynced": false,
+            "noteSynced": false,
+            "fileSynced": false,
+            "exchange_rates": {},
+            "automaticCompanyEnrichment": true,
+            "automaticCompanyCreation": false,
+            "reconciliationStatus": "completed",
+            "reconciliationEntityStatus": {
+              "company": {
+                "status": "",
+                "stats": {
+                  "attr_created": 0,
+                  "attr_deleted": 0,
+                  "attr_updated": 0,
+                  "synced": 0
+                }
+              },
+              "deal": {
+                "status": "",
+                "stats": {
+                  "attr_created": 1,
+                  "attr_deleted": 0,
+                  "attr_updated": 0,
+                  "synced": 0
+                }
+              }
+            }
+          },
+          "phoneOnboardingDone": false,
+          "userConfigDate": "2026-12-19T01:58:07Z",
+          "currencies": [
+            "AED",
+            "AFN",
+            "ALL",
+            "... 175 more"
+          ],
+          "supported_currencies": [
+            {
+              "key": "***",
+              "value": "AED"
+            },
+            {
+              "key": "***",
+              "value": "AFN"
+            },
+            {
+              "key": "***",
+              "value": "ALL"
+            },
+            "... 175 more"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "get_app_objects_plan",
+  "name": "Get app objects plan",
+  "description": "Web app call GET /app/objects/plan (named by rules, not reviewed by an LLM).",
+  "category": "app",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://unified-objects.brevo.com",
+  "path": "/app/objects/plan",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "plan_type": {
+              "type": "string"
+            },
+            "plan_status": {
+              "type": "string"
+            },
+            "object_limit": {
+              "type": "integer"
+            },
+            "pricing_version": {
+              "type": "string"
+            },
+            "custom_object_status": {
+              "type": "boolean"
+            },
+            "crud_release": {
+              "type": "boolean"
+            },
+            "crud_associations": {
+              "type": "boolean"
+            },
+            "custom_objects_addon_eligible": {
+              "type": "boolean"
+            },
+            "labeled_associations": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "crud_associations",
+            "crud_release",
+            "custom_object_status",
+            "custom_objects_addon_eligible",
+            "labeled_associations",
+            "object_limit",
+            "plan_status",
+            "plan_type",
+            "pricing_version"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_app_objects_plan.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

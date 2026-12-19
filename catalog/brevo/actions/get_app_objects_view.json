@@ -1,0 +1,62 @@
+{
+  "id": "get_app_objects_view",
+  "name": "Get app objects view",
+  "description": "Web app call GET /app/objects/view (named by rules, not reviewed by an LLM).",
+  "category": "app",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://unified-objects.brevo.com",
+  "path": "/app/objects/view",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "completed_steps": {
+              "type": "null"
+            },
+            "onboarding_complete": {
+              "type": "boolean"
+            },
+            "do_not_show_again": {
+              "type": "boolean"
+            },
+            "object_type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "completed_steps",
+            "do_not_show_again",
+            "object_type",
+            "onboarding_complete"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_app_objects_view.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "id": "get_array_config",
+  "name": "Get array config",
+  "description": "Web app call GET /array/{arrayId}/config (named by rules, not reviewed by an LLM).",
+  "category": "array",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://ph.brevo.com",
+  "path": "/array/{arrayId}/config",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "arrayId",
+      "in": "path",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "analytics": {
+              "type": "object",
+              "properties": {
+                "endpoint": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "endpoint"
+              ]
+            },
+            "autocaptureExceptions": {
+              "type": "boolean"
+            },
+            "autocapture_opt_out": {
+              "type": "boolean"
+            },
+            "captureDeadClicks": {
+              "type": "boolean"
+            },
+            "capturePerformance": {
+              "type": "object",
+              "properties": {
+                "network_timing": {
+                  "type": "boolean"
+                },
+                "web_vitals": {
+                  "type": "boolean"
+                },
+                "web_vitals_allowed_metrics": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "network_timing",
+                "web_vitals",
+                "web_vitals_allowed_metrics"
+              ]
+            },
+            "conversations": {
+              "type": "boolean"
+            },
+            "defaultIdentifiedOnly": {
+              "type": "boolean"
+            },
+            "elementsChainAsString": {
+              "type": "boolean"
+            },
+            "errorTracking": {
+              "type": "object",
+              "properties": {
+                "autocaptureExceptions": {
+                  "type": "boolean"
+                },
+                "suppressionRules": {
+                  "type": "array",
+                  "items": {}
+                }
+              },
+              "required": [
+                "autocaptureExceptions",
+                "suppressionRules"
+              ]
+            },
+            "hasFeatureFlags": {
+              "type": "boolean"
+            },
+            "heatmaps": {
+              "type": "object",
+              "properties": {
+                "captureMode": {
+                  "type": "string"
+                },
+                "urlAllowlist": {
+                  "type": "array",
+                  "items": {}
+                },
+                "urlAllowlistEnforced": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "captureMode",
+                "urlAllowlist",
+                "urlAllowlistEnforced"
+              ]
+            },
+            "logs": {
+              "type": "object",
+              "properties": {
+                "captureConsoleLogs": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "captureConsoleLogs"
+              ]
+            },
+            "productTours": {
+              "type": "boolean"
+            },
+            "push": {
+              "type": "object",
+              "properties": {
+                "appIds": {
+                  "type": "array",
+                  "items": {}
+                }
+              },
+              "required": [
+                "appIds"
+              ]
+            },
+            "sdkVersion": {
+              "type": "object",
+              "properties": {
+                "requested": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "requested"
+              ]
+            },
+            "sessionRecording": {
+              "type": "object",
+              "properties": {
+                "canvasFps": {
+                  "type": "null"
+                },
+                "canvasQuality": {
+                  "type": "null"
+                },
+                "consoleLogRecordingEnabled": {
+                  "type": "boolean"
+                },
+                "endpoint": {
+                  "type": "string"
+                },
+                "eventTriggers": {
+                  "type": "array",
+                  "items": {}
+                },
+                "linkedFlag": {
+                  "type": "null"
+                },
+                "masking": {
+                  "type": "null"
+                },
+                "minimumDurationMilliseconds": {
+                  "type": "null"
+                },
+                "networkPayloadCapture": {
+                  "type": "null"
+                },
+                "recordCanvas": {
+                  "type": "boolean"
+                },
+                "recorderVersion": {
+                  "type": "string"
+                },
+                "sampleRate": {
+                  "type": "null"
+                },
+                "scriptConfig": {
+                  "type": "object",
+                  "properties": {
+                    "script": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "script"
+                  ]
+                },
+                "triggerMatchType": {
+                  "type": "null"
+                },
+                "urlBlocklist": {
+                  "type": "array",
+                  "items": {}
+                },
+                "urlTriggers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "matching": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "matching",
+                      "url"
+                    ]
+                  }
+                },
+                "version": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "canvasFps",
+                "canvasQuality",
+                "consoleLogRecordingEnabled",
+                "endpoint",
+                "eventTriggers",
+                "linkedFlag",
+                "masking",
+                "minimumDurationMilliseconds",
+                "networkPayloadCapture",
+                "recordCanvas",
+                "recorderVersion",
+                "sampleRate",
+                "scriptConfig",
+                "triggerMatchType",
+                "urlBlocklist",
+                "urlTriggers",
+                "version"
+              ]
+            },
+            "siteApps": {
+              "type": "array",
+              "items": {}
+            },
+            "supportedCompression": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "surveys": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "analytics",
+            "autocaptureExceptions",
+            "autocapture_opt_out",
+            "captureDeadClicks",
+            "capturePerformance",
+            "conversations",
+            "defaultIdentifiedOnly",
+            "elementsChainAsString",
+            "errorTracking",
+            "hasFeatureFlags",
+            "heatmaps",
+            "logs",
+            "productTours",
+            "push",
+            "sdkVersion",
+            "sessionRecording",
+            "siteApps",
+            "supportedCompression",
+            "surveys"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_array_config.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 20,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}
