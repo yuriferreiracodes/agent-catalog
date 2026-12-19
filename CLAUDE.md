@@ -51,13 +51,14 @@ frontend/  React, TypeScript, Vite, lucide-react icons, Inter font (calls the ba
 catalog/   the generated catalogs (committed), one folder per product: <product>/catalog.json, actions/, verification/
 evidence/  redacted captures, replay records and the e2e report (committed); evidence/raw/ is git-ignored
 docs/      ARCHITECTURE.md (components, data flow, decisions), screenshots
-docker-compose.yml   mongo + backend + frontend
+docker-compose.yml   mongo + backend + frontend; docker-compose.dev.yml mounts the code and reloads (dev only)
 ```
 
 ## Commands
 
 ```bash
 docker compose up --build                 # full stack: UI on :5173, API on :8000
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build   # dev: reload on code change, no rebuild
 
 cd backend
 uv sync
@@ -67,7 +68,8 @@ uv run agentcatalog verify                # must say PASS
 uv run agentcatalog e2e --api http://localhost:8000   # real account, read-only unless --allow-writes
 uv run agentcatalog import | export | versions | diff OLD NEW
 uv run ruff check . && uv run ruff format --check .
-uv run pytest -q
+uv run pytest -q                          # all tests (CI)
+uv run pytest -q -m "not slow"            # fast loop: skips the real-browser tests
 
 cd frontend
 npm ci && npm run dev

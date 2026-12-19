@@ -37,6 +37,9 @@ module-name = "agentcatalog"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "slow: runs a real headless Chromium (about 40 s in total); skip with -m \"not slow\"",
+]
 
 [tool.ruff]
 line-length = 120
