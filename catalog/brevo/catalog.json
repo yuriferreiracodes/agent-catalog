@@ -600,7 +600,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/{identifier}",
-      "replay": "failed"
+      "replay": "passed"
     },
     {
       "id": "contacts_get_contact_stats",

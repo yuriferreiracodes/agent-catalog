@@ -58,7 +58,7 @@
 
 - Actions: 370
 - By visibility: both 17, private 46, public 307
-- By replay status: failed 25, not_run 221, passed 121, unverified 3
+- By replay status: failed 24, not_run 221, passed 122, unverified 3
 
 ## What was compared
 

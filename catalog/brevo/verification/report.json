@@ -280,8 +280,8 @@
       "private": 46
     },
     "by_replay_status": {
-      "passed": 121,
-      "failed": 25,
+      "passed": 122,
+      "failed": 24,
       "not_run": 221,
       "unverified": 3
     }
