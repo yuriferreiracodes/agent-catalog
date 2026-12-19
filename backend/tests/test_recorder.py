@@ -23,9 +23,16 @@ def _chromium_ready() -> bool:
         return False
 
 
-needs_browser = pytest.mark.skipif(
+_skip_without_chromium = pytest.mark.skipif(
     os.environ.get("REQUIRE_BROWSER") != "1" and not _chromium_ready(), reason="Chromium not installed"
 )
+
+
+def needs_browser(test):
+    """Real headless Chromium: skipped without it, and marked `slow` (`pytest -m "not slow"` skips it)."""
+    return pytest.mark.slow(_skip_without_chromium(test))
+
+
 ALLOW_LOCAL = lambda url: None  # noqa: E731 - the test app runs on localhost
 
 
