@@ -22,7 +22,7 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 4. **Connections**: an API key from your own Brevo account (Settings > SMTP & API), and a browser session (sign in at app.brevo.com, DevTools > Network, copy one Fetch/XHR GET as cURL, paste it).
 5. **Discovery > Private discovery > Explore with my session** (AI-guided): watch the explorer, see the private actions it finds. Writes are held back, so your data does not change.
 6. **Action Catalog**: filter **Public / Private / Both**, open an action, **Run this action** (for example a private one such as `get_account_permissions`).
-7. **Agent Chat > New chat**: *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*. The agent reads first, asks before any change, runs the actions after **Approve**, and shows how each result was checked.
+7. **Agent Chat > New chat**: *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*. The agent reads first, shows its plan (for example: create the Newsletter list, then create Eduardo in it), runs it after one **Approve**, and shows how each result was checked.
 8. Or all at once: `cd backend && uv run agentcatalog e2e --api http://localhost:8000` (add `--allow-writes --cleanup` for the Eduardo request).
 
 ## End-to-end check
@@ -56,7 +56,7 @@ Everything can be done in the browser (http://localhost:5173 with Docker). A col
 | **Connections** | The **product URL** and the **login methods found** (API key in the `api-key` header, OAuth2 found but not supported, browser session). **API key** and **browser session** in separate panels: status, expiry, last validation, and masked hints only (never keys, cookies or tokens). Test, replace or disconnect. |
 | **Discovery** | Tabs for **public** (product URL; spec URL under Advanced settings) and **private** discovery (**AI-guided exploration** and **HAR import** in separate panels; the safety policy is shown). **Live progress** (Server-Sent Events) with the real stages, elapsed time, actions found and events. |
 | **Action Catalog** | Full-width table with search, **Public / Private / Both**, category, effect and replay status filters, and pages. Click a row: a side drawer with the call on top; description, auth, sources, schemas, the last run with its evidence and **Run this action** (inputs prefilled, route for `both`, a checkbox to confirm writes) are in closed sections. |
-| **Agent Chat** | **New chat** starts a fresh agent. Every search, loaded tool and action run is shown, with the route (**public API** or **web app session**), the result, the check and the redacted evidence. Writes wait in an **Approve and run / Decline** box that shows the name of every id the write sends. The top bar shows the model; the page says where its key lives (`OPENAI_API_KEY` in the server `.env`, never in the browser). |
+| **Agent Chat** | **New chat** starts a fresh agent. Every search, loaded tool and action run is shown, with the route (**public API** or **web app session**), the result, the check and the redacted evidence. Before any change the agent shows its **plan** in plain words; one **Approve** runs it (a delete, or a write with an id warning, still asks on its own). A single write shows one plain line, ids as names, with the request under details. The top bar shows the model; the page says where its key lives (`OPENAI_API_KEY` in the server `.env`, never in the browser). |
 
 | Overview | Action Catalog |
 | --- | --- |
