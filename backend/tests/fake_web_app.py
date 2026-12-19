@@ -19,6 +19,8 @@ PAGE = """<!doctype html><html><body>
           body: JSON.stringify({email: 'jane@example.com', listIds: [3]})});
   }
   if (location.pathname === '/lists') fetch('/api/v1/lists/12345/contacts').then(r => r.json());
+  try { const s = new WebSocket('ws://' + location.host + '/live'); s.onopen = () => s.send('{"do":"send"}'); }
+  catch (e) {}
 </script></body></html>"""
 
 
@@ -81,6 +83,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        if (self.headers.get("upgrade") or "").lower() == "websocket":  # a WebSocket that reached the server
+            Handler.hits.append(f"WS {self.path}")
+            return self._send(400, "")
         Handler.hits.append(f"GET {self.path}")
         if self.path.startswith("/login"):
             return self._send(200, "<html>login</html>", "text/html")
