@@ -254,6 +254,20 @@ def test_evidence_scan_passes_clean_captures_and_catches_leaks(tmp_path):
     assert any("token.json: looks like long token" in p for p in scan_evidence(tmp_path))
 
 
+@pytest.mark.parametrize(
+    "value, leak",
+    [
+        ("ecommerce_get_the_iso4217_compliant_display_currency_code_for_your_brevo_account", False),  # an action id
+        ("session_a8f3k29dk3m2_x9d8f7g6h5j4_q1w2e3r4t5y6", True),  # short parts, but digits in many of them
+        ("tok_" + "a1b2c3d4e5" * 5, True),  # a long random part
+        ("k" * 20 + "1234567890" * 3, True),
+    ],
+)
+def test_evidence_scan_tells_long_names_from_tokens(tmp_path, value, leak):
+    (tmp_path / "x.json").write_text(json.dumps({"redacted": True, "action_id": value}))
+    assert any("long token" in p for p in scan_evidence(tmp_path)) is leak
+
+
 def test_evidence_scan_does_not_flag_long_ids_or_urls(tmp_path):
     capture = {
         "redacted": True,

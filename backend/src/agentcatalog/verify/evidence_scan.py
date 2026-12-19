@@ -31,12 +31,24 @@ def _headers(sample: dict[str, Any]) -> list[tuple[str, str]]:
     return found
 
 
+def _is_words(value: str) -> bool:
+    """A snake_case name made of short words, like a long action id (`get_the_iso4217_currency_code`):
+    not a token. A token has long random parts, or digits in many parts."""
+    parts = value.split("_")
+    return (
+        len(parts) >= 4
+        and all(re.fullmatch(r"[a-z][a-z0-9]{0,11}", p) for p in parts)
+        and sum(any(c.isdigit() for c in p) for p in parts) <= 1
+    )
+
+
 def scan_file(path: Path) -> list[str]:
     problems = []
     text = path.read_text()
     for label, pattern in PATTERNS.items():
-        if (match := pattern.search(text)) is not None:
-            problems.append(f"{path.name}: looks like {label} ({match.group()[:6]}...)")
+        found = (m.group() for m in pattern.finditer(text))
+        if (match := next((m for m in found if label != "long token" or not _is_words(m)), None)) is not None:
+            problems.append(f"{path.name}: looks like {label} ({match[:6]}...)")
     try:
         data = json.loads(text)
     except ValueError:
