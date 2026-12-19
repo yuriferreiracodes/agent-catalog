@@ -6,6 +6,8 @@ uv run agentcatalog import [--product brevo]          # JSON files -> MongoDB (n
 uv run agentcatalog export [--product brevo] [--version N]
 uv run agentcatalog versions [--product brevo]
 uv run agentcatalog diff OLD NEW [--product brevo]
+uv run agentcatalog record https://app.brevo.com --url https://www.brevo.com [--explore 30] [--cdp URL]
+uv run agentcatalog discover-private FILE.har --url https://www.brevo.com
 """
 
 from __future__ import annotations
@@ -15,15 +17,19 @@ import asyncio
 import json
 import sys
 from collections.abc import Awaitable, Callable
+from pathlib import Path
 
 from agentcatalog.api.db import Mongo
 from agentcatalog.catalog.classify import classify
 from agentcatalog.catalog.repository import CatalogRepository, NotFound
 from agentcatalog.catalog.store import CatalogStore, catalog_root, product_dirs
 from agentcatalog.catalog.sync import export_catalog, import_catalog
+from agentcatalog.discovery.capture import load_har
+from agentcatalog.discovery.evidence import CaptureRepository, capture_ids, write_evidence
 from agentcatalog.discovery.public import discover_public
 from agentcatalog.discovery.service import known_private_actions
 from agentcatalog.settings import get_settings
+from agentcatalog.verify.evidence_scan import scan_evidence
 from agentcatalog.verify.report import render_markdown
 from agentcatalog.verify.service import verify_actions
 
@@ -65,11 +71,70 @@ def cmd_discover(args: argparse.Namespace) -> int:
         version, created = await repo.save(meta, actions, source="discover")
         state = "new version" if created else "no changes, kept version"
         print(f"{version.product}: {state} {version.version} ({version.counts.get('total', 0)} actions) in MongoDB")
-        await export_catalog(repo, version.product, store)
-        print(f"exported to {store.dir}")
+        await _export(repo, version.product, store)
         return 0
 
     return asyncio.run(_with_repo(work))
+
+
+async def _export(repo: CatalogRepository, product: str, store: CatalogStore, version: int | None = None) -> None:
+    """Catalog files + the redacted captures its private actions point to."""
+    found = await export_catalog(repo, product, store, version)
+    _, actions = await repo.load_all(product, found.version)
+    ids = capture_ids(actions)
+    captures = await CaptureRepository(repo.versions.database).get(product, ids)
+    missing = sorted(set(ids) - set(captures))
+    count = write_evidence(get_settings().evidence_dir / product / "captures", captures)
+    print(f"{product}: exported version {found.version} to {store.dir} and {count} captures to evidence/")
+    if missing:
+        print(f"  warning: no capture stored for {', '.join(missing[:10])}")
+
+
+def _save_entries(url: str, entries: list[dict], origin: str, replace: bool = False) -> int:
+    """Captured calls -> private actions in MongoDB -> files (catalog + evidence)."""
+    from agentcatalog.discovery.private_service import save_private
+
+    async def work(repo: CatalogRepository) -> int:
+        captures = CaptureRepository(repo.versions.database)
+        await captures.ensure_indexes()
+        version, created, found = await save_private(
+            repo, captures, url, entries, origin, emit=_print_event, replace=replace
+        )
+        state = "new version" if created else "no changes, kept version"
+        print(f"{version.product}: {state} {version.version} ({version.counts})")
+        for action in found.actions:
+            same = f" (same as public {action.replay_hints['same_as']})" if action.replay_hints.get("same_as") else ""
+            print(f"  {action.method:6} {action.id}{same}")
+        await _export(repo, version.product, CatalogStore.for_product(version.product))
+        return 0
+
+    return asyncio.run(_with_repo(work))
+
+
+def cmd_discover_private(args: argparse.Namespace) -> int:
+    entries = load_har(Path(args.har).read_bytes())
+    return _save_entries(args.url, entries, "har", args.replace)
+
+
+def cmd_record(args: argparse.Namespace) -> int:
+    from agentcatalog.discovery.recorder import record_interactive
+
+    entries = record_interactive(
+        args.app_url,
+        get_settings().data_dir / "browser-profile",  # git-ignored; keeps the user signed in
+        explore_pages=args.explore,
+        cdp_url=args.cdp,
+        emit=_print_event,
+    )
+    print(f"recorded {len(entries)} calls")
+    if args.save_har:
+        # raw: holds cookies. Only to a git-ignored place.
+        out = Path(args.save_har)
+        if out.suffix != ".har":
+            raise CliError("--save-har must end with .har (git-ignored)")
+        out.write_text(json.dumps({"log": {"version": "1.2", "entries": entries}}))
+        print(f"raw HAR saved to {out} (git-ignored, holds your cookies: delete it when done)")
+    return _save_entries(args.url, entries, "record", args.replace)
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
@@ -92,7 +157,16 @@ def cmd_verify(args: argparse.Namespace) -> int:
         print(f"  {m['action']} {m['where']}: {m['detail']}")
     for d in data["duplicates"][:15]:
         print(f"  {'duplicate' if d['error'] else 'warning'} {d['kind']} {d['key']}: {', '.join(d['action_ids'])}")
-    return 0 if data["ok"] else 1
+    evidence = get_settings().evidence_dir / store.dir.name
+    leaks = scan_evidence(evidence)
+    private = sum(1 for a in actions if a.visibility != "public")
+    print(
+        f"evidence: {len(list(evidence.rglob('*.json')))} captures for {private} private/both actions, "
+        f"{len(leaks)} problems -> {'PASS' if not leaks else 'FAIL'}"
+    )
+    for leak in leaks[:15]:
+        print(f"  {leak}")
+    return 0 if data["ok"] and not leaks else 1
 
 
 async def _with_repo(work: Callable[[CatalogRepository], Awaitable[int]]) -> int:
@@ -124,8 +198,7 @@ def cmd_export(args: argparse.Namespace) -> int:
     product = store.dir.name
 
     async def work(repo: CatalogRepository) -> int:
-        version = await export_catalog(repo, product, store, args.version)
-        print(f"{product}: exported version {version.version} to {store.dir}")
+        await _export(repo, product, store, args.version)
         return 0
 
     return asyncio.run(_with_repo(work))
@@ -188,6 +261,21 @@ def main() -> None:
     df.add_argument("new", type=int)
     df.add_argument("--product")
     df.set_defaults(func=cmd_diff)
+
+    r = sub.add_parser("record", help="open a browser, sign in, click around: find private actions")
+    r.add_argument("app_url", help="the signed-in app, e.g. https://app.brevo.com")
+    r.add_argument("--url", required=True, help="product URL, e.g. https://www.brevo.com")
+    r.add_argument("--explore", type=int, default=0, metavar="PAGES", help="auto-explore N pages after sign in")
+    r.add_argument("--cdp", help="use your own Chrome (started with --remote-debugging-port=9222)")
+    r.add_argument("--save-har", help="also save the raw capture (*.har, git-ignored)")
+    r.add_argument("--replace", action="store_true", help="start fresh: drop private actions found before")
+    r.set_defaults(func=cmd_record)
+
+    dp = sub.add_parser("discover-private", help="find private actions in a HAR file from DevTools")
+    dp.add_argument("har", help="HAR file (DevTools > Network > Save all as HAR)")
+    dp.add_argument("--url", required=True, help="product URL, e.g. https://www.brevo.com")
+    dp.add_argument("--replace", action="store_true", help="start fresh: drop private actions found before")
+    dp.set_defaults(func=cmd_discover_private)
 
     args = parser.parse_args()
     try:

@@ -12,6 +12,12 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY src ./src
 RUN uv sync --frozen --no-dev
 
+# headless Chromium for private discovery (auto-explore with the connected session)
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
+  && /app/.venv/bin/playwright install --with-deps --only-shell chromium \
+  && rm -rf /var/lib/apt/lists/*
+
 # do not run as root
 RUN useradd --create-home --uid 10001 app \
   && mkdir /data && chown app /data

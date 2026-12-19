@@ -25,10 +25,13 @@ jobs:
     env:
       MONGODB_URL: mongodb://localhost:27017
       REQUIRE_MONGO: "1"  # repository tests must run here, not be skipped
+      REQUIRE_BROWSER: "1"  # recorder tests too
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen
+      - name: Headless Chromium (recorder tests)
+        run: uv run playwright install --with-deps --only-shell chromium
       - name: Ruff lint
         run: uv run ruff check .
       - name: Ruff format

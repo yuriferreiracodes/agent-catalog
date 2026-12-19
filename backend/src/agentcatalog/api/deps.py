@@ -6,6 +6,8 @@ from fastapi import Request
 
 from agentcatalog.catalog.repository import CatalogRepository
 from agentcatalog.connections.service import ConnectionService
+from agentcatalog.discovery.describe import DescribeFn, default_describe
+from agentcatalog.discovery.evidence import CaptureRepository
 from agentcatalog.discovery.public import discover_public
 from agentcatalog.discovery.runs import DiscoveryRunRepository
 from agentcatalog.discovery.service import DiscoverFn
@@ -31,6 +33,21 @@ def get_verification_repo(request: Request) -> VerificationRepository:
 
 def get_fetch_official() -> FetchFn:
     return fetch_official
+
+
+def get_captures(request: Request) -> CaptureRepository:
+    return request.app.state.captures
+
+
+def get_describe() -> DescribeFn:
+    return default_describe
+
+
+def get_explore():
+    """The headless auto-explore (Playwright). Tests replace it with a fake."""
+    from agentcatalog.discovery.recorder import explore_with_session
+
+    return explore_with_session
 
 
 def get_connections(request: Request) -> ConnectionService:

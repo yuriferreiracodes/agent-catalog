@@ -8,6 +8,11 @@ Matching is by HTTP method + path template. Parameter names are ignored
 (`/contacts/{id}` == `/contacts/{identifier}`) and the private path may have an extra
 prefix, because the web app often calls the same API under another base path
 (`/api/v3/contacts/{}` matches the documented `/contacts/{}`).
+
+Web apps often use their own internal URLs for a documented action
+(`contacts-api.acme.com/backend/lists` for the public `GET /contacts/lists`). Then the
+path cannot match; private discovery may set `replay_hints.same_as` to the public id
+(chosen by the LLM among candidates with the same method), and that wins.
 """
 
 from __future__ import annotations
@@ -34,6 +39,10 @@ def _find_public(private: Action, public_by_method: dict[str, list[tuple[str, Ac
     return best[1] if best else None
 
 
+def _public_visibility(action: Action) -> str:
+    return "both" if any(s.kind == "capture" for s in action.sources) else "public"
+
+
 def classify(public: list[Action], private: list[Action]) -> list[Action]:
     """Merge the two lists. Inputs are not changed; new objects are returned.
 
@@ -41,14 +50,19 @@ def classify(public: list[Action], private: list[Action]) -> list[Action]:
     becomes `both` and keeps the capture as an extra source and its replay hints.
     Public schemas stay as documented; the capture only proves the web app uses it.
     """
-    merged = [a.model_copy(deep=True, update={"visibility": "public"}) for a in public]
+    # a public action already folded with a capture (earlier run) stays `both`
+    merged = [a.model_copy(deep=True, update={"visibility": _public_visibility(a)}) for a in public]
+    by_id = {a.id: a for a in merged}
     by_method: dict[str, list[tuple[str, Action]]] = {}
     for action in merged:
         by_method.setdefault(action.method, []).append((path_signature(action.path), action))
 
     taken_ids = {a.id for a in merged}
     for captured in private:
-        match = _find_public(captured, by_method)
+        same_as = captured.replay_hints.get("same_as")
+        match = by_id.get(same_as) if same_as else None
+        if match is None or match.method != captured.method:
+            match = _find_public(captured, by_method)
         if match is not None:
             match.visibility = "both"
             match.sources += [s for s in captured.sources if s not in match.sources]

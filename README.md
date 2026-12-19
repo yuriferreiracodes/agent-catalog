@@ -4,7 +4,7 @@ An AI-powered system that discovers public APIs and private product actions, val
 
 Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system used to develop and test it.
 
-> Status: work in progress. Public discovery and its verification work; private action capture/replay, the web UI and the chat agent are next.
+> Status: work in progress. Public discovery, verification, account connection and private discovery work; replay, the chat agent and the full UI are next.
 
 ## How it works (so far)
 
@@ -12,7 +12,9 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 2. **Verification** (`agentcatalog verify`): downloads the official spec again and compares it with the catalog on disk, action by action and schema by schema. `$ref`s on the official side are followed lazily by a different code path than the extractor's, so an extraction bug shows up as a mismatch instead of being copied to both sides. Tests break the catalog on purpose (13 kinds of errors) to prove the check fails when it should.
 3. **Duplicates and coverage**: the same check finds duplicate actions (same id, or same method + path template) and writes a coverage report per API area (tag). CI runs it live against the official spec on every PR and every Monday.
 
-Current result for Brevo: 324/324 documented operations, 100% exact, 0 mismatches, 0 duplicates ([report](catalog/brevo/verification/report.md)).
+4. **Private discovery** (see below): records the signed-in web app's own network calls and turns them into `private` actions (or marks public ones `both`), with a redacted capture for each one in `evidence/`.
+
+Current result for Brevo: 324/324 documented operations, 100% exact, 0 mismatches, 0 duplicates ([report](catalog/brevo/verification/report.md)); 84 private actions from the web app, each with a redacted capture.
 
 ## Connect your account
 
@@ -23,6 +25,27 @@ The app shows how a product lets users sign in, then connects your own account. 
 - **Browser session**: sign in to the web app yourself, then in DevTools > Network copy one Fetch/XHR GET request as cURL and paste it. The app keeps only the cookies and auth headers. It accepts the session only if the request returns data with them **and fails without them**: an HTML page or a request that works logged out proves nothing. Sessions expire after 1, 8 or 24 hours. No clicks in the product are automated.
 - **Secrets**: stored encrypted (Fernet) in `DATA_DIR` (`./.data`, git-ignored; a Docker volume in Compose), never in MongoDB, the catalog, evidence, logs or API answers. MongoDB keeps only the method, a masked hint (`xkey…a1b2`), cookie names, expiry and the last test result. Every loaded secret is replaced with `***` in all logs. **Disconnect** deletes them.
 
+
+## Private discovery
+
+Finds what a signed-in user can do in the web app that the public API does not offer. Three ways to capture the web app's network calls, one pipeline after:
+
+1. **Auto-explore with my session** (UI, or `POST /api/discoveries/private`): needs a connected browser session. A headless Chromium opens the app with the session cookies and visits the app's own links, page after page (default 30 pages). Safety: it only opens links (no clicks, no forms), skips links like logout / delete / unsubscribe, and every write call (POST/PUT/PATCH/DELETE) to the product is **recorded but not sent**, so no data changes. Every request passes the public-address check.
+2. **Upload a HAR file** (UI, `POST /api/discoveries/private/har`, or `agentcatalog discover-private FILE.har --url URL`): use the app with DevTools open, then Network > Save all as HAR. Use this to capture writes on purpose (create a test contact...). The file is read in memory and never stored.
+3. **Record in a visible browser** (`agentcatalog record https://app.brevo.com --url https://www.brevo.com --explore 30`): sign in, optional auto-explore, then click around; press Enter to finish. `--cdp http://localhost:9222` uses your own Chrome instead (needed when you sign in with Google, which blocks automated browsers).
+
+The pipeline (nothing product-specific):
+
+- **Filter**: keep the product's own API calls (its domain and subdomains, data in or out, success); drop pages, scripts, images, third parties, preflights and errors.
+- **Group** into endpoints: method + host + path template. Path segments that look like ids (numbers, UUIDs, long hex or mixed tokens, emails) become parameters (`/contacts/123` -> `/contacts/{contactId}`).
+- **Infer** query parameters, request and response JSON Schemas from the samples (shape only, never values).
+- **Describe and classify** with an LLM when `OPENAI_API_KEY` is set: name, description, category, business action or noise (tracking, feature flags, UI), and whether it is the same as a documented public action. The LLM sees a value-free outline only; its `same_as` answer is accepted only if it is one of the candidate public actions with the same method. Without a key, simple rules from the path are used.
+- **Classify**: public / private / both (by path match, or the LLM's `same_as`).
+- **Evidence**: one redacted capture per action in `evidence/<product>/captures/<id>.json`: cookies dropped, auth/csrf headers `***`, values under sensitive keys `***`, emails / phones / tokens `***` (also inside longer texts and URL paths), the account owner's name, email and company hidden wherever they appear, long lists cut. `agentcatalog verify` scans the evidence with its own patterns and fails if anything looks like a secret or personal data.
+
+A run makes a new catalog version in MongoDB (private actions from earlier runs are kept; **Start fresh** / `replace` drops them). `agentcatalog export` writes the catalog files and the captures to commit.
+
+Known gaps: auto-explore only finds what pages load by themselves (reads); writes are found from held-back calls or a HAR/recording where you do them. Apps that keep the session token in browser storage instead of cookies cannot be auto-explored with a copied session (use the HAR or the recorder). Without an LLM key, names are rule-based and some noise stays.
 
 ## Catalog format
 
@@ -83,7 +106,10 @@ uv run agentcatalog verify                          # compare with the official 
 uv run agentcatalog import                          # JSON files -> MongoDB (new version if changed)
 uv run agentcatalog versions                        # list versions
 uv run agentcatalog diff 1 2                        # actions added/removed/changed
-uv run agentcatalog export [--version N]            # MongoDB -> JSON files
+uv run agentcatalog export [--version N]            # MongoDB -> JSON files + redacted captures
+uv run agentcatalog discover-private app.har --url https://www.brevo.com   # private actions from a HAR
+uv run playwright install chromium                  # once, for the recorder
+uv run agentcatalog record https://app.brevo.com --url https://www.brevo.com --explore 30
 uv run pytest -q                                    # MongoDB tests are skipped if no MongoDB is running
 
 cd ../frontend
@@ -110,6 +136,8 @@ npm run dev                                         # UI on :5173
 | `PUT` | `/api/connections/{product}/session` | `{curl, hours}`: a GET request copied from the signed-in app; test, then save encrypted. |
 | `POST` | `/api/connections/{product}/test` | Test the saved credentials again. |
 | `DELETE` | `/api/connections/{product}` | Disconnect: delete the saved secrets. |
+| `POST` | `/api/discoveries/private` | `{product_url, max_pages, replace}`: auto-explore the web app with the connected session. Returns the run (`202`). |
+| `POST` | `/api/discoveries/private/har?product_url=&replace=` | Body: a HAR file (max 50 MB). Returns the run (`202`). |
 | `GET` | `/api/health` | MongoDB and catalog status. |
 
 Interactive docs: http://localhost:8000/docs

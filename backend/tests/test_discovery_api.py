@@ -74,6 +74,10 @@ def test_discovery_saves_actions_in_mongodb(api):
             "skipped_operations": 1,
             "verification_ok": True,
             "coverage_percent": 100.0,
+            "private_found": None,
+            "same_as_public": None,
+            "noise_skipped": None,
+            "named_by": None,
         }
         assert [e["stage"] for e in run["events"]] == ["spec", "skipped", "saved", "verify", "verified"]
 

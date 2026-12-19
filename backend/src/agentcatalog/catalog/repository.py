@@ -36,7 +36,7 @@ from agentcatalog.catalog.store import now_iso
 
 VERSIONS = "catalog_versions"
 ACTIONS = "actions"
-Source = Literal["discover", "import", "replay", "manual"]
+Source = Literal["discover", "capture", "import", "replay", "manual"]
 
 
 class CatalogVersion(BaseModel):

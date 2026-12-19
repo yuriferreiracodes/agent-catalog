@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Connect from './Connect'
+import PrivateDiscovery from './PrivateDiscovery'
 
 type Health = {
   status: string
@@ -54,6 +55,7 @@ export default function App() {
         )}
       </section>
       <Connect />
+      <PrivateDiscovery />
     </main>
   )
 }
