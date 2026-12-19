@@ -22,7 +22,16 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 from pymongo.asynchronous.database import AsyncDatabase
 
-from agentcatalog.agent.grounding import ChatItems, Ref, check, check_plan, plan_steps, problems, summarize
+from agentcatalog.agent.grounding import (
+    ChatItems,
+    Ref,
+    check,
+    check_plan,
+    created_kind,
+    plan_steps,
+    problems,
+    summarize,
+)
 from agentcatalog.agent.tools import MAX_LOADED, META_TOOLS, action_tool, search, summary
 from agentcatalog.catalog.model import Action
 from agentcatalog.catalog.repository import CatalogRepository, NotFound
@@ -314,7 +323,8 @@ class Agent:
             return
         effects = {a.id: a.effect for a in self.actions}
         said = " ".join(str(m.get("content") or "") for m in chat.messages if m.get("role") == "user")
-        found = check_plan(steps, self._items(chat, waiting), effects, said)
+        kinds = {a.id: created_kind(a.method, a.path) for a in self.actions}
+        found = check_plan(steps, self._items(chat, waiting), effects, said, kinds)
         if found:
             # always: a plan that uses a missing item never reaches the user (a write can, with its warning)
             key = f"plan_writes:{json.dumps(args, sort_keys=True)}"

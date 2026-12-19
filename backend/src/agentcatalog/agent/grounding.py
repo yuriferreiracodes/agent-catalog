@@ -94,6 +94,7 @@ class ChatItems:
         self.seen: set[str] = set()
         self.values: set[str] = set()  # every short text a result showed (names, emails...), case-folded
         self.kinds: dict[str, str] = {}  # item name (case-folded) -> its kind, from the key it came under
+        self.kinds_read: set[str] = set()  # kinds of every collection a result showed, even an empty one
 
     def dump(self) -> dict[str, Any]:
         """What the chat keeps between turns (stored with the chat)."""
@@ -102,6 +103,7 @@ class ChatItems:
             "seen": sorted(self.seen),
             "values": sorted(self.values)[:MAX_VALUES],
             "kinds": self.kinds,
+            "kinds_read": sorted(self.kinds_read),
         }
 
     @classmethod
@@ -112,6 +114,7 @@ class ChatItems:
         items.seen = set(data.get("seen") or [])
         items.values = set(data.get("values") or [])
         items.kinds = dict(data.get("kinds") or {})
+        items.kinds_read = set(data.get("kinds_read") or [])
         return items
 
     @classmethod
@@ -160,6 +163,8 @@ class ChatItems:
                     for v in child if isinstance(child, list) else [child]:
                         if (text := _id_text(v)) is not None:
                             self.seen.add(text)
+                if isinstance(child, list) and (child_kind := _kind(key)):
+                    self.kinds_read.add(child_kind)  # `{"folders": []}`: the account has no folder
                 count = self._walk(child, count + 1, _kind(key) if isinstance(child, list | dict) else kind)
         elif isinstance(value, list):
             for child in value:
@@ -296,8 +301,48 @@ def _read_id(need: str, items: ChatItems) -> bool:
     return 0 < len(words) <= 3 and words[-1].lstrip("#") in items.seen
 
 
-def check_plan(steps: list[PlanStep], items: ChatItems, effects: dict[str, str], user_text: str = "") -> list[str]:
-    """What is wrong with a plan, step by step (empty: the plan can go to the user)."""
+def created_kind(method: str, path: str) -> str:
+    """The kind of item a POST creates, from its path: `POST /contacts/folders` -> folder."""
+    if method != "POST":
+        return ""
+    static = [part for part in path.split("/") if part and not part.startswith("{")]
+    return _kind(static[-1]) if static else ""
+
+
+def _extra_item(step: PlanStep, kind: str, items: ChatItems, user_text: str, said: set[str]) -> str | None:
+    """A step that creates an item the user did not ask for, when the account may already have one.
+
+    Allowed: a kind the user mentioned ("in the Partners folder"); an item the user named under
+    another word ("Add Ana (ana@example.com)..." creates a contact); a kind the chat read and found
+    empty. Not allowed: a folder "Newsletter" for "the Newsletter list" without reading the folders."""
+    if not step.creates or not kind or kind in said:
+        return None
+    name = step.creates.strip().casefold()
+    named_as = {n.casefold(): k for k, n in user_named(user_text, items.kinds_read | set(items.kinds.values()))}
+    if name in user_text.casefold() and named_as.get(name, kind) == kind:
+        return None
+    if kind not in items.kinds_read:
+        return (
+            f"creates a {kind} the user did not ask for. Read the existing {kind}s first and use one; "
+            f"create a new {kind} only if there is none"
+        )
+    existing = sorted({n for n in items.names.values() if items.kinds.get(n.casefold()) == kind})
+    if existing:
+        return (
+            f"creates a {kind} the user did not ask for, but the account has some: use one ({', '.join(existing[:3])})"
+        )
+    return None
+
+
+def check_plan(
+    steps: list[PlanStep],
+    items: ChatItems,
+    effects: dict[str, str],
+    user_text: str = "",
+    kinds: dict[str, str] | None = None,
+) -> list[str]:
+    """What is wrong with a plan, step by step (empty: the plan can go to the user).
+    `kinds`: action id -> the kind of item it creates (see `created_kind`)."""
     said = _words(user_text)
     found: list[str] = []
     created: set[str] = set()
@@ -328,11 +373,13 @@ def check_plan(steps: list[PlanStep], items: ChatItems, effects: dict[str, str],
                     "that creates it and add that step before: do not ask in text, approving the plan is the "
                     "user's yes. Only if no action can create it, tell the user"
                 )
+        if extra := _extra_item(step, (kinds or {}).get(step.action_id, ""), items, user_text, said):
+            found.append(f"step {number} {extra}")
         if step.creates:
             created.add(step.creates.strip().casefold())
     # the whole request: each item the user named (with its kind) shows up in some step
     covered = " ".join(f"{s.text} {' '.join(s.needs)} {s.creates or ''}" for s in steps).casefold()
-    for kind, name in user_named(user_text, set(items.kinds.values())):
+    for kind, name in user_named(user_text, items.kinds_read | set(items.kinds.values())):
         if name.casefold() not in covered:
             found.append(
                 f"the plan leaves out the {kind} '{name}' the user asked for. Cover the whole request: "

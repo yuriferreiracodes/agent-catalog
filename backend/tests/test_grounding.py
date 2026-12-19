@@ -14,6 +14,7 @@ from agentcatalog.agent.grounding import (
     ChatItems,
     check,
     check_plan,
+    created_kind,
     plan_steps,
     problems,
     references,
@@ -628,3 +629,67 @@ async def test_the_agent_keeps_facts_from_full_results():
     chat = new_chat("Acme", actions, llm.name)
     await bot.send(chat, "Which lists do I have?")
     assert chat.facts["names"] == {"2": "Sua primeira lista"} and chat.facts["kinds"] == {"sua primeira lista": "list"}
+
+
+# -- items the user did not ask for -----------------------------------------------------------
+
+KINDS = {"contacts_create_folder": "folder", "contacts_create_list": "list", "contacts_create": "contact"}
+EFFECTS_ALL = {**EFFECTS, "contacts_create_folder": "write"}
+EXTRA_FOLDER = plan(
+    {"action_id": "contacts_create_folder", "text": "Create the folder Newsletter", "creates": "Newsletter"},
+    {"action_id": "contacts_create_list", "text": "Create the list Newsletter", "creates": "Newsletter"},
+    {"action_id": "contacts_create", "text": "Create eduardo@example.com in Newsletter", "needs": ["Newsletter"]},
+)
+
+
+def test_created_kind_comes_from_the_path():
+    assert created_kind("POST", "/contacts/folders") == "folder"
+    assert created_kind("POST", "/contacts/lists") == "list"
+    assert created_kind("POST", "/contacts") == "contact"
+    assert created_kind("POST", "/crm/pipelines/{id}/stages") == "stage"
+    assert created_kind("GET", "/contacts/folders") == ""
+
+
+def test_an_extra_folder_without_reading_the_folders_is_sent_back():
+    """Live: for "the Newsletter list" the plan also created a folder "Newsletter", without reading folders."""
+    seen = items(read("a", {"lists": [{"id": 2, "name": "Sua primeira lista"}]}))
+    found = check_plan(EXTRA_FOLDER, seen, EFFECTS_ALL, ASK, KINDS)
+    assert found == [
+        "step 1 creates a folder the user did not ask for. Read the existing folders first and use one; "
+        "create a new folder only if there is none"
+    ]
+
+
+def test_an_extra_folder_when_folders_exist_is_sent_back_with_their_names():
+    seen = items(
+        read("a", {"lists": [{"id": 2, "name": "Sua primeira lista"}]}),
+        read("b", {"folders": [{"id": 1, "name": "Your first folder"}], "count": 1}),
+    )
+    found = check_plan(EXTRA_FOLDER, seen, EFFECTS_ALL, ASK, KINDS)
+    assert found == [
+        "step 1 creates a folder the user did not ask for, but the account has some: use one (Your first folder)"
+    ]
+
+
+def test_an_extra_folder_is_fine_when_the_account_has_none():
+    seen = items(read("a", {"lists": []}), read("b", {"folders": [], "count": 0}))
+    assert check_plan(EXTRA_FOLDER, seen, EFFECTS_ALL, ASK, KINDS) == []
+
+
+def test_items_the_user_asked_for_may_be_created():
+    seen = items(read("b", {"folders": [{"id": 1, "name": "Your first folder"}]}))
+    partners = plan(
+        {"action_id": "contacts_create_folder", "text": "Create the folder Partners", "creates": "Partners"},
+        {"action_id": "contacts_create_list", "text": "Create VIP Customers in Partners", "creates": "VIP Customers"},
+    )
+    ask = "Create a list called VIP Customers in the Partners folder."
+    assert check_plan(partners, seen, EFFECTS_ALL, ask, KINDS) == []  # the user said "folder"
+    ana = plan({"action_id": "contacts_create", "text": "Create ana@example.com", "creates": "ana@example.com"})
+    # "contact" is not said, but the user named ana@example.com
+    assert check_plan(ana, seen, EFFECTS_ALL, "Add Ana (ana@example.com) to the VIP group", KINDS) == []
+
+
+def test_the_whole_request_is_checked_even_when_the_account_has_no_item_of_that_kind():
+    """With no list at all, "list" is still a known kind (the lists answer was empty)."""
+    shrunk = plan({"action_id": "contacts_create", "text": "Create eduardo@example.com", "creates": "x"})
+    assert "leaves out the list 'Newsletter'" in check_plan(shrunk, items(read("a", {"lists": []})), EFFECTS, ASK)[0]
