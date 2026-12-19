@@ -1,0 +1,13 @@
+{
+  "about": "Deletes the sample data of brevo-sample-data.json: run it with the same --tag. Each delete is checked by reading the item back (404). Items whose name starts with {base} only: nothing else in the account is touched.",
+  "scenarios": [
+    {"name": "loyalty program", "request": "Delete the loyalty program named {base}-loyalty (with its balance definitions, tier groups and rewards if they must go first). Delete nothing whose name does not start with {base}."},
+    {"name": "webhook", "request": "Delete the webhook whose description is {base}-webhook."},
+    {"name": "segment", "request": "Delete the contact segment named {base}-segment."},
+    {"name": "sms campaign", "request": "Delete the SMS campaign named {base}-sms."},
+    {"name": "email campaign", "request": "Delete the email campaign named {base}-campaign."},
+    {"name": "task", "request": "Delete the task named {base}-task."},
+    {"name": "deal", "request": "Delete the deal named {base}-deal."},
+    {"name": "note and company", "request": "Delete the notes of the company named {base}-company, then delete that company."}
+  ]
+}

@@ -52,6 +52,14 @@ uv run agentcatalog replay-batch --writes scenarios/brevo-writes.json   # create
 
 **Writes** come from a scenario file (data, one per product): each scenario is one plain request such as *"Create a contact folder named {tag}, rename it to {tag}-b, then delete it"*, given to a new chat. The script approves the plan (the flag is the owner's approval, like `e2e --allow-writes`); the app checks every write in the product, and a delete passes only when the item reads back as gone (404), so nothing is left in the account. No scenario sends email or SMS.
 
+**Sample data** (for the reads that need a real id): a new free account has no deal, task, campaign or loyalty program, so the agent cannot run `deals_get_adeal` and others (it says so; it never invents an id). A scenario with `"keep": true` only creates; `{base}` is the run's `--tag`, the same in every scenario, so a cleanup file with the same tag finds the items by name:
+
+```bash
+uv run agentcatalog replay-batch --writes scenarios/brevo-sample-data.json --tag sample1219          # create test items (kept)
+uv run agentcatalog replay-batch --visibility public                                                 # the reads again, now with real ids
+uv run agentcatalog replay-batch --writes scenarios/brevo-sample-data-cleanup.json --tag sample1219  # delete them (each checked: 404)
+```
+
 Each run writes a report with one line per action (result, reason, evidence file) and the LLM tokens used, and `summary.md` keeps the latest result of each action over all runs: [evidence/brevo/replay-batch](evidence/brevo/replay-batch). When the agent did not run an action, its own reason is kept (for example "automation_list_workflows returned 0 workflows, so no real workflowId exists"): it never invents an id. The full Brevo run used about 3.2M input tokens (75% cached) and 56k output tokens with `gpt-5.4`.
 
 ## How it works
