@@ -1,0 +1,66 @@
+# Architecture
+
+agent-catalog turns a SaaS product into a catalog of business actions an AI agent can run.
+It must work for products it has never seen: nothing in discovery, execution or the agent is
+written for one product. Brevo is the product used to build and test it; Brevo facts live only
+in data (`catalog/brevo`, `evidence/brevo`) and in the end-to-end test scenario.
+
+## Components
+
+```
+                         ┌────────────── web UI (React) ──────────────┐
+                         │ Overview · Connect · Discovery · Catalog · Chat
+                         └───────────────────┬─────────────────────────┘
+                                             │ /api (JSON, SSE)
+┌────────────────────────────────── backend (FastAPI) ──────────────────────────────────┐
+│                                                                                        │
+│  public discovery ──► catalog ◄── private discovery ◄── recorder / AI explorer        │
+│  (specs → actions)      │   ▲       (calls → actions)     (Playwright, writes held)    │
+│                         │   │                                                          │
+│  verifier ◄─────────────┘   └── classify: public / private / both                     │
+│  (own fetch of the                                                                     │
+│   official spec)        catalog ──► executor ──► product (HTTP only)                  │
+│                                       ▲  │                                             │
+│  chat agent (LLM tools) ──────────────┘  └──► checks (read back) ──► replay evidence  │
+│                                                                                        │
+│  connections: encrypted vault (API key, session) ──► executor                         │
+└───────────────┬──────────────────────────────────────────────┬────────────────────────┘
+                │                                              │
+             MongoDB                                  files (committed)
+   catalog versions, runs, captures,          catalog/<product>/ (actions, verification)
+   replays, chats, connection status          evidence/<product>/ (captures, replays, e2e)
+```
+
+| Part | Code | What it does |
+| --- | --- | --- |
+| Public discovery | `discovery/spec_finder.py`, `openapi_extract.py`, `public.py` | From a product URL: find developer docs, follow links to OpenAPI documents, one action per operation with every parameter, request and response schema copied as documented. |
+| Verifier | `verify/` | Downloads the official specs again with its own code and compares them with the catalog, action by action and schema by schema; finds duplicates; scans the evidence for secrets and personal data. Independent from the extractor on purpose. |
+| Connections | `connections/` | Login methods of a product; API key or browser session (a copied cURL), tested before saving; Fernet-encrypted vault; log redaction. |
+| Private discovery | `discovery/capture.py`, `endpoints.py`, `schema_infer.py`, `describe.py`, `private.py`, `redact.py`, `evidence.py` | Network calls of the signed-in web app → product API calls → endpoints (method + path template) → inferred schemas → business actions named and classified by an LLM (or rules) → redacted captures. |
+| Exploration | `discovery/recorder.py`, `ai_explorer.py`, `safety.py` | Headless Chromium with the session. Follow links, or an LLM picks the next step on each screen (structured output). A product-agnostic safety policy decides; every write call is recorded but not sent. |
+| Classification | `catalog/classify.py` | `public` (API only), `private` (web app only), `both` (the web app calls a documented action, matched by path or by the LLM's `same_as`). |
+| Catalog | `catalog/model.py`, `repository.py`, `store.py`, `sync.py` | Versions in MongoDB (a new version only when actions change), JSON export sorted by id. |
+| Executor | `catalog/invocation.py`, `replay/executor.py` | Action + inputs → one HTTP call. Confirmation for writes, input validation (JSON Schema), product-domain check, credentials added last, errors explained, safe retries for reads only. |
+| Checks and evidence | `replay/checks.py`, `replay/service.py` | After a write, a catalog read action shows the result (create → read the new id, update → read it, delete → 404). Every sent call becomes a redacted replay record. |
+| Chat agent | `agent/` | A fresh agent with two meta tools (`search_actions`, `use_actions`); loaded actions become LLM tools with their input schema; reads run, writes wait for the user's approval (in code). |
+| End-to-end | `e2e.py` | The whole flow on a real account through the running app's API; report in `evidence/<product>/e2e/`. |
+
+## Data flow of one private action
+
+1. The user connects a session (cURL copied from DevTools). The app accepts it only if the request returns data **with** the cookies and **not without** them.
+2. Exploration (or a HAR / recording) gives raw network calls. They stay in memory.
+3. Calls to the product's own API become endpoints; values are inferred into JSON Schemas; the LLM sees value-free outlines and names the business action, marks noise, and says if a public action does the same (`same_as`).
+4. The action is saved in a new catalog version; its capture is redacted (cookies dropped, auth headers `***`, values under sensitive keys and inside sensitive objects `***`, emails/tokens hidden, the owner's personal values hidden) and stored.
+5. An agent (or the UI, or the CLI) runs it: the executor sends one HTTP request with the session, checks the answer, and saves a replay record. The end-to-end check calls the same URL once more without credentials: it must refuse.
+
+## Decisions and trade-offs
+
+- **HTTP only, no UI automation for actions.** Playwright is used for sign-in and for recording only. Actions run with httpx and the saved credentials: fast, testable, and it proves the action is a real API call.
+- **The catalog is copied, not improved.** Public schemas are exactly the spec (verified 324/324). Real answers that differ from the spec are reported as schema notes when an action runs, never "fixed" in the catalog.
+- **Independent verifier.** It does its own download and `$ref` walking, so an extractor bug cannot hide by being copied into the check.
+- **LLM proposes, code decides.** The explorer's next step goes through `SafetyPolicy`; the agent's writes go through an approval held in code; inputs are validated against the schema before any request.
+- **Writes are held during exploration.** Discovery finds write actions from the requests the web app *tried* to send, without changing data. The cost: their answers are unknown until a real run.
+- **Two meta tools instead of hundreds of tools.** The agent searches and loads what it needs; tool schemas stay small and the model chooses from a short list.
+- **Redaction by default, checked twice.** Redaction is applied when evidence is written and again on export (idempotent), and the verifier scans the evidence with its own patterns.
+- **MongoDB + committed files.** MongoDB keeps versions, runs and history for the app; the committed JSON files are the reviewable export.
+- **One product at a time in the UI.** The backend is multi-product; the UI shows the first catalog.

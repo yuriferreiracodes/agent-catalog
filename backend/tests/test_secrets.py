@@ -70,3 +70,12 @@ def test_scrub_headers_and_mask():
     clean = scrub_headers({"Cookie": "sid=1", "X-CSRF-Token": "t", "api-key": KEY, "Accept": "application/json"})
     assert clean == {"Cookie": "***", "X-CSRF-Token": "***", "api-key": "***", "Accept": "application/json"}
     assert mask(KEY) == "xkey…a1a1" and mask("short") == "***"
+
+
+def test_plain_words_are_settings_not_secrets():
+    from agentcatalog.connections.secrets import Redactor
+
+    r = Redactor()
+    r.add("campaigns", "dark-mode", "s3ss10n-t0ken-abc", "averyveryverylongplainwordvalue")
+    text = "email-campaigns-backend uses dark-mode; token s3ss10n-t0ken-abc; averyveryverylongplainwordvalue"
+    assert r.redact(text) == "email-campaigns-backend uses dark-mode; token ***; ***"

@@ -2,19 +2,49 @@
 
 An AI-powered system that discovers public APIs and private product actions, validates them, and builds a catalog that AI agents can use to execute actions.
 
-Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system used to develop and test it.
+Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system used to develop and test it. Architecture, decisions and trade-offs: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-> Status: work in progress. Public discovery, verification, account connection, private discovery, the action executor (replay), the chat agent and the web UI work; the final end-to-end delivery is next.
+## Results (Brevo)
 
-## How it works (so far)
+| | |
+| --- | --- |
+| Catalog | **369 actions**: 307 `public` (documented API only), 17 `both` (documented, and the web app uses them too), 45 `private` (only in the signed-in web app) |
+| Public API coverage | **324/324** official operations, 100% exact, 0 mismatches, 0 missing, 0 duplicates ([report](catalog/brevo/verification/report.md)), checked by an independent verifier and live in CI |
+| Private actions | found by an AI-guided explorer in the real web app, named and classified by an LLM, each with a redacted capture ([evidence/brevo/captures](evidence/brevo/captures)) |
+| Execution | a **fresh agent** ran public and private actions over HTTP with my account; every private endpoint refused the same call **without** the session (HTTP 401/403) ([end-to-end report](evidence/brevo/e2e/report.md), [replays](evidence/brevo/replays)) |
+| Safety | writes need approval (agent, UI, API), exploration never sends a write, credentials only go to the product's domain, no secrets or personal data in the repository |
+
+## Review it
+
+1. `cp .env.example .env`, add `OPENAI_API_KEY` (for the explorer and the chat agent), then `docker compose up --build` and open http://localhost:5173.
+2. **Overview**: catalog counts, public API coverage (**Verify now** downloads the official specs again), actions run for real.
+3. **Discovery > Start discovery**: public discovery from `https://www.brevo.com` with live progress (about a minute).
+4. **Connect**: an API key from your own Brevo account (Settings > SMTP & API), and a browser session (sign in at app.brevo.com, DevTools > Network, copy one Fetch/XHR GET as cURL, paste it).
+5. **Discovery > Private discovery > Explore with my session** (AI-guided): watch the explorer, see the private actions it finds. Writes are held back, so your data does not change.
+6. **Catalog**: filter **Public / Private / Both**, open an action, **Run this action** (for example a private one such as `get_account_permissions`).
+7. **Chat agent > New chat**: *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*. The agent reads first, asks before any change, runs the actions after **Approve**, and shows how each result was checked.
+8. Or all at once: `cd backend && uv run agentcatalog e2e --api http://localhost:8000` (add `--allow-writes --cleanup` for the Eduardo request).
+
+## End-to-end check
+
+`agentcatalog e2e` uses the running app only through its HTTP API, like the UI, and then exports the catalog and the evidence:
+
+1. the connected API key and session still work;
+2. the public catalog still matches the official spec (the verifier, live);
+3. a **fresh agent** (new chat, catalog only) answers a question with public actions;
+4. a fresh agent answers with **private** actions (the web app's own API, with the session); each private endpoint is then called **without credentials** and must refuse, which shows the action really needs the signed-in session;
+5. with `--allow-writes`: the acceptance request (Eduardo + Newsletter). Every write is approved (the flag is the owner's approval). The script then checks the result **in Brevo itself**, independently of the agent: the contact exists and is in the list. `--cleanup` deletes the test contact and the lists the run created.
+
+Report: [evidence/brevo/e2e/report.md](evidence/brevo/e2e/report.md) (redacted; `agentcatalog verify` scans it).
+
+## How it works
 
 1. **Public discovery** (`agentcatalog discover <product-url>`): finds the product's developer docs (common subdomains, homepage links, `llms.txt`), follows links to OpenAPI/Swagger documents (including HTML pages that index several specs) and turns every operation into a catalog action with its full parameters, request schema and response schemas. Nothing in the code is Brevo-specific.
 2. **Verification** (`agentcatalog verify`): downloads the official spec again and compares it with the catalog on disk, action by action and schema by schema. `$ref`s on the official side are followed lazily by a different code path than the extractor's, so an extraction bug shows up as a mismatch instead of being copied to both sides. Tests break the catalog on purpose (13 kinds of errors) to prove the check fails when it should.
 3. **Duplicates and coverage**: the same check finds duplicate actions (same id, or same method + path template) and writes a coverage report per API area (tag). CI runs it live against the official spec on every PR and every Monday.
-
-4. **Private discovery** (see below): records the signed-in web app's own network calls and turns them into `private` actions (or marks public ones `both`), with a redacted capture for each one in `evidence/`.
-
-Current result for Brevo: 324/324 documented operations, 100% exact, 0 mismatches, 0 duplicates ([report](catalog/brevo/verification/report.md)); 45 private actions from the web app and 17 public actions the web app also uses (`both`), named and classified by an LLM, each with a redacted capture.
+4. **Private discovery**: records the signed-in web app's own network calls and turns them into `private` actions (or marks public ones `both`), with a redacted capture for each one in `evidence/`.
+5. **Executor and replay**: runs any action over HTTP with the connected account, checks the result in the product, saves the evidence.
+6. **Chat agent**: a fresh agent that finds actions in the catalog, loads them as tools, runs reads, and asks before writes.
 
 ## Web UI
 
@@ -154,10 +184,11 @@ The app keeps catalogs in MongoDB. Every save that changes the actions makes a n
 ## Project layout
 
 ```
-backend/    Python 3.12 + FastAPI + uv (discovery, verification, API)
+backend/    Python 3.12 + FastAPI + uv (discovery, verification, executor, agent, API)
 frontend/   React + TypeScript + Vite
 catalog/    the generated catalog (JSON) and the verification report
-evidence/   redacted captures and replay results
+evidence/   redacted captures, replay records and the end-to-end report
+docs/       architecture, screenshots
 ```
 
 ## Run it
@@ -193,6 +224,7 @@ uv run agentcatalog discover-private app.har --url https://www.brevo.com   # pri
 uv run playwright install chromium                  # once, for the recorder
 uv run agentcatalog record https://app.brevo.com --url https://www.brevo.com --ai-steps 40
 uv run agentcatalog run get_account_permissions        # run one action with the connected account
+uv run agentcatalog e2e --api http://localhost:8000    # end-to-end check on a real account, then export
 uv run pytest -q                                    # MongoDB tests are skipped if no MongoDB is running
 
 cd ../frontend
@@ -235,6 +267,19 @@ npm run dev                                         # UI on :5173
 Interactive docs: http://localhost:8000/docs
 
 Discovery only calls public internet addresses. Every request, redirects included, is checked: `localhost`, private networks, Docker service names and cloud metadata addresses are blocked.
+
+## Known gaps and trade-offs
+
+- **Private writes**: exploration never submits forms, so private write actions are learned from the requests the web app *tried* to send (held back, not sent): their answers are unknown. In Brevo only one private write was found, and it is really a search (`POST /api/email/logs`); it runs, but it is `unverified` (no read action shows a search). Real private writes (for example creating something only the web app can create) need a recording or HAR where the user does them on purpose. The end-to-end write demo uses public actions for that reason; the private demo uses reads, proven private by the refused call without credentials.
+- **Effect by method**: an action's effect (read / write / delete) comes from its HTTP method, so a `POST` search is a "write" and asks for approval.
+- **`both` actions through the web app** send path values only: the web app's own query and body fields are not known well enough to send the public inputs there.
+- **Read-back checks** need REST-like paths (`POST /things` + `GET /things/{id}`); otherwise the caller gives its own check, or the result is `unverified`.
+- **Sessions** come from a copied cURL and expire (1 to 24 hours); apps that keep their token in browser storage instead of cookies need the HAR or the recorder. No automated login (2FA, captchas).
+- **Exploration** finds what pages load and what clicks reveal; deep flows (wizards, pages behind a form) need a recording. The safety policy is word- and URL-based in several languages: it is a strong filter, and the network guard (writes held back) is the last layer.
+- **Redaction is conservative**: it hides more than needed (every value inside an `address` or `organization` object, a cookie value used as a word), so some evidence is harder to read. A few replay records made before a fix show `email-***-backend` in a host name.
+- **LLM**: OpenAI only (`gpt-4.1-mini` by default; `gpt-4o-mini` was too weak for the agent). Without a key, exploration and naming use rules and the chat agent is off.
+- **One product at a time** in the UI (the backend and the CLI are multi-product).
+- **Spec quirks are kept**: an empty `oneOf` in the Brevo spec is ignored only when inputs are validated; the catalog keeps the spec as it is.
 
 ## Configuration
 
