@@ -249,11 +249,22 @@ export default function Chat({ ws }: { ws: Workspace }) {
                     {chat.pending
                       .filter((p) => p.steps.length > 0)
                       .map((p) => (
-                        <ol key={p.call_id} className="plan">
-                          {p.steps.map((s, i) => (
-                            <li key={i}>{s}</li>
-                          ))}
-                        </ol>
+                        <div key={p.call_id} className="stack tight">
+                          <ol className="plan">
+                            {p.steps.map((s, i) => (
+                              <li key={i}>{s}</li>
+                            ))}
+                          </ol>
+                          {p.refs.some((r) => r.warning) && (
+                            <ul className="refs">
+                              {p.refs.map((r) => (
+                                <li key={r.id} className="warn small">
+                                  {r.warning}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
                       ))}
                     {chat.pending
                       .filter((p) => p.steps.length === 0)

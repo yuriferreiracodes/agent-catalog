@@ -70,13 +70,33 @@ PLAN_TOOL = {
     "function": {
         "name": "plan_writes",
         "description": (
-            "Before the first change of a request, list every change you will make, in order, in plain words "
-            "with names (e.g. 'Create the list Newsletter', 'Create the contact eduardo@example.com in Newsletter'). "
-            "The user approves the whole plan once; then call the write actions directly."
+            "Before the first change of a request, list every change in order: first create what is missing, "
+            "then use it. The app checks the plan (each action exists; each item a step needs was read or is "
+            "created by an earlier step), then the user approves it once and you call the writes directly."
         ),
         "parameters": {
             "type": "object",
-            "properties": {"steps": {"type": "array", "items": {"type": "string"}, "minItems": 1}},
+            "properties": {
+                "steps": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "action_id": {"type": "string", "description": "the catalog action that does this step"},
+                            "text": {"type": "string", "description": "the change in plain words, with names"},
+                            "needs": {
+                                "type": "array",
+                                "items": {"type": "string"},
+                                "description": "names of existing items this step uses (a list, a folder, an email)",
+                            },
+                            "creates": {"type": "string", "description": "the name of the item this step creates"},
+                        },
+                        "required": ["action_id", "text"],
+                        "additionalProperties": False,
+                    },
+                }
+            },
             "required": ["steps"],
             "additionalProperties": False,
         },

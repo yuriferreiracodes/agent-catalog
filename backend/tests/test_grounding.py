@@ -9,9 +9,11 @@ import json
 import httpx
 import pytest
 
-from agentcatalog.agent.chat import new_chat
-from agentcatalog.agent.grounding import ChatItems, check, problems, references, summarize
+from agentcatalog.agent.chat import NUDGE, NUDGE_NO_PLAN, new_chat
+from agentcatalog.agent.grounding import ChatItems, check, check_plan, plan_steps, problems, references, summarize
+from agentcatalog.catalog.model import RequestBody
 
+from .factories import action
 from .test_agent import ScriptedLLM, agent, call, catalog, say
 from .test_replay import KEY, FakeProduct
 
@@ -192,11 +194,14 @@ def test_the_summary_says_what_will_run_with_names():
     assert line == "Create a list · name: Newsletter · folder: Your first folder (1)"
 
 
+STEP = {"action_id": "contacts_create", "text": "Create eduardo@example.com in Newsletter", "needs": ["Newsletter"]}
+
+
 def plan_script(*after):
     return [
         say(call("use_actions", {"action_ids": ["contacts_create", "contacts_get_lists"]})),
         say(call("contacts_get_lists", {})),
-        say(call("plan_writes", {"steps": ["Create the contact eduardo@example.com in Newsletter"]}, "p1")),
+        say(call("plan_writes", {"steps": [STEP]}, "p1")),
         *after,
     ]
 
@@ -220,7 +225,7 @@ async def test_one_approval_for_the_whole_plan():
     await bot.send(chat, ASK)
 
     plan = chat.waiting.pending[0]
-    assert plan.action_id == "plan_writes" and plan.steps == ["Create the contact eduardo@example.com in Newsletter"]
+    assert plan.action_id == "plan_writes" and plan.steps == ["Create eduardo@example.com in Newsletter"]
     assert writes(product) == []  # nothing runs before the plan is approved
     await bot.confirm(chat, approve=True)
     assert chat.waiting is None and len(writes(product)) == 1  # the write ran without a second click
@@ -229,8 +234,9 @@ async def test_one_approval_for_the_whole_plan():
 
 @pytest.mark.anyio
 async def test_an_approved_plan_still_stops_a_wrong_id():
-    product = OneList()
-    llm = ScriptedLLM(*plan_script(say(call("contacts_create", WRONG, "w1")), say(text="No Newsletter list.")))
+    product = Newsletter()
+    other = {"body": {"email": "eduardo@example.com", "listIds": [99]}}
+    llm = ScriptedLLM(*plan_script(say(call("contacts_create", other, "w1")), say(text="Wrong list.")))
     bot = agent(llm, product)
     chat = new_chat("Acme", catalog(), llm.name)
     await bot.send(chat, ASK)
@@ -264,3 +270,291 @@ async def test_a_declined_plan_runs_nothing():
     await bot.confirm(chat, approve=False)
     assert writes(product) == [] and not chat.plan_approved
     assert llm.last_tool_results(3)[-1]["outcome"] == "declined"
+
+
+# -- the plan is checked before the user sees it ----------------------------------------------
+
+EFFECTS = {"contacts_create_list": "write", "contacts_create": "write", "contacts_add_to_list": "write"}
+
+
+def plan(*steps):
+    return plan_steps(list(steps))
+
+
+def test_the_real_plan_is_caught_a_step_uses_a_list_that_does_not_exist():
+    """The real run: lists read ("Sua primeira lista" only), then a plan that adds Eduardo to Newsletter."""
+    seen = items(read("a", {"lists": [{"id": 2, "name": "Sua primeira lista"}]}))
+    bad = plan(
+        {"action_id": "contacts_create", "text": "Create Eduardo", "creates": "eduardo@example.com"},
+        {
+            "action_id": "contacts_add_to_list",
+            "text": "Add him to Newsletter",
+            "needs": ["eduardo@example.com", "Newsletter"],
+        },
+    )
+    found = check_plan(bad, seen, EFFECTS)
+    assert len(found) == 1 and "step 2 needs 'Newsletter'" in found[0] and "add that step before" in found[0]
+
+
+def test_a_plan_that_creates_the_missing_list_first_passes():
+    seen = items(read("a", {"lists": [{"id": 2, "name": "Sua primeira lista"}]}))
+    good = plan(
+        {"action_id": "contacts_create_list", "text": "Create the list Newsletter", "creates": "Newsletter"},
+        {"action_id": "contacts_create", "text": "Create Eduardo in it", "needs": ["newsletter"]},
+    )
+    assert check_plan(good, seen, EFFECTS) == []
+
+
+def test_the_order_matters():
+    backwards = plan(
+        {"action_id": "contacts_create", "text": "Create Eduardo in Newsletter", "needs": ["Newsletter"]},
+        {"action_id": "contacts_create_list", "text": "Create the list Newsletter", "creates": "Newsletter"},
+    )
+    assert "step 1 needs 'Newsletter'" in check_plan(backwards, items(), EFFECTS)[0]
+
+
+def test_any_text_a_result_showed_counts_as_existing():
+    """An attribute has no id; a contact is known by its email: both were read, so both exist."""
+    seen = items(
+        read("a", {"attributes": [{"name": "NOME", "category": "normal"}]}),
+        read("b", {"contacts": [{"id": 4, "email": "eduardo@example.com"}]}),
+    )
+    step = {"action_id": "contacts_create", "text": "Set NOME", "needs": ["nome", "Eduardo@Example.com"]}
+    assert check_plan(plan(step), seen, EFFECTS) == []
+
+
+def test_a_step_needs_a_real_catalog_action():
+    found = check_plan(plan({"action_id": "send_fax", "text": "Fax it"}, "No action at all"), items(), EFFECTS)
+    assert "send_fax is not in the catalog" in found[0] and "tell the user what is not possible" in found[0]
+    assert "give the action_id" in found[1]
+
+
+class Lists(FakeProduct):
+    """Lists can be created; the new list gets id 9."""
+
+    def api(self, request):
+        path = request.url.path
+        if request.headers.get("api-key") == KEY and path == "/v3/contacts/lists":
+            if request.method == "POST":
+                return httpx.Response(201, json={"id": 9})
+            return httpx.Response(200, json={"lists": [{"id": 2, "name": "Sua primeira lista"}], "count": 1})
+        return super().api(request)
+
+
+def with_create_list():
+    body = RequestBody(content={"application/json": {"type": "object", "properties": {"name": {"type": "string"}}}})
+    return [*catalog(), action("contacts_create_list", "POST", "/contacts/lists", request_body=body)]
+
+
+@pytest.mark.anyio
+async def test_missing_list_end_to_end_one_plan_one_approval_create_first_then_use():
+    product = Lists()
+    actions = with_create_list()
+    bad_plan = {
+        "steps": [{"action_id": "contacts_create", "text": "Create Eduardo in Newsletter", "needs": ["Newsletter"]}]
+    }
+    good_plan = {
+        "steps": [
+            {"action_id": "contacts_create_list", "text": "Create the list Newsletter", "creates": "Newsletter"},
+            {"action_id": "contacts_create", "text": "Create Eduardo in Newsletter", "needs": ["Newsletter"]},
+        ]
+    }
+    llm = ScriptedLLM(
+        say(call("use_actions", {"action_ids": ["contacts_get_lists", "contacts_create_list", "contacts_create"]})),
+        say(call("contacts_get_lists", {})),
+        say(call("plan_writes", bad_plan, "p1")),  # sent back: Newsletter does not exist
+        say(call("plan_writes", good_plan, "p2")),  # shown to the user
+        say(call("contacts_create_list", {"body": {"name": "Newsletter"}}, "w1")),
+        say(call("contacts_create", {"body": {"email": "eduardo@example.com", "listIds": [9]}}, "w2")),
+        say(text="Created the list Newsletter and Eduardo in it."),
+    )
+    bot = agent(llm, product, actions)
+    chat = new_chat("Acme", actions, llm.name)
+    await bot.send(chat, ASK)
+
+    assert [s.kind for s in chat.steps].count("blocked") == 1
+    assert chat.waiting.pending[0].steps == ["Create the list Newsletter", "Create Eduardo in Newsletter"]
+    await bot.confirm(chat, approve=True)  # one click for both writes
+    assert [(r.method, r.url.path) for r in writes(product)] == [
+        ("POST", "/v3/contacts/lists"),
+        ("POST", "/v3/contacts"),
+    ]
+    assert chat.waiting is None
+
+
+@pytest.mark.anyio
+async def test_a_write_outside_the_plan_asks_again():
+    product = Newsletter()
+    actions = with_create_list()
+    llm = ScriptedLLM(
+        *plan_script(say(call("contacts_create_list", {"body": {"name": "Extra"}}, "w1"))),
+    )
+    bot = agent(llm, product, actions)
+    chat = new_chat("Acme", actions, llm.name)
+    await bot.send(chat, ASK)
+    await bot.confirm(chat, approve=True)
+    assert chat.waiting.pending[0].action_id == "contacts_create_list" and writes(product) == []
+
+
+@pytest.mark.anyio
+async def test_a_failed_step_stops_the_plan():
+    product = Newsletter()
+    bad_email = {"body": {"email": "not-an-email", "listIds": [7]}}
+    llm = ScriptedLLM(
+        *plan_script(say(call("contacts_create", bad_email, "w1")), say(call("contacts_create", RIGHT, "w2"))),
+    )
+    bot = agent(llm, product)
+    chat = new_chat("Acme", catalog(), llm.name)
+    await bot.send(chat, ASK)
+    await bot.confirm(chat, approve=True)
+    assert not chat.plan_approved
+    assert chat.waiting.pending[0].call_id == "w2"  # the next write waits for the user
+
+
+def test_a_plan_may_not_swap_the_named_list_for_another_one():
+    """Live, after the first block: the model planned to use "Sua primeira lista" instead of Newsletter."""
+    seen = items(read("a", {"lists": [{"id": 2, "name": "Sua primeira lista"}]}))
+    swap = plan({"action_id": "contacts_create", "text": "Add to Sua primeira lista", "needs": ["Sua primeira lista"]})
+    found = check_plan(swap, seen, EFFECTS, ASK)
+    assert "uses the list 'Sua primeira lista', but the user asked for another list" in found[0]
+
+
+def test_an_item_of_a_kind_the_user_did_not_mention_is_fine_in_a_plan():
+    """Creating Newsletter needs a folder; the user said nothing about folders."""
+    seen = items(read("a", {"folders": [{"id": 1, "name": "Your first folder"}]}))
+    step = {"action_id": "contacts_create_list", "text": "Create Newsletter", "needs": ["Your first folder"]}
+    assert check_plan(plan(step), seen, EFFECTS, ASK) == []
+    ask = "Create a list called VIP Customers in the Partners folder."
+    assert "uses the folder 'Your first folder'" in check_plan(plan(step), seen, EFFECTS, ask)[0]
+
+
+@pytest.mark.anyio
+async def test_giving_up_after_a_blocked_plan_gets_one_nudge():
+    """Live: after a blocked plan, the model sometimes asks in text instead of adding the create step."""
+    product = Lists()
+    actions = with_create_list()
+    bad_plan = {
+        "steps": [{"action_id": "contacts_create", "text": "Create Eduardo in Newsletter", "needs": ["Newsletter"]}]
+    }
+    good_plan = {
+        "steps": [
+            {"action_id": "contacts_create_list", "text": "Create the list Newsletter", "creates": "Newsletter"},
+            {"action_id": "contacts_create", "text": "Create Eduardo in Newsletter", "needs": ["Newsletter"]},
+        ]
+    }
+    llm = ScriptedLLM(
+        say(call("use_actions", {"action_ids": ["contacts_get_lists", "contacts_create_list", "contacts_create"]})),
+        say(call("contacts_get_lists", {})),
+        say(call("plan_writes", bad_plan, "p1")),
+        say(text="There is no Newsletter list. Do you want me to create it?"),  # gives up
+        say(call("plan_writes", good_plan, "p2")),  # after the nudge
+    )
+    bot = agent(llm, product, actions)
+    chat = new_chat("Acme", actions, llm.name)
+    await bot.send(chat, ASK)
+    assert chat.waiting.pending[0].steps[0] == "Create the list Newsletter"
+    assert not any(s.kind == "assistant" for s in chat.steps)  # the given-up text is not shown
+    assert sum(m.get("content") == NUDGE for m in chat.messages) == 1
+
+
+@pytest.mark.anyio
+async def test_only_one_nudge_then_the_answer_goes_to_the_user():
+    product = Lists()
+    actions = with_create_list()
+    bad_plan = {
+        "steps": [{"action_id": "contacts_create", "text": "Create Eduardo in Newsletter", "needs": ["Newsletter"]}]
+    }
+    llm = ScriptedLLM(
+        say(call("contacts_get_lists", {})),
+        say(call("plan_writes", bad_plan, "p1")),
+        say(text="No list."),
+        say(text="No action can create lists here."),
+    )
+    bot = agent(llm, product, actions)
+    chat = new_chat("Acme", actions, llm.name)
+    await bot.send(chat, ASK)
+    assert [s.text for s in chat.steps if s.kind == "assistant"] == ["No action can create lists here."]
+
+
+@pytest.mark.anyio
+async def test_a_model_that_loads_writes_but_answers_without_a_plan_gets_one_nudge():
+    """Live: the model read the lists and answered "there is no Newsletter list" without trying a plan."""
+    product = Lists()
+    actions = with_create_list()
+    good_plan = {
+        "steps": [
+            {"action_id": "contacts_create_list", "text": "Create the list Newsletter", "creates": "Newsletter"},
+            {"action_id": "contacts_create", "text": "Create Eduardo in Newsletter", "needs": ["Newsletter"]},
+        ]
+    }
+    llm = ScriptedLLM(
+        say(call("use_actions", {"action_ids": ["contacts_get_lists", "contacts_create_list", "contacts_create"]})),
+        say(call("contacts_get_lists", {})),
+        say(text="I can't: there is no Newsletter list."),
+        say(call("plan_writes", good_plan, "p1")),
+    )
+    bot = agent(llm, product, actions)
+    chat = new_chat("Acme", actions, llm.name)
+    await bot.send(chat, ASK)
+    assert chat.waiting.pending[0].action_id == "plan_writes"
+    assert sum(m.get("content") == NUDGE_NO_PLAN for m in chat.messages) == 1
+
+
+@pytest.mark.anyio
+async def test_a_read_only_question_is_not_nudged():
+    product = Lists()
+    llm = ScriptedLLM(
+        say(call("use_actions", {"action_ids": ["contacts_get_lists"]})),
+        say(call("contacts_get_lists", {})),
+        say(text="You have 1 list: Sua primeira lista."),
+    )
+    bot = agent(llm, product)
+    chat = new_chat("Acme", catalog(), llm.name)
+    await bot.send(chat, "Which lists do I have?")
+    assert [s.text for s in chat.steps if s.kind == "assistant"] == ["You have 1 list: Sua primeira lista."]
+    assert not any(m.get("role") == "system" for m in chat.messages[1:])
+
+
+@pytest.mark.anyio
+async def test_the_same_bad_plan_twice_never_reaches_the_user():
+    """Live: the model sent the same plan (no step that creates Newsletter) twice."""
+    product = Lists()
+    actions = with_create_list()
+    bad_plan = {
+        "steps": [{"action_id": "contacts_create", "text": "Create Eduardo in Newsletter", "needs": ["Newsletter"]}]
+    }
+    llm = ScriptedLLM(
+        say(call("contacts_get_lists", {})),
+        say(call("plan_writes", bad_plan, "p1")),
+        say(call("plan_writes", bad_plan, "p2")),
+        say(text="There is no Newsletter list."),  # gets the one nudge
+        say(text="There is no Newsletter list and I cannot create one."),
+    )
+    bot = agent(llm, product, actions)
+    chat = new_chat("Acme", actions, llm.name)
+    await bot.send(chat, ASK)
+    assert chat.waiting is None and writes(product) == []
+    assert [s.kind for s in chat.steps].count("blocked") == 2
+    assert [s.text for s in chat.steps if s.kind == "assistant"] == [
+        "There is no Newsletter list and I cannot create one."
+    ]
+    assert "same plan again" in llm.last_tool_results(3)[-1]["message"]
+
+
+def test_an_item_named_by_an_id_the_chat_read_exists():
+    """Live: the model wrote the need as "folder 1" instead of the folder's name."""
+    seen = items(read("a", {"folders": [{"id": 1, "name": "Your first folder"}]}))
+    for need in ("folder 1", "#1", "1"):
+        step = {"action_id": "contacts_create_list", "text": "Create Newsletter", "needs": [need]}
+        assert check_plan(plan(step), seen, EFFECTS) == [], need
+    step = {"action_id": "contacts_create_list", "text": "Create Newsletter", "needs": ["folder 5"]}
+    assert "needs 'folder 5'" in check_plan(plan(step), seen, EFFECTS)[0]
+
+
+def test_a_swapped_list_is_caught_from_the_step_text_too():
+    """Live: the plan said "Add ... to list Sua primeira lista" but did not put that list in `needs`."""
+    seen = items(read("a", {"lists": [{"id": 2, "name": "Sua primeira lista"}]}))
+    step = {"action_id": "contacts_create", "text": "Add contact eduardo@example.com to list Sua primeira lista"}
+    assert "uses the list 'sua primeira lista'" in check_plan(plan(step), seen, EFFECTS, ASK)[0]
+    fine = {"action_id": "contacts_create_list", "text": "Create list Newsletter", "creates": "Newsletter"}
+    assert check_plan(plan(fine), seen, EFFECTS, ASK) == []

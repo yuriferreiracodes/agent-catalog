@@ -17,6 +17,11 @@ is asked to approve it. It knows nothing about any product:
 
 The agent sends a write with a problem back to the model once. If the model sends the
 same call again, it goes to the user with the warning on the approval card.
+
+`check_plan` does the same for a whole plan before the user sees it: every step must be
+an action of the catalog, and every item a step needs must already exist (the chat has
+read it) or be created by an earlier step. So "add Eduardo to Newsletter" without a step
+that creates "Newsletter" goes back to the model, not to the user.
 """
 
 from __future__ import annotations
@@ -31,6 +36,8 @@ NAME_KEYS = ("name", "title", "label")
 ID_FIELD = re.compile(r"(^id$|^ids$|_ids?$|[a-z0-9](Id|Ids|ID|IDs)$)")
 SUFFIX = re.compile(r"(_ids?|Ids?|IDs?)$")
 MAX_WALK = 2_000
+MAX_VALUE = 200
+MIN_NAME = 3  # shorter item names are not looked for inside a step's text
 
 
 class Ref(BaseModel):
@@ -52,6 +59,11 @@ def _noun(field: str) -> str:
     base = SUFFIX.sub("", field)
     parts = re.findall(r"[A-Z]?[a-z0-9]+", base.replace("_", " ").replace("-", " ")) or [base]
     return parts[-1].lower() if base else ""
+
+
+def _kind(key: str) -> str:
+    """`lists` -> list, `folders` -> folder: one word, stemmed like the user's words."""
+    return next(iter(_words(_noun(key))), "")
 
 
 def _json_in(text: str) -> Any:
@@ -79,6 +91,8 @@ class ChatItems:
     def __init__(self) -> None:
         self.names: dict[str, str] = {}
         self.seen: set[str] = set()
+        self.values: set[str] = set()  # every short text a result showed (names, emails...), case-folded
+        self.kinds: dict[str, str] = {}  # item name (case-folded) -> its kind, from the key it came under
 
     @classmethod
     def from_messages(cls, messages: list[dict[str, Any]]) -> ChatItems:
@@ -96,7 +110,7 @@ class ChatItems:
 
     def add_result(self, result: dict[str, Any], inputs: dict[str, Any]) -> None:
         response = result.get("response")
-        self._walk(response, 0)
+        self._walk(response, 0, "")
         # a write answers with the new id only: the name is the one the write sent
         new_id = _id_text(response.get("id")) if isinstance(response, dict) else None
         body = inputs.get("body") if isinstance(inputs.get("body"), dict) else {}
@@ -104,9 +118,12 @@ class ChatItems:
         if new_id and name and new_id not in self.names:
             self.names[new_id] = name
 
-    def _walk(self, value: Any, count: int) -> int:
+    def _walk(self, value: Any, count: int, kind: str) -> int:
+        """`kind`: the key the value came under, as one word (`{"lists": [...]}` -> list)."""
         if count > MAX_WALK:
             return count
+        if isinstance(value, str) and len(value) <= MAX_VALUE:
+            self.values.add(value.casefold())
         if isinstance(value, dict):
             item_id = _id_text(value.get("id"))
             if item_id is not None:
@@ -114,15 +131,17 @@ class ChatItems:
                 name = next((value[k] for k in NAME_KEYS if isinstance(value.get(k), str) and value[k]), None)
                 if name:
                     self.names.setdefault(item_id, name)
+                    if kind:
+                        self.kinds.setdefault(name.casefold(), kind)
             for key, child in value.items():
                 if ID_FIELD.search(key) and key != "id":
                     for v in child if isinstance(child, list) else [child]:
                         if (text := _id_text(v)) is not None:
                             self.seen.add(text)
-                count = self._walk(child, count + 1)
+                count = self._walk(child, count + 1, _kind(key) if isinstance(child, list | dict) else kind)
         elif isinstance(value, list):
             for child in value:
-                count = self._walk(child, count + 1)
+                count = self._walk(child, count + 1, kind)
         return count
 
 
@@ -184,3 +203,78 @@ def summarize(action_name: str, inputs: dict[str, Any], refs: list[Ref]) -> str:
             elif isinstance(value, str | int | float) and not isinstance(value, bool) and str(value):
                 parts.append(f"{key}: {value}")
     return f"{action_name} · " + " · ".join(parts[:6]) if parts else action_name
+
+
+class PlanStep(BaseModel):
+    action_id: str = ""
+    text: str
+    needs: list[str] = []  # names of items this step uses (a list, a folder, a contact's email...)
+    creates: str | None = None  # the name of the item this step creates
+
+
+def plan_steps(raw: Any) -> list[PlanStep]:
+    steps = []
+    for item in raw if isinstance(raw, list) else []:
+        if isinstance(item, str) and item.strip():
+            steps.append(PlanStep(text=item.strip()))
+        elif isinstance(item, dict) and str(item.get("text") or "").strip():
+            needs = item.get("needs") if isinstance(item.get("needs"), list) else []
+            creates = item.get("creates")
+            steps.append(
+                PlanStep(
+                    action_id=str(item.get("action_id") or ""),
+                    text=str(item["text"]).strip(),
+                    needs=[str(n) for n in needs if str(n).strip()],
+                    creates=str(creates) if creates else None,
+                )
+            )
+    return steps
+
+
+def _named_in(text: str, items: ChatItems) -> list[str]:
+    """Names of read items that appear, as whole words, in a step's text (case-folded)."""
+    low = text.casefold()
+    return [n for n in items.kinds if len(n) >= MIN_NAME and re.search(rf"(?<!\w){re.escape(n)}(?!\w)", low)]
+
+
+def _read_id(need: str, items: ChatItems) -> bool:
+    """`folder 1`, `list #7` or `7`: an item named by an id the chat has read."""
+    words = need.split()
+    return 0 < len(words) <= 3 and words[-1].lstrip("#") in items.seen
+
+
+def check_plan(steps: list[PlanStep], items: ChatItems, effects: dict[str, str], user_text: str = "") -> list[str]:
+    """What is wrong with a plan, step by step (empty: the plan can go to the user)."""
+    said = _words(user_text)
+    found: list[str] = []
+    created: set[str] = set()
+    for number, step in enumerate(steps, 1):
+        if not step.action_id:
+            found.append(f"step {number}: give the action_id of the catalog action that does it")
+        elif step.action_id not in effects:
+            found.append(
+                f"step {number}: {step.action_id} is not in the catalog. Search for another action; "
+                "if none can do it, tell the user what is not possible"
+            )
+        # items the step text names, even when the model left them out of `needs`
+        needs = [*step.needs, *(n for n in _named_in(step.text, items) if n not in map(str.casefold, step.needs))]
+        for need in needs:
+            key = need.strip().casefold()
+            kind = items.kinds.get(key)
+            if kind and kind in said and not _words(need) <= said:
+                found.append(
+                    f"step {number} uses the {kind} '{need}', but the user asked for another {kind}. "
+                    f"Use the {kind} the user named; if it does not exist, add a step before that creates it"
+                )
+            elif need not in step.needs:
+                continue  # found in the text: it exists, only the kind rule applies
+            elif key and key not in items.values and key not in created and not _read_id(key, items):
+                found.append(
+                    f"step {number} needs '{need}', which no result in this chat shows and no earlier step "
+                    "creates. If you have not read it yet, read it. If it does not exist, search for the action "
+                    "that creates it and add that step before: do not ask in text, approving the plan is the "
+                    "user's yes. Only if no action can create it, tell the user"
+                )
+        if step.creates:
+            created.add(step.creates.strip().casefold())
+    return found
