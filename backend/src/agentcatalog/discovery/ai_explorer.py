@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -35,7 +36,16 @@ from urllib.parse import urlsplit
 from agentcatalog.discovery.endpoints import template
 from agentcatalog.discovery.recorder import Recorder, SessionInvalid, in_domain, link_key, session_browser, settle
 from agentcatalog.discovery.redact import EMBEDDED, REDACTED
-from agentcatalog.discovery.safety import Budget, Decision, Element, Limits, SafetyPolicy, is_login_page, to_elements
+from agentcatalog.discovery.safety import (
+    Budget,
+    Decision,
+    Element,
+    Limits,
+    SafetyPolicy,
+    Verdict,
+    is_login_page,
+    to_elements,
+)
 from agentcatalog.discovery.spec_finder import Emit, noop
 from agentcatalog.discovery.url_guard import check_public_url
 from agentcatalog.llm import LLM, LLMError
@@ -62,7 +72,8 @@ OBSERVE_JS = """() => {
     el.setAttribute('data-ac-id', id);
     out.push({id, tag: el.tagName.toLowerCase(), role: el.getAttribute('role') || '', text,
               href: el.tagName === 'A' ? el.href : '', type: (el.getAttribute('type') || '').toLowerCase(),
-              in_form: !!el.closest('form'), in_nav: !!el.closest('nav, aside, header, [role=navigation]')});
+              in_form: !!el.closest('form'), in_nav: !!el.closest('nav, aside, header, [role=navigation]'),
+              in_dialog: !!el.closest('[role=dialog], dialog, [aria-modal="true"]')});
     if (n >= 400) break;
   }
   const dialog = [...document.querySelectorAll('[role=dialog], dialog[open], [aria-modal="true"]')]
@@ -99,6 +110,19 @@ FIELDS_JS = """() => {
   }
   return out;
 }"""
+# Right after a fill: buttons that close or leave the form are not offered, and the ones that
+# create or save come first, so the form is really submitted (a real run clicked "Dismiss").
+LEAVE_WORDS = re.compile(
+    r"\b(dismiss|close|cancel|back|skip|not now|later|fechar|cancelar|voltar|pular|agora não|cerrar|volver|"
+    r"fermer|annuler|retour|schließen|abbrechen|zurück|chiudi|annulla|indietro)\b|^[x×✕]$",
+    re.IGNORECASE,
+)
+CREATE_WORDS = re.compile(
+    r"\b(create|add|save|submit|confirm|ok|next|continue|done|finish|criar|adicionar|salvar|confirmar|próximo|"
+    r"continuar|concluir|crear|añadir|guardar|siguiente|créer|ajouter|enregistrer|suivant|erstellen|hinzufügen|"
+    r"speichern|weiter|crea|aggiungi|salva|avanti)\b",
+    re.IGNORECASE,
+)
 NO_VALUE_HINTS = ("phone", "tel", "mobile", "sms", "whatsapp", "password", "card", "iban", "cvv")
 
 
@@ -282,6 +306,37 @@ def _found_endpoints(recorder: Recorder) -> list[str]:
     return seen
 
 
+MAX_SUBMIT_REFUSALS = 2  # after a fill, other steps are refused at most this many times in a row
+
+
+def just_filled(exploration: Exploration, page_url: str) -> bool:
+    """The last real step filled a form on this page: the next step must submit it. After two
+    refused answers in a row the screen is shown as usual again, so a stuck form cannot stop the run."""
+    refused = 0
+    for step in reversed(exploration.steps):
+        if step.blocked:
+            refused += 1
+            if refused > MAX_SUBMIT_REFUSALS - 1:
+                return False
+            continue
+        return step.kind == "fill" and step.page == _path(page_url)
+    return False
+
+
+def submit_buttons(usable: list[Element]) -> list[Element]:
+    """After a fill: only the buttons of the form (or of the open dialog), never the ones that
+    close it, create / save first. Empty when the form has none: then the screen is shown as usual."""
+    buttons = [
+        e
+        for e in usable
+        if not e.href
+        and (e.in_form or e.in_dialog)
+        and (e.tag == "button" or e.role == "button" or e.type == "submit")
+        and not LEAVE_WORDS.search(e.text.strip())
+    ]
+    return sorted(buttons, key=lambda e: not (e.type == "submit" or CREATE_WORDS.search(e.text)))
+
+
 def screen_for_llm(
     observed: dict[str, Any],
     elements: dict[str, Element],
@@ -295,6 +350,9 @@ def screen_for_llm(
     page_key = link_key(page_url)
     usable = [e for e in elements.values() if policy.usable(e, page_key)]
     usable.sort(key=lambda e: not e.in_nav)  # navigation first: it leads to new areas
+    submit = submit_buttons(usable) if policy.submit_forms and just_filled(exploration, page_url) else []
+    if submit:
+        usable = submit
     return {
         "screen": {
             "page": _path(page_url),
@@ -302,6 +360,11 @@ def screen_for_llm(
             "headings": [_hide(h) for h in observed.get("headings", [])],
             "dialog_open": bool(observed.get("dialog")),
             **({"empty_form_fields": int(observed.get("fields") or 0)} if policy.submit_forms else {}),
+            **(
+                {"next": "You just filled this form: click its create / save button now (the first one listed)."}
+                if submit
+                else {}
+            ),
         },
         "elements": [
             {
@@ -410,7 +473,12 @@ def explore_with_ai(
             budget.steps += 1
             element = elements.get(decision.element_id or "")
             step = Step(budget.steps, decision.kind, _hide(element.text) if element else "", _path(page.url))
-            verdict = policy.check(decision, elements, link_key(page.url))
+            offered = {e["id"] for e in screen["elements"]}
+            if screen["screen"].get("next") and (decision.kind != "click" or decision.element_id not in offered):
+                # a filled form is submitted before anything else: going back here wastes the fill
+                verdict = Verdict(False, "the form was just filled: click one of its create / save buttons")
+            else:
+                verdict = policy.check(decision, elements, link_key(page.url))
             if not verdict.allowed:
                 step.blocked = verdict.reason
                 result.blocked += 1

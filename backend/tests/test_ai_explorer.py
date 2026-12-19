@@ -376,6 +376,8 @@ def test_held_writes_never_leave_for_any_domain(fake_ok):
 
 @needs_browser
 def test_submit_mode_fills_and_submits_a_form_and_the_write_is_held_back(app):
+    """Like the real Brevo run: after the fill the LLM wants to leave the form (back, Close).
+    Only the form's create / save buttons are offered, and leaving is refused, so it is submitted."""
     screens = []
 
     def decide(screen):
@@ -386,13 +388,22 @@ def test_submit_mode_fills_and_submits_a_form_and_the_write_is_held_back(app):
             return {"reason": "open the form", "kind": "click", "element_id": by_text["Create contact"]["id"]}
         if screen["screen"].get("empty_form_fields") and "fill" not in done:
             return {"reason": "fill it", "kind": "fill", "element_id": None}
-        if "Save" in by_text and "fill" in done and screen["recent_steps"][-1].get("element") != "Save":
+        if screen["screen"].get("next") and done[-1] == "fill":
+            return {"reason": "leave the form", "kind": "back", "element_id": None}  # refused
+        if "Close" in by_text:
+            return {"reason": "close it", "kind": "click", "element_id": by_text["Close"]["id"]}
+        if "Save" in by_text and "Save" not in [s.get("element") for s in screen["recent_steps"]]:
             return {"reason": "submit it", "kind": "click", "element_id": by_text["Save"]["id"]}
         return {"reason": "all seen", "kind": "done", "element_id": None}
 
     result = ai_explore_with_session(
         f"{app}/app", SID, None, Limits(max_steps=10), decide, check=ALLOW_LOCAL, submit_forms=True
     )
+    after_fill = [s for s in screens if s["screen"].get("next")]
+    assert after_fill and all([e["text"] for e in s["elements"]] == ["Save"] for s in after_fill)  # no Close
+    assert [s.blocked for s in result.steps if s.kind == "back"] == [
+        "the form was just filled: click one of its create / save buttons"
+    ]
     held = [e for e in result.entries if e.get("_notSent")]
     assert [(e["request"]["method"], e["request"]["url"].removeprefix(app)) for e in held] == [
         ("POST", "/api/v1/contacts")
@@ -402,4 +413,26 @@ def test_submit_mode_fills_and_submits_a_form_and_the_write_is_held_back(app):
     hits = fake_web_app.Handler.hits
     assert not [h for h in hits if h.startswith(("POST", "DELETE"))]  # found, never sent
     seen = {e["text"] for s in screens for e in s["elements"]}
-    assert "Save" in seen and "Delete all contacts" not in seen and "Send campaign" not in seen
+    assert "Delete all contacts" not in seen and "Send campaign" not in seen
+
+
+def test_after_a_fill_only_the_form_buttons_are_offered_and_two_refusals_release_it():
+    from agentcatalog.discovery.ai_explorer import Exploration, Step, just_filled, submit_buttons
+
+    elements = [
+        Element(id="1", tag="button", text="Dismiss", in_dialog=True),
+        Element(id="2", tag="button", text="Fechar", in_form=True),
+        Element(id="3", tag="a", text="Contacts", href="https://app.acme.test/contacts", in_nav=True),
+        Element(id="4", tag="button", text="Help", in_dialog=True),
+        Element(id="5", tag="button", text="Criar lista", in_dialog=True),
+        Element(id="6", tag="button", text="×", in_dialog=True),
+    ]
+    assert [e.text for e in submit_buttons(elements)] == ["Criar lista", "Help"]
+
+    page = "https://app.acme.test/lists"
+    run = Exploration(steps=[Step(1, "fill", "2 fields", "/lists")])
+    assert just_filled(run, page) and not just_filled(run, "https://app.acme.test/other")
+    run.steps.append(Step(2, "back", "", "/lists", blocked="the form was just filled"))
+    assert just_filled(run, page)  # one refusal: still waiting for the submit
+    run.steps.append(Step(3, "back", "", "/lists", blocked="the form was just filled"))
+    assert not just_filled(run, page)  # two in a row: the screen is shown as usual again

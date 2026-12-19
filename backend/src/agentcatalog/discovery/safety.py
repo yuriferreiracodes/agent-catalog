@@ -95,6 +95,7 @@ class Element:
     type: str = ""
     in_form: bool = False
     in_nav: bool = False
+    in_dialog: bool = False
 
     @property
     def signature(self) -> str:
@@ -245,6 +246,7 @@ def to_elements(items: list[dict[str, Any]]) -> dict[str, Element]:
             type=str(item.get("type", "")).lower(),
             in_form=bool(item.get("in_form")),
             in_nav=bool(item.get("in_nav")),
+            in_dialog=bool(item.get("in_dialog")),
         )
         if element.id:
             out[element.id] = element
