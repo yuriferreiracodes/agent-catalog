@@ -36,7 +36,7 @@ from agentcatalog.discovery.url_guard import BlockedURL, check_public_url
 
 RISKY_LINK = re.compile(
     r"log-?out|sign-?out|logoff|delete|remove|unsubscribe|deactivate|disable|cancel|close-account|revoke|"
-    r"reset|destroy|purge|billing/pay|checkout",
+    r"reset|destroy|purge|billing|payment|checkout|upgrade|pricing|invoice",
     re.IGNORECASE,
 )
 LOGIN_PAGE = re.compile(r"log-?in|sign-?in|auth/|sso", re.IGNORECASE)

@@ -14,7 +14,7 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 
 4. **Private discovery** (see below): records the signed-in web app's own network calls and turns them into `private` actions (or marks public ones `both`), with a redacted capture for each one in `evidence/`.
 
-Current result for Brevo: 324/324 documented operations, 100% exact, 0 mismatches, 0 duplicates ([report](catalog/brevo/verification/report.md)); 84 private actions from the web app, each with a redacted capture.
+Current result for Brevo: 324/324 documented operations, 100% exact, 0 mismatches, 0 duplicates ([report](catalog/brevo/verification/report.md)); 45 private actions from the web app and 17 public actions the web app also uses (`both`), named and classified by an LLM, each with a redacted capture.
 
 ## Connect your account
 
@@ -41,7 +41,8 @@ Finds what a signed-in user can do in the web app that the public API does not o
 **Safety policy for AI-guided exploration** (`discovery/safety.py`, product-agnostic: it reads only what any page shows). The LLM proposes, the policy decides:
 
 - never types, never touches form fields, never submits a form, never uploads;
-- never clicks anything whose text or link looks destructive or costly (delete, remove, send, publish, schedule, save, import, export, pay, upgrade, invite, log out...), and never follows links that leave the product or go to a login page or a file;
+- never clicks anything whose text or link looks destructive or costly (delete, remove, send, publish, schedule, save, import, export, pay, upgrade, invite, log out...), in English, Portuguese, Spanish, French, German and Italian; never follows links that leave the product, or go to a login page, a file, or billing / payment / upgrade areas;
+- a navigation item is tried once in the whole run (it is the same on every page); an element whose click failed is not offered again;
 - unsafe elements are removed from what the LLM sees, and the policy checks the answer again (unknown ids, repeats, `open` on a button are refused);
 - limits: steps, pages, LLM calls, minutes, and it stops after 8 steps in a row without a new endpoint or page; it stops too after 3 bad LLM answers in a row;
 - pop-ups are closed, dialogs dismissed, downloads refused; if a step leaves the app, the browser goes back to it;

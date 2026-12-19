@@ -189,11 +189,7 @@ def screen_for_llm(
 ) -> dict[str, Any]:
     """What the LLM sees: safe, untried elements only, values hidden, short history."""
     page_key = link_key(page_url)
-    usable = [
-        e
-        for e in elements.values()
-        if policy.element_risk(e) is None and f"{page_key}|{e.signature}" not in policy.tried
-    ]
+    usable = [e for e in elements.values() if policy.usable(e, page_key)]
     usable.sort(key=lambda e: not e.in_nav)  # navigation first: it leads to new areas
     return {
         "screen": {
@@ -310,6 +306,8 @@ def explore_with_ai(
                 _act(page, decision, element, observed, start_url)
                 settle(page)
             except Exception as exc:  # a click that times out or a page that fails must not stop the run
+                if element is not None:
+                    policy.failed.add(element.signature)  # not offered again
                 emit("step", f"step {step.number}: {decision.kind} '{step.text}' failed ({exc.__class__.__name__})")
             if not in_domain(page.url, recorder.domain) or is_login_page(page.url):
                 page.goto(start_url, wait_until="domcontentloaded", timeout=30000)  # left the app: come back

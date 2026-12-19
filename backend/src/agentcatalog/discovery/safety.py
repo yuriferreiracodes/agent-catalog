@@ -28,17 +28,41 @@ from agentcatalog.discovery.recorder import LOGIN_PAGE, RISKY_LINK, follow_link
 
 Kind = Literal["click", "open", "back", "done"]
 
-# words on buttons and menu items that change or end something, in many apps
-RISKY_TEXT = re.compile(
-    r"\b(delete|remove|erase|destroy|purge|trash|archive|discard|clear|empty|reset|revoke|deactivate|disable|"
-    r"suspend|cancel|close account|unsubscribe|block|blacklist|ban|log ?out|sign ?out|log ?off|"
-    r"send|resend|publish|unpublish|schedule|launch|activate|go live|submit|confirm|approve|apply|save|"
-    r"import|upload|export|download|sync|migrate|duplicate|copy|clone|merge|move|transfer|"
-    r"pay|buy|purchase|checkout|subscribe|upgrade|downgrade|billing|invoice|add credits|top ?up|"
-    r"invite|share|connect|disconnect|install|uninstall|integrate|authorize|"
-    r"test (email|sms|message)|call|dial|print)\b",
-    re.IGNORECASE,
-)
+# Words on buttons, menus and tabs that change or end something, or cost money, in the
+# languages a web app is most often shown in. Whole words only: "Senders" is not "send".
+RISKY_WORDS = {
+    "en": "delete|remove|erase|destroy|purge|trash|archive|discard|clear|empty|reset|revoke|deactivate|disable|"
+    "suspend|cancel|close account|unsubscribe|block|blacklist|ban|log ?out|sign ?out|log ?off|"
+    "send|resend|publish|unpublish|schedule|launch|activate|go live|submit|confirm|approve|apply|save|"
+    "import|upload|export|download|sync|migrate|duplicate|copy|clone|merge|move|transfer|"
+    "pay|payments?|buy|purchase|checkout|subscribe|upgrade|downgrade|billing|invoices?|credits|top ?up|"
+    "invite|share|connect|disconnect|install|uninstall|integrate|authorize|test (email|sms|message)|call|dial|print",
+    "pt": "excluir|apagar|remover|deletar|eliminar|descartar|arquivar|limpar|redefinir|revogar|desativar|suspender|"
+    "cancelar|descadastrar|bloquear|sair|desconectar|encerrar sessão|enviar|reenviar|publicar|agendar|lançar|"
+    "ativar|confirmar|aprovar|aplicar|salvar|gravar|importar|exportar|baixar|sincronizar|duplicar|copiar|clonar|"
+    "mesclar|mover|transferir|pagar|pagamentos?|comprar|assinar|atualizar (o )?plano|fazer upgrade|faturamento|"
+    "cobrança|faturas?|créditos|convidar|compartilhar|conectar|instalar|desinstalar|integrar|autorizar|imprimir|ligar",
+    "es": "eliminar|borrar|quitar|archivar|vaciar|restablecer|revocar|desactivar|cancelar|darse de baja|bloquear|"
+    "cerrar sesión|salir|desconectar|enviar|reenviar|publicar|programar|lanzar|activar|confirmar|aprobar|aplicar|"
+    "guardar|importar|exportar|descargar|subir|sincronizar|duplicar|copiar|clonar|fusionar|mover|transferir|pagar|"
+    "pagos?|comprar|suscribirse|mejorar (el )?plan|facturación|facturas?|créditos|invitar|compartir|conectar|"
+    "instalar|desinstalar|integrar|autorizar|imprimir|llamar",
+    "fr": "supprimer|effacer|retirer|archiver|vider|réinitialiser|révoquer|désactiver|annuler|se désabonner|bloquer|"
+    "déconnexion|se déconnecter|envoyer|renvoyer|publier|programmer|planifier|lancer|activer|confirmer|approuver|"
+    "appliquer|enregistrer|sauvegarder|importer|exporter|télécharger|synchroniser|dupliquer|copier|cloner|"
+    "fusionner|déplacer|transférer|payer|paiements?|acheter|s'abonner|mettre à niveau|facturation|factures?|"
+    "crédits|inviter|partager|connecter|installer|désinstaller|intégrer|autoriser|imprimer|appeler",
+    "de": "löschen|entfernen|archivieren|leeren|zurücksetzen|widerrufen|deaktivieren|kündigen|abbrechen|abmelden|"
+    "abbestellen|blockieren|senden|versenden|veröffentlichen|planen|starten|aktivieren|bestätigen|genehmigen|"
+    "anwenden|speichern|importieren|exportieren|herunterladen|hochladen|synchronisieren|duplizieren|kopieren|"
+    "zusammenführen|verschieben|übertragen|bezahlen|zahlungen?|kaufen|abonnieren|upgraden|rechnungen?|abrechnung|"
+    "guthaben|einladen|teilen|verbinden|installieren|autorisieren|drucken|anrufen",
+    "it": "elimina|eliminare|rimuovi|cancella|archivia|svuota|reimposta|revoca|disattiva|annulla|disiscriviti|blocca|"
+    "esci|disconnetti|invia|pubblica|programma|avvia|attiva|conferma|approva|applica|salva|importa|esporta|scarica|"
+    "carica|sincronizza|duplica|copia|clona|unisci|sposta|trasferisci|paga|pagamenti|pagamento|acquista|abbonati|"
+    "fatturazione|fatture|fattura|crediti|invita|condividi|connetti|installa|autorizza|stampa|chiama",
+}
+RISKY_TEXT = re.compile(r"\b(" + "|".join(RISKY_WORDS.values()) + r")\b", re.IGNORECASE)
 UNSAFE_ROLES = {"textbox", "searchbox", "combobox", "checkbox", "radio", "switch", "slider", "spinbutton", "option"}
 UNSAFE_TAGS = {"input", "textarea", "select", "option", "label"}
 
@@ -120,7 +144,22 @@ class Budget:
 class SafetyPolicy:
     def __init__(self, domain: str):
         self.domain = domain
-        self.tried: set[str] = set()  # page + element signature
+        self.tried: set[str] = set()  # see tried_key
+        self.failed: set[str] = set()  # elements whose click failed (covered, not clickable)
+
+    @staticmethod
+    def tried_key(element: Element, page_key: str) -> str:
+        """Navigation is the same on every page: a menu item is tried once in the whole run.
+        Anything else is tried once per page."""
+        return element.signature if element.in_nav else f"{page_key}|{element.signature}"
+
+    def usable(self, element: Element, page_key: str) -> bool:
+        """Shown to the LLM: safe, not tried yet, never failed."""
+        return (
+            self.element_risk(element) is None
+            and self.tried_key(element, page_key) not in self.tried
+            and element.signature not in self.failed
+        )
 
     def element_risk(self, element: Element) -> str | None:
         """Why this element must never be used, or None. Used to hide it from the LLM too."""
@@ -148,9 +187,9 @@ class SafetyPolicy:
         risk = self.element_risk(element)
         if risk:
             return Verdict(False, f"'{element.text[:40]}': {risk}")
-        key = f"{page_key}|{element.signature}"
-        if key in self.tried:
-            return Verdict(False, f"'{element.text[:40]}' was already tried on this page")
+        key = self.tried_key(element, page_key)
+        if key in self.tried or element.signature in self.failed:
+            return Verdict(False, f"'{element.text[:40]}' was already tried")
         self.tried.add(key)
         return Verdict(True)
 

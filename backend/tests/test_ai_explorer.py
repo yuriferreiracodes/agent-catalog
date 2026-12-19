@@ -42,6 +42,21 @@ def el(text, tag="button", **kw):
         el("Save"),
         el("Invite a user"),
         el("Confirm"),
+        el("Atualizar plano"),
+        el("Métodos de pagamento", role="tab"),
+        el("Gerencie seu plano e créditos"),
+        el("Excluir lista"),
+        el("Enviar campanha"),
+        el("Sair"),
+        el("Eliminar contacto"),
+        el("Cerrar sesión"),
+        el("Supprimer"),
+        el("Envoyer la campagne"),
+        el("Löschen"),
+        el("Abmelden"),
+        el("Elimina"),
+        el("Plan", tag="a", href="https://app.acme.test/billing/account/plans"),
+        el("Plans", tag="a", href="https://app.acme.test/account/upgrade"),
         el("Email", tag="input"),
         el("Country", tag="select"),
         el("Search", role="searchbox", tag="div"),
@@ -72,6 +87,10 @@ def test_risky_elements_are_refused(element):
         el("Contacts", tag="a", href="https://app.acme.test/contacts"),
         el("Connections", tag="a", href="https://app.acme.test/connections"),  # not "connect"
         el("Senders", tag="a", href="https://app.acme.test/senders"),  # not "send"
+        el("Remetentes, domínio, IPs"),
+        el("Listas", role="tab"),
+        el("Uso e plano"),
+        el("Configurações"),
     ],
     ids=lambda e: e.text,
 )
@@ -82,6 +101,18 @@ def test_safe_elements_are_allowed_once(element):
     again = policy.check(Decision("click", "e1"), {"e1": element}, "page")
     assert not again.allowed and "already tried" in again.reason
     assert policy.check(Decision("click", "e1"), {"e1": element}, "other page").allowed
+
+
+def test_navigation_is_tried_once_in_the_whole_run_and_failures_are_not_offered_again():
+    policy = SafetyPolicy("acme.test")
+    menu = el("CRM", tag="a", href="https://app.acme.test/crm", in_nav=True)
+    assert policy.check(Decision("open", "e1"), {"e1": menu}, "page a").allowed
+    assert not policy.usable(menu, "page b")
+    assert not policy.check(Decision("open", "e1"), {"e1": menu}, "page b").allowed
+    stuck = el("Personal settings")
+    policy.failed.add(stuck.signature)
+    assert not policy.usable(stuck, "page c")
+    assert not policy.check(Decision("click", "e1"), {"e1": stuck}, "page c").allowed
 
 
 def test_unknown_element_and_open_on_a_button_are_refused():
