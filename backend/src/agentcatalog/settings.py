@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     # used from the agent PR onwards
     llm_provider: str = "openai"
     llm_model: str = ""
+    # chat agent only: none | low | medium | high | xhigh; empty = do not send it (models without reasoning)
+    llm_reasoning_effort: str = "medium"
     openai_api_key: SecretStr | None = None
 
     # Connected accounts: secrets are stored encrypted in DATA_DIR (git-ignored).
