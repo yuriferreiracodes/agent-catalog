@@ -90,9 +90,21 @@ def check_api_key(
 # -- browser session ----------------------------------------------------------------
 
 
+ANSI_C_QUOTED = re.compile(r"\$'((?:[^'\\]|\\.)*)'")
+
+
+def _ansi_c(match: re.Match[str]) -> str:
+    """bash $'...' strings (Firefox and Chrome use them when a value has non-ASCII text)
+    -> a normal single-quoted string. \\xHH escapes are UTF-8 bytes."""
+    raw = match.group(1).encode("latin-1", "backslashreplace")
+    value = raw.decode("unicode_escape").encode("latin-1").decode("utf-8", "replace")
+    return shlex.quote(value)
+
+
 def parse_curl(text: str) -> CopiedRequest:
-    """Parse "Copy as cURL (bash)" from Chrome, Edge or Firefox."""
+    """Parse "Copy as cURL" (bash / POSIX) from Chrome, Edge or Firefox."""
     text = text.strip().replace("\\\n", " ")
+    text = ANSI_C_QUOTED.sub(_ansi_c, text)
     try:
         args = shlex.split(text)
     except ValueError as exc:

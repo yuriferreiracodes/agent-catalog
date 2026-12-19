@@ -30,7 +30,7 @@ SESSION_STEPS = [
     "Open the login page and sign in with your own account.",
     "Open the browser DevTools (F12) and go to the Network tab. Filter by Fetch/XHR.",
     "Click around in the app, then pick a GET request sent to the app's own domain.",
-    "Right click it > Copy > Copy as cURL (bash), and paste it here.",
+    "Right click it > Copy > Copy as cURL (bash) in Chrome or Edge, Copy as cURL (POSIX) in Firefox. Paste it here.",
     "The app keeps only the cookies and auth headers, encrypted, and tests them with that same GET request.",
 ]
 

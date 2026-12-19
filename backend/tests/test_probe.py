@@ -23,6 +23,20 @@ def test_parse_chrome_curl_keeps_only_session_data():
     assert req.context_headers == {"origin": "https://app.acme.test"}
 
 
+# Firefox "Copy as cURL (POSIX)" when a cookie has non-ASCII text (fake values)
+FIREFOX_CURL = r"""curl 'https://api.acme.test/lists' \
+  --compressed \
+  -H 'Origin: https://app.acme.test' \
+  -H $'Cookie: lang=pt; auth=fake-auth-123; note=Hor\xc3\xa1rio \'x\'; sid=fake-sid-456' \
+  -H 'TE: trailers'"""
+
+
+def test_parse_firefox_ansi_c_quoted_cookie():
+    req = parse_curl(FIREFOX_CURL)
+    assert req.cookies == {"lang": "pt", "auth": "fake-auth-123", "note": "Horário 'x'", "sid": "fake-sid-456"}
+    assert req.context_headers == {"origin": "https://app.acme.test"}
+
+
 def test_parse_cookie_header_and_body_means_post():
     req = parse_curl("curl https://app.acme.test/x -H 'Cookie: a=1' --data-raw '{}'")
     assert req.method == "POST" and req.cookies == {"a": "1"}
