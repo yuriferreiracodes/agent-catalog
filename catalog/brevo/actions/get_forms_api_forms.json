@@ -1,0 +1,86 @@
+{
+  "id": "get_forms_api_forms",
+  "name": "Get forms api forms",
+  "description": "Web app call GET /forms-api/forms (named by rules, not reviewed by an LLM).",
+  "category": "forms_api",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://forms-api.brevo.com",
+  "path": "/forms-api/forms",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "limit",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "type",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "subscription"
+        ]
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "forms": {
+              "type": "array",
+              "items": {}
+            },
+            "totalRecords": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "forms",
+            "totalRecords"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_forms_api_forms.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

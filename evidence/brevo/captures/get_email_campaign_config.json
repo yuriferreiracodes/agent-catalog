@@ -1,0 +1,210 @@
+{
+  "action_id": "get_email_campaign_config",
+  "endpoint": "GET https://email-campaigns-backend.brevo.com/email-campaign/api/config",
+  "captured_at": "2026-12-19T02:33:00+00:00",
+  "origin": "explore",
+  "calls_seen": 2,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://email-***-backend.brevo.com/email-campaign/api/config",
+        "headers": {
+          "accept": "*/*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "organization_name": "***",
+          "delay": 0,
+          "plan_info": {
+            "type": "FREE",
+            "name": "***",
+            "ab_test_addon": false,
+            "marketing_contact": {
+              "***": "1",
+              "max_limit": "100000",
+              "used": "0"
+            }
+          },
+          "plans_max_emails_limit": {
+            "Atomic": 15000000,
+            "Bronze": 60000,
+            "Diamond": 3000000,
+            "Gold": 350000,
+            "Lite": 40000,
+            "Micro": 40000,
+            "Platinum": 750000,
+            "Silver": 120000
+          },
+          "tags": null,
+          "sms_credits": "***",
+          "authorized_actions": {
+            "email": {
+              "crud": true,
+              "send": true
+            },
+            "sms": {
+              "crud": true,
+              "send": true
+            },
+            "facebook_ads": {
+              "crud": true,
+              "send": true
+            },
+            "push_notifications": {
+              "view": true,
+              "crud": true,
+              "send": true,
+              "settings": true,
+              "segments": true
+            }
+          },
+          "is_chargebee_user": true,
+          "new_pricing_***": false,
+          "pricing_version": "v5",
+          "remaining_email_pd": "***",
+          "no_limitation_***": false,
+          "timezone": "***",
+          "time_format": 24,
+          "date_format": "dd-mm-yyyy",
+          "branding": false,
+          "brandingBanner": false,
+          "is_premium_user": false,
+          "is_dedicated_user": false,
+          "template_language": 2,
+          "is_ax_campaign_***": false,
+          "is_enterprise": false,
+          "default_from_email": "***",
+          "default_from_name": "***",
+          "default_reply_to": "",
+          "is_pushowl_user": false,
+          "is_subaccount": false,
+          "conversionCurrency": "",
+          "is_anonymized": 0,
+          "apple_mpp_open_excluded": false,
+          "bots_excluded": false,
+          "show_whatsapp_upgrade": true,
+          "hide_tag_feature": false,
+          "ga_active": false,
+          "ga_utm_id": false,
+          "editor_domain_key": "REACT_DND_DOMAIN",
+          "web_push_onboarded": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://email-***-backend.brevo.com/email-campaign/api/config",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "organization_name": "***",
+          "delay": 0,
+          "plan_info": {
+            "type": "FREE",
+            "name": "***",
+            "ab_test_addon": false,
+            "marketing_contact": {
+              "***": "1",
+              "max_limit": "100000",
+              "used": "0"
+            }
+          },
+          "plans_max_emails_limit": {
+            "Atomic": 15000000,
+            "Bronze": 60000,
+            "Diamond": 3000000,
+            "Gold": 350000,
+            "Lite": 40000,
+            "Micro": 40000,
+            "Platinum": 750000,
+            "Silver": 120000
+          },
+          "tags": null,
+          "sms_credits": "***",
+          "authorized_actions": {
+            "email": {
+              "crud": true,
+              "send": true
+            },
+            "sms": {
+              "crud": true,
+              "send": true
+            },
+            "facebook_ads": {
+              "crud": true,
+              "send": true
+            },
+            "push_notifications": {
+              "view": true,
+              "crud": true,
+              "send": true,
+              "settings": true,
+              "segments": true
+            }
+          },
+          "is_chargebee_user": true,
+          "new_pricing_***": false,
+          "pricing_version": "v5",
+          "remaining_email_pd": "***",
+          "no_limitation_***": false,
+          "timezone": "***",
+          "time_format": 24,
+          "date_format": "dd-mm-yyyy",
+          "branding": false,
+          "brandingBanner": false,
+          "is_premium_user": false,
+          "is_dedicated_user": false,
+          "template_language": 2,
+          "is_ax_campaign_***": false,
+          "is_enterprise": false,
+          "default_from_email": "***",
+          "default_from_name": "***",
+          "default_reply_to": "",
+          "is_pushowl_user": false,
+          "is_subaccount": false,
+          "conversionCurrency": "",
+          "is_anonymized": 0,
+          "apple_mpp_open_excluded": false,
+          "bots_excluded": false,
+          "show_whatsapp_upgrade": true,
+          "hide_tag_feature": false,
+          "ga_active": false,
+          "ga_utm_id": false,
+          "editor_domain_key": "REACT_DND_DOMAIN",
+          "web_push_onboarded": false
+        }
+      }
+    }
+  ]
+}

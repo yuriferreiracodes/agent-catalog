@@ -56,9 +56,9 @@
 
 ## Catalog
 
-- Actions: 324
-- By visibility: public 324
-- By replay status: not_run 324
+- Actions: 405
+- By visibility: both 3, private 81, public 321
+- By replay status: not_run 405
 
 ## What was compared
 
@@ -86,3 +86,8 @@
 - https://developers.brevo.com/openapi/loyalty.json
 - https://developers.brevo.com/openapi/wallet.json
 - https://developers.brevo.com/openapi/automation.json
+
+## Duplicates
+
+- warning same_name `get plan`: get_plan_meetings_api, get_plan_phone_management_api
+- warning same_name `get realtime wizard status`: get_realtime_wizard_status_transactional_app_backend, get_realtime_wizard_status_transactional_app_backend_sms

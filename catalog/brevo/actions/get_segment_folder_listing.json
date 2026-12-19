@@ -1,0 +1,85 @@
+{
+  "id": "get_segment_folder_listing",
+  "name": "Get segment folder listing",
+  "description": "Web app call GET /segment/folder/listing (named by rules, not reviewed by an LLM).",
+  "category": "segment",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://segments-api.brevo.com",
+  "path": "/segment/folder/listing",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "default": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "default",
+                  "id",
+                  "name"
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object",
+              "properties": {
+                "is_archived_list": {
+                  "type": "boolean"
+                },
+                "is_dynamic_list": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "is_archived_list",
+                "is_dynamic_list"
+              ]
+            }
+          },
+          "required": [
+            "data",
+            "metadata"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_segment_folder_listing.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

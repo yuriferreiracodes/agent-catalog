@@ -1,0 +1,166 @@
+{
+  "action_id": "get_paths_contact_associations",
+  "endpoint": "GET https://segments-api.brevo.com/segment/unified_object/paths/contact/associations",
+  "captured_at": "2026-12-19T02:33:00+00:00",
+  "origin": "explore",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://segments-api.brevo.com/segment/unified_object/paths/contact/associations",
+        "headers": {
+          "accept": "*/*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": {
+            "object_type": "contact",
+            "associations": [
+              {
+                "object_type": "deal",
+                "cardinality": "***",
+                "singular_label": "Deal",
+                "plural_label": "Deals",
+                "associations": [
+                  {
+                    "object_type": "company",
+                    "cardinality": "***",
+                    "singular_label": "Company",
+                    "plural_label": "Companies"
+                  }
+                ],
+                "attributes": [
+                  {
+                    "id": 11,
+                    "key": "***",
+                    "label": "Deal Owner",
+                    "type": "user",
+                    "object_type": "deal",
+                    "is_system": true
+                  },
+                  {
+                    "id": 12,
+                    "key": "***",
+                    "label": "Deal Name",
+                    "type": "text",
+                    "object_type": "deal",
+                    "is_system": true
+                  },
+                  {
+                    "id": 13,
+                    "key": "***",
+                    "label": "Deal Description",
+                    "type": "text",
+                    "object_type": "deal",
+                    "is_system": true
+                  },
+                  "... 14 more"
+                ]
+              },
+              {
+                "object_type": "company",
+                "cardinality": "***",
+                "singular_label": "Company",
+                "plural_label": "Companies",
+                "associations": [
+                  {
+                    "object_type": "deal",
+                    "cardinality": "***",
+                    "singular_label": "Deal",
+                    "plural_label": "Deals"
+                  }
+                ],
+                "attributes": [
+                  {
+                    "id": 1,
+                    "key": "***",
+                    "label": "Domain",
+                    "type": "text",
+                    "object_type": "company",
+                    "is_system": true
+                  },
+                  {
+                    "id": 2,
+                    "key": "***",
+                    "label": "Name",
+                    "type": "text",
+                    "object_type": "company",
+                    "is_system": true
+                  },
+                  {
+                    "id": 3,
+                    "key": "***",
+                    "label": "Owner",
+                    "type": "user",
+                    "object_type": "company",
+                    "is_system": true
+                  },
+                  "... 9 more"
+                ]
+              },
+              {
+                "object_type": "product",
+                "cardinality": "***",
+                "singular_label": "Product",
+                "plural_label": "Products",
+                "associations": [
+                  {
+                    "object_type": "wishlist_item",
+                    "cardinality": "***",
+                    "singular_label": "Wishlist item",
+                    "plural_label": "Wishlist items"
+                  }
+                ],
+                "attributes": [
+                  {
+                    "id": 1321827,
+                    "key": "***",
+                    "label": "ID",
+                    "type": "text",
+                    "object_type": "product",
+                    "is_system": true
+                  },
+                  {
+                    "id": 1321832,
+                    "key": "***",
+                    "label": "SKU",
+                    "type": "text",
+                    "object_type": "product",
+                    "is_system": true
+                  },
+                  {
+                    "id": 1321833,
+                    "key": "***",
+                    "label": "Name",
+                    "type": "text",
+                    "object_type": "product",
+                    "is_system": true
+                  },
+                  "... 12 more"
+                ]
+              },
+              "... 8 more"
+            ],
+            "singular_label": "Contact",
+            "plural_label": "Contacts"
+          }
+        }
+      }
+    }
+  ]
+}

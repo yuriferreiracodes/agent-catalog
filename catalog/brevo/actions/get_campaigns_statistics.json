@@ -1,0 +1,241 @@
+{
+  "id": "get_campaigns_statistics",
+  "name": "Get campaigns statistics",
+  "description": "Web app call GET /campaigns/statistics (named by rules, not reviewed by an LLM).",
+  "category": "campaigns",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://marketing-report-statistics.brevo.com",
+  "path": "/campaigns/statistics",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "campaignType",
+      "in": "query",
+      "required": false,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "email",
+          "sms"
+        ]
+      }
+    },
+    {
+      "name": "endDate",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "page",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "pageSize",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "sortBy",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "sendDate"
+        ]
+      }
+    },
+    {
+      "name": "sortOrder",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "desc"
+        ]
+      }
+    },
+    {
+      "name": "startDate",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {}
+            },
+            "total": {
+              "type": "object",
+              "properties": {
+                "total_sent": {
+                  "type": "integer"
+                },
+                "total_delivered": {
+                  "type": "integer"
+                },
+                "total_delivered_email": {
+                  "type": "integer"
+                },
+                "total_viewed": {
+                  "type": "integer"
+                },
+                "total_clicked": {
+                  "type": "integer"
+                },
+                "total_bounces": {
+                  "type": "integer"
+                },
+                "total_unsub": {
+                  "type": "integer"
+                },
+                "total_replied": {
+                  "type": "integer"
+                },
+                "total_count": {
+                  "type": "integer"
+                },
+                "totalViewedPercent": {
+                  "type": "integer"
+                },
+                "totalClickedPercent": {
+                  "type": "integer"
+                },
+                "totalUnsubPercent": {
+                  "type": "integer"
+                },
+                "totalKnownOpens": {
+                  "type": "integer"
+                },
+                "totalEstimatedOpens": {
+                  "type": "integer"
+                },
+                "totalknownOpensRatePercentage": {
+                  "type": "integer"
+                },
+                "totalProxyOpens": {
+                  "type": "integer"
+                },
+                "totalOpensWithAppleMpp": {
+                  "type": "integer"
+                },
+                "totalAppleMppOpensRatePercentage": {
+                  "type": "integer"
+                },
+                "totalDeliveredEmailWithoutProxy": {
+                  "type": "integer"
+                },
+                "totalOpenNonUnique": {
+                  "type": "integer"
+                },
+                "totalOpenNonUniqueWithAppleMpp": {
+                  "type": "integer"
+                },
+                "totalCalculatedOpenRate": {
+                  "type": "integer"
+                },
+                "totalCalculatedClickRate": {
+                  "type": "integer"
+                },
+                "totalCalculatedOpens": {
+                  "type": "integer"
+                },
+                "totalCalculatedClicks": {
+                  "type": "integer"
+                },
+                "totalCalculatedTotalOpens": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "totalAppleMppOpensRatePercentage",
+                "totalCalculatedClickRate",
+                "totalCalculatedClicks",
+                "totalCalculatedOpenRate",
+                "totalCalculatedOpens",
+                "totalCalculatedTotalOpens",
+                "totalClickedPercent",
+                "totalDeliveredEmailWithoutProxy",
+                "totalEstimatedOpens",
+                "totalKnownOpens",
+                "totalOpenNonUnique",
+                "totalOpenNonUniqueWithAppleMpp",
+                "totalOpensWithAppleMpp",
+                "totalProxyOpens",
+                "totalUnsubPercent",
+                "totalViewedPercent",
+                "total_bounces",
+                "total_clicked",
+                "total_count",
+                "total_delivered",
+                "total_delivered_email",
+                "total_replied",
+                "total_sent",
+                "total_unsub",
+                "total_viewed",
+                "totalknownOpensRatePercentage"
+              ]
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "data",
+            "source",
+            "total"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_campaigns_statistics.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 3,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

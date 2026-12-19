@@ -1,0 +1,347 @@
+{
+  "id": "get_email_campaign_config",
+  "name": "Get email campaign config",
+  "description": "Web app call GET /email-campaign/api/config (named by rules, not reviewed by an LLM).",
+  "category": "email_campaign",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://email-campaigns-backend.brevo.com",
+  "path": "/email-campaign/api/config",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "organization_name": {
+              "type": "string"
+            },
+            "delay": {
+              "type": "integer"
+            },
+            "plan_info": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "ab_test_addon": {
+                  "type": "boolean"
+                },
+                "marketing_contact": {
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "type": "string"
+                    },
+                    "max_limit": {
+                      "type": "string"
+                    },
+                    "used": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "enabled",
+                    "max_limit",
+                    "used"
+                  ]
+                }
+              },
+              "required": [
+                "ab_test_addon",
+                "marketing_contact",
+                "name",
+                "type"
+              ]
+            },
+            "plans_max_emails_limit": {
+              "type": "object",
+              "properties": {
+                "Atomic": {
+                  "type": "integer"
+                },
+                "Bronze": {
+                  "type": "integer"
+                },
+                "Diamond": {
+                  "type": "integer"
+                },
+                "Gold": {
+                  "type": "integer"
+                },
+                "Lite": {
+                  "type": "integer"
+                },
+                "Micro": {
+                  "type": "integer"
+                },
+                "Platinum": {
+                  "type": "integer"
+                },
+                "Silver": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "Atomic",
+                "Bronze",
+                "Diamond",
+                "Gold",
+                "Lite",
+                "Micro",
+                "Platinum",
+                "Silver"
+              ]
+            },
+            "tags": {
+              "type": "null"
+            },
+            "sms_credits": {
+              "type": "integer"
+            },
+            "authorized_actions": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "object",
+                  "properties": {
+                    "crud": {
+                      "type": "boolean"
+                    },
+                    "send": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "crud",
+                    "send"
+                  ]
+                },
+                "sms": {
+                  "type": "object",
+                  "properties": {
+                    "crud": {
+                      "type": "boolean"
+                    },
+                    "send": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "crud",
+                    "send"
+                  ]
+                },
+                "facebook_ads": {
+                  "type": "object",
+                  "properties": {
+                    "crud": {
+                      "type": "boolean"
+                    },
+                    "send": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "crud",
+                    "send"
+                  ]
+                },
+                "push_notifications": {
+                  "type": "object",
+                  "properties": {
+                    "view": {
+                      "type": "boolean"
+                    },
+                    "crud": {
+                      "type": "boolean"
+                    },
+                    "send": {
+                      "type": "boolean"
+                    },
+                    "settings": {
+                      "type": "boolean"
+                    },
+                    "segments": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "crud",
+                    "segments",
+                    "send",
+                    "settings",
+                    "view"
+                  ]
+                }
+              },
+              "required": [
+                "email",
+                "facebook_ads",
+                "push_notifications",
+                "sms"
+              ]
+            },
+            "is_chargebee_user": {
+              "type": "boolean"
+            },
+            "new_pricing_enabled": {
+              "type": "boolean"
+            },
+            "pricing_version": {
+              "type": "string"
+            },
+            "remaining_email_pd": {
+              "type": "integer"
+            },
+            "no_limitation_enabled": {
+              "type": "boolean"
+            },
+            "timezone": {
+              "type": "string"
+            },
+            "time_format": {
+              "type": "integer"
+            },
+            "date_format": {
+              "type": "string"
+            },
+            "branding": {
+              "type": "boolean"
+            },
+            "brandingBanner": {
+              "type": "boolean"
+            },
+            "is_premium_user": {
+              "type": "boolean"
+            },
+            "is_dedicated_user": {
+              "type": "boolean"
+            },
+            "template_language": {
+              "type": "integer"
+            },
+            "is_ax_campaign_enabled": {
+              "type": "boolean"
+            },
+            "is_enterprise": {
+              "type": "boolean"
+            },
+            "default_from_email": {
+              "type": "string",
+              "format": "email"
+            },
+            "default_from_name": {
+              "type": "string"
+            },
+            "default_reply_to": {
+              "type": "string"
+            },
+            "is_pushowl_user": {
+              "type": "boolean"
+            },
+            "is_subaccount": {
+              "type": "boolean"
+            },
+            "conversionCurrency": {
+              "type": "string"
+            },
+            "is_anonymized": {
+              "type": "integer"
+            },
+            "apple_mpp_open_excluded": {
+              "type": "boolean"
+            },
+            "bots_excluded": {
+              "type": "boolean"
+            },
+            "show_whatsapp_upgrade": {
+              "type": "boolean"
+            },
+            "hide_tag_feature": {
+              "type": "boolean"
+            },
+            "ga_active": {
+              "type": "boolean"
+            },
+            "ga_utm_id": {
+              "type": "boolean"
+            },
+            "editor_domain_key": {
+              "type": "string"
+            },
+            "web_push_onboarded": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "apple_mpp_open_excluded",
+            "authorized_actions",
+            "bots_excluded",
+            "branding",
+            "brandingBanner",
+            "conversionCurrency",
+            "date_format",
+            "default_from_email",
+            "default_from_name",
+            "default_reply_to",
+            "delay",
+            "editor_domain_key",
+            "ga_active",
+            "ga_utm_id",
+            "hide_tag_feature",
+            "is_anonymized",
+            "is_ax_campaign_enabled",
+            "is_chargebee_user",
+            "is_dedicated_user",
+            "is_enterprise",
+            "is_premium_user",
+            "is_pushowl_user",
+            "is_subaccount",
+            "new_pricing_enabled",
+            "no_limitation_enabled",
+            "organization_name",
+            "plan_info",
+            "plans_max_emails_limit",
+            "pricing_version",
+            "remaining_email_pd",
+            "show_whatsapp_upgrade",
+            "sms_credits",
+            "tags",
+            "template_language",
+            "time_format",
+            "timezone",
+            "web_push_onboarded"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_email_campaign_config.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

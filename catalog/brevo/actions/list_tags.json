@@ -1,0 +1,43 @@
+{
+  "id": "list_tags",
+  "name": "List tags",
+  "description": "Web app call GET /tags (named by rules, not reviewed by an LLM).",
+  "category": "tags",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://tag-engine.brevo.com",
+  "path": "/tags",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "array",
+          "items": {}
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_tags.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

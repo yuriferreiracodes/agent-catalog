@@ -1,0 +1,46 @@
+{
+  "action_id": "get_lists_get_lists",
+  "endpoint": "GET https://contacts-api-v2.brevo.com/lists/get-lists",
+  "captured_at": "2026-12-19T02:33:00+00:00",
+  "origin": "explore",
+  "calls_seen": 1,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://contacts-api-v2.brevo.com/lists/get-lists?folder_id=***&limit=***&offset=***&sort_key=entered&sort_order=desc",
+        "headers": {
+          "accept": "*/*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "id": 2,
+              "name": "***",
+              "count": 1,
+              "list_parent": 1,
+              "entered": "18-12-2026 21:24:24",
+              "isDynamicList": 0
+            }
+          ],
+          "total_count": 1
+        }
+      }
+    }
+  ]
+}

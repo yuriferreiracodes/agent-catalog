@@ -1,0 +1,150 @@
+{
+  "id": "get_marketing_campaign_client_toggle_features",
+  "name": "Get marketing campaign client toggle features",
+  "description": "Web app call GET /marketing-campaign/api/client/toggle-features (named by rules, not reviewed by an LLM).",
+  "category": "marketing_campaign",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://marketing-campaign-api.brevo.com",
+  "path": "/marketing-campaign/api/client/toggle-features",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "old-flow-migration": {
+              "type": "boolean"
+            },
+            "plan-management-service": {
+              "type": "boolean"
+            },
+            "email-campaign-duplicate": {
+              "type": "boolean"
+            },
+            "new-campaign-dashboard": {
+              "type": "boolean"
+            },
+            "compliance-allowed": {
+              "type": "boolean"
+            },
+            "marketing-subject-ai-disabled": {
+              "type": "boolean"
+            },
+            "preview-on-email-clients": {
+              "type": "boolean"
+            },
+            "editor-beta": {
+              "type": "boolean"
+            },
+            "email-campaigns-limit-disabled": {
+              "type": "boolean"
+            },
+            "email-campaign-frequency-cap": {
+              "type": "boolean"
+            },
+            "es-new-sender-domain": {
+              "type": "boolean"
+            },
+            "ent-users-push-experiment": {
+              "type": "boolean"
+            },
+            "self-serve-users-push-experiment": {
+              "type": "boolean"
+            },
+            "duplicate-identifiers": {
+              "type": "boolean"
+            },
+            "dedup-customization-enabled": {
+              "type": "boolean"
+            },
+            "show-nova-agent": {
+              "type": "boolean"
+            },
+            "email-subject-alternate-use-ai-text": {
+              "type": "boolean"
+            },
+            "editor-ai-subject-email-campaigns": {
+              "type": "boolean"
+            },
+            "multilingual-email-campaigns": {
+              "type": "boolean"
+            },
+            "new-conversions": {
+              "type": "boolean"
+            },
+            "mkt-editor-aigen": {
+              "type": "boolean"
+            },
+            "mkt-editor-aigen-force-enable": {
+              "type": "boolean"
+            },
+            "enable-custom-utms": {
+              "type": "boolean"
+            },
+            "new-signup-flow": {
+              "type": "boolean"
+            },
+            "seg-predictive-list": {
+              "type": "boolean"
+            },
+            "domain-warmup-for-shared-ip-users": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "compliance-allowed",
+            "dedup-customization-enabled",
+            "domain-warmup-for-shared-ip-users",
+            "duplicate-identifiers",
+            "editor-ai-subject-email-campaigns",
+            "editor-beta",
+            "email-campaign-duplicate",
+            "email-campaign-frequency-cap",
+            "email-campaigns-limit-disabled",
+            "email-subject-alternate-use-ai-text",
+            "enable-custom-utms",
+            "ent-users-push-experiment",
+            "es-new-sender-domain",
+            "marketing-subject-ai-disabled",
+            "mkt-editor-aigen",
+            "mkt-editor-aigen-force-enable",
+            "multilingual-email-campaigns",
+            "new-campaign-dashboard",
+            "new-conversions",
+            "new-signup-flow",
+            "old-flow-migration",
+            "plan-management-service",
+            "preview-on-email-clients",
+            "seg-predictive-list",
+            "self-serve-users-push-experiment",
+            "show-nova-agent"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_marketing_campaign_client_toggle_features.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

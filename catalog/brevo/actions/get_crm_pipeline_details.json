@@ -1,0 +1,318 @@
+{
+  "id": "get_crm_pipeline_details",
+  "name": "Get crm pipeline details",
+  "description": "Web app call GET /crm/backend/pipeline/details (named by rules, not reviewed by an LLM).",
+  "category": "crm",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://crm-backend-api.brevo.com",
+  "path": "/crm/backend/pipeline/details",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "pipelines": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "stages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "probability": {
+                          "type": "integer"
+                        },
+                        "isDeletable": {
+                          "type": "boolean"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "createdAt",
+                        "id",
+                        "isDeletable",
+                        "name",
+                        "probability"
+                      ]
+                    }
+                  },
+                  "rottingSettings": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "rottingSettings",
+                  "stages"
+                ]
+              }
+            },
+            "config": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "canonicalId": {
+                  "type": "integer"
+                },
+                "createCompanyFormAttributes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "internalName": {
+                        "type": "string"
+                      },
+                      "isRequired": {
+                        "type": "boolean"
+                      },
+                      "isVisible": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "internalName",
+                      "isRequired",
+                      "isVisible"
+                    ]
+                  }
+                },
+                "defaultPipeline": {
+                  "type": "string"
+                },
+                "dealCurrency": {
+                  "type": "string"
+                },
+                "salesProSync": {
+                  "type": "boolean"
+                },
+                "translationsSync": {
+                  "type": "boolean"
+                },
+                "dealCardView": {
+                  "type": "null"
+                },
+                "pipelineAttributeVisibility": {
+                  "type": "null"
+                },
+                "isDefaultAttributesSynced_new": {
+                  "type": "boolean"
+                },
+                "newClientAttributeCrud": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "taskSynced": {
+                  "type": "boolean"
+                },
+                "noteSynced": {
+                  "type": "boolean"
+                },
+                "fileSynced": {
+                  "type": "boolean"
+                },
+                "exchange_rates": {
+                  "type": "object",
+                  "properties": {},
+                  "required": []
+                },
+                "automaticCompanyEnrichment": {
+                  "type": "boolean"
+                },
+                "automaticCompanyCreation": {
+                  "type": "boolean"
+                },
+                "reconciliationStatus": {
+                  "type": "string"
+                },
+                "reconciliationEntityStatus": {
+                  "type": "object",
+                  "properties": {
+                    "company": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "stats": {
+                          "type": "object",
+                          "properties": {
+                            "attr_created": {
+                              "type": "integer"
+                            },
+                            "attr_deleted": {
+                              "type": "integer"
+                            },
+                            "attr_updated": {
+                              "type": "integer"
+                            },
+                            "synced": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "attr_created",
+                            "attr_deleted",
+                            "attr_updated",
+                            "synced"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "stats",
+                        "status"
+                      ]
+                    },
+                    "deal": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "stats": {
+                          "type": "object",
+                          "properties": {
+                            "attr_created": {
+                              "type": "integer"
+                            },
+                            "attr_deleted": {
+                              "type": "integer"
+                            },
+                            "attr_updated": {
+                              "type": "integer"
+                            },
+                            "synced": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "attr_created",
+                            "attr_deleted",
+                            "attr_updated",
+                            "synced"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "stats",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "company",
+                    "deal"
+                  ]
+                }
+              },
+              "required": [
+                "automaticCompanyCreation",
+                "automaticCompanyEnrichment",
+                "canonicalId",
+                "createCompanyFormAttributes",
+                "dealCardView",
+                "dealCurrency",
+                "defaultPipeline",
+                "exchange_rates",
+                "fileSynced",
+                "id",
+                "isDefaultAttributesSynced_new",
+                "newClientAttributeCrud",
+                "noteSynced",
+                "pipelineAttributeVisibility",
+                "reconciliationEntityStatus",
+                "reconciliationStatus",
+                "salesProSync",
+                "taskSynced",
+                "translationsSync"
+              ]
+            },
+            "phoneOnboardingDone": {
+              "type": "boolean"
+            },
+            "userConfigDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "currencies": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "supported_currencies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ]
+              }
+            }
+          },
+          "required": [
+            "config",
+            "currencies",
+            "phoneOnboardingDone",
+            "pipelines",
+            "supported_currencies",
+            "userConfigDate"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_crm_pipeline_details.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

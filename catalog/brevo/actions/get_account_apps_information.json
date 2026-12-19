@@ -1,0 +1,243 @@
+{
+  "id": "get_account_apps_information",
+  "name": "Get account apps information",
+  "description": "Web app call GET /account/apps/information (named by rules, not reviewed by an LLM).",
+  "category": "account",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://account-app.brevo.com",
+  "path": "/account/apps/information",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "userId": {
+              "type": "integer"
+            },
+            "userTokenId": {
+              "type": "string"
+            },
+            "userValidationStatus": {
+              "type": "integer"
+            },
+            "isOrganizationValidated": {
+              "type": "boolean"
+            },
+            "isPremium": {
+              "type": "boolean"
+            },
+            "pricingVersion": {
+              "type": "string"
+            },
+            "isEnterprise": {
+              "type": "boolean"
+            },
+            "activatedApplications": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "isRedirectedFromProfile": {
+              "type": "boolean"
+            },
+            "isPaidPlan": {
+              "type": "boolean"
+            },
+            "showAppsDiscoverabilityModal": {
+              "type": "boolean"
+            },
+            "isClientPaginationEnabled": {
+              "type": "boolean"
+            },
+            "isAgency": {
+              "type": "boolean"
+            },
+            "dateFormat": {
+              "type": "string"
+            },
+            "partnerUserClientInvitation": {
+              "type": "boolean"
+            },
+            "isENTv4SubAccount": {
+              "type": "boolean"
+            },
+            "isUserRoleManagementEnabled": {
+              "type": "boolean"
+            },
+            "organization_type": {
+              "type": "string"
+            },
+            "isPushowlUser": {
+              "type": "boolean"
+            },
+            "isPartnerForPushowlEnabled": {
+              "type": "boolean"
+            },
+            "accountInfo": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "organizationName": {
+                  "type": "string"
+                },
+                "isReseller": {
+                  "type": "boolean"
+                },
+                "isProfileComplete": {
+                  "type": "boolean"
+                },
+                "selectedLanguage": {
+                  "type": "string"
+                },
+                "isOwner": {
+                  "type": "boolean"
+                },
+                "hasMultipleOrganizations": {
+                  "type": "boolean"
+                },
+                "isChargebee": {
+                  "type": "boolean"
+                },
+                "isPackagePricingEnabled": {
+                  "type": "boolean"
+                },
+                "localization": {
+                  "type": "string"
+                },
+                "hasApiGranted": {
+                  "type": "boolean"
+                },
+                "canManageOrganizationMembers": {
+                  "type": "boolean"
+                },
+                "isSubAccount": {
+                  "type": "boolean"
+                },
+                "isCorporate": {
+                  "type": "boolean"
+                },
+                "canManagePlans": {
+                  "type": "boolean"
+                },
+                "isSSOUser": {
+                  "type": "boolean"
+                },
+                "isAppleSSOUser": {
+                  "type": "boolean"
+                },
+                "accountCreationDate": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "oauth_user": {
+                  "type": "boolean"
+                },
+                "canManageSaml": {
+                  "type": "boolean"
+                },
+                "phoneNumber": {
+                  "type": "string"
+                },
+                "newSignupFlow": {
+                  "type": "boolean"
+                },
+                "isInternalUser": {
+                  "type": "boolean"
+                },
+                "rbacApiKey": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "accountCreationDate",
+                "canManageOrganizationMembers",
+                "canManagePlans",
+                "canManageSaml",
+                "email",
+                "hasApiGranted",
+                "hasMultipleOrganizations",
+                "id",
+                "isAppleSSOUser",
+                "isChargebee",
+                "isCorporate",
+                "isInternalUser",
+                "isOwner",
+                "isPackagePricingEnabled",
+                "isProfileComplete",
+                "isReseller",
+                "isSSOUser",
+                "isSubAccount",
+                "localization",
+                "newSignupFlow",
+                "oauth_user",
+                "organizationName",
+                "phoneNumber",
+                "rbacApiKey",
+                "selectedLanguage"
+              ]
+            },
+            "newAuthorizedIpUI": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "accountInfo",
+            "activatedApplications",
+            "dateFormat",
+            "isAgency",
+            "isClientPaginationEnabled",
+            "isENTv4SubAccount",
+            "isEnterprise",
+            "isOrganizationValidated",
+            "isPaidPlan",
+            "isPartnerForPushowlEnabled",
+            "isPremium",
+            "isPushowlUser",
+            "isRedirectedFromProfile",
+            "isUserRoleManagementEnabled",
+            "newAuthorizedIpUI",
+            "organization_type",
+            "partnerUserClientInvitation",
+            "pricingVersion",
+            "showAppsDiscoverabilityModal",
+            "userId",
+            "userTokenId",
+            "userValidationStatus"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_account_apps_information.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

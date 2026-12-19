@@ -1,0 +1,128 @@
+{
+  "id": "get_get_total_users_config",
+  "name": "Get get total users config",
+  "description": "Web app call GET /getTotalUsersConfig (named by rules, not reviewed by an LLM).",
+  "category": "get_total_users_config",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://campaign-common-api.brevo.com",
+  "path": "/getTotalUsersConfig",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "language",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "en"
+        ]
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "result": {
+              "type": "object",
+              "properties": {
+                "global_attrib": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "cal": {
+                        "type": "string"
+                      },
+                      "field": {
+                        "type": "string"
+                      },
+                      "isUser": {
+                        "type": "boolean"
+                      },
+                      "perc": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "valueFormated": {
+                        "type": "string"
+                      },
+                      "valuePlan": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "cal",
+                      "field",
+                      "isUser",
+                      "perc",
+                      "value",
+                      "valueFormated",
+                      "valuePlan"
+                    ]
+                  }
+                },
+                "last_updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "totalPlan": {
+                  "type": "integer"
+                },
+                "is_global_stats_refreshed": {
+                  "type": "boolean"
+                },
+                "stats_refreshed_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "global_attrib",
+                "is_global_stats_refreshed",
+                "last_updated",
+                "source",
+                "stats_refreshed_at",
+                "totalPlan"
+              ]
+            }
+          },
+          "required": [
+            "result"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_get_total_users_config.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

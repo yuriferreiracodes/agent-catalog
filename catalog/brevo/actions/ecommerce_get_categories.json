@@ -3,7 +3,7 @@
   "name": "Return all your categories",
   "description": "Retrieve a paginated list of all ecommerce categories stored in your Brevo account. Results are sorted by creation date in descending order by default, and can be filtered by category IDs, name, modification date, creation date, or deletion status. The response includes a `count` field with the total number of matching categories, and pagination defaults to 50 categories per page (maximum 100).",
   "category": "ecommerce",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -232,9 +232,25 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/ecommerce.json",
       "operation_id": "ecommerce_getCategories"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_categories_app_store_backend.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_categories_events_management_http.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "private_endpoint": {
+      "base_url": "https://events-management-http.brevo.com",
+      "path": "/categories"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

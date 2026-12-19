@@ -3,7 +3,7 @@
   "name": "Get all Companies",
   "description": "Retrieve a paginated list of companies with optional filtering, sorting, and search capabilities. Results are sorted by creation date in descending order by default, and can be filtered by attributes, linked contacts, linked deals, or modification/creation timestamps.",
   "category": "companies",
-  "visibility": "public",
+  "visibility": "both",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -220,9 +220,21 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "companies_getAllCompanies"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_crm_companies.json"
     }
   ],
-  "replay_hints": {},
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "private_endpoint": {
+      "base_url": "https://crm-backend-api.brevo.com",
+      "path": "/crm/backend/companies"
+    }
+  },
   "replay": {
     "status": "not_run",
     "by_fresh_agent": false,

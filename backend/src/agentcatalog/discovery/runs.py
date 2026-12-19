@@ -33,6 +33,11 @@ class RunResult(BaseModel):
     new_version: bool
     counts: dict[str, int]
     skipped_operations: int = 0
+    # private discovery
+    private_found: int | None = None
+    same_as_public: int | None = None
+    noise_skipped: int | None = None
+    named_by: str | None = None
     # filled when the new version was checked against the official spec
     verification_ok: bool | None = None
     coverage_percent: float | None = None
@@ -40,7 +45,8 @@ class RunResult(BaseModel):
 
 class DiscoveryRun(BaseModel):
     id: str
-    kind: Literal["public"] = "public"
+    kind: Literal["public", "private"] = "public"
+    origin: str | None = None  # private runs: explore | har
     product_url: str
     spec_urls: list[str] = Field(default_factory=list)
     status: Status = "queued"
@@ -63,8 +69,17 @@ class DiscoveryRunRepository:
     async def ensure_indexes(self) -> None:
         await self.runs.create_index([("created_at", DESCENDING)])
 
-    async def create(self, product_url: str, spec_urls: list[str]) -> DiscoveryRun:
-        run = DiscoveryRun(id=uuid.uuid4().hex, product_url=product_url, spec_urls=spec_urls, created_at=now_iso())
+    async def create(
+        self, product_url: str, spec_urls: list[str], kind: str = "public", origin: str | None = None
+    ) -> DiscoveryRun:
+        run = DiscoveryRun(
+            id=uuid.uuid4().hex,
+            kind=kind,
+            origin=origin,
+            product_url=product_url,
+            spec_urls=spec_urls,
+            created_at=now_iso(),
+        )
         await self.runs.insert_one({"_id": run.id, **run.model_dump(exclude={"id"})})
         return run
 

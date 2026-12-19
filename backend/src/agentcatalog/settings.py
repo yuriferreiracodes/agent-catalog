@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     mongodb_url: str = "mongodb://localhost:27017"
     mongodb_db: str = "agentcatalog"
     catalog_dir: Path = REPO_ROOT / "catalog"
+    evidence_dir: Path = REPO_ROOT / "evidence"  # redacted captures, written by `agentcatalog export`
     cors_origins: list[str] = ["http://localhost:5173"]
 
     # used from the agent PR onwards

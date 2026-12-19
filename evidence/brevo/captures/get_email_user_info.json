@@ -1,0 +1,124 @@
+{
+  "action_id": "get_email_user_info",
+  "endpoint": "GET https://transactional-app-backend.brevo.com/api/email/user/info",
+  "captured_at": "2026-12-19T02:33:00+00:00",
+  "origin": "explore",
+  "calls_seen": 6,
+  "redacted": true,
+  "samples": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://transactional-app-backend.brevo.com/api/email/user/info",
+        "headers": {
+          "accept": "*/*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "account": {
+            "id": "***",
+            "email": "***",
+            "isOwner": true,
+            "locale": "pt_BR"
+          },
+          "organization": {
+            "language": "pt",
+            "isReseller": false,
+            "id": 13202883,
+            "pricingVersion": "v5",
+            "isEnterprise": false,
+            "countryCode": "",
+            "tfnStatus": false
+          },
+          "activatedApplications": [
+            "transactional-emails"
+          ],
+          "anonymisation": false,
+          "config": {
+            "timeFormat": "24",
+            "isNewUI***": true,
+            "allowResendBlockedEvents": false,
+            "dateFormat": "dd-mm-yyyy",
+            "isTransarchive***": true,
+            "transSMSReply": "***",
+            "timezone": "***",
+            "isTransactionalPermissionsRevamp***": true
+          },
+          "privileges": {
+            "transactional_emails": []
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://transactional-app-backend.brevo.com/api/email/user/info",
+        "headers": {
+          "accept": "*/*",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "account": {
+            "id": "***",
+            "email": "***",
+            "isOwner": true,
+            "locale": "pt_BR"
+          },
+          "organization": {
+            "language": "pt",
+            "isReseller": false,
+            "id": 13202883,
+            "pricingVersion": "v5",
+            "isEnterprise": false,
+            "countryCode": "",
+            "tfnStatus": false
+          },
+          "activatedApplications": [
+            "transactional-emails"
+          ],
+          "anonymisation": false,
+          "config": {
+            "timeFormat": "24",
+            "isNewUI***": true,
+            "allowResendBlockedEvents": false,
+            "dateFormat": "dd-mm-yyyy",
+            "isTransarchive***": true,
+            "transSMSReply": "***",
+            "timezone": "***",
+            "isTransactionalPermissionsRevamp***": true
+          },
+          "privileges": {
+            "transactional_emails": []
+          }
+        }
+      }
+    }
+  ]
+}

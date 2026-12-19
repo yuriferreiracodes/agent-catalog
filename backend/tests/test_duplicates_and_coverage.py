@@ -21,8 +21,16 @@ def test_same_id():
 def test_same_endpoint_ignores_parameter_names():
     found = find_duplicates([action("a", "GET", "/contacts/{id}"), action("b", "GET", "/Contacts/{identifier}/")])
     assert [(d.kind, d.key, d.action_ids) for d in found if d.kind == "same_endpoint"] == [
-        ("same_endpoint", "GET /contacts/{}", ["a", "b"])
+        ("same_endpoint", "GET https://api.acme.test/v3/contacts/{}", ["a", "b"])
     ]
+
+
+def test_same_path_on_two_hosts_is_two_endpoints():
+    def private(action_id, host):
+        return action(action_id, "GET", "/plan", visibility="private", base_url=f"https://{host}.acme.test")
+
+    assert ("same_endpoint", True) not in kinds([private("a", "meetings"), private("b", "phone")])
+    assert ("same_endpoint", True) in kinds([private("a", "meetings"), private("b", "meetings")])
 
 
 def test_same_name_on_different_endpoints_is_only_a_warning():

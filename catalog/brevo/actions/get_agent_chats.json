@@ -1,0 +1,51 @@
+{
+  "id": "get_agent_chats",
+  "name": "Get agent chats",
+  "description": "Web app call GET /api/agent/chats (named by rules, not reviewed by an LLM).",
+  "category": "agent",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://agent-insight.brevo.com",
+  "path": "/api/agent/chats",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "chats": {
+              "type": "array",
+              "items": {}
+            }
+          },
+          "required": [
+            "chats"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_agent_chats.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 2,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

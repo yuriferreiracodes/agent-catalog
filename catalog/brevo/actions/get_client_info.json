@@ -1,0 +1,93 @@
+{
+  "id": "get_client_info",
+  "name": "Get client info",
+  "description": "Web app call GET /client/info (named by rules, not reviewed by an LLM).",
+  "category": "client",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://marketing-common-api.brevo.com",
+  "path": "/client/info",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "account_id": {
+              "type": "string"
+            },
+            "organization_id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "account_invalidated": {
+              "type": "boolean"
+            },
+            "excluded_conversion_user": {
+              "type": "boolean"
+            },
+            "phoneNumber": {
+              "type": "string"
+            },
+            "activated_applications": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "visible_channel_listing": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "account_id",
+            "account_invalidated",
+            "activated_applications",
+            "email",
+            "excluded_conversion_user",
+            "id",
+            "name",
+            "organization_id",
+            "phoneNumber",
+            "visible_channel_listing"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_client_info.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "get_objects_user_info",
+  "name": "Get objects user info",
+  "description": "Web app call GET /app/objects/user/info (named by rules, not reviewed by an LLM).",
+  "category": "app",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://unified-objects.brevo.com",
+  "path": "/app/objects/user/info",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "user_id": {
+              "type": "integer"
+            },
+            "has_custom_objects_access": {
+              "type": "boolean"
+            },
+            "has_contact_attributes_access": {
+              "type": "boolean"
+            },
+            "has_personalization_sets_access": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "has_contact_attributes_access",
+            "has_custom_objects_access",
+            "has_personalization_sets_access",
+            "user_id"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_objects_user_info.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

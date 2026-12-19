@@ -1,0 +1,198 @@
+{
+  "id": "get_marketing_user_privilege",
+  "name": "Get marketing user privilege",
+  "description": "Web app call GET /marketing/user-privilege (named by rules, not reviewed by an LLM).",
+  "category": "marketing",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://marketing-notification.brevo.com",
+  "path": "/marketing/user-privilege",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "userPrivileges": {
+              "type": "object",
+              "properties": {
+                "api": {
+                  "type": "boolean"
+                },
+                "chat_assignment": {
+                  "type": "boolean"
+                },
+                "chat_configure": {
+                  "type": "boolean"
+                },
+                "chat_access": {
+                  "type": "boolean"
+                },
+                "classic_crud": {
+                  "type": "boolean"
+                },
+                "classic_send": {
+                  "type": "boolean"
+                },
+                "contact_crud": {
+                  "type": "boolean"
+                },
+                "contact_view": {
+                  "type": "boolean"
+                },
+                "contact_import": {
+                  "type": "boolean"
+                },
+                "contact_export": {
+                  "type": "boolean"
+                },
+                "contact_list": {
+                  "type": "boolean"
+                },
+                "contact_form": {
+                  "type": "boolean"
+                },
+                "facebook_crud": {
+                  "type": "boolean"
+                },
+                "facebook_send": {
+                  "type": "boolean"
+                },
+                "landing_page": {
+                  "type": "boolean"
+                },
+                "organization_members": {
+                  "type": "boolean"
+                },
+                "reseller_board": {
+                  "type": "boolean"
+                },
+                "sms_send": {
+                  "type": "boolean"
+                },
+                "sms_crud": {
+                  "type": "boolean"
+                },
+                "workflows_crud": {
+                  "type": "boolean"
+                },
+                "workflows_activate": {
+                  "type": "boolean"
+                },
+                "workflows_settings": {
+                  "type": "boolean"
+                },
+                "template_crud": {
+                  "type": "boolean"
+                },
+                "template_send": {
+                  "type": "boolean"
+                },
+                "crm": {
+                  "type": "boolean"
+                },
+                "companies_crud": {
+                  "type": "boolean"
+                },
+                "companies_settings": {
+                  "type": "boolean"
+                },
+                "companies_manage": {
+                  "type": "boolean"
+                },
+                "crm_delete_deals": {
+                  "type": "boolean"
+                },
+                "crm_reports": {
+                  "type": "boolean"
+                },
+                "crm_settings": {
+                  "type": "boolean"
+                },
+                "crm_manage": {
+                  "type": "boolean"
+                },
+                "crm_crud": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "api",
+                "chat_access",
+                "chat_assignment",
+                "chat_configure",
+                "classic_crud",
+                "classic_send",
+                "companies_crud",
+                "companies_manage",
+                "companies_settings",
+                "contact_crud",
+                "contact_export",
+                "contact_form",
+                "contact_import",
+                "contact_list",
+                "contact_view",
+                "crm",
+                "crm_crud",
+                "crm_delete_deals",
+                "crm_manage",
+                "crm_reports",
+                "crm_settings",
+                "facebook_crud",
+                "facebook_send",
+                "landing_page",
+                "organization_members",
+                "reseller_board",
+                "sms_crud",
+                "sms_send",
+                "template_crud",
+                "template_send",
+                "workflows_activate",
+                "workflows_crud",
+                "workflows_settings"
+              ]
+            },
+            "account": {
+              "type": "object",
+              "properties": {
+                "isOwner": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "isOwner"
+              ]
+            }
+          },
+          "required": [
+            "account",
+            "userPrivileges"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_marketing_user_privilege.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 20,
+    "sent_during_capture": true,
+    "headers_seen": []
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}
