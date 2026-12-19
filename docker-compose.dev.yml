@@ -1,0 +1,13 @@
+# Dev mode: code changes show up without a rebuild.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+# The backend reloads when a file in backend/src changes; Vite reloads the UI from frontend/src.
+# Not loaded by a plain `docker compose up` (that is what reviewers and CI run).
+services:
+  backend:
+    volumes:
+      - ./backend/src:/app/src:ro
+    command: ["uvicorn", "agentcatalog.api.app:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "/app/src"]
+
+  frontend:
+    volumes:
+      - ./frontend/src:/app/src:ro
