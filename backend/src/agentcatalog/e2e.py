@@ -46,6 +46,7 @@ MAX_TURNS = 6
 # the scenario's own actions (test data for the Brevo catalog; discovery code stays product-agnostic)
 GET_CONTACT = "contacts_get_contact_info"
 GET_LISTS = "contacts_get_lists"
+GET_LIST = "contacts_get_list"
 DELETE_CONTACT = "contacts_delete_contact"
 DELETE_LIST = "contacts_delete_list"
 
@@ -220,6 +221,17 @@ def _list_ids(app: App, product: str) -> set[int]:
     return {item["id"] for item in lists if isinstance(item, dict) and isinstance(item.get("id"), int)}
 
 
+def _list_names(app: App, product: str, list_ids: list[Any]) -> dict[Any, str | None]:
+    """The name of each list the contact is in, read one by one: a list of lists is cut in the
+    evidence, and the request names the list, so being in *some* list proves nothing."""
+    names: dict[Any, str | None] = {}
+    for list_id in list_ids:
+        record = app.run(product, GET_LIST, {"path": {"listId": list_id}})
+        body = record["samples"][0]["response"]["body"] if record.get("samples") else {}
+        names[list_id] = body.get("name") if record["status"] == "passed" and isinstance(body, dict) else None
+    return names
+
+
 def eduardo_step(app: App, product: str, log: Log, cleanup: bool) -> Step:
     lists_before = _list_ids(app, product)
     view = app.chat(product, EDUARDO, approve=True, answers=[YES], log=log)
@@ -245,13 +257,24 @@ def eduardo_step(app: App, product: str, log: Log, cleanup: bool) -> Step:
     contact_body = contact["samples"][0]["response"]["body"] if contact.get("samples") else {}
     in_lists = contact_body.get("listIds") if isinstance(contact_body, dict) else None
     created_lists = sorted(_list_ids(app, product) - lists_before)
+    names = _list_names(app, product, in_lists if isinstance(in_lists, list) else [])
+    in_newsletter = [
+        i for i, name in names.items() if isinstance(name, str) and name.casefold() == LIST_NAME.casefold()
+    ]
     details["independent_check"] = {
         "contact": f"{GET_CONTACT}: {contact['status']} ({contact['message']})",
         "contact_list_ids": in_lists,
+        "contact_list_names": [names[i] for i in names],
+        f"in_{LIST_NAME.lower()}": bool(in_newsletter),
         "lists_created_in_this_run": created_lists,
         "evidence": f"replays/{contact['id']}.json",
     }
-    ok = contact["status"] == "passed" and bool(in_lists) and all(w["status"] == "passed" for w in writes) and writes
+    ok = (
+        contact["status"] == "passed"
+        and bool(in_newsletter)
+        and all(w["status"] == "passed" for w in writes)
+        and writes
+    )
     if cleanup and contact["status"] == "passed":
         removed = app.run(product, DELETE_CONTACT, {"path": {"identifier": EDUARDO_EMAIL}}, confirm=True)
         details["cleanup"] = [f"{DELETE_CONTACT}: {removed['status']} ({removed['message']})"]
@@ -260,7 +283,9 @@ def eduardo_step(app: App, product: str, log: Log, cleanup: bool) -> Step:
             details["cleanup"].append(f"{DELETE_LIST} {list_id}: {gone['status']} ({gone['message']})")
     summary = (
         f"{len(writes)} write(s) approved and passed ({', '.join(w['action_id'] for w in writes)}); "
-        f"contact found in Brevo, in lists {in_lists}"
+        f"contact found in the product, in {LIST_NAME} ({in_newsletter})"
+        if in_newsletter
+        else f"contact NOT in a list named {LIST_NAME} (its lists: {list(names.values())})"
     )
     return Step("fresh agent: Eduardo (writes)", bool(ok), summary, details)
 

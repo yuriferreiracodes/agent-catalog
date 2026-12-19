@@ -9,7 +9,7 @@ uv run agentcatalog diff OLD NEW [--product brevo]
 uv run agentcatalog record https://app.brevo.com --url https://www.brevo.com [--explore 30 | --ai-steps 40] [--cdp URL]
 uv run agentcatalog discover-private FILE.har --url https://www.brevo.com
 uv run agentcatalog e2e [--api http://localhost:8000] [--allow-writes] [--cleanup]
-uv run agentcatalog replay-batch [--visibility private] [--limit 10] [--batch-size 10] [--writes FILE]
+uv run agentcatalog replay-batch [--visibility private] [--limit 10] [--batch-size 10] [--writes FILE [--tag T]]
 uv run agentcatalog run ACTION_ID [--product brevo] [--inputs JSON] [--route public|private] [--yes] [--check JSON]
 """
 
@@ -302,7 +302,7 @@ def cmd_replay_batch(args: argparse.Namespace) -> int:
     ids = [i.strip() for i in args.ids.split(",") if i.strip()] if args.ids else None
     try:
         if args.writes:
-            report = run_scenarios(args.api, product, Path(args.writes))
+            report = run_scenarios(args.api, product, Path(args.writes), tag=args.tag or "")
         else:
             report = run_batches(args.api, product, args.visibility, args.offset, args.limit, args.batch_size, ids=ids)
     except (RuntimeError, OSError) as exc:
@@ -418,6 +418,7 @@ def main() -> None:
         "--writes",
         help="run the write scenarios of this file instead (creates, changes and deletes test items; approves them)",
     )
+    rb.add_argument("--tag", help="test name prefix for --writes ({base}); give the same one to a cleanup file")
     rb.set_defaults(func=cmd_replay_batch)
 
     dp = sub.add_parser("discover-private", help="find private actions in a HAR file from DevTools")

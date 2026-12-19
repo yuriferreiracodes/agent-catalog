@@ -1,0 +1,16 @@
+{
+  "about": "Sample data for the read replay on a new Brevo account. A new free account has no deal, task, campaign, loyalty program... so many reads have no real id to use (the agent says so and does not invent one). Each scenario only creates (keep: true), in plain words for a fresh agent; the app checks each create by reading the item back. {base} is the run's tag (replay-batch --tag), the same in every scenario. Nothing here sends an email or an SMS, and no campaign is scheduled. Delete it all afterwards with brevo-sample-data-cleanup.json and the same --tag.",
+  "scenarios": [
+    {"name": "company", "keep": true, "request": "Create a company named {base}-company."},
+    {"name": "deal", "keep": true, "request": "Create a deal named {base}-deal."},
+    {"name": "note", "keep": true, "request": "Add a note with the text '{base} note' to the company named {base}-company."},
+    {"name": "task", "keep": true, "request": "Create a task named {base}-task for tomorrow with the task type Email."},
+    {"name": "email campaign draft", "keep": true, "request": "Create an email campaign named {base}-campaign with the subject '{base}' and the HTML content '<p>{base}</p>', from my first sender. Only create the draft: do not send it, do not schedule it, do not send a test."},
+    {"name": "sms campaign draft", "keep": true, "request": "Create an SMS campaign named {base}-sms with the sender 'Test' and the content '{base}'. Only create the draft: do not send it, do not schedule it, do not send a test."},
+    {"name": "segment", "keep": true, "request": "Create a contact segment named {base}-segment for contacts whose email contains example.com."},
+    {"name": "webhook", "keep": true, "request": "Create a marketing webhook for the url https://example.com/{base} with the event unsubscribed and the description {base}-webhook."},
+    {"name": "loyalty program", "keep": true, "request": "Create a loyalty program named {base}-loyalty."},
+    {"name": "loyalty balance and tiers", "keep": true, "request": "In the loyalty program named {base}-loyalty, create a balance definition named {base}-points with the unit POINTS, then create a tier group named {base}-tiers."},
+    {"name": "loyalty reward", "keep": true, "request": "In the loyalty program named {base}-loyalty, create a reward named {base}-reward."}
+  ]
+}

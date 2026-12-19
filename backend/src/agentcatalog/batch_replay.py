@@ -9,6 +9,9 @@ run them. Writes are always declined here, so no data changes. Every run is a re
 Writes (`--writes FILE`): each scenario from a data file is one plain request to a fresh agent that creates
 a test item, changes it and deletes it. The script approves (the flag is the owner's approval); the app checks
 every write in the product, a delete by reading the item back (404), so nothing is left.
+Sample data (a scenario with `"keep": true`): it only creates, so the reads that need a real id (a deal, a
+campaign...) have one in the next read run. `{base}` is the run's tag (`--tag`), the same in every scenario, so a
+later cleanup file with the same tag finds the items by name and deletes them (checked: 404).
 
 The report (`evidence/<product>/replay-batch/`) gives one line per action with its result and the reason
 when it did not pass, plus the LLM tokens used, so the cost of a full run can be planned.
@@ -179,10 +182,12 @@ def _add_usage(report: BatchReport, view: dict[str, Any]) -> None:
         report.usage[key] += int((view.get("usage") or {}).get(key) or 0)
 
 
-def run_scenario(app: App, product: str, scenario: dict[str, Any], tag: str, report: BatchReport, log: Log) -> None:
+def run_scenario(
+    app: App, product: str, scenario: dict[str, Any], tag: str, report: BatchReport, log: Log, base: str = ""
+) -> None:
     """A fresh agent does one create-change-delete request; the owner's approval is given here (like e2e
     --allow-writes). Every write is checked in the product by the app, a delete by reading the item back (404)."""
-    text = scenario["request"].replace("{tag}", tag).replace("{TAG}", tag.upper())
+    text = scenario["request"].replace("{tag}", tag).replace("{TAG}", tag.upper()).replace("{base}", base or tag)
     view = app.chat(product, text, approve=True, answers=[], log=log)
     report.model = view.get("model") or report.model
     _add_usage(report, view)
@@ -206,14 +211,18 @@ def run_scenario(app: App, product: str, scenario: dict[str, Any], tag: str, rep
             )
         )
     deletes = [r for r in writes if r["effect"] == "delete"]
+    if scenario.get("keep"):
+        cleanup = f"kept on purpose: sample data, delete later with the same --tag {base or tag}"
+    elif deletes and all(r["status"] == "passed" for r in deletes):
+        cleanup = "checked: gone (404)"
+    else:
+        cleanup = "CHECK BY HAND: a delete did not pass or did not run"
     report.scenarios.append(
         {
             "name": scenario["name"],
             "request": text,
             "writes": {a: _best(runs)["status"] for a, runs in by_action.items()},
-            "cleanup": "checked: gone (404)"
-            if deletes and all(r["status"] == "passed" for r in deletes)
-            else "CHECK BY HAND: a delete did not pass or did not run",
+            "cleanup": cleanup,
             "chat": chat,
         }
     )
@@ -229,7 +238,7 @@ def run_scenarios(
     scenarios = load_scenarios(path)
     log(f"{len(scenarios)} write scenarios, test names start with {tag}")
     for number, scenario in enumerate(scenarios, 1):
-        run_scenario(app, product, scenario, f"{tag}x{number}", report, log)
+        run_scenario(app, product, scenario, f"{tag}x{number}", report, log, base=tag)
     return report
 
 

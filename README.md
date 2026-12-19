@@ -34,7 +34,7 @@ Built for any SaaS product; [Brevo](https://www.brevo.com) is the target system 
 2. the public catalog still matches the official spec (the verifier, live);
 3. a **fresh agent** (new chat, catalog only) answers a question with public actions;
 4. a fresh agent answers with **private** actions (the web app's own API, with the session); each private endpoint is then called **without credentials** and must refuse, which shows the action really needs the signed-in session;
-5. with `--allow-writes`: the acceptance request (Eduardo + Newsletter). Every write is approved (the flag is the owner's approval). The script then checks the result **in Brevo itself**, independently of the agent: the contact exists and is in the list. `--cleanup` deletes the test contact and the lists the run created.
+5. with `--allow-writes`: the acceptance request (Eduardo + Newsletter). Every write is approved (the flag is the owner's approval). The script then checks the result **in Brevo itself**, independently of the agent: the contact exists, and one of its lists, read by id, is named "Newsletter" (in *some* list is not enough). `--cleanup` deletes the test contact and the lists the run created.
 
 Report: [evidence/brevo/e2e/report.md](evidence/brevo/e2e/report.md) (redacted; `agentcatalog verify` scans it).
 
@@ -52,6 +52,14 @@ uv run agentcatalog replay-batch --writes scenarios/brevo-writes.json   # create
 
 **Writes** come from a scenario file (data, one per product): each scenario is one plain request such as *"Create a contact folder named {tag}, rename it to {tag}-b, then delete it"*, given to a new chat. The script approves the plan (the flag is the owner's approval, like `e2e --allow-writes`); the app checks every write in the product, and a delete passes only when the item reads back as gone (404), so nothing is left in the account. No scenario sends email or SMS.
 
+**Sample data** (for the reads that need a real id): a new free account has no deal, task, campaign or loyalty program, so the agent cannot run `deals_get_adeal` and others (it says so; it never invents an id). A scenario with `"keep": true` only creates; `{base}` is the run's `--tag`, the same in every scenario, so a cleanup file with the same tag finds the items by name:
+
+```bash
+uv run agentcatalog replay-batch --writes scenarios/brevo-sample-data.json --tag sample1219          # create test items (kept)
+uv run agentcatalog replay-batch --visibility public                                                 # the reads again, now with real ids
+uv run agentcatalog replay-batch --writes scenarios/brevo-sample-data-cleanup.json --tag sample1219  # delete them (each checked: 404)
+```
+
 Each run writes a report with one line per action (result, reason, evidence file) and the LLM tokens used, and `summary.md` keeps the latest result of each action over all runs: [evidence/brevo/replay-batch](evidence/brevo/replay-batch). When the agent did not run an action, its own reason is kept (for example "automation_list_workflows returned 0 workflows, so no real workflowId exists"): it never invents an id. The full Brevo run used about 3.2M input tokens (75% cached) and 56k output tokens with `gpt-5.4`.
 
 ## How it works
@@ -59,6 +67,7 @@ Each run writes a report with one line per action (result, reason, evidence file
 1. **Public discovery** (`agentcatalog discover <product-url>`): finds the product's developer docs (common subdomains, homepage links, `llms.txt`), follows links to OpenAPI/Swagger documents (including HTML pages that index several specs) and turns every operation into a catalog action with its full parameters, request schema and response schemas. Nothing in the code is Brevo-specific.
 2. **Verification** (`agentcatalog verify`): downloads the official spec again and compares it with the catalog on disk, action by action and schema by schema. `$ref`s on the official side are followed lazily by a different code path than the extractor's, so an extraction bug shows up as a mismatch instead of being copied to both sides. Tests break the catalog on purpose (13 kinds of errors) to prove the check fails when it should.
 3. **Duplicates and coverage**: the same check finds duplicate actions (same id, or same method + path template) and writes a coverage report per API area (tag). CI runs it live against the official spec on every PR and every Monday.
+   **Which spec is the reference.** Brevo has two OpenAPI files. The current docs (`developers.brevo.com`) publish 15 specs, one per area, with **324 operations**: the docs' own `llms.txt` points to them (`openapi.json` is a page that lists the 15), and the API Reference has one page per operation (317 + 4 custom objects + 3 payments = 324). The catalog uses these, because they are what the docs show to a user today. The older single file, `https://api.brevo.com/v3/swagger_definition_v3.yml` (326 operations), is not the same: 11 operations are only there (for example `POST /transactionalSMS/sms`, `POST /contacts/batch`, creating and updating automation workflows, `DELETE`/`PATCH /crm/attributes/{id}`), and 9 are only in the current docs (the `/segments` API and two product alert deletes). Its schemas are also written another way (`allOf`, examples, other operation ids), so the verifier reports thousands of form differences against it. To check it yourself: `uv run agentcatalog verify --spec https://api.brevo.com/v3/swagger_definition_v3.yml` (it rewrites `catalog/brevo/verification/`; `git checkout catalog` after). With more time: read both, keep the union, and mark the operations that only one of them documents.
 4. **Private discovery**: records the signed-in web app's own network calls and turns them into `private` actions (or marks public ones `both`), with a redacted capture for each one in `evidence/`.
 5. **Executor and replay**: runs any action over HTTP with the connected account, checks the result in the product, saves the evidence.
 6. **Chat agent**: a fresh agent that finds actions in the catalog, loads them as tools, runs reads, and asks before writes.
@@ -152,7 +161,7 @@ or `POST /api/catalogs/{product}/actions/{id}/run` with `{"inputs": {...}, "conf
 4. **Check the answer**: the response is compared with the action's response schema. Differences are reported, not fatal (real APIs do not always match their spec: Brevo's `/account` answers `credits: 300`, the spec says string).
 5. **Check the real result in the product**: a 2xx only says the product accepted the request. After a write, another catalog action reads it back:
    - create `POST /things` -> `GET /things/{new id}` must show the values we sent;
-   - update `PUT|PATCH /things/{id}` -> `GET /things/{id}` must show the new values;
+   - update `PUT|PATCH /things/{id}` -> `GET /things/{id}` must show each sent value under its own key, booleans included (`{"utmTrackingEnabled": false}` must read back as `false`; a bare `false` would match almost any answer, so it was skipped before and such a check compared nothing);
    - delete `DELETE /things/{id}` -> `GET /things/{id}` must answer 404.
 
    The pair is found from the path shape, so it works for any product. When the catalog has no such read action, the caller can give its own check (`{"action_id", "inputs", "status", "contains"}`). A check may only run read actions, and it tries 3 times (some products show a change a moment later). A write with no possible check is `unverified`, not `passed`.

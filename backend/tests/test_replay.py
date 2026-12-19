@@ -283,7 +283,8 @@ def test_update_and_delete_are_checked(product):
     updated = run(
         product, "contacts_update", {"path": {"identifier": "1"}, "body": {"email": "new@example.com"}}, confirm=True
     )
-    assert updated.status == "passed" and updated.verification.reason == "the item shows the new values"
+    assert updated.status == "passed" and updated.verification.reason == "the item shows the 1 new value(s)"
+    assert updated.verification.expected_values == 1
     deleted = run(product, "contacts_delete", {"path": {"identifier": "1"}}, confirm=True)
     assert deleted.status == "passed" and deleted.verification.expected_status == 404
 
@@ -494,3 +495,48 @@ def test_a_settings_change_is_checked_with_a_read_that_has_no_path_values():
     record = execute("acme", 1, change, actions, executor(product), request, sleep=lambda s: None)
     assert record.status == "passed", record.verification
     assert record.verification.action_id == "settings_get" and record.verification.problems == []
+
+
+def settings_product(keeps_changes: bool):
+    """A settings page with a flag: PATCH /settings, read with GET /settings."""
+    body = {"type": "object", "properties": {"tracking": {"type": "boolean"}}, "required": ["tracking"]}
+    change = action(
+        "settings_update",
+        "PATCH",
+        "/settings",
+        request_body=RequestBody(required=True, content={"application/json": body}),
+    )
+    read = action("settings_get", "GET", "/settings")
+    state = {"tracking": True}
+
+    def product(request: httpx.Request) -> httpx.Response:
+        if request.method == "PATCH":
+            if keeps_changes:
+                state.update(json.loads(request.content))
+            return httpx.Response(204)
+        # other flags and numbers are in the answer too: a bare `false` or `0` must not be enough
+        return httpx.Response(200, json={"settings": {"tracking": state["tracking"]}, "other": False, "count": 0})
+
+    return [change, read], product
+
+
+@pytest.mark.parametrize("keeps_changes, status", [(True, "passed"), (False, "failed")])
+def test_a_flag_change_is_compared_under_its_own_key(keeps_changes, status):
+    """A boolean was skipped before, so a PATCH the product ignored still "passed" (0 values compared)."""
+    actions, product = settings_product(keeps_changes)
+    request = RunRequest(inputs={"body": {"tracking": False}}, confirm=True)
+    record = execute("acme", 1, actions[0], actions, executor(product), request, sleep=lambda s: None)
+    assert record.status == status, record.verification
+    assert record.verification.expected_values == 1
+    if status == "failed":
+        assert record.verification.problems == ["field 'tracking' does not have the sent value (bool)"]
+
+
+def test_false_is_not_zero_and_a_missing_field_fails():
+    check = Check(action_id="settings_get", fields={"count": False})
+    actions, product = settings_product(True)
+    verification = run_check(check, actions, executor(product), sleep=lambda s: None, attempts=1)
+    assert not verification.passed
+    missing = Check(action_id="settings_get", fields={"colour": "blue"})
+    verification = run_check(missing, actions, executor(product), sleep=lambda s: None, attempts=1)
+    assert verification.problems == ["field 'colour' not found in the answer"]

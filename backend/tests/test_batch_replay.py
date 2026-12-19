@@ -61,7 +61,8 @@ def test_a_fresh_agent_runs_the_reads_and_the_report_says_what_did_not_run(clien
     report = batch_replay.run_batches("", "acme", batch_size=10, log=print, app=e2e.App("", client))
 
     results = {r.action_id: r for r in report.results}
-    assert set(results) == {"contacts_get", "contacts_get_lists", "web_permissions"}  # the reads only
+    # the reads only (contacts_get_list: one list by id, the e2e catalog has it)
+    assert set(results) == {"contacts_get", "contacts_get_list", "contacts_get_lists", "web_permissions"}
     assert results["contacts_get_lists"].status == "passed" and results["contacts_get_lists"].route == "public"
     assert results["web_permissions"].status == "passed" and results["web_permissions"].route == "private"
     assert results["contacts_get"].status == "not_run" and results["contacts_get"].message == "no contact id"
@@ -122,3 +123,29 @@ def test_a_write_scenario_creates_and_deletes_and_the_delete_is_checked(client, 
     assert "## Write scenarios" in path.read_text() and email not in path.read_text()
     summary = batch_replay.write_summary(tmp_path / "replay-batch").read_text()
     assert "| write, public | 2 | 0 | 0 | 0 | 2 |" in summary
+
+
+def test_sample_data_is_kept_and_a_cleanup_file_with_the_same_tag_deletes_it(client, product, tmp_path):  # noqa: F811
+    """Sample data only creates (the reads need real ids); `{base}` is the same in both files."""
+    keep = tmp_path / "sample.json"
+    keep.write_text(json.dumps({"scenarios": [{"name": "c", "keep": True, "request": "Create {base}@example.com."}]}))
+    clean = tmp_path / "cleanup.json"
+    clean.write_text(json.dumps({"scenarios": [{"name": "c", "request": "Delete the contact {base}@example.com."}]}))
+    email = "sample1@example.com"
+    llm = ScriptedLLM(
+        say(call("use_actions", {"action_ids": ["contacts_create"]})),
+        say(call("contacts_create", {"body": {"email": email}})),
+        say(text="Created."),
+        say(call("use_actions", {"action_ids": ["contacts_delete"]})),
+        say(call("contacts_delete", {"path": {"identifier": email}})),
+        say(text="Deleted."),
+    )
+    client.app.dependency_overrides[get_chat_llm] = lambda: llm
+    app = e2e.App("", client)
+
+    kept = batch_replay.run_scenarios("", "acme", keep, print, app, tag="sample1")
+    assert email in llm.seen[0][0][-1]["content"]  # {base} is the tag itself, not tag + number
+    assert kept.scenarios[0]["cleanup"].startswith("kept on purpose") and len(product.contacts) == 1
+
+    cleaned = batch_replay.run_scenarios("", "acme", clean, print, app, tag="sample1")
+    assert cleaned.scenarios[0]["cleanup"] == "checked: gone (404)" and product.contacts == {}

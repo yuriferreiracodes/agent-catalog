@@ -9,10 +9,11 @@ from fastapi.testclient import TestClient
 from agentcatalog import e2e
 from agentcatalog.api.app import create_app
 from agentcatalog.api.deps import get_chat_llm
+from agentcatalog.catalog.model import Parameter
 from agentcatalog.verify.evidence_scan import scan_evidence
 
 from . import test_agent
-from .factories import meta
+from .factories import action, meta
 from .test_agent import ScriptedLLM, call, eduardo_script, say
 from .test_replay import KEY, SID
 from .test_replay import catalog as replay_catalog
@@ -20,6 +21,10 @@ from .test_replay import catalog as replay_catalog
 
 class Product(test_agent.Product):
     """Contacts can be read by email too, and keep their lists."""
+
+    def __init__(self):
+        super().__init__()
+        self.list_names = {"2": "Newsletter", "3": "VIP"}
 
     def api(self, request):
         path = request.url.path.removeprefix("/v3")
@@ -34,12 +39,23 @@ class Product(test_agent.Product):
                 del self.contacts[str(found[0]["id"])]
                 return httpx.Response(204)
             return httpx.Response(200, json=found[0]) if found else httpx.Response(404, json={"message": "not found"})
+        if path.startswith("/contacts/lists/") and request.headers.get("api-key") == KEY:
+            list_id = path.split("/")[-1]
+            if list_id in self.list_names:
+                return httpx.Response(200, json={"id": int(list_id), "name": self.list_names[list_id]})
+            return httpx.Response(404, json={"message": "List ID does not exist"})
         return super().api(request)
 
 
 def catalog():
     private = [a for a in replay_catalog() if a.id == "web_permissions"]
-    return test_agent.catalog() + private
+    one_list = action(
+        "contacts_get_list",
+        "GET",
+        "/contacts/lists/{listId}",
+        parameters=[Parameter(name="listId", location="path", required=True, schema={"type": "integer"})],
+    )
+    return test_agent.catalog() + private + [one_list]
 
 
 @pytest.fixture
@@ -100,6 +116,7 @@ def test_eduardo_writes_are_approved_checked_independently_and_cleaned_up(client
     assert step.ok, step.details
     assert step.details["request"] == e2e.EDUARDO
     assert step.details["independent_check"]["contact_list_ids"] == [2]
+    assert step.details["independent_check"]["contact_list_names"] == ["Newsletter"]
     assert step.details["independent_check"]["lists_created_in_this_run"] == []  # Newsletter existed
     assert step.details["cleanup"] == ["contacts_delete: passed (HTTP 204)"]
     assert product.contacts == {}
@@ -109,3 +126,14 @@ def test_eduardo_writes_are_approved_checked_independently_and_cleaned_up(client
     text = (tmp_path / "e2e" / "report.json").read_text() + (tmp_path / "e2e" / "report.md").read_text()
     assert "eduardo@example.com" not in text and KEY not in text and "| PASS |" in text
     assert scan_evidence(tmp_path) == []
+
+
+def test_eduardo_in_another_list_fails_the_step(client, product):
+    """The request names the list: in *some* list is not enough, it must be the one named Newsletter."""
+    product.list_names["2"] = "VIP"  # the list the agent used is not called Newsletter when read by id
+    llm = ScriptedLLM(*eduardo_script())
+    client.app.dependency_overrides[get_chat_llm] = lambda: llm
+    step = e2e.eduardo_step(e2e.App("", client), "acme", print, cleanup=False)
+    assert not step.ok
+    assert step.details["independent_check"]["contact_list_names"] == ["VIP"]
+    assert "NOT in a list named Newsletter" in step.summary
