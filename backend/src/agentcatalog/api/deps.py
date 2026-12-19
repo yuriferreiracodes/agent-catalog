@@ -11,6 +11,7 @@ from agentcatalog.discovery.evidence import CaptureRepository
 from agentcatalog.discovery.public import discover_public
 from agentcatalog.discovery.runs import DiscoveryRunRepository
 from agentcatalog.discovery.service import DiscoverFn
+from agentcatalog.llm import LLM, default_llm
 from agentcatalog.verify.openapi_diff import fetch_official
 from agentcatalog.verify.service import FetchFn, VerificationRepository
 
@@ -48,6 +49,17 @@ def get_explore():
     from agentcatalog.discovery.recorder import explore_with_session
 
     return explore_with_session
+
+
+def get_ai_explore():
+    """The LLM-guided explorer (Playwright). Tests replace it with a fake."""
+    from agentcatalog.discovery.ai_explorer import ai_explore_with_session
+
+    return ai_explore_with_session
+
+
+def get_llm() -> LLM | None:
+    return default_llm()
 
 
 def get_connections(request: Request) -> ConnectionService:

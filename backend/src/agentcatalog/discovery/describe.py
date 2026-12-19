@@ -23,16 +23,12 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-import httpx
-
 from agentcatalog.catalog.model import Action
 from agentcatalog.discovery.endpoints import Endpoint, heuristic_id, path_words, snake
-from agentcatalog.settings import get_settings
+from agentcatalog.llm import LLM, LLMError, default_llm
 
 log = logging.getLogger(__name__)
 
-OPENAI_URL = "https://api.openai.com/v1/chat/completions"
-DEFAULT_MODEL = "gpt-4.1-mini"
 BATCH = 15
 CANDIDATES = 8
 NOISE = re.compile(
@@ -144,24 +140,6 @@ def _prompt(batch: list[tuple[int, Endpoint]], public: list[Action]) -> str:
     return json.dumps({"endpoints": items}, ensure_ascii=False)
 
 
-def _ask(client: httpx.Client, model: str, key: str, content: str) -> list[dict[str, Any]]:
-    response = client.post(
-        OPENAI_URL,
-        headers={"Authorization": f"Bearer {key}"},
-        json={
-            "model": model,
-            "temperature": 0,
-            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}],
-            "response_format": {
-                "type": "json_schema",
-                "json_schema": {"name": "endpoints", "strict": True, "schema": RESPONSE_SCHEMA},
-            },
-        },
-    )
-    response.raise_for_status()
-    return json.loads(response.json()["choices"][0]["message"]["content"])["endpoints"]
-
-
 def _checked(answer: dict[str, Any], endpoint: Endpoint, public: list[Action], fallback: Description) -> Description:
     """Trust the LLM's words, not its ids: `same_as` must be a real candidate with the same method."""
     allowed = {a.id for a in candidates(endpoint, public) if a.method == endpoint.method}
@@ -176,32 +154,25 @@ def _checked(answer: dict[str, Any], endpoint: Endpoint, public: list[Action], f
     )
 
 
-def describe_with_llm(
-    endpoints: list[Endpoint], public: list[Action], key: str, model: str, client: httpx.Client | None = None
-) -> tuple[list[Description], str]:
+def describe_with_llm(endpoints: list[Endpoint], public: list[Action], llm: LLM) -> tuple[list[Description], str]:
     fallback, _ = describe_with_rules(endpoints, public)
     out = list(fallback)
-    client = client or httpx.Client(timeout=120)
     indexed = list(enumerate(endpoints))
     for start in range(0, len(indexed), BATCH):
         batch = indexed[start : start + BATCH]
         try:
-            answers = _ask(client, model, key, _prompt(batch, public))
-        except (httpx.HTTPError, ValueError, KeyError, IndexError) as exc:
+            answers = llm.structured(SYSTEM, _prompt(batch, public), RESPONSE_SCHEMA, "endpoints")["endpoints"]
+        except (LLMError, KeyError, TypeError) as exc:
             # keep the rule-based names for this batch; the run says so
-            log.warning("LLM batch failed (%s): using rule-based names", exc.__class__.__name__)
+            log.warning("LLM batch failed (%s): using rule-based names", exc)
             continue
         for answer in answers:
             i = answer.get("index")
             if isinstance(i, int) and 0 <= i < len(endpoints):
                 out[i] = _checked(answer, endpoints[i], public, fallback[i])
-    return out, f"llm:{model}"
+    return out, f"llm:{llm.name}"
 
 
 def default_describe(endpoints: list[Endpoint], public: list[Action]) -> tuple[list[Description], str]:
-    settings = get_settings()
-    if settings.openai_api_key is None or not settings.openai_api_key.get_secret_value():
-        return describe_with_rules(endpoints, public)
-    return describe_with_llm(
-        endpoints, public, settings.openai_api_key.get_secret_value(), settings.llm_model or DEFAULT_MODEL
-    )
+    llm = default_llm()
+    return describe_with_llm(endpoints, public, llm) if llm else describe_with_rules(endpoints, public)

@@ -14,6 +14,7 @@ from agentcatalog.discovery.private import discover_private
 from agentcatalog.discovery.private_service import endpoint_key, merge_private
 from agentcatalog.discovery.redact import redact_url, redact_value
 from agentcatalog.discovery.schema_infer import infer_many
+from agentcatalog.llm import OpenAIClient
 from agentcatalog.verify.evidence_scan import scan_evidence
 
 from .factories import action, contact_actions
@@ -269,8 +270,8 @@ def test_llm_answer_is_checked_and_never_sees_values():
         return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
 
     client = httpx.Client(transport=httpx.MockTransport(openai))
-    out, named_by = describe_with_llm(endpoints, public, "sk-test", "model-x", client)
-    assert named_by == "llm:model-x"
+    out, named_by = describe_with_llm(endpoints, public, OpenAIClient("sk-test", "model-x", client))
+    assert named_by == "llm:openai:model-x"
     by_url = {f"{e.base_url}{e.path}": d for e, d in zip(endpoints, out, strict=True)}
     lists = by_url["https://app.acme.test/api/v1/contacts/{contactId}/lists"]
     assert lists.id == "list_contact_lists" and lists.same_as == "lists_get_all" and lists.category == "contacts"
@@ -286,7 +287,7 @@ def test_llm_answer_is_checked_and_never_sees_values():
 def test_llm_failure_falls_back_to_rules():
     endpoints = group(api_exchanges(acme_app(), "https://acme.test"))
     client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(500)))
-    out, _ = describe_with_llm(endpoints, [], "sk-test", "model-x", client)
+    out, _ = describe_with_llm(endpoints, [], OpenAIClient("sk-test", "model-x", client))
     rules, _ = describe_with_rules(endpoints, [])
     assert [d.id for d in out] == [d.id for d in rules]
 

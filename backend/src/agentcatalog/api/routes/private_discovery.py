@@ -5,24 +5,27 @@ Progress is read like any run: GET /api/discoveries/{run_id}.
 
 from __future__ import annotations
 
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request, status
 from pydantic import BaseModel, Field, field_validator
 
 from agentcatalog.api.deps import (
+    get_ai_explore,
     get_captures,
     get_catalog_repo,
     get_connections,
     get_describe,
     get_explore,
+    get_llm,
     get_run_repo,
 )
 from agentcatalog.api.routes.discovery import normalize_url
 from agentcatalog.catalog.model import product_slug
 from agentcatalog.catalog.repository import CatalogRepository
 from agentcatalog.connections.service import ConnectionService
+from agentcatalog.discovery.ai_explorer import llm_decider, rules_decider
 from agentcatalog.discovery.capture import CaptureError, load_har
 from agentcatalog.discovery.describe import DescribeFn
 from agentcatalog.discovery.evidence import CaptureRepository
@@ -30,7 +33,9 @@ from agentcatalog.discovery.private_service import run_private_discovery
 from agentcatalog.discovery.public import product_name
 from agentcatalog.discovery.recorder import in_domain
 from agentcatalog.discovery.runs import DiscoveryRun, DiscoveryRunRepository
+from agentcatalog.discovery.safety import Limits
 from agentcatalog.discovery.spec_finder import registrable_domain
+from agentcatalog.llm import LLM
 
 router = APIRouter(prefix="/api/discoveries/private", tags=["discovery"])
 MAX_HAR_BYTES = 50 * 1024 * 1024
@@ -43,7 +48,12 @@ Describe = Annotated[DescribeFn, Depends(get_describe)]
 
 class StartExplore(BaseModel):
     product_url: str = Field(max_length=2048, examples=["https://www.brevo.com"])
+    # ai: an LLM looks at each screen and picks the next step (rules when there is no LLM key)
+    # links: follow the app's own links, no LLM
+    mode: Literal["ai", "links"] = "ai"
     max_pages: int = Field(default=30, ge=1, le=200)
+    max_steps: int = Field(default=40, ge=1, le=300)  # ai mode
+    max_minutes: int = Field(default=10, ge=1, le=60)  # ai mode
     replace: bool = False  # start fresh: drop private actions found by earlier runs
 
     @field_validator("product_url")
@@ -74,8 +84,10 @@ async def explore_with_session(
     describe: Describe,
     connections: Annotated[ConnectionService, Depends(get_connections)],
     explore: Annotated[Any, Depends(get_explore)],
+    ai_explore: Annotated[Any, Depends(get_ai_explore)],
+    llm: Annotated[LLM | None, Depends(get_llm)],
 ) -> DiscoveryRun:
-    """Headless browser with the connected session: visits the app's pages and records the calls."""
+    """Headless browser with the connected session: explores the app and records the calls."""
     session = connections.vault.get(product_slug(product_name(body.product_url))).get("session")
     if not session:
         raise HTTPException(
@@ -84,14 +96,24 @@ async def explore_with_session(
     start, cookies = start_url(session, body.product_url), session.get("cookies", {})
     user_agent = (session.get("context_headers") or {}).get("user-agent")
 
-    def record(emit: Any) -> list[dict[str, Any]]:
+    def record_links(emit: Any) -> list[dict[str, Any]]:
         entries, _, _ = explore([start], cookies, user_agent, body.max_pages, emit)
         return entries
 
-    run = await runs.create(body.product_url, [], kind="private", origin="explore")
-    background.add_task(
-        run_private_discovery, run.id, runs, catalog, captures, record, "explore", describe, body.replace
-    )
+    def record_ai(emit: Any) -> list[dict[str, Any]]:
+        limits = Limits(max_steps=body.max_steps, max_pages=body.max_pages, max_seconds=body.max_minutes * 60)
+        if llm is None:
+            emit("explore", "no LLM key (OPENAI_API_KEY): exploring with rules (tabs and menus too, no LLM)")
+            decide = rules_decider()
+        else:
+            emit("explore", f"AI exploration with {llm.name}")
+            decide = llm_decider(llm)
+        return ai_explore(start, cookies, user_agent, limits, decide, emit).entries
+
+    origin = "ai-explore" if body.mode == "ai" else "explore"
+    run = await runs.create(body.product_url, [], kind="private", origin=origin)
+    record = record_ai if body.mode == "ai" else record_links
+    background.add_task(run_private_discovery, run.id, runs, catalog, captures, record, origin, describe, body.replace)
     return run
 
 

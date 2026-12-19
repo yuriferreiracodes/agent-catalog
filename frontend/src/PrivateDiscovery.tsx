@@ -25,29 +25,50 @@ type ActionSummary = { id: string; name: string; category: string; visibility: s
 
 const POLL_MS = 1500
 
-function useRun(runId: string | null): Run | null {
-  const [run, setRun] = useState<Run | null>(null)
+// Live progress: Server-Sent Events from /api/discoveries/{id}/events; polling if SSE fails.
+type Live = { runId: string; events: RunEvent[]; latest: Run | null }
+
+function useRun(started: Run | null): Run | null {
+  const [live, setLive] = useState<Live | null>(null)
   useEffect(() => {
-    if (!runId) return
+    if (!started) return
+    const runId = started.id
     let stop = false
     let timer: number | undefined
+    const mine = (l: Live | null): Live => (l?.runId === runId ? l : { runId, events: [], latest: null })
+    const source = new EventSource(`/api/discoveries/${runId}/events`)
+    source.addEventListener('progress', (e) => {
+      const event = JSON.parse((e as MessageEvent<string>).data) as RunEvent
+      setLive((l) => ({ ...mine(l), events: [...mine(l).events, event] }))
+    })
+    source.addEventListener('end', (e) => {
+      const finished = JSON.parse((e as MessageEvent<string>).data) as Run
+      setLive((l) => ({ ...mine(l), latest: finished }))
+      source.close()
+    })
+    source.onerror = () => {
+      source.close()
+      if (!stop) void poll()
+    }
     async function poll() {
       try {
         const found = await api<Run>(`/api/discoveries/${runId}`)
         if (stop) return
-        setRun(found)
+        setLive({ runId, events: found.events ?? [], latest: found })
         if (found.status === 'queued' || found.status === 'running') timer = window.setTimeout(() => void poll(), POLL_MS)
       } catch {
         if (!stop) timer = window.setTimeout(() => void poll(), POLL_MS)
       }
     }
-    void poll()
     return () => {
       stop = true
+      source.close()
       window.clearTimeout(timer)
     }
-  }, [runId])
-  return run
+  }, [started])
+  if (!started) return null
+  const current = live?.runId === started.id ? live : null
+  return { ...(current?.latest ?? started), events: current?.events ?? [] }
 }
 
 function Actions({ product }: { product: string }) {
@@ -98,18 +119,21 @@ function Actions({ product }: { product: string }) {
 export default function PrivateDiscovery() {
   const [productUrl, setProductUrl] = useState('https://www.brevo.com')
   const [maxPages, setMaxPages] = useState(30)
+  const [mode, setMode] = useState<'ai' | 'links'>('ai')
+  const [maxSteps, setMaxSteps] = useState(40)
+  const [replace, setReplace] = useState(false)
   const [har, setHar] = useState<File | null>(null)
-  const [runId, setRunId] = useState<string | null>(null)
+  const [started, setStarted] = useState<Run | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const run = useRun(runId)
+  const run = useRun(started)
   const running = busy || run?.status === 'queued' || run?.status === 'running'
 
   async function start(request: () => Promise<Run>) {
     setBusy(true)
     setError(null)
     try {
-      setRunId((await request()).id)
+      setStarted(await request())
     } catch (e) {
       setError(errorText(e))
     } finally {
@@ -120,14 +144,17 @@ export default function PrivateDiscovery() {
   function explore(e: FormEvent) {
     e.preventDefault()
     void start(() =>
-      api<Run>('/api/discoveries/private', { method: 'POST', body: JSON.stringify({ product_url: productUrl, max_pages: maxPages }) }),
+      api<Run>('/api/discoveries/private', {
+        method: 'POST',
+        body: JSON.stringify({ product_url: productUrl, mode, max_pages: maxPages, max_steps: maxSteps, replace }),
+      }),
     )
   }
 
   function upload(e: FormEvent) {
     e.preventDefault()
     if (!har) return
-    const url = `/api/discoveries/private/har?product_url=${encodeURIComponent(productUrl)}`
+    const url = `/api/discoveries/private/har?product_url=${encodeURIComponent(productUrl)}&replace=${replace}`
     // the file goes straight to our backend, which reads it in memory and never stores it
     void start(() => api<Run>(url, { method: 'POST', body: har }))
   }
@@ -144,14 +171,40 @@ export default function PrivateDiscovery() {
         <input value={productUrl} onChange={(e) => setProductUrl(e.target.value)} />
       </label>
 
-      <h3>Option 1: auto-explore with my session</h3>
+      <label className="row">
+        <input type="checkbox" checked={replace} onChange={(e) => setReplace(e.target.checked)} /> Start fresh (drop private
+        actions found before)
+      </label>
+
+      <h3>Option 1: explore with my session</h3>
       <form onSubmit={explore} className="stack">
         <p className="muted">
-          Needs a connected browser session (above). A headless browser opens the app with your session and visits its pages. It
-          only opens links: no clicks, no forms. Links like logout or delete are skipped, and every write call is recorded but{' '}
+          Needs a connected browser session (above). A headless browser opens the app with your session.{' '}
+          <strong>AI-guided</strong>: an LLM looks at each screen and picks the next link, tab, menu or &quot;create&quot; form to
+          open, like a user. <strong>Follow links</strong>: visits the app&apos;s links, no LLM. Safety: no typing, no form is
+          submitted, nothing that looks like delete, send, pay or logout is clicked, and every write call is recorded but{' '}
           <strong>not sent</strong>, so your data does not change.
         </p>
         <div className="row">
+          <label>
+            Mode
+            <select value={mode} onChange={(e) => setMode(e.target.value as 'ai' | 'links')}>
+              <option value="ai">AI-guided (LLM)</option>
+              <option value="links">Follow links</option>
+            </select>
+          </label>
+          {mode === 'ai' && (
+            <label>
+              Max steps
+              <select value={maxSteps} onChange={(e) => setMaxSteps(Number(e.target.value))}>
+                {[20, 40, 80, 150].map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label>
             Pages to visit
             <select value={maxPages} onChange={(e) => setMaxPages(Number(e.target.value))}>

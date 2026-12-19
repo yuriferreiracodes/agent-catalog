@@ -6,7 +6,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from agentcatalog.api.app import create_app
-from agentcatalog.api.deps import get_describe, get_explore
+from agentcatalog.api.deps import get_ai_explore, get_describe, get_explore, get_llm
+from agentcatalog.discovery.ai_explorer import Exploration
 from agentcatalog.discovery.describe import describe_with_rules
 from agentcatalog.discovery.evidence import capture_ids
 
@@ -25,12 +26,30 @@ def fake_explore(calls):
     return explore
 
 
+def fake_ai_explore(calls):
+    def explore(start_url, cookies, user_agent, limits, decide, emit):
+        calls.append({"ai": start_url, "limits": limits, "decide": decide})
+        emit("step", "step 1: click 'Lists' on /: +3 calls, 2 new endpoints")
+        return Exploration(entries=acme_app(), stop_reason="test")
+
+    return explore
+
+
+class FakeLLM:
+    name = "fake:llm"
+
+    def structured(self, system, user, schema, schema_name):
+        raise AssertionError("the fake explorer never calls the LLM")
+
+
 @pytest.fixture
 def client(mongo_settings):
     calls: list[dict] = []
     app = create_app(mongo_settings)
     app.dependency_overrides[get_describe] = lambda: describe_with_rules  # never call a real LLM in tests
     app.dependency_overrides[get_explore] = lambda: fake_explore(calls)
+    app.dependency_overrides[get_ai_explore] = lambda: fake_ai_explore(calls)
+    app.dependency_overrides[get_llm] = lambda: None
     with TestClient(app) as c:
         c.portal.call(c.app.state.catalog.save, meta(), contact_actions(), "manual")
         c.calls = calls
@@ -112,7 +131,8 @@ def test_explore_uses_the_session_and_starts_in_the_app(client):
         "https://api.acme.test/me",
         {"origin": "https://app.acme.test", "user-agent": "Mozilla/5.0 test"},
     )
-    run = finished(client, client.post("/api/discoveries/private", json={"product_url": URL, "max_pages": 7}))
+    body = {"product_url": URL, "mode": "links", "max_pages": 7}
+    run = finished(client, client.post("/api/discoveries/private", json=body))
     assert run["status"] == "succeeded", run
     assert run["origin"] == "explore" and run["result"]["private_found"] == 4
     assert client.calls == [
@@ -140,3 +160,58 @@ def test_public_action_ids_are_not_shadowed(client):
     run = finished(client, upload(client, {"log": {"entries": acme_app()}}))
     ids = {a["id"] for a in client.get("/api/catalogs/acme/actions?visibility=private").json()}
     assert run["status"] == "succeeded" and "private_get_contacts" in ids
+
+
+def connect_session(client):
+    client.app.state.connections.vault.set_session(
+        "acme",
+        {"sid": "fake-session-cookie-123456"},
+        {},
+        "2999-01-01T00:00:00+00:00",
+        "https://api.acme.test/me",
+        {"origin": "https://app.acme.test"},
+    )
+
+
+def test_ai_mode_without_an_llm_uses_rules(client):
+    connect_session(client)
+    run = finished(client, client.post("/api/discoveries/private", json={"product_url": URL}))
+    assert run["status"] == "succeeded", run
+    assert "exploring with rules" in run["events"][0]["message"]
+    assert client.calls[0]["decide"].__qualname__.startswith("rules_decider")
+
+
+def test_ai_mode_runs_the_llm_explorer_with_limits(client):
+    connect_session(client)
+    client.app.dependency_overrides[get_llm] = lambda: FakeLLM()
+    body = {"product_url": URL, "max_steps": 12, "max_pages": 9, "max_minutes": 2}
+    run = finished(client, client.post("/api/discoveries/private", json=body))
+    assert run["status"] == "succeeded", run
+    assert run["origin"] == "ai-explore" and run["result"]["private_found"] == 4
+    call = client.calls[0]
+    assert call["ai"] == "https://app.acme.test/"
+    assert (call["limits"].max_steps, call["limits"].max_pages, call["limits"].max_seconds) == (12, 9, 120)
+    assert [e["message"] for e in run["events"][:2]] == [
+        "AI exploration with fake:llm",
+        "step 1: click 'Lists' on /: +3 calls, 2 new endpoints",
+    ]
+
+
+@pytest.mark.parametrize("body", [{"max_steps": 0}, {"max_minutes": 61}, {"mode": "random"}])
+def test_bad_limits_are_refused(client, body):
+    assert client.post("/api/discoveries/private", json={"product_url": URL, **body}).status_code == 422
+
+
+def test_progress_is_streamed_with_sse(client):
+    run = finished(client, upload(client, {"log": {"entries": acme_app()}}))
+    with client.stream("GET", f"/api/discoveries/{run['id']}/events") as response:
+        assert response.headers["content-type"].startswith("text/event-stream")
+        text = "".join(response.iter_text())
+    blocks = [b for b in text.split("\n\n") if b]
+    kinds = [b.split("\n")[0].removeprefix("event: ") for b in blocks]
+    assert kinds == ["progress"] * len(run["events"]) + ["end"]
+    first = json.loads(blocks[0].split("data: ", 1)[1])
+    assert first["stage"] == "har"
+    end = json.loads(blocks[-1].split("data: ", 1)[1])
+    assert end["status"] == "succeeded" and "events" not in end
+    assert client.get("/api/discoveries/nope/events").status_code == 404

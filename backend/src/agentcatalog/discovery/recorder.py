@@ -25,7 +25,7 @@ import contextlib
 import re
 import threading
 from collections import deque
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
@@ -139,7 +139,7 @@ def _entry(request: Any, response: Any, body: str | None, not_sent: bool = False
 # -- auto-explore -----------------------------------------------------------------------
 
 
-def _link_key(url: str) -> str:
+def link_key(url: str) -> str:
     """Pages are the same if path (and a `#/route` fragment) are the same."""
     parts = urlsplit(url)
     fragment = parts.fragment if parts.fragment.startswith("/") else ""
@@ -157,7 +157,7 @@ def follow_link(url: str, domain: str) -> bool:
     )
 
 
-def _settle(page: Any) -> None:
+def settle(page: Any) -> None:
     """Wait until the page has made its calls (SPAs keep loading after the page event)."""
     with contextlib.suppress(Exception):  # apps with polling never go idle; a short wait is enough
         page.wait_for_load_state("networkidle", timeout=8000)
@@ -172,7 +172,7 @@ def explore(context: Any, recorder: Recorder, start_urls: list[str], max_pages: 
     try:
         while queue and visited < max_pages:
             url = queue.popleft()
-            key = _link_key(url)
+            key = link_key(url)
             if key in seen:
                 continue
             seen.add(key)
@@ -181,7 +181,7 @@ def explore(context: Any, recorder: Recorder, start_urls: list[str], max_pages: 
             except Exception as exc:  # one broken page must not stop the run
                 emit("explore", f"could not open {urlsplit(url).path}: {exc.__class__.__name__}")
                 continue
-            _settle(page)
+            settle(page)
             landed = urlsplit(page.url)
             if LOGIN_PAGE.search(f"{landed.hostname}{landed.path}"):
                 if visited == 0:
@@ -192,9 +192,9 @@ def explore(context: Any, recorder: Recorder, start_urls: list[str], max_pages: 
                 continue
             visited += 1
             emit("explore", f"page {visited}/{max_pages}: {landed.path or '/'} ({len(recorder.entries)} calls so far)")
-            seen.add(_link_key(page.url))
+            seen.add(link_key(page.url))
             links = page.eval_on_selector_all("a[href]", "els => els.map(e => e.href)")
-            queue.extend(link for link in links if follow_link(link, recorder.domain) and _link_key(link) not in seen)
+            queue.extend(link for link in links if follow_link(link, recorder.domain) and link_key(link) not in seen)
     finally:
         recorder.hold_writes = False
         page.close()
@@ -215,6 +215,44 @@ def browser_cookies(cookies: dict[str, str], start_url: str) -> list[dict[str, A
     return out
 
 
+@contextlib.contextmanager
+def session_browser(
+    start_url: str,
+    cookies: dict[str, str],
+    user_agent: str | None,
+    check: Callable[[str], None] = check_public_url,
+) -> Iterator[tuple[Any, Recorder]]:
+    """A headless browser signed in with the connected session, recording the product's calls.
+
+    Yields (browser context, recorder). Pop-ups are closed, dialogs dismissed, downloads refused."""
+    from playwright.sync_api import sync_playwright
+
+    check(start_url)
+    domain = registrable_domain(start_url)
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        try:
+            context = browser.new_context(user_agent=user_agent or None, accept_downloads=False)
+            for cookie in browser_cookies(cookies, start_url):
+                try:
+                    context.add_cookies([cookie])
+                except Exception:  # one odd cookie must not stop the run
+                    continue
+            recorder = Recorder(domain, check)
+            recorder.attach(context)
+            context.on("page", _no_popups)
+            yield context, recorder
+        finally:
+            browser.close()
+
+
+def _no_popups(page: Any) -> None:
+    """Only the explorer's own page may stay open: a new tab or window is closed at once."""
+    page.on("dialog", lambda dialog: dialog.dismiss())
+    if page.opener() is not None:
+        page.close()
+
+
 def explore_with_session(
     start_urls: list[str],
     cookies: dict[str, str],
@@ -224,27 +262,12 @@ def explore_with_session(
     check: Callable[[str], None] = check_public_url,
 ) -> tuple[list[dict[str, Any]], int, int]:
     """Headless auto-explore with a connected session. Returns (HAR entries, pages, writes held)."""
-    from playwright.sync_api import sync_playwright
-
     for url in start_urls:
         check(url)
-    domain = registrable_domain(start_urls[0])
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        try:
-            context = browser.new_context(user_agent=user_agent or None)
-            for cookie in browser_cookies(cookies, start_urls[0]):
-                try:
-                    context.add_cookies([cookie])
-                except Exception:  # one odd cookie must not stop the run
-                    continue
-            recorder = Recorder(domain, check)
-            recorder.attach(context)
-            emit("explore", f"opening {start_urls[0]} with the connected session (headless)")
-            pages = explore(context, recorder, start_urls, max_pages, emit)
-            emit("explore", f"auto-explore done: {pages} pages, {recorder.held} writes held back (not sent)")
-        finally:
-            browser.close()
+    with session_browser(start_urls[0], cookies, user_agent, check) as (context, recorder):
+        emit("explore", f"opening {start_urls[0]} with the connected session (headless)")
+        pages = explore(context, recorder, start_urls, max_pages, emit)
+        emit("explore", f"auto-explore done: {pages} pages, {recorder.held} writes held back (not sent)")
     return recorder.entries, pages, recorder.held
 
 
@@ -253,6 +276,7 @@ def record_interactive(
     profile_dir: Path,
     explore_pages: int = 0,
     cdp_url: str | None = None,
+    ai_explore: Callable[[Any, Recorder, str], Any] | None = None,
     emit: Emit = noop,
     prompt: Callable[[str], None] = print,
 ) -> list[dict[str, Any]]:
@@ -277,7 +301,9 @@ def record_interactive(
         page = context.pages[0] if context.pages else context.new_page()
         page.goto(start_url)
         _wait_enter(page, prompt, "Sign in to the app in the browser window, then press Enter here.")
-        if explore_pages:
+        if ai_explore is not None:
+            ai_explore(context, recorder, page.url)  # you can watch the LLM explore in the window
+        elif explore_pages:
             pages = explore(context, recorder, [page.url], explore_pages, emit)
             emit("explore", f"auto-explore done: {pages} pages, {recorder.held} writes held back (not sent)")
         _wait_enter(

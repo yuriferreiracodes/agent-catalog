@@ -1,11 +1,15 @@
-"""Start a public discovery and follow it."""
+"""Start a public discovery and follow it (poll the run, or stream its events with SSE)."""
 
 from __future__ import annotations
 
+import asyncio
+import json
+from collections.abc import AsyncIterator
 from typing import Annotated
 from urllib.parse import urlparse
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, status
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
 from agentcatalog.api.deps import (
@@ -77,3 +81,46 @@ async def get_discovery(run_id: str, runs: Annotated[DiscoveryRunRepository, Dep
         return await runs.get(run_id)
     except RunNotFound:
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"no discovery run {run_id}") from None
+
+
+STREAM_POLL_SECONDS = 0.5
+FINISHED = ("succeeded", "failed")
+
+
+def _sse(event: str, data: object) -> str:
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+@router.get("/{run_id}/events")
+async def stream_discovery(
+    run_id: str, request: Request, runs: Annotated[DiscoveryRunRepository, Depends(get_run_repo)]
+) -> StreamingResponse:
+    """Server-Sent Events: one `progress` event per run event as it happens, then `end`
+    with the finished run. A client that connects late gets the earlier events first."""
+    try:
+        await runs.get(run_id)
+    except RunNotFound:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"no discovery run {run_id}") from None
+
+    async def events() -> AsyncIterator[str]:
+        sent_at: str | None = None
+        sent_count = 0
+        while True:
+            run = await runs.get(run_id)
+            # events are capped (oldest dropped), so find new ones by time + count, not by index
+            new = [e for e in run.events if sent_at is None or e.at >= sent_at]
+            new = new[sent_count:] if sent_at is not None else new
+            for event in new:
+                yield _sse("progress", event.model_dump())
+            if new:
+                last = new[-1].at
+                sent_count = sum(1 for e in run.events if e.at == last)
+                sent_at = last
+            if run.status in FINISHED:
+                yield _sse("end", run.model_dump(exclude={"events"}))
+                return
+            if await request.is_disconnected():
+                return
+            await asyncio.sleep(STREAM_POLL_SECONDS)
+
+    return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
