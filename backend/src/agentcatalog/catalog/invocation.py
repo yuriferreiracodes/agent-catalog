@@ -203,6 +203,12 @@ def _query_value(value: Any) -> str | list[str]:
     return _scalar(value)
 
 
+def utf8_headers(headers: dict[str, str]) -> dict[str, bytes]:
+    """Header values as UTF-8 bytes, like a browser sends them. httpx only takes ASCII
+    text, and real session cookies can hold non-ASCII text (a date in Portuguese)."""
+    return {k: v.encode("utf-8") for k, v in headers.items()}
+
+
 def send(request: PreparedRequest, client: httpx.Client) -> httpx.Response:
     """Send a prepared request. Redirects are not followed: a redirect to a login page
     must be seen as 'not signed in', not as success."""
@@ -210,7 +216,7 @@ def send(request: PreparedRequest, client: httpx.Client) -> httpx.Response:
         request.method,
         request.url,
         params=request.params,
-        headers=request.headers,
+        headers=utf8_headers(request.headers),
         json=request.json,
         data=request.data,
         follow_redirects=False,

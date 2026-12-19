@@ -15,7 +15,14 @@ from dataclasses import dataclass, field
 
 import httpx
 
-from agentcatalog.catalog.invocation import Credentials, InvocationError, build_request, input_schema, send
+from agentcatalog.catalog.invocation import (
+    Credentials,
+    InvocationError,
+    build_request,
+    input_schema,
+    send,
+    utf8_headers,
+)
 from agentcatalog.catalog.model import Action, AuthMethod
 from agentcatalog.discovery.url_guard import BlockedURL
 
@@ -81,6 +88,8 @@ def check_api_key(
         return CheckResult(False, None, str(exc), target)
     except httpx.HTTPError as exc:
         return CheckResult(False, None, f"network error: {exc.__class__.__name__}", target)
+    except ValueError as exc:  # a header or URL httpx cannot send; the message never holds the value
+        return CheckResult(False, None, f"cannot send this request: {exc.__class__.__name__}", target)
     if response.is_success and not is_data(response):
         return CheckResult(False, response.status_code, "the answer is an HTML page, not API data", target)
     ok = is_data(response)
@@ -155,15 +164,17 @@ def check_session(url: str, cookies: dict[str, str], headers: dict[str, str], cl
     cookie_header = "; ".join(f"{k}={v}" for k, v in cookies.items())
     context = {k: v for k, v in headers.items() if k in CONTEXT_HEADERS}
     try:
-        signed_in = client.get(url, headers={**headers, "Cookie": cookie_header}, follow_redirects=False)
+        signed_in = client.get(url, headers=utf8_headers({**headers, "Cookie": cookie_header}), follow_redirects=False)
         if not is_data(signed_in):
             detail = "the answer is an HTML page, not data: copy a Fetch/XHR request" if signed_in.is_success else None
             return CheckResult(False, signed_in.status_code, detail or explain(signed_in.status_code), target)
-        anonymous = client.get(url, headers=context, follow_redirects=False)
+        anonymous = client.get(url, headers=utf8_headers(context), follow_redirects=False)
     except BlockedURL as exc:
         return CheckResult(False, None, str(exc), target)
     except httpx.HTTPError as exc:
         return CheckResult(False, None, f"network error: {exc.__class__.__name__}", target)
+    except ValueError as exc:  # a header or URL httpx cannot send; the message never holds the value
+        return CheckResult(False, None, f"cannot send this request: {exc.__class__.__name__}", target)
     if is_data(anonymous):
         detail = "this request also works without signing in: copy one that needs your login"
         return CheckResult(False, signed_in.status_code, detail, target)

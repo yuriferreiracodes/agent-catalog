@@ -105,3 +105,10 @@ def test_public_request_does_not_prove_a_session():
     http, _ = client(200, anonymous_status=200)
     result = check_session("https://app.acme.test/api/public", {"sid": "s"}, {}, http)
     assert not result.ok and "without signing in" in result.detail
+
+
+def test_non_ascii_cookie_is_sent_as_utf8():
+    http, handler = client(200)
+    result = check_session("https://app.acme.test/api/me", {"sid": "s", "note": "Horário"}, {}, http)
+    assert result.ok
+    assert handler.requests[0].headers.raw[-1] == (b"Cookie", "sid=s; note=Horário".encode())
