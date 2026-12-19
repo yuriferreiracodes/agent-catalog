@@ -4,7 +4,8 @@ A 2xx answer only says the product accepted the request. To prove the change hap
 we read it back with another catalog action:
 
 - create  `POST /things`           -> `GET /things/{id}` shows the values we sent
-- update  `PUT|PATCH /things/{id}` -> `GET /things/{id}` shows the values we sent
+- update  `PUT|PATCH /things/{id}` -> `GET /things/{id}` shows the values we sent, each under its own key
+  (so a flag like `{"enabled": false}` is compared too: a bare `false` could match anything)
 - delete  `DELETE /things/{id}`    -> `GET /things/{id}` answers 404
 - add     `POST /groups/{id}/members/add`    -> `GET /groups/{id}/members` shows the values we sent
 - remove  `POST /groups/{id}/members/remove` -> `GET /groups/{id}/members` no longer shows them
@@ -39,7 +40,8 @@ WAIT_SECONDS = 1.0
 
 class Check(BaseModel):
     """Read `action_id` with `inputs`; the answer must have `status` (default: any 2xx),
-    and every value in `contains` somewhere in its body (case-insensitive)."""
+    every value in `contains` somewhere in its body (case-insensitive), and every `fields`
+    key somewhere in its body with that exact value (booleans included)."""
 
     action_id: str
     inputs: dict[str, Any] = Field(default_factory=dict)
@@ -47,6 +49,7 @@ class Check(BaseModel):
     status: int | None = None
     contains: list[Any] = Field(default_factory=list)
     absent: list[Any] = Field(default_factory=list)  # values that must NOT be in the answer (after a remove)
+    fields: dict[str, Any] = Field(default_factory=dict)  # key -> exact value that must be in the answer (updates)
     reason: str = ""
 
 
@@ -97,6 +100,17 @@ def _sent_values(inputs: dict[str, Any]) -> list[Any]:
         if (isinstance(v, str) and len(v) >= MIN_CONTAINS) or (isinstance(v, int | float) and not isinstance(v, bool))
     ]
     return values[:MAX_CONTAINS]
+
+
+def _sent_fields(inputs: dict[str, Any]) -> dict[str, Any]:
+    """Top-level body fields with a plain value, booleans included, for an update's read-back.
+    `_sent_values` skips booleans because a bare `true` is in almost any answer; under its own
+    key it proves the change (`PATCH {"utmTrackingEnabled": false}` -> the read shows `false`)."""
+    body = inputs.get("body")
+    if not isinstance(body, dict):
+        return {}
+    plain = [(k, v) for k, v in body.items() if isinstance(v, str | int | float | bool)]
+    return dict(plain[:MAX_CONTAINS])
 
 
 def _sent_members(inputs: dict[str, Any]) -> list[Any]:
@@ -236,12 +250,13 @@ def suggest_check(action: Action, inputs: dict[str, Any], result: Result, action
         return Check(
             action_id=target.id, inputs=check_inputs, route=result.route, status=404, reason="the item is gone"
         )
+    sent = _sent_fields(inputs)
     return Check(
         action_id=target.id,
         inputs=check_inputs,
         route=result.route,
-        contains=_sent_values(inputs),
-        reason="the item shows the new values",
+        fields=sent,
+        reason=f"the item shows the {len(sent)} new value(s)" if sent else "the item can still be read",
     )
 
 
@@ -255,6 +270,37 @@ def _contains(body: Any, wanted: Any) -> bool:
     return body == wanted and not isinstance(body, bool)
 
 
+def _field_values(body: Any, key: str) -> list[Any]:
+    """Every value stored under `key`, at any depth (`{"data": {"enabled": false}}`)."""
+    if isinstance(body, dict):
+        here = [body[key]] if key in body else []
+        return here + [v for value in body.values() for v in _field_values(value, key)]
+    if isinstance(body, list):
+        return [v for item in body for v in _field_values(item, key)]
+    return []
+
+
+def _same(found: Any, wanted: Any) -> bool:
+    """Equal and of the same kind: `False` is not `0`, text is compared without case."""
+    if isinstance(found, bool) or isinstance(wanted, bool):
+        return isinstance(found, bool) and isinstance(wanted, bool) and found is wanted
+    if isinstance(found, str) and isinstance(wanted, str):
+        return found.casefold() == wanted.casefold()
+    return found == wanted
+
+
+def _field_problems(body: Any, fields: dict[str, Any]) -> list[str]:
+    problems = []
+    for key, wanted in fields.items():
+        found = _field_values(body, key)
+        if not found:
+            problems.append(f"field {key!r} not found in the answer")
+        elif not any(_same(v, wanted) for v in found):
+            # the values may be personal (a name): show only their kind
+            problems.append(f"field {key!r} does not have the sent value ({type(wanted).__name__})")
+    return problems
+
+
 def _judge(check: Check, result: Result) -> list[str]:
     call = result.call
     if call is None or call.status is None:
@@ -264,6 +310,7 @@ def _judge(check: Check, result: Result) -> list[str]:
     if not result.ok:
         return [result.message]
     missing = [f"value {v!r} not found in the answer" for v in check.contains if not _contains(call.body, v)]
+    missing += _field_problems(call.body, check.fields)
     return missing + [f"value {v!r} is still in the answer" for v in check.absent if _contains(call.body, v)]
 
 

@@ -152,7 +152,7 @@ def build_record(
             action_id=check.action_id if check else "",
             reason=check.reason if check else "",
             expected_status=check.status if check else None,
-            expected_values=len(check.contains) + len(check.absent) if check else 0,
+            expected_values=len(check.contains) + len(check.absent) + len(check.fields) if check else 0,
             passed=verification.passed,
             message=verification.message,
             problems=verification.problems,
