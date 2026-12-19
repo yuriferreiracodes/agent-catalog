@@ -71,7 +71,7 @@ def discover_private(
     for (endpoint, desc), action_id in zip(kept, ids, strict=True):
         ref = evidence_ref(product, action_id)
         result.actions.append(
-            to_action(endpoint, action_id, desc.name, desc.description, desc.category, ref, desc.same_as)
+            to_action(endpoint, action_id, desc.name, desc.description, desc.category, ref, desc.same_as, personal)
         )
         result.captures[action_id] = capture_record(endpoint, action_id, origin, captured_at, personal)
     same = sum(1 for a in result.actions if a.replay_hints.get("same_as"))

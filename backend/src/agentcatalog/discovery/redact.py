@@ -24,17 +24,12 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from agentcatalog.connections.secrets import REDACTED, redactor, scrub_headers
 from agentcatalog.discovery.capture import Exchange
 from agentcatalog.discovery.endpoints import SAFE_EXAMPLE, Endpoint
+from agentcatalog.discovery.schema_infer import SENSITIVE_KEY
 
 MAX_LIST = 3
 MAX_STRING = 200
 MAX_SAMPLES = 2
 CUT_MARK = re.compile(r"^\.\.\. \d+ more$")
-SENSITIVE_KEY = re.compile(
-    r"pass(word|wd)?|secret|token|auth|cookie|session|csrf|api_?key|^key$|email|e_mail|phone|mobile|sms|whatsapp|"
-    r"(first|last|full|display|user|given|family|middle|nick|sur|account|contact)_?name$|address|street|city|locality|zip_?code|postal|^ip$|ip_?address|iban|card|ssn|birth|company|organi[sz]ation|"
-    r"slug|owner|login|sender|signature",
-    re.IGNORECASE,
-)
 # keys whose values identify the user or their company: these values are then hidden
 # everywhere in the capture, also inside other texts (a slug, a page title, a URL)
 PERSON_KEY = re.compile(

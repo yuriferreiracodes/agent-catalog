@@ -31,6 +31,8 @@ MIN_CONTAINS = 3
 MAX_CONTAINS = 5
 ADD_VERBS = {"add", "attach", "assign", "subscribe", "link", "include"}
 REMOVE_VERBS = {"remove", "detach", "unassign", "unsubscribe", "unlink", "exclude"}
+DELETE_WORDS = {"delete", "remove", "destroy", "trash", "erase"}
+ID_LIST_KEY = re.compile(r"^(ids|.*_ids|.*Ids)$")
 ATTEMPTS = 3  # some products show a change a moment later
 WAIT_SECONDS = 1.0
 
@@ -149,6 +151,43 @@ def _read_back(action: Action, actions: list[Action], shape: str) -> Action | No
     return None
 
 
+def _item_read(action: Action, actions: list[Action]) -> Action | None:
+    """The read of one item of the action's category (`GET .../contacts/{id}` for `contacts`),
+    on the action's own host first: a bulk route has no read of its own path."""
+    category = action.category.lower()
+    found = [
+        c
+        for c in actions
+        if c.method == "GET"
+        and c.effect == "read"
+        and len(_path_params(c.path)) == 1
+        and c.path.rstrip("/").endswith("}")
+        and c.path.rstrip("/").split("/")[-2].lower() == category
+    ]
+    found.sort(key=lambda c: (c.base_url != action.base_url, c.id))
+    return found[0] if found else None
+
+
+def _bulk_delete_check(action: Action, inputs: dict[str, Any], actions: list[Action]) -> Check | None:
+    """`POST /actions {"action": "CONTACT_DELETE", "ids": [15]}`: a route that names what it does
+    in a body value and the items in an id list. After a delete, the first item must read 404."""
+    body = inputs.get("body")
+    if not isinstance(body, dict):
+        return None
+    words = {w for v in body.values() if isinstance(v, str) for w in re.split(r"[^a-z]+", v.lower()) if w}
+    ids = next((v for k, v in body.items() if ID_LIST_KEY.match(k) and isinstance(v, list) and v), None)
+    target = _item_read(action, actions) if ids and words & DELETE_WORDS else None
+    if target is None or ids is None:
+        return None
+    name = _path_params(target.path)[0]
+    return Check(
+        action_id=target.id,
+        inputs=_path_inputs(_rename(target, [ids[0]], [name])),
+        status=404,
+        reason=f"the item is gone (the first of {len(ids)} sent)" if len(ids) > 1 else "the item is gone",
+    )
+
+
 def _typed(action: Action, name: str, value: Any) -> Any:
     """A path value in the type the read action declares: `listId` is an integer in one
     product, `{id}` a string in another. A wrong type fails our own input check."""
@@ -173,6 +212,8 @@ def suggest_check(action: Action, inputs: dict[str, Any], result: Result, action
     path_values = [inputs.get("path", {}).get(n) for n in _path_params(action.path)]
     if action.method == "POST" and (membership := _membership_check(action, inputs, result, actions, path_values)):
         return membership
+    if action.method == "POST" and (bulk := _bulk_delete_check(action, inputs, actions)):
+        return bulk
     if action.method == "POST":
         new_id = _new_id(result.call.body)
         target = _read_back(action, actions, shape + "/{}")

@@ -7,7 +7,7 @@ import pytest
 
 from agentcatalog.catalog.classify import classify
 from agentcatalog.connections.secrets import redactor
-from agentcatalog.discovery.capture import CaptureError, api_exchanges, load_har
+from agentcatalog.discovery.capture import CaptureError, Exchange, api_exchanges, load_har
 from agentcatalog.discovery.describe import Description, candidates, describe_with_llm, describe_with_rules
 from agentcatalog.discovery.endpoints import group, heuristic_id, template, unique_ids
 from agentcatalog.discovery.private import discover_private
@@ -362,3 +362,68 @@ def test_old_captures_get_new_rules_on_export():
     assert redact_again(old)["samples"][0]["response"]["body"] == {"address": {"locality": "***"}}
     cut = redact_value({"items": list(range(10))})
     assert cut == {"items": [0, 1, 2, "... 7 more"]} and redact_value(cut) == cut  # the same twice
+
+
+# -- control values in the request body ------------------------------------------------
+
+
+def bulk_call(body: dict) -> Exchange:
+    return Exchange("POST", "https://app.acme.test/web/actions", {}, body, "application/json", 200, {}, {"ok": True})
+
+
+def test_control_values_of_a_write_become_examples_personal_values_never():
+    from agentcatalog.discovery.endpoints import group, to_action
+
+    calls = [
+        bulk_call(
+            {
+                "action": "CONTACT_DELETE",
+                "searchBy": "",
+                "ids": [14],
+                "mode": "bulk",
+                "filter": {"sort": "created_at"},
+                "firstName": "maria",  # a personal key: never
+                "listName": "newsletter",  # typed by the user: never
+                "workspace": "ownerco",  # the owner's own word (personal_values): never
+                "note": "Call Maria",  # free text: never
+                "searchTerm": "maria",  # typed: never
+                "team": "Sales",  # capitalized: can be a name
+                "since": "2026-12-19",  # a date: never
+            }
+        ),
+        bulk_call({"action": "CONTACT_BLACKLIST", "searchBy": "", "ids": [15, 16], "mode": "bulk"}),
+    ]
+    (endpoint,) = group(calls)
+    created = to_action(endpoint, "contacts_bulk", "Bulk", "", "contacts", "ref", hide={"OwnerCo"})
+    props = created.request_body.content["application/json"]["properties"]
+    assert props["action"]["examples"] == ["CONTACT_BLACKLIST", "CONTACT_DELETE"]
+    assert props["searchBy"]["examples"] == [""]
+    assert props["mode"]["examples"] == ["bulk"]
+    assert props["filter"]["properties"]["sort"]["examples"] == ["created_at"]
+    for key in ("firstName", "listName", "workspace", "note", "searchTerm", "team", "since", "ids"):
+        assert "examples" not in props[key], key
+    assert "maria" not in created.model_dump_json() and "ownerco" not in created.model_dump_json()
+    # what the LLM sees to name the action stays value-free
+    assert "CONTACT_DELETE" not in json.dumps(endpoint.outline())
+
+
+@pytest.mark.parametrize(
+    ("value", "kept"),
+    [
+        ("CONTACT_DELETE", True),
+        ("draft", True),
+        ("created_at", True),
+        ("email-campaign", True),
+        ("", True),
+        ("Maria", False),
+        ("Maria Silva", False),
+        ("v2", True),
+        ("a1b2c3d4", False),  # a token
+        ("user12345", False),  # an id
+        ("x" * 41, False),
+    ],
+)
+def test_what_counts_as_a_control_value(value, kept):
+    from agentcatalog.discovery.schema_infer import is_control_value
+
+    assert is_control_value(value) is kept
