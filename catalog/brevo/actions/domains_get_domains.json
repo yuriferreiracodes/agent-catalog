@@ -192,7 +192,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 2,
+    "calls_seen": 4,
     "sent_during_capture": true,
     "headers_seen": [],
     "same_as": "domains_get_domains",

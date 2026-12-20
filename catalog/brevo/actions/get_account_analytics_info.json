@@ -1,0 +1,71 @@
+{
+  "id": "get_account_analytics_info",
+  "name": "Get account analytics info (web app)",
+  "description": "Web app call GET /account, seen while using the app (rebuilt from its capture).",
+  "category": "account",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://cdp-analytics-api.brevo.com",
+  "path": "/account",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "org_id": {
+              "type": "integer"
+            },
+            "analytics_plan_type": {
+              "type": "string"
+            },
+            "plan_name": {
+              "type": "string"
+            },
+            "pricing_version": {
+              "type": "string"
+            },
+            "analytics_enabled": {
+              "type": "boolean"
+            },
+            "new_analytics_dashboard": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "analytics_enabled",
+            "analytics_plan_type",
+            "new_analytics_dashboard",
+            "org_id",
+            "plan_name",
+            "pricing_version"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_account_analytics_info.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "account_get_account"
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

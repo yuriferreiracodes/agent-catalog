@@ -3,7 +3,7 @@
   "name": "Get pipeline stages",
   "description": "This endpoint is deprecated. Prefer /crm/pipeline/details/{pipelineID} instead.",
   "category": "deals",
-  "visibility": "both",
+  "visibility": "public",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -121,22 +121,9 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "deals_getPipelineStages"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_pipeline_details.json"
     }
   ],
-  "replay_hints": {
-    "calls_seen": 2,
-    "sent_during_capture": true,
-    "headers_seen": [],
-    "same_as": "deals_get_pipeline_stages",
-    "private_endpoint": {
-      "base_url": "https://crm-backend-api.brevo.com",
-      "path": "/crm/backend/pipeline/details"
-    }
-  },
+  "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,

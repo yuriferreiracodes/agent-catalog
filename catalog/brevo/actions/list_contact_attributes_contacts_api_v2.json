@@ -172,12 +172,21 @@
     {
       "kind": "capture",
       "ref": "evidence/brevo/captures/list_contact_attributes_contacts_api_v2.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_contact_attributes.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_contact_attributes_contacts_api_v2.json"
     }
   ],
   "replay_hints": {
     "calls_seen": 1,
     "sent_during_capture": true,
-    "headers_seen": []
+    "headers_seen": [],
+    "same_as": "contacts_get_attributes"
   },
   "replay": {
     "status": "passed",

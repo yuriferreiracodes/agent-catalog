@@ -188,15 +188,19 @@
     },
     {
       "kind": "capture",
-      "ref": "evidence/brevo/captures/list_contact_lists.json"
+      "ref": "evidence/brevo/captures/list_segment_lists.json"
     },
     {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_segment_lists.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_contact_lists.json"
     }
   ],
   "replay_hints": {
-    "calls_seen": 2,
+    "calls_seen": 1,
     "sent_during_capture": true,
     "headers_seen": [],
     "same_as": "contacts_get_lists",

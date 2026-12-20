@@ -1,0 +1,131 @@
+{
+  "id": "list_segments",
+  "name": "List segments (web app)",
+  "description": "Web app call GET /segment/listing, seen while using the app (rebuilt from its capture).",
+  "category": "segments",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://segments-api.brevo.com",
+  "path": "/segment/listing",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "limit",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "page",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "sort_key",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "updated"
+        ]
+      }
+    },
+    {
+      "name": "sort_order",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string",
+        "examples": [
+          "desc"
+        ]
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {}
+            },
+            "metadata": {
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer"
+                    },
+                    "current": {
+                      "type": "integer"
+                    },
+                    "pageCount": {
+                      "type": "integer"
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "totalCount": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "current",
+                    "limit",
+                    "pageCount",
+                    "total",
+                    "totalCount"
+                  ]
+                }
+              },
+              "required": [
+                "page"
+              ]
+            }
+          },
+          "required": [
+            "data",
+            "metadata"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_segments.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "segments_list_segments"
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

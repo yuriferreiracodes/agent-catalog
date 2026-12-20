@@ -75,24 +75,42 @@ def merge_private(old: list[Action], new: list[Action], noise: set[tuple[str, st
     return [*new, *kept]
 
 
+def _rename(action: Action, new_id: str, result: PrivateResult, product: str) -> None:
+    """A new action gets another id: its capture source and its capture record follow it."""
+    old_id = action.id
+    action.id = new_id
+    for source in action.sources:
+        if source.kind == "capture" and source.ref == evidence_ref(product, old_id):
+            source.ref = evidence_ref(product, new_id)
+    if (capture := result.captures.pop(old_id, None)) is not None:
+        result.captures[new_id] = {**capture, "action_id": new_id}
+
+
 def keep_ids(old: list[Action], result: PrivateResult, product: str) -> None:
     """An endpoint already in the catalog keeps its action id when the LLM names it again: replays,
-    checks and the reviewer's links point at that id. The new name and description still apply."""
+    checks and the reviewer's links point at that id. The new name and description still apply.
+    A new endpoint whose name is already taken by another endpoint gets a new id (`_2`), so the old
+    action keeps its id and its capture (the same capture id would replace the old one in MongoDB)."""
     known = {endpoint_key(a.method, a.base_url, a.path): a.id for a in old}
     taken = {a.id for a in result.actions}
     for action in result.actions:
         old_id = known.get(endpoint_key(action.method, action.base_url, action.path))
         if old_id is None or old_id == action.id or old_id in taken:
             continue
-        new_id = action.id
-        taken.discard(new_id)
+        taken.discard(action.id)
         taken.add(old_id)
-        action.id = old_id
-        for source in action.sources:
-            if source.kind == "capture" and source.ref == evidence_ref(product, new_id):
-                source.ref = evidence_ref(product, old_id)
-        if (capture := result.captures.pop(new_id, None)) is not None:
-            result.captures[old_id] = {**capture, "action_id": old_id}
+        _rename(action, old_id, result, product)
+    old_ids = {a.id: endpoint_key(a.method, a.base_url, a.path) for a in old}
+    for action in result.actions:
+        other = old_ids.get(action.id)
+        if other is None or other == endpoint_key(action.method, action.base_url, action.path):
+            continue
+        base, n = action.id, 2
+        while f"{base}_{n}" in taken or f"{base}_{n}" in old_ids:
+            n += 1
+        taken.discard(action.id)
+        taken.add(f"{base}_{n}")
+        _rename(action, f"{base}_{n}", result, product)
 
 
 async def current_catalog(catalog: CatalogRepository, product_url: str) -> tuple[CatalogMeta, list[Action]]:

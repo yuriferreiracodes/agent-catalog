@@ -1,0 +1,80 @@
+{
+  "id": "get_categories",
+  "name": "Get categories (web app)",
+  "description": "Web app call GET /categories, seen while using the app (rebuilt from its capture).",
+  "category": "ecommerce",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://events-management-http.brevo.com",
+  "path": "/categories",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "object",
+                  "string"
+                ],
+                "properties": {
+                  "category_key": {
+                    "type": "string"
+                  },
+                  "sources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "category_key",
+                  "sources"
+                ]
+              }
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_categories.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_event_categories.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/list_event_categories.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 5,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "ecommerce_get_categories"
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -87,12 +87,17 @@
     {
       "kind": "capture",
       "ref": "evidence/brevo/captures/list_crm_attributes.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_all_attributes.json"
     }
   ],
   "replay_hints": {
     "calls_seen": 1,
     "sent_during_capture": true,
-    "headers_seen": []
+    "headers_seen": [],
+    "same_as": "contacts_get_attributes"
   },
   "replay": {
     "status": "passed",

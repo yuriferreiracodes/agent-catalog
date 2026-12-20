@@ -33,13 +33,13 @@
       }
     ],
     "counts": {
-      "total": 400,
-      "both": 20,
-      "public": 304,
-      "private": 76
+      "total": 404,
+      "both": 14,
+      "public": 310,
+      "private": 80
     },
-    "version": 24,
-    "content_hash": "33718eeba6909f817d7d70c3f1eac066a76c083c1c951c65646c38b02e1b3b3f"
+    "version": 25,
+    "content_hash": "40a76d3acc180386c51486f0f19dacc80fc39d213a332ddf7a5ffc3a9744ff24"
   },
   "actions": [
     {
@@ -1036,7 +1036,7 @@
       "id": "deals_get_pipeline_stages",
       "name": "Get pipeline stages",
       "category": "deals",
-      "visibility": "both",
+      "visibility": "public",
       "effect": "read",
       "method": "GET",
       "path": "/crm/pipeline/details",
@@ -1296,7 +1296,7 @@
       "id": "ecommerce_get_categories",
       "name": "Return all your categories",
       "category": "ecommerce",
-      "visibility": "both",
+      "visibility": "public",
       "effect": "read",
       "method": "GET",
       "path": "/categories",
@@ -1576,7 +1576,7 @@
       "id": "event_get_events",
       "name": "Get events",
       "category": "event",
-      "visibility": "both",
+      "visibility": "public",
       "effect": "read",
       "method": "GET",
       "path": "/events",
@@ -1683,6 +1683,16 @@
       "replay": "not_run"
     },
     {
+      "id": "get_account_analytics_info",
+      "name": "Get account analytics info (web app)",
+      "category": "account",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/account",
+      "replay": "not_run"
+    },
+    {
       "id": "get_account_apps_information",
       "name": "Get account applications information",
       "category": "account",
@@ -1693,6 +1703,16 @@
       "replay": "passed"
     },
     {
+      "id": "get_account_details",
+      "name": "Get account details (web app)",
+      "category": "account",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/{id}/account",
+      "replay": "not_run"
+    },
+    {
       "id": "get_account_files",
       "name": "Get account files",
       "category": "files",
@@ -1701,6 +1721,16 @@
       "method": "GET",
       "path": "/{id}/files",
       "replay": "failed"
+    },
+    {
+      "id": "get_account_information",
+      "name": "Get account information (web app)",
+      "category": "account",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/user/account/information",
+      "replay": "not_run"
     },
     {
       "id": "get_account_permissions",
@@ -1753,6 +1783,16 @@
       "replay": "passed"
     },
     {
+      "id": "get_categories",
+      "name": "Get categories (web app)",
+      "category": "ecommerce",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/categories",
+      "replay": "not_run"
+    },
+    {
       "id": "get_client_info",
       "name": "Get client account info",
       "category": "account",
@@ -1780,16 +1820,6 @@
       "effect": "read",
       "method": "GET",
       "path": "/segment/unified_object/paths/contact/associations",
-      "replay": "passed"
-    },
-    {
-      "id": "get_contact_attributes_for_crm",
-      "name": "Get contact attributes for CRM",
-      "category": "contacts",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/backend/contact-attributes",
       "replay": "passed"
     },
     {
@@ -1903,6 +1933,16 @@
       "replay": "passed"
     },
     {
+      "id": "get_forms_account_info",
+      "name": "Get forms account info (web app)",
+      "category": "account",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/forms-api/account",
+      "replay": "not_run"
+    },
+    {
       "id": "get_invitation_limit",
       "name": "Get invitation limit",
       "category": "user_management",
@@ -1967,7 +2007,7 @@
       "name": "Count segment contacts with cache status",
       "category": "segments",
       "visibility": "private",
-      "effect": "write",
+      "effect": "read",
       "method": "POST",
       "path": "/segment/paginated_count",
       "replay": "not_run"
@@ -2007,7 +2047,7 @@
       "name": "Count segment contacts",
       "category": "segments",
       "visibility": "private",
-      "effect": "write",
+      "effect": "read",
       "method": "POST",
       "path": "/segment/count",
       "replay": "not_run"
@@ -2151,6 +2191,16 @@
       "method": "GET",
       "path": "/compliance/validation-info",
       "replay": "passed"
+    },
+    {
+      "id": "get_whatsapp_account_info",
+      "name": "Get whatsapp account info (web app)",
+      "category": "whatsAppCampaigns",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/whatsapp-campaign/api/client/info",
+      "replay": "not_run"
     },
     {
       "id": "inbound_parsing_get_inbound_email_attachment",
@@ -2363,14 +2413,14 @@
       "replay": "passed"
     },
     {
-      "id": "list_segment_lists",
-      "name": "List lists for segmentation",
+      "id": "list_segments",
+      "name": "List segments (web app)",
       "category": "segments",
       "visibility": "private",
       "effect": "read",
       "method": "GET",
-      "path": "/segment/lists",
-      "replay": "passed"
+      "path": "/segment/listing",
+      "replay": "not_run"
     },
     {
       "id": "list_tags",
@@ -2397,7 +2447,7 @@
       "name": "Log email activity",
       "category": "email",
       "visibility": "private",
-      "effect": "write",
+      "effect": "read",
       "method": "POST",
       "path": "/api/email/logs",
       "replay": "unverified"
@@ -3033,21 +3083,11 @@
       "replay": "not_run"
     },
     {
-      "id": "search_contacts_preview",
-      "name": "Search contact previews",
-      "category": "contacts",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/backend/contacts/preview",
-      "replay": "passed"
-    },
-    {
       "id": "search_segment_query_results",
       "name": "Search segments",
       "category": "segments",
       "visibility": "private",
-      "effect": "write",
+      "effect": "read",
       "method": "POST",
       "path": "/segment/query",
       "replay": "not_run"
@@ -3056,7 +3096,7 @@
       "id": "segments_create_segment",
       "name": "Create a segment",
       "category": "segments",
-      "visibility": "both",
+      "visibility": "public",
       "effect": "write",
       "method": "POST",
       "path": "/segments",
@@ -3096,7 +3136,7 @@
       "id": "segments_list_segments",
       "name": "Get all segments",
       "category": "segments",
-      "visibility": "both",
+      "visibility": "public",
       "effect": "read",
       "method": "GET",
       "path": "/segments",
@@ -4006,7 +4046,7 @@
       "id": "whats_app_campaigns_get_whats_app_config",
       "name": "Get your WhatsApp API account information",
       "category": "whatsAppCampaigns",
-      "visibility": "both",
+      "visibility": "public",
       "effect": "read",
       "method": "GET",
       "path": "/whatsappCampaigns/config",

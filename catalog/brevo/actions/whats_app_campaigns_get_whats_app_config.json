@@ -3,7 +3,7 @@
   "name": "Get your WhatsApp API account information",
   "description": "<Note>You can use this API for WhatsApp only if you have setup your WhatsApp account on Brevo platform. To setup your WhatsApp account, follow the steps in the guide below.\n[Activating WhatsApp](https://developers.brevo.com/docs/whatsapp-campaigns-1) in your account</Note>",
   "category": "whatsAppCampaigns",
-  "visibility": "both",
+  "visibility": "public",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -135,22 +135,9 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
       "operation_id": "whatsAppCampaigns_getWhatsAppConfig"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_whatsapp_account_info.json"
     }
   ],
-  "replay_hints": {
-    "calls_seen": 1,
-    "sent_during_capture": true,
-    "headers_seen": [],
-    "same_as": "whats_app_campaigns_get_whats_app_config",
-    "private_endpoint": {
-      "base_url": "https://whatsapp-api.brevo.com",
-      "path": "/whatsapp-campaign/api/client/info"
-    }
-  },
+  "replay_hints": {},
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,

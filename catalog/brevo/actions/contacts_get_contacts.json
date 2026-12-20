@@ -329,11 +329,15 @@
     },
     {
       "kind": "capture",
+      "ref": "evidence/brevo/captures/search_contacts_preview.json"
+    },
+    {
+      "kind": "capture",
       "ref": "evidence/brevo/captures/get_contacts_preview.json"
     }
   ],
   "replay_hints": {
-    "calls_seen": 1,
+    "calls_seen": 2,
     "sent_during_capture": true,
     "headers_seen": [],
     "same_as": "contacts_get_contacts",

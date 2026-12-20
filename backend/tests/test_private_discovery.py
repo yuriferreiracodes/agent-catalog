@@ -451,3 +451,38 @@ def test_an_endpoint_seen_before_keeps_its_id_when_the_llm_names_it_again():
     assert renamed.sources[0].ref == evidence_ref("acme", "get_contacts_settings")
     assert result.captures["get_contacts_settings"]["action_id"] == "get_contacts_settings"
     assert "get_contact_settings" not in result.captures
+
+
+def test_a_post_that_only_reads_is_a_read():
+    from agentcatalog.discovery.endpoints import infer_effect
+
+    assert infer_effect("POST", "/segment/count") == "read"
+    assert infer_effect("POST", "/segment/paginated_count", {"fe_query"}) == "read"
+    assert infer_effect("POST", "/api/email/logs", {"startDate", "endDate", "page", "limit"}) == "read"
+    assert infer_effect("POST", "/contacts/search/{id}") == "read"
+    assert infer_effect("POST", "/view", {"name", "config", "query"}) == "write"
+    assert infer_effect("POST", "/contact/backend/actions", {"action", "ids", "searchBy"}) == "write"
+    assert infer_effect("PATCH", "/settings/query") == "write"  # only POST is read this way
+    assert infer_effect("GET", "/x") == "read" and infer_effect("DELETE", "/x/{id}") == "delete"
+
+
+def test_a_new_endpoint_with_a_taken_name_gets_a_new_id_and_the_old_one_keeps_its_capture():
+    """billing and billing-v2 both answer "get organization currency": the old action keeps its id."""
+    old = [action("get_currency", "GET", "/currency", base_url="https://billing.acme.test", visibility="private")]
+    new = action(
+        "get_currency",
+        "GET",
+        "/v2/currency",
+        base_url="https://billing-v2.acme.test",
+        visibility="private",
+        sources=[Source(kind="capture", ref=evidence_ref("acme", "get_currency"))],
+    )
+    result = PrivateResult(actions=[new], captures={"get_currency": {"action_id": "get_currency"}})
+    keep_ids(old, result, "acme")
+    assert new.id == "get_currency_2" and new.sources[0].ref == evidence_ref("acme", "get_currency_2")
+    assert set(result.captures) == {"get_currency_2"}
+    merged = merge_private(old, result.actions)
+    assert {a.id: a.base_url for a in merged} == {
+        "get_currency": "https://billing.acme.test",
+        "get_currency_2": "https://billing-v2.acme.test",
+    }

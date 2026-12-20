@@ -93,6 +93,11 @@ async def _export(repo: CatalogRepository, product: str, store: CatalogStore, ve
     count = write_evidence(get_settings().evidence_dir / product / "captures", captures)
     replays = await ReplayRepository(repo.versions.database).list(product, limit=10_000)
     written = write_replays(get_settings().evidence_dir / product / "replays", replays)
+    batches = get_settings().evidence_dir / product / "replay-batch"
+    if batches.is_dir():  # the summary is built from the catalog, so it never disagrees with it
+        from agentcatalog.batch_replay import write_summary
+
+        write_summary(batches, actions)
     print(f"{product}: exported version {found.version} to {store.dir}, {count} captures and {written} replays")
     if missing:
         print(f"  warning: no capture stored for {', '.join(missing[:10])}")
@@ -229,6 +234,35 @@ def cmd_export(args: argparse.Namespace) -> int:
     return asyncio.run(_with_repo(work))
 
 
+def cmd_relink(args: argparse.Namespace) -> int:
+    """Check the `both` links of the latest version again (same effect, a shared answer field, one endpoint per
+    action), from the captures already saved. No network, no LLM. Saves a new version and exports it."""
+    from agentcatalog.discovery.relink import relink
+
+    product = _store(args.product).dir.name
+
+    async def work(repo: CatalogRepository) -> int:
+        found, actions = await repo.load_all(product)
+        captures = await CaptureRepository(repo.versions.database).get(product, capture_ids(actions))
+        before = {a.id: a.replay_hints.get("private_endpoint") for a in actions if a.visibility == "both"}
+        result = relink(actions, captures)
+        after = {a.id: a.replay_hints.get("private_endpoint") for a in result.actions if a.visibility == "both"}
+        for action_id in sorted(set(before) | set(after)):
+            if before.get(action_id) != after.get(action_id):
+                old, new = before.get(action_id), after.get(action_id)
+                print(f"  {action_id}: {old and old['path']} -> {new and new['path'] or 'public only'}")
+        for change in result.effects:
+            print(f"  effect {change}")
+        print(f"  rebuilt from captures: {', '.join(result.rebuilt) or 'none'}")
+        version, created = await repo.save(found.meta, result.actions, source="relink")
+        state = "new version" if created else "no changes, kept version"
+        print(f"{product}: {state} {version.version} ({version.counts})")
+        await _export(repo, product, _store(product))
+        return 0
+
+    return asyncio.run(_with_repo(work))
+
+
 def cmd_run(args: argparse.Namespace) -> int:
     """Run one action with the connected account (the vault in DATA_DIR), like a fresh agent would."""
     from agentcatalog.connections.secrets import SecretVault
@@ -296,7 +330,7 @@ def cmd_e2e(args: argparse.Namespace) -> int:
 
 def cmd_replay_batch(args: argparse.Namespace) -> int:
     """Fresh agents re-run actions on a real account through the running app, then the evidence export."""
-    from agentcatalog.batch_replay import run_batches, run_scenarios, write_report, write_summary
+    from agentcatalog.batch_replay import run_batches, run_scenarios, write_report
 
     product = _store(args.product).dir.name
     ids = [i.strip() for i in args.ids.split(",") if i.strip()] if args.ids else None
@@ -309,13 +343,12 @@ def cmd_replay_batch(args: argparse.Namespace) -> int:
         raise CliError(f"batch replay stopped: {exc}") from None
     directory = get_settings().evidence_dir / product / "replay-batch"
     path = write_report(directory, report)
-    write_summary(directory)
 
     async def work(repo: CatalogRepository) -> int:
         await _export(repo, product, _store(product))
         return 0
 
-    asyncio.run(_with_repo(work))
+    asyncio.run(_with_repo(work))  # the export also writes the summary, from the catalog's new statuses
     print(f"report: {path} -> {report.counts()}, tokens {dict(report.usage)}")
     return 0
 
@@ -420,6 +453,10 @@ def main() -> None:
     )
     rb.add_argument("--tag", help="test name prefix for --writes ({base}); give the same one to a cleanup file")
     rb.set_defaults(func=cmd_replay_batch)
+
+    rl = sub.add_parser("relink", help="check the public/private links again from the saved captures, then export")
+    rl.add_argument("--product")
+    rl.set_defaults(func=cmd_relink)
 
     dp = sub.add_parser("discover-private", help="find private actions in a HAR file from DevTools")
     dp.add_argument("har", help="HAR file (DevTools > Network > Save all as HAR)")

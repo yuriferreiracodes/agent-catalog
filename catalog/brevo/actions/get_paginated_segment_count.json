@@ -4,7 +4,7 @@
   "description": "Returns a count for a segment query along with whether the cached result is ready. Main inputs are fe_query and searchBy.",
   "category": "segments",
   "visibility": "private",
-  "effect": "write",
+  "effect": "read",
   "method": "POST",
   "base_url": "https://segments-api.brevo.com",
   "path": "/segment/paginated_count",

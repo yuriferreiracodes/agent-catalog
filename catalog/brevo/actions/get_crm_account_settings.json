@@ -190,12 +190,17 @@
     {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_crm_account_settings.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_account_settings_crm_backend_api.json"
     }
   ],
   "replay_hints": {
     "calls_seen": 1,
     "sent_during_capture": true,
-    "headers_seen": []
+    "headers_seen": [],
+    "same_as": "account_get_account"
   },
   "replay": {
     "status": "passed",

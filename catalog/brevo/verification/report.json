@@ -273,16 +273,16 @@
     }
   },
   "catalog": {
-    "actions": 400,
+    "actions": 404,
     "by_visibility": {
-      "both": 20,
-      "public": 304,
-      "private": 76
+      "both": 14,
+      "public": 310,
+      "private": 80
     },
     "by_replay_status": {
-      "passed": 156,
+      "passed": 153,
       "failed": 31,
-      "not_run": 209,
+      "not_run": 216,
       "unverified": 4
     }
   },

@@ -1,0 +1,201 @@
+{
+  "id": "get_account_information",
+  "name": "Get account information (web app)",
+  "description": "Web app call GET /user/account/information, seen while using the app (rebuilt from its capture).",
+  "category": "account",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://user-management-api.brevo.com",
+  "path": "/user/account/information",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "t",
+      "in": "query",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "userId": {
+              "type": "integer"
+            },
+            "userTokenId": {
+              "type": "string"
+            },
+            "isEntV4SubAccount": {
+              "type": "boolean"
+            },
+            "organizationType": {
+              "type": "string"
+            },
+            "isPushowlUser": {
+              "type": "boolean"
+            },
+            "accountInfo": {
+              "type": "object",
+              "properties": {
+                "accountId": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "is***": {
+                  "type": "boolean"
+                },
+                "canManagePlans": {
+                  "type": "boolean"
+                },
+                "permissions": {
+                  "type": "object",
+                  "properties": {
+                    "organization_members": {
+                      "type": "boolean"
+                    },
+                    "teams": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "organization_members",
+                    "teams"
+                  ]
+                }
+              },
+              "required": [
+                "accountId",
+                "canManagePlans",
+                "email",
+                "is***",
+                "permissions"
+              ]
+            },
+            "isEnterprise": {
+              "type": "boolean"
+            },
+            "isAgency": {
+              "type": "boolean"
+            },
+            "dateFormat": {
+              "type": "string"
+            },
+            "isPartnerForPushowl***": {
+              "type": "boolean"
+            },
+            "isUserRoleManagement***": {
+              "type": "boolean"
+            },
+            "isTeamManagement***": {
+              "type": "boolean"
+            },
+            "isTeamScopePermissions***": {
+              "type": "boolean"
+            },
+            "isSSO***": {
+              "type": "boolean"
+            },
+            "isChorusProUser": {
+              "type": "boolean"
+            },
+            "pricingVersion": {
+              "type": "string"
+            },
+            "userSeatInfo": {
+              "type": "object",
+              "properties": {
+                "marketing": {
+                  "type": "object",
+                  "properties": {
+                    "is_plan_update_required": {
+                      "type": "boolean"
+                    },
+                    "seats_to_adjust": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "is_plan_update_required",
+                    "seats_to_adjust"
+                  ]
+                },
+                "sales": {
+                  "type": "object",
+                  "properties": {
+                    "is_plan_update_required": {
+                      "type": "boolean"
+                    },
+                    "seats_to_adjust": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "is_plan_update_required",
+                    "seats_to_adjust"
+                  ]
+                }
+              },
+              "required": [
+                "marketing",
+                "sales"
+              ]
+            },
+            "isInternal": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "accountInfo",
+            "dateFormat",
+            "isAgency",
+            "isChorusProUser",
+            "isEntV4SubAccount",
+            "isEnterprise",
+            "isInternal",
+            "isPartnerForPushowl***",
+            "isPushowlUser",
+            "isSSO***",
+            "isTeamManagement***",
+            "isTeamScopePermissions***",
+            "isUserRoleManagement***",
+            "organizationType",
+            "pricingVersion",
+            "userId",
+            "userSeatInfo",
+            "userTokenId"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_account_information.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "account_get_account"
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

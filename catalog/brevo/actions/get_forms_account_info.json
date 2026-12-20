@@ -1,0 +1,137 @@
+{
+  "id": "get_forms_account_info",
+  "name": "Get forms account info (web app)",
+  "description": "Web app call GET /forms-api/account, seen while using the app (rebuilt from its capture).",
+  "category": "account",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://forms-api.brevo.com",
+  "path": "/forms-api/account",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "organizationConfig": {
+              "type": "object",
+              "properties": {
+                "organisationName": {
+                  "type": "string"
+                },
+                "planTag": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "organisationName",
+                "planTag"
+              ]
+            },
+            "currentAccount": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "locale": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "rank": {
+                  "type": "string"
+                },
+                "mySqlId": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "email",
+                "id",
+                "locale",
+                "mySqlId",
+                "name",
+                "rank",
+                "timezone"
+              ]
+            },
+            "timezone": {
+              "type": "string"
+            },
+            "isSMTP***": {
+              "type": "boolean"
+            },
+            "transactionalStatus": {
+              "type": "string"
+            },
+            "isSenderAvailable": {
+              "type": "boolean"
+            },
+            "defaultCountryCode": {
+              "type": "string"
+            },
+            "auth_token": {
+              "type": "string"
+            },
+            "pricingVersion": {
+              "type": "string"
+            },
+            "companyIntegration***": {
+              "type": "boolean"
+            },
+            "features": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          },
+          "required": [
+            "auth_token",
+            "companyIntegration***",
+            "currentAccount",
+            "defaultCountryCode",
+            "features",
+            "isSMTP***",
+            "isSenderAvailable",
+            "organizationConfig",
+            "pricingVersion",
+            "timezone",
+            "transactionalStatus"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_forms_account_info.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "account_get_account"
+  },
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

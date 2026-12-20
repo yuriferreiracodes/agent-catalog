@@ -351,31 +351,7 @@
     },
     {
       "kind": "capture",
-      "ref": "evidence/brevo/captures/get_account_information.json"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_account_analytics_info.json"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_account_details.json"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_account_settings_crm_backend_api.json"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_all_accounts.json"
-    },
-    {
-      "kind": "capture",
       "ref": "evidence/brevo/captures/get_external_feed_account_info.json"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_forms_account_info.json"
     }
   ],
   "replay_hints": {
@@ -384,8 +360,8 @@
     "headers_seen": [],
     "same_as": "account_get_account",
     "private_endpoint": {
-      "base_url": "https://user-management-api.brevo.com",
-      "path": "/user/account/information"
+      "base_url": "https://external-feeds-api.brevo.com",
+      "path": "/feeds/account"
     }
   },
   "replay": {
