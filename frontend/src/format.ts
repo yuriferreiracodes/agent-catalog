@@ -19,3 +19,6 @@ export function duration(ms: number): string {
 export const routeLabel = (route: string) => (route === 'private' ? 'web app session' : 'public API')
 
 export const runTone = (s: 'queued' | 'running' | 'succeeded' | 'failed') => (s === 'succeeded' ? 'success' : s === 'failed' ? 'danger' : 'primary')
+
+/** Spec URLs typed in one box: one per line, or separated by spaces or commas. */
+export const splitUrls = (text: string) => text.split(/[\s,]+/).filter(Boolean)

@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { Bot, FileUp, Globe, Lock, Play, ShieldCheck } from 'lucide-react'
 import { api, errorText } from './api'
 import type { Workspace } from './App'
+import { splitUrls } from './format'
 import RunProgress from './RunProgress'
 import type { Run } from './types'
 import { Alert, Badge, ErrorAlert, Panel, PageHead, Tabs } from './ui'
@@ -59,7 +60,7 @@ function PublicDiscovery({ ws }: { ws: Workspace }) {
   function submit(e: FormEvent) {
     e.preventDefault()
     // one URL or several (a product may publish more than one spec): one per line, or separated by spaces
-    const body = { product_url: productUrl, spec_urls: specUrl.split(/[\s,]+/).filter(Boolean) }
+    const body = { product_url: productUrl, spec_urls: splitUrls(specUrl) }
     void start(() => api<Run>('/api/discoveries', { method: 'POST', body: JSON.stringify(body) }))
   }
 
