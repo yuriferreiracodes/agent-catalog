@@ -90,9 +90,7 @@ async def explore_with_session(
     """Headless browser with the connected session: explores the app and records the calls."""
     session = connections.vault.get(product_slug(product_name(body.product_url))).get("session")
     if not session:
-        raise HTTPException(
-            status.HTTP_409_CONFLICT, "connect a browser session first (Connect your account > browser login)"
-        )
+        raise HTTPException(status.HTTP_409_CONFLICT, "connect a browser session first (Connections > Browser session)")
     start, cookies = start_url(session, body.product_url), session.get("cookies", {})
     user_agent = (session.get("context_headers") or {}).get("user-agent")
 

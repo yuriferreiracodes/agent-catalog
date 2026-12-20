@@ -1,0 +1,124 @@
+{
+  "id": "20261220-060600.3923c4.companies_create_acompany_deal_attribute",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "companies_create_acompany_deal_attribute",
+  "action_name": "Create a company/deal attribute",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/crm/attributes",
+  "by_fresh_agent": true,
+  "chat": "c755e4be4747",
+  "started_at": "2026-12-20T06:06:00+00:00",
+  "duration_ms": 4549,
+  "outcome": "ok",
+  "message": "HTTP 201",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": {
+    "action_id": "deals_get_all_pipelines",
+    "reason": "the new item (6b2770493f954784ff3e108e) is in the list deals_get_all_pipelines",
+    "expected_status": null,
+    "expected_values": 1,
+    "passed": false,
+    "message": "check with deals_get_all_pipelines failed",
+    "problems": [
+      "value '6b2770493f954784ff3e108e' not found in the answer"
+    ],
+    "attempts": 3
+  },
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "attributeType": "text",
+      "label": "replaytest12200605x1",
+      "objectType": "deals"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/crm/attributes",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "attributeType": "text",
+          "label": "replaytest12200605x1",
+          "objectType": "deals"
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "***",
+          "internalName": "replaytest12200605x1",
+          "group": "***",
+          "description": "",
+          "attributeTypeName": "text",
+          "isEditable": true,
+          "label": "replaytest12200605x1",
+          "objectType": "deal",
+          "createdAt": "2026-12-20T06:06:01.056656716Z",
+          "createdBy": "***",
+          "attributeOptions": null,
+          "isValueReadonly": false,
+          "oldInternalName": ""
+        }
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/pipeline/details/all",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "pipeline": "***",
+            "pipeline_name": "Pipeline de oportunidades",
+            "stages": [
+              {
+                "id": "***",
+                "name": "Novo",
+                "winProbability": 100
+              },
+              {
+                "id": "***",
+                "name": "Em fase de qualificação",
+                "winProbability": 100
+              },
+              {
+                "id": "***",
+                "name": "Demo agendada",
+                "winProbability": 100
+              },
+              "... 4 more"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

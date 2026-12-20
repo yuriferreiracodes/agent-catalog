@@ -1,0 +1,53 @@
+{
+  "id": "20261220-061007.693bfb.contacts_update_attribute",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "contacts_update_attribute",
+  "action_name": "Update contact attribute",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "PUT https://api.brevo.com/v3/contacts/attributes/normal/REPLAYTEST12200605X10",
+  "by_fresh_agent": true,
+  "chat": "77518ba147f9",
+  "started_at": "2026-12-20T06:10:07+00:00",
+  "duration_ms": 582,
+  "outcome": "http_error",
+  "message": "HTTP 400: No inputs in the body",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "attributeCategory": "normal",
+      "attributeName": "REPLAYTEST12200605X10"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "PUT",
+        "url": "https://api.brevo.com/v3/contacts/attributes/normal/REPLAYTEST12200605X10",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "missing_parameter",
+          "message": "No inputs in the body"
+        }
+      }
+    }
+  ]
+}

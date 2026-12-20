@@ -1,0 +1,74 @@
+{
+  "id": "20261220-061229.2990f8.get_automation_step_schema",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "get_automation_step_schema",
+  "action_name": "Get the fields of a trigger or step type",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/automation/catalog/manual_trigger/schema",
+  "by_fresh_agent": true,
+  "chat": "0a13e8382693",
+  "started_at": "2026-12-20T06:12:29+00:00",
+  "duration_ms": 632,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "type": "manual_trigger"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/automation/catalog/manual_trigger/schema",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "additionalProperties": false,
+          "description": "Starts only for the contacts someone adds to the automation by hand in the Brevo app (from the Contacts page or a contact's page) once it is active; this API cannot add them. It has no fields.",
+          "properties": {
+            "id": {
+              "description": "Optional. In an update, the integer id of an existing trigger (GET returns it) keeps that trigger; without an id, or with another label, the trigger is new.",
+              "minimum": 0,
+              "pattern": "^[A-Za-z0-9_-]{1,32}$",
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "type": {
+              "const": "manual_trigger",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "manual_trigger",
+          "type": "object",
+          "x-category": "contacts",
+          "x-kind": "trigger"
+        }
+      }
+    }
+  ]
+}

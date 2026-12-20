@@ -123,6 +123,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/email-api.json",
       "operation_id": "inboundParsing_getInboundEmailAttachment"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getInboundEmailAttachment"
     }
   ],
   "replay_hints": {},

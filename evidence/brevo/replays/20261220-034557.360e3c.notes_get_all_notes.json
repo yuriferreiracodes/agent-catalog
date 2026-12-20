@@ -1,0 +1,50 @@
+{
+  "id": "20261220-034557.360e3c.notes_get_all_notes",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "notes_get_all_notes",
+  "action_name": "Get all notes",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/crm/notes",
+  "by_fresh_agent": true,
+  "chat": "51299a9efbeb",
+  "started_at": "2026-12-20T03:45:57+00:00",
+  "duration_ms": 638,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "offset": 0,
+      "limit": 5
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/notes?offset=0&limit=5",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": []
+      }
+    }
+  ]
+}

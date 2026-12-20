@@ -251,6 +251,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_requestContactExport"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "requestContactExport"
     }
   ],
   "replay_hints": {},

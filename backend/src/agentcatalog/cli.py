@@ -29,6 +29,7 @@ from agentcatalog.catalog.store import CatalogStore, catalog_root, product_dirs
 from agentcatalog.catalog.sync import export_catalog, import_catalog
 from agentcatalog.discovery.capture import load_har
 from agentcatalog.discovery.evidence import CaptureRepository, capture_ids, write_evidence
+from agentcatalog.discovery.private_service import with_session_auth
 from agentcatalog.discovery.public import discover_public
 from agentcatalog.discovery.redact import redact_again
 from agentcatalog.discovery.service import known_private_actions
@@ -67,13 +68,13 @@ def cmd_discover(args: argparse.Namespace) -> int:
         # keep private actions found earlier (captures are not re-run by this command)
         private = [a for a in store.load_all() if a.visibility == "private"] if store.exists() else []
         actions = classify(public, private)
-        store.save(meta, actions)
+        store.save(with_session_auth(meta, actions), actions)
         print(f"saved {len(actions)} actions to {store.dir} (files only)")
         return 0
 
     async def work(repo: CatalogRepository) -> int:
         actions = classify(public, await known_private_actions(repo, meta.slug))
-        version, created = await repo.save(meta, actions, source="discover")
+        version, created = await repo.save(with_session_auth(meta, actions), actions, source="discover")
         state = "new version" if created else "no changes, kept version"
         print(f"{version.product}: {state} {version.version} ({version.counts.get('total', 0)} actions) in MongoDB")
         await _export(repo, version.product, store)
@@ -93,6 +94,11 @@ async def _export(repo: CatalogRepository, product: str, store: CatalogStore, ve
     count = write_evidence(get_settings().evidence_dir / product / "captures", captures)
     replays = await ReplayRepository(repo.versions.database).list(product, limit=10_000)
     written = write_replays(get_settings().evidence_dir / product / "replays", replays)
+    batches = get_settings().evidence_dir / product / "replay-batch"
+    if batches.is_dir():  # the summary is built from the catalog, so it never disagrees with it
+        from agentcatalog.batch_replay import write_summary
+
+        write_summary(batches, actions)
     print(f"{product}: exported version {found.version} to {store.dir}, {count} captures and {written} replays")
     if missing:
         print(f"  warning: no capture stored for {', '.join(missing[:10])}")
@@ -229,8 +235,37 @@ def cmd_export(args: argparse.Namespace) -> int:
     return asyncio.run(_with_repo(work))
 
 
+def cmd_relink(args: argparse.Namespace) -> int:
+    """Check the `both` links of the latest version again (same effect, a shared answer field, one endpoint per
+    action), from the captures already saved. No network, no LLM. Saves a new version and exports it."""
+    from agentcatalog.discovery.relink import relink
+
+    product = _store(args.product).dir.name
+
+    async def work(repo: CatalogRepository) -> int:
+        found, actions = await repo.load_all(product)
+        captures = await CaptureRepository(repo.versions.database).get(product, capture_ids(actions))
+        before = {a.id: a.replay_hints.get("private_endpoint") for a in actions if a.visibility == "both"}
+        result = relink(actions, captures)
+        after = {a.id: a.replay_hints.get("private_endpoint") for a in result.actions if a.visibility == "both"}
+        for action_id in sorted(set(before) | set(after)):
+            if before.get(action_id) != after.get(action_id):
+                old, new = before.get(action_id), after.get(action_id)
+                print(f"  {action_id}: {old and old['path']} -> {new and new['path'] or 'public only'}")
+        for change in result.effects:
+            print(f"  effect {change}")
+        print(f"  rebuilt from captures: {', '.join(result.rebuilt) or 'none'}")
+        version, created = await repo.save(found.meta, result.actions, source="relink")
+        state = "new version" if created else "no changes, kept version"
+        print(f"{product}: {state} {version.version} ({version.counts})")
+        await _export(repo, product, _store(product))
+        return 0
+
+    return asyncio.run(_with_repo(work))
+
+
 def cmd_run(args: argparse.Namespace) -> int:
-    """Run one action with the connected account (the vault in DATA_DIR), like a fresh agent would."""
+    """Run one action with the connected account (the vault in DATA_DIR). Not a fresh agent: only a chat is."""
     from agentcatalog.connections.secrets import SecretVault
     from agentcatalog.connections.service import credentials_for, default_client
     from agentcatalog.replay.checks import Check
@@ -243,7 +278,6 @@ def cmd_run(args: argparse.Namespace) -> int:
             route=args.route,
             confirm=args.yes,
             check=Check.model_validate_json(args.check) if args.check else None,
-            by_fresh_agent=args.fresh_agent,
         )
     except ValueError as exc:
         raise CliError(f"bad --inputs or --check: {exc}") from None
@@ -296,7 +330,7 @@ def cmd_e2e(args: argparse.Namespace) -> int:
 
 def cmd_replay_batch(args: argparse.Namespace) -> int:
     """Fresh agents re-run actions on a real account through the running app, then the evidence export."""
-    from agentcatalog.batch_replay import run_batches, run_scenarios, write_report, write_summary
+    from agentcatalog.batch_replay import run_batches, run_scenarios, write_report
 
     product = _store(args.product).dir.name
     ids = [i.strip() for i in args.ids.split(",") if i.strip()] if args.ids else None
@@ -309,13 +343,12 @@ def cmd_replay_batch(args: argparse.Namespace) -> int:
         raise CliError(f"batch replay stopped: {exc}") from None
     directory = get_settings().evidence_dir / product / "replay-batch"
     path = write_report(directory, report)
-    write_summary(directory)
 
     async def work(repo: CatalogRepository) -> int:
         await _export(repo, product, _store(product))
         return 0
 
-    asyncio.run(_with_repo(work))
+    asyncio.run(_with_repo(work))  # the export also writes the summary, from the catalog's new statuses
     print(f"report: {path} -> {report.counts()}, tokens {dict(report.usage)}")
     return 0
 
@@ -395,7 +428,6 @@ def main() -> None:
     rn.add_argument("--route", choices=["public", "private"], help="for `both` actions: API key or web app session")
     rn.add_argument("--yes", action="store_true", help="confirm an action that changes data")
     rn.add_argument("--check", help='JSON: {"action_id": ..., "inputs": {...}, "status": 404, "contains": [...]}')
-    rn.add_argument("--fresh-agent", action="store_true", help="mark the replay as done by a fresh agent")
     rn.add_argument("--show", action="store_true", help="print the redacted answer")
     rn.set_defaults(func=cmd_run)
 
@@ -420,6 +452,10 @@ def main() -> None:
     )
     rb.add_argument("--tag", help="test name prefix for --writes ({base}); give the same one to a cleanup file")
     rb.set_defaults(func=cmd_replay_batch)
+
+    rl = sub.add_parser("relink", help="check the public/private links again from the saved captures, then export")
+    rl.add_argument("--product")
+    rl.set_defaults(func=cmd_relink)
 
     dp = sub.add_parser("discover-private", help="find private actions in a HAR file from DevTools")
     dp.add_argument("har", help="HAR file (DevTools > Network > Save all as HAR)")

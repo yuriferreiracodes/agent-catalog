@@ -1,0 +1,53 @@
+{
+  "id": "20261220-061102.5fc387.companies_get_all_companies",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "companies_get_all_companies",
+  "action_name": "Get all Companies",
+  "visibility": "both",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/companies",
+  "by_fresh_agent": true,
+  "chat": "f5cb9eaadc59",
+  "started_at": "2026-12-20T06:11:02+00:00",
+  "duration_ms": 681,
+  "outcome": "http_error",
+  "message": "HTTP 400: page value should be greater than 0",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "filters[attributes.name]": "replaytest12200605x13",
+      "limit": 10,
+      "page": 0
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/companies?filters%5Battributes.name%5D=***&limit=10&page=0",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "page value should be greater than 0"
+        }
+      }
+    }
+  ]
+}

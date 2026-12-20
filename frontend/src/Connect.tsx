@@ -62,6 +62,23 @@ function ApiKeyForm({ option, status, onSaved }: { option: ApiAuthOption; status
 
   return (
     <form onSubmit={submit} className="stack">
+      <div className="small">
+        <p>
+          <strong>Which key:</strong> an API key for the product&apos;s public API, sent in the {option.location} <code>{option.name}</code>.
+          {option.description && <span className="muted"> The spec says: {option.description}</span>}
+        </p>
+        <p>
+          <strong>Where to get it:</strong>{' '}
+          {option.docs_url ? (
+            <a href={option.docs_url} target="_blank" rel="noreferrer">
+              the product&apos;s authentication docs
+            </a>
+          ) : (
+            'your account settings in the product (API keys).'
+          )}{' '}
+          <span className="muted">Paste it here, never in the chat: it is tested with one read-only call, then stored encrypted on the server.</span>
+        </p>
+      </div>
       <label className="field">
         {status.api_key ? 'Replace the API key' : 'API key'}
         <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Paste your API key" />
@@ -88,16 +105,6 @@ function ApiKeyForm({ option, status, onSaved }: { option: ApiAuthOption; status
           </dd>
           <dt>Test</dt>
           <dd>One read-only call from the catalog, before the key is saved.</dd>
-          {option.docs_url && (
-            <>
-              <dt>Docs</dt>
-              <dd>
-                <a href={option.docs_url} target="_blank" rel="noreferrer">
-                  How to get a key
-                </a>
-              </dd>
-            </>
-          )}
         </dl>
       </details>
     </form>
@@ -142,12 +149,14 @@ function BrowserLoginForm({ options, status, onSaved }: { options: AuthOptions; 
 
   useEffect(() => {
     // a window may already be open (page reloaded): show it again
-    void api<BrowserLoginStatus>(base).then((found) => {
-      if (found.state === 'starting' || found.state === 'waiting') {
-        setLogin(found)
-        poll()
-      }
-    })
+    void api<BrowserLoginStatus>(base)
+      .then((found) => {
+        if (found.state === 'starting' || found.state === 'waiting') {
+          setLogin(found)
+          poll()
+        }
+      })
+      .catch((e: unknown) => setError(errorText(e)))
     return stopPolling
   }, [base, poll])
 
@@ -164,7 +173,11 @@ function BrowserLoginForm({ options, status, onSaved }: { options: AuthOptions; 
 
   async function cancel() {
     stopPolling()
-    setLogin(await api<BrowserLoginStatus>(base, { method: 'DELETE' }))
+    try {
+      setLogin(await api<BrowserLoginStatus>(base, { method: 'DELETE' }))
+    } catch (e) {
+      setError(errorText(e))
+    }
   }
 
   if (!options.browser.login_url) return null

@@ -231,14 +231,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "process_getProcess"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getProcess"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220802.dbec77.process_get_process.json",
-    "verified_at": "2026-12-19T22:08:02+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034601.8ceaf7.process_get_process.json",
+    "verified_at": "2026-12-20T03:46:01+00:00",
     "note": "HTTP 200"
   }
 }

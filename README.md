@@ -16,17 +16,17 @@ docker compose up --build
 - UI: http://localhost:5173
 - API: http://localhost:8000 (health at `/api/health`, docs at `/docs`)
 
-On the first start the backend loads the committed Brevo catalog (400 actions), the captures, the replay records and the last verification, so every page has data at once. No account is needed to browse. To add your own account, use the **Connections** page.
+On the first start the backend loads the committed Brevo catalog (415 actions), the captures, the replay records and the last verification, so every page has data at once. No account is needed to browse. To add your own account, use the **Connections** page.
 
 ## Results (Brevo)
 
 | | |
 | --- | --- |
-| Catalog | **400 actions**: 304 `public` (documented API only), 20 `both` (documented, and the web app uses them too), 76 `private` (only in the signed-in web app) |
-| Public API coverage | **324/324** official operations, 100% exact, 0 mismatches, 0 missing, 0 duplicates ([report](catalog/brevo/verification/report.md)). Checked by an independent verifier, live in CI. |
+| Catalog | **415 actions**: 321 `public` (documented API only), 14 `both` (documented, and the web app uses the same action), 80 `private` (only in the signed-in web app) |
+| Public API coverage | **335/335** official operations (both Brevo specs together), 100% exact, 0 mismatches, 0 missing, 0 duplicates ([report](catalog/brevo/verification/report.md)). Checked by an independent verifier, live in CI. |
 | Private actions | found by an AI-guided explorer in the real web app (reads) and from HARs of changes made on purpose (writes), named and classified by an LLM, each with a redacted capture ([captures](evidence/brevo/captures)) |
 | Fresh agent | a new chat that knows only the catalog ran public and private actions over HTTP with my account. Every private endpoint refused the same call **without** the session (HTTP 401/403). [End-to-end report](evidence/brevo/e2e/report.md), [replays](evidence/brevo/replays). |
-| Replay | **123 of 195 read actions** passed, each run by a fresh agent: 62/67 private, 16/18 both, 45/110 public. The rest: 42 had no real id to use (the free account has no workflow, deal, campaign...) and 30 were refused by the product (mostly the free plan). **Writes**: 29 write actions checked in the product, each test item deleted and read back as gone (404). **Private writes: 4** (`update_utm_settings`, `update_contacts_by_bulk_action`, `create_view`, `delete_view_order`), each run by a fresh agent and checked by a read. [Summary](evidence/brevo/replay-batch/summary.md). |
+| Replay | Last full run on 2026-12-20 with `gpt-5.4-nano` (the default), on catalog v26. **128 of 206 read actions** passed: 66/75 private, 13/13 both, 49/118 public. Of the rest, 44 were not run (most often the free account has no such item, so no real id: no workflow, deal, campaign...) and 34 failed (mostly the free plan refuses the call). **Writes: 34 passed** (29 public, 1 both, 4 private), each checked by a read in the product (create → read the new id, delete → 404), and every test item was deleted. `deals_get_adeal` is `failed` only because of a cleanup check (404 after the test deal was deleted). With `gpt-5.4-nano`, `list_attribute_rules` needed a second try (the first time it sent a wrong `objectType`), and one write scenario (deal) stopped after the update, so the test deal was deleted by hand through the chat. Actions not run again keep their last run (some with `gpt-5.4`); each batch report names its model. A second write run ([brevo-writes-more.json](backend/scenarios/brevo-writes-more.json), 16 more scenarios for writes with no run) added `contacts_update_contact` and `domains_delete_domain`, and 5 `unverified` (HTTP 2xx, but nothing to read back: link/unlink, batch update, validate). Most of the rest are refused by the free plan or the account: consent groups off, custom roles only for enterprise, external feeds 403, senders need an authenticated domain (DMARC). Writes that send email or SMS, or need a paid plan, are not run on purpose (see Assumptions). 162 of the 415 actions passed with a fresh agent as last run. The numbers come from the catalog, the same as the UI: [summary](evidence/brevo/replay-batch/summary.md). |
 | Safety | writes need approval (agent, UI, API), exploration never sends a write, credentials only go to the product's own domain, no secrets or personal data in the repo |
 
 ## Other products
@@ -35,7 +35,7 @@ Discovery has no Brevo-only code. To check it, I ran public discovery on product
 
 - **Resend** (`https://resend.com`): the spec was found from the URL alone. **83 actions, 100% exact**, PASS.
 - **Twilio** (`https://www.twilio.com`): the site does not link its specs (they are on GitHub), so nothing was found from the URL alone. With the spec URL (Discovery > Advanced, `twilio_api_v2010.json`): **197 actions, 100% exact**, PASS.
-- **MailerLite** (`https://www.mailerlite.com`): the spec was found from the URL alone (`api.mailerlite.com/swagger.json`), but it is **Swagger 2.0**, and the extractor reads only OpenAPI 3.x: 0 actions. See Known gaps.
+- **MailerLite** (`https://www.mailerlite.com`): the spec was found from the URL alone (`api.mailerlite.com/swagger.json`). It is **Swagger 2.0**: it is read as OpenAPI 3.0, and the verifier reads the original 2.0 file with its own code. **6 actions, 100% exact**, PASS (run again on 2026-12-19).
 
 Only public discovery was run (private discovery needs an account). These catalogs are not committed. To run it: **Discovery > Start discovery** with the product URL, or `uv run agentcatalog discover <url>`.
 
@@ -44,17 +44,18 @@ Only public discovery was run (private discovery needs an account). These catalo
 After the Quickstart, open http://localhost:5173:
 
 1. **Overview** — catalog counts, public API coverage, the public / private / both split, and the private actions a fresh agent replayed (with evidence). **Verify now** downloads the official specs again.
-2. **Connections** — enter `https://www.brevo.com`. The app finds the login methods and connects a **browser session**: **Sign in in a window** opens the login page in a window inside the app; sign in as usual and the app keeps the session by itself (or paste one request as cURL). This works before any discovery.
+2. **Connections** — enter `https://www.brevo.com`. The app finds the login methods. **API key** (public actions): paste your Brevo key, or put `BREVO_API_KEY` in `.env` and click **Use the key from the server environment**; the page says which key and where to get it. **Browser session** (private actions): **Sign in in a window** opens the login page in a window inside the app; sign in as usual and the app keeps the session by itself (or paste one request as cURL). This works before any discovery.
 3. **Discovery** — **Start discovery** builds the public catalog from `https://www.brevo.com` with live progress (about a minute). **Private discovery > Explore with my session** runs the AI explorer; writes are held back, so your data does not change.
-4. **Action Catalog** — filter **Public / Private / Both**, open an action, **Run this action** (for example a private one like `get_account_permissions`).
+4. **Action Catalog** — filter **Public / Private / Both**, open an action, **Run action** (for example a private one like `get_account_permissions`).
 5. **Agent Chat > New chat** — *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*. The agent reads first, shows its plan, runs it after one **Approve**, and shows how each result was checked.
+6. **Replay the catalog on your account** (optional, costs LLM tokens) — `cd backend && uv run agentcatalog replay-batch`: fresh agents run every read action, and the Overview and Catalog then show your results. Writes and costs: see [Batch replay](#verifying-it-yourself).
 
 Or run the whole flow at once: `cd backend && uv run agentcatalog e2e --api http://localhost:8000` (add `--allow-writes --cleanup` for the Eduardo request).
 
 ## How it works
 
 1. **Public discovery** (`discover <url>`): finds the product's developer docs (common subdomains, homepage links, `llms.txt`), follows links to OpenAPI documents (including pages that index several specs), and turns every operation into an action with its full parameters, request schema and response schemas. Nothing is Brevo-specific.
-2. **Verification** (`verify`): downloads the official spec again with its own code and compares it with the catalog, action by action and schema by schema. The `$ref` walking is a separate code path from the extractor's, so an extraction bug shows up as a mismatch instead of being copied to both sides. Tests break the catalog on purpose (13 kinds of error) to prove the check fails when it should. CI runs it live on every PR. (Brevo publishes two OpenAPI files; the choice of which is the reference is explained in [ARCHITECTURE.md](docs/ARCHITECTURE.md#which-spec-is-the-reference).)
+2. **Verification** (`verify`): downloads the official spec again with its own code and compares it with the catalog, action by action and schema by schema. The `$ref` walking is a separate code path from the extractor's, so an extraction bug shows up as a mismatch instead of being copied to both sides. It also checks each action's server URL and request content type. Tests break the catalog on purpose (17 kinds of error, and 5 more on a Swagger 2.0 spec) and check that the report names the part that was broken. CI runs it live on every PR. Swagger 2.0 is read too (converted to 3.0 for extraction; the verifier reads the original). (Brevo publishes two OpenAPI files; the catalog holds both together, see [ARCHITECTURE.md](docs/ARCHITECTURE.md#which-spec-is-the-reference).)
 3. **Private discovery**: records the signed-in web app's own network calls and turns them into `private` actions (or marks public ones `both`), with a redacted capture for each.
 4. **Executor and replay**: runs any action over HTTP (httpx) with the connected account, checks the result in the product, and saves the evidence.
 5. **Chat agent**: a fresh agent that finds actions in the catalog, loads them as tools, runs reads, and asks before writes.
@@ -65,7 +66,7 @@ Everything can be done in the browser. A collapsible sidebar holds the pages; th
 
 | Page | What you can do |
 | --- | --- |
-| **Overview** | The review criteria on one page: catalog actions, public API coverage (324/324), private actions replayed by a fresh agent (with evidence), the public / private / both split, and the last verification. **Verify now** runs the verifier again. |
+| **Overview** | The review criteria on one page: catalog actions, public API coverage (335/335), private actions replayed by a fresh agent (with evidence), the public / private / both split, and the last verification. **Verify now** runs the verifier again. |
 | **Connections** | The product URL and the login methods found (API key, OAuth2, browser session). API key and session in separate panels: status, expiry, last test, masked hints only — never keys, cookies or tokens. Test, replace or disconnect. |
 | **Discovery** | Tabs for public (product URL; spec URL under Advanced) and private discovery (AI exploration and HAR import). Live progress (Server-Sent Events) with stages, elapsed time and actions found. |
 | **Action Catalog** | A table with search, Public / Private / Both, category, effect and replay filters. Click a row for a drawer with the call, schemas, auth, sources, the last run with its evidence, and **Run this action**. |
@@ -120,16 +121,18 @@ or `POST /api/catalogs/{product}/actions/{id}/run`.
 
 ## Chat agent
 
-**Agent Chat > New chat**. A new chat knows only the catalog — no discovery context, no memory of other chats. Its replays are marked `by_fresh_agent: true`.
+**Agent Chat > New chat**. A new chat knows only the catalog — no discovery context, no memory of other chats. Its replays are marked `by_fresh_agent: true` with the chat id; the server sets this only for runs from a chat (a client cannot), so a run from the CLI or the catalog page is never counted as a fresh agent. The open chat comes back after a page reload.
 
 - **Actions become tools as the chat goes on.** A catalog has hundreds of actions — too many tools for one call. The agent starts with `search_actions(query)` and `use_actions(ids)`; each action it loads becomes a real tool whose parameters are the action's input schema (up to 12 at a time).
-- **Reads run at once. Anything that changes data waits for the user** (**Approve and run** / **Decline**). The check is in code, not in the prompt.
+- **Reads run at once. Anything that changes data waits for the user** (**Approve and run** / **Decline**). The check is in code, not in the prompt. An approved plan runs each of its steps once: a step cannot run again without a new approval.
 - **Grounding** (`agent/grounding.py`): every id in a write must come from a result in the chat, and when the user names an item ("the Newsletter **list**"), the id must point to the item with that name — otherwise the call goes back to the model once. The plan is checked the same way before the user sees it. Not product-specific.
-- Model: `LLM_MODEL` (default `gpt-5.4`). Smaller models looped or missed easy facts in testing.
+- Models, one per job (each one chosen by a [model check](evidence/brevo/model-check/report.md)):
+  - **Chat agent and replay: `LLM_MODEL`**, default `gpt-5.4-nano` with reasoning `medium`. On 3 known questions: `gpt-5.4` 6/6, `gpt-5.4-nano` 6/6 at about 1/8 of the cost, `gpt-5.4-mini` 5/6, `gpt-5.4-mini` with reasoning `low` 4/6 (one wrong answer). Keep reasoning at `medium`. Older models (`gpt-4.1-mini`) missed easy facts.
+  - **Private discovery: `LLM_DISCOVERY_MODEL`**, default `gpt-5.4` (naming web app calls, dropping noise, public/private links, AI exploration). Naming the 114 saved captures again, `gpt-5.4-nano` dropped 59 of 93 endpoints as noise; `gpt-5.4` dropped 6 and kept 12 of 14 links. Discovery runs rarely, so the stronger model costs cents.
 
 Example (live): *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"* on an account with no "Newsletter" list. The agent reads the lists, the folders and the contact first. Then it shows **one plan**, with no question in text: create "Newsletter" in the existing folder, create Eduardo, add him to the list (or 2 steps, with the list given when it creates the contact). One **Approve** runs it, and each result is read back.
 
-- **5 of 5 live runs passed** (`gpt-5.4`, reasoning `medium`, 36–47 s per run), on a real account with the test contact and list deleted after each run. Checked in the product each time: one "Newsletter" list with 1 member, Eduardo exists, no new folder. These runs were by hand, not saved as evidence: see [PR #16](https://github.com/yuriferreiracodes/agent-catalog/pull/16).
+- **5 of 5 live runs passed** with `gpt-5.4` (reasoning `medium`, 36–47 s per run, before the default became `gpt-5.4-nano`), on a real account with the test contact and list deleted after each run. Checked in the product each time: one "Newsletter" list with 1 member, Eduardo exists, no new folder. These runs were by hand, not saved as evidence: see [PR #16](https://github.com/yuriferreiracodes/agent-catalog/pull/16).
 - `agentcatalog e2e --allow-writes --cleanup` runs the same request once and checks it outside the agent: [last report](evidence/brevo/e2e/report.md) (PASS).
 
 ## Catalog format
@@ -154,12 +157,25 @@ uv run agentcatalog e2e --api http://localhost:8000 --allow-writes --cleanup   #
 
 It checks that the connection works, that the public catalog still matches the official spec, that a fresh agent answers with public and then private actions (each private endpoint then refuses the same call without credentials), and — with writes — that Eduardo really exists and is in a list named "Newsletter", read back independently of the agent. Report: [evidence/brevo/e2e/report.md](evidence/brevo/e2e/report.md).
 
-**Batch replay** — measures how much of the catalog a fresh agent can really run, 10 read actions per new chat (writes always declined):
+**Batch replay** — measures how much of the catalog a fresh agent can really run, 10 read actions per new chat (writes always declined).
+
+Before you start: the app is running, and your account is connected on the **Connections** page (the API key for public actions, the browser session for private actions). Without them, actions come back `not connected`. The status in the catalog then shows *your* last run; until you run it, you see the runs that came with the repo.
 
 ```bash
 uv run agentcatalog replay-batch --limit 10          # a small run; the report shows the LLM token cost
-uv run agentcatalog replay-batch                     # all read actions (~15 min)
+uv run agentcatalog replay-batch                     # all read actions (~15 min, about US$ 0.45 with gpt-5.4-nano)
+uv run agentcatalog replay-batch --ids contacts_get_lists,get_utm_settings   # run some again
 ```
+
+Write scenarios **change your account**: each one creates a test item, changes it and deletes it (checked: the item reads back 404). None sends email or SMS. Run them only on a test account:
+
+```bash
+uv run agentcatalog replay-batch --writes scenarios/brevo-writes.json           # 9 public scenarios
+uv run agentcatalog replay-batch --writes scenarios/brevo-private-writes.json   # 3 private settings, put back after
+uv run agentcatalog replay-batch --writes scenarios/brevo-writes-more.json      # 16 more (many need a paid plan)
+```
+
+If a scenario stops before its delete, the report says `CHECK BY HAND` and gives the test name (it starts with `replaytest`).
 
 Each run writes one line per action (result, reason, evidence), and `summary.md` keeps the latest result per action: [evidence/brevo/replay-batch](evidence/brevo/replay-batch). When an action is not run, the agent's own reason is kept (for example "0 workflows, so no real workflowId"); it never invents an id.
 
@@ -192,16 +208,17 @@ npm ci
 npm run dev                                               # UI on :5173
 ```
 
-Other commands: `import`, `export`, `versions`, `diff OLD NEW`, `discover-private FILE.har`, `record`, `replay-batch`. Dev mode (code reload, no rebuild): `docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build`.
+Other commands: `import`, `export`, `versions`, `diff OLD NEW`, `discover-private FILE.har`, `record`, `replay-batch`, `relink` (check the public/private links again from the saved captures, no network). Dev mode (code reload, no rebuild): `docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build`.
 
 ## API
 
 | Method | Path | What it does |
 | --- | --- | --- |
 | `POST` | `/api/discoveries` | Start a public discovery. `{"product_url", "spec_urls": []}` (spec URL optional). |
+| `GET` | `/api/discoveries` | The last runs (the Discovery page shows the last one again after a reload). |
 | `GET` | `/api/discoveries/{id}` | One run: status, progress events, result. |
 | `GET` | `/api/catalogs` | Latest catalog version of each product. |
-| `GET` | `/api/catalogs/{product}/actions?visibility=&q=` | Search actions (filter and text search). |
+| `GET` | `/api/catalogs/{product}/actions?visibility=&q=&limit=&offset=` | Search actions (filter and text search), page by page. |
 | `GET` | `/api/catalogs/{product}/actions/{id}` | One full action with its schemas. |
 | `POST` | `/api/catalogs/{product}/verifications` | Compare a version with the official spec now. |
 | `GET` | `/api/connections/options?product_url=` | Login methods for a product. |
@@ -213,10 +230,22 @@ Other commands: `import`, `export`, `versions`, `diff OLD NEW`, `discover-privat
 | `POST` | `/api/catalogs/{product}/actions/{id}/run` | Run the action over HTTP, check it, save the replay. |
 | `POST` | `/api/chats` | A new chat (a fresh agent). `503` without an LLM key. |
 | `POST` | `/api/chats/{id}/messages` | Send a message; the agent works until it answers or needs approval. |
+| `GET` | `/api/chats/{id}` | One chat with its steps and pending approval. |
 | `POST` | `/api/chats/{id}/confirm` | Approve or decline the pending actions. |
+| `GET` | `/api/replays/{product}?action_id=&limit=&offset=` | Replay records (the evidence of each run), newest first, page by page. |
 | `GET` | `/api/health` | MongoDB and catalog status. |
 
 Full list and interactive docs: http://localhost:8000/docs. Discovery only calls public internet addresses; `localhost`, private networks and cloud metadata addresses are blocked.
+
+## Assumptions
+
+- **Free account.** I use a new free Brevo account, as the brief says. Some actions need a paid plan (sub-accounts, loyalty, SMS credits, WhatsApp). They are in the catalog, but they cannot pass a replay here.
+- **"Replayed" means a fresh agent.** An action counts only when a new chat, with only the catalog, runs it and the result is checked. A direct call does not count.
+- **No real messages.** The agent does not send emails, SMS or campaigns to real people in tests. Those actions are in the catalog, but not replayed.
+- **Test data is deleted.** Write tests make items with a test name and delete them after. I did not keep data only to make the numbers bigger.
+- **Both specs are the reference.** Brevo has two official specs. The catalog is the union, and each action is checked against the spec it came from.
+- **Private means the web app.** A private action is a call the signed-in web app makes that the public API does not have. If the public API does the same thing, it is `both`.
+- **One product at a time in the UI.** The backend and the CLI can hold more products.
 
 ## Known gaps and trade-offs
 
@@ -225,9 +254,12 @@ Full list and interactive docs: http://localhost:8000/docs. Discovery only calls
 - **Read-back checks** need REST-like paths (`POST /things` + `GET /things/{id}`); otherwise the caller gives its own check, or the result is `unverified`.
 - **Sessions** come from the sign-in window or a copied cURL and expire; apps that keep the token in browser storage (not cookies) need the HAR or the recorder. No automated login (2FA, captchas).
 - **Replay numbers depend on the account**: a new free account has no workflows, deals or campaigns, so many reads have no real id, and the free plan refuses more. I did not create data only to raise the number.
-- **LLM**: OpenAI only (`gpt-5.4` by default); without a key, exploration and naming fall back to rules and the chat agent is off.
+- **LLM**: OpenAI only (`gpt-5.4-nano` for the chat, `gpt-5.4` for private discovery); without a key, exploration and naming fall back to rules and the chat agent is off.
 - **One product at a time** in the UI (the backend and CLI are multi-product).
-- **Swagger / OpenAPI 2.0 is not read** (only 3.x): the spec is found, but no action is extracted (MailerLite, see [Other products](#other-products)). Products that only link their spec from GitHub need the spec URL.
+- **Products that only link their spec from GitHub** need the spec URL (Twilio, see [Other products](#other-products)).
+- **`get_organization_currency_2`** (the v2 billing endpoint) has no capture of its own: an id clash in private discovery gave it the capture of `get_organization_currency`. The clash is fixed in code; the action needs a new capture on the account.
+- **The spec can be incomplete**: `delete_crm_attributes_id` (`DELETE /crm/attributes/{id}`) also needs `?object_type=deal`, which the spec does not list, and the list of attributes gives no `id` (the `internalName` works). The catalog keeps the spec as it is, so a fresh agent cannot delete a deal attribute; the test attribute was deleted by hand with the extra parameter. Also, the app's read-back check for `POST /crm/attributes` picks a wrong read action, so that create shows `failed` though it worked.
+- **Personal data in evidence**: some replay records still hold the account owner's first and last name, and captures and replays hold the Brevo account id. No passwords, keys, cookies, emails or phone numbers. Not fixed yet.
 
 ## What I would do with more time
 
@@ -237,7 +269,6 @@ Full list and interactive docs: http://localhost:8000/docs. Discovery only calls
 - **More replay coverage**: create sample data first (a workflow, a deal, a draft) so the reads that need an id can run.
 - **More LLM providers** (the client is one small module) and the token cost of each chat in the UI.
 - **Several products in the UI** (the backend and CLI already handle more than one).
-- **Read Swagger 2.0**: convert it to OpenAPI 3.x before extraction, with the verifier still reading the original spec on its own.
 
 ## Configuration
 

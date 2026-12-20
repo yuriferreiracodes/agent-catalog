@@ -1,0 +1,2082 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-20T03:35:21+00:00",
+  "model": "openai:gpt-5.4-nano",
+  "redacted": true,
+  "counts": {
+    "passed": 114,
+    "failed": 26,
+    "not_run": 66
+  },
+  "extra_runs": 31,
+  "usage": {
+    "calls": 268,
+    "input_tokens": 5018147,
+    "cached_input_tokens": 3846144,
+    "output_tokens": 95882,
+    "reasoning_tokens": 75124
+  },
+  "results": [
+    {
+      "action_id": "account_get_account",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033546.b2ce42.account_get_account.json",
+      "chat": "aa5f5c4c",
+      "effect": "read"
+    },
+    {
+      "action_id": "account_get_account_activity",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400: Upgrade to Enterprise plan to access this API.",
+      "evidence": "replays/20261220-033548.7d14e6.account_get_account_activity.json",
+      "chat": "aa5f5c4c",
+      "effect": "read"
+    },
+    {
+      "action_id": "automation_get_workflow",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "skipped (automation_list_workflows returned total_workflows_count=0, so no workflowId)",
+      "evidence": "",
+      "chat": "aa5f5c4c",
+      "effect": "read"
+    },
+    {
+      "action_id": "automation_get_workflow_metrics",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "skipped (no workflowId available; automation_list_workflows returned empty)",
+      "evidence": "",
+      "chat": "aa5f5c4c",
+      "effect": "read"
+    },
+    {
+      "action_id": "automation_list_workflows",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033549.5a7fb4.automation_list_workflows.json",
+      "chat": "aa5f5c4c",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_active_balances_api",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "skipped (program_get_lplist returned items=[], so no loyalty program pid to provide required pid/contactId/balanceDefinitionId)",
+      "evidence": "",
+      "chat": "aa5f5c4c",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_balance_definition",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "skipped (no pid available; program_get_lplist returned empty)",
+      "evidence": "",
+      "chat": "aa5f5c4c",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_balance_definition_list",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "skipped (no pid available; program_get_lplist returned empty)",
+      "evidence": "",
+      "chat": "aa5f5c4c",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_balance_limit",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "skipped (no pid/bdid/blid available; program_get_lplist returned empty)",
+      "evidence": "",
+      "chat": "aa5f5c4c",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_contact_balances",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "skipped (no pid available; program_get_lplist returned empty)",
+      "evidence": "",
+      "chat": "aa5f5c4c",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_subscription_balances",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no loyalty programs found (pid missing; program_get_lplist and get_loyalty_programs returned items=[])",
+      "evidence": "",
+      "chat": "e0487988",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_transaction_history_api",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no loyalty programs found (pid missing; program_get_lplist and get_loyalty_programs returned items=[])",
+      "evidence": "",
+      "chat": "e0487988",
+      "effect": "read"
+    },
+    {
+      "action_id": "branding_get_brand",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033626.b5674a.branding_get_brand.json",
+      "chat": "e0487988",
+      "effect": "read"
+    },
+    {
+      "action_id": "branding_get_social_icons",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033626.52679b.branding_get_social_icons.json",
+      "chat": "e0487988",
+      "effect": "read"
+    },
+    {
+      "action_id": "companies_get_acompany",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no companies found (companies_get_all_companies returned items=[])",
+      "evidence": "",
+      "chat": "e0487988",
+      "effect": "read"
+    },
+    {
+      "action_id": "companies_get_all_companies",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033634.c979c5.companies_get_all_companies.json",
+      "chat": "e0487988",
+      "effect": "read"
+    },
+    {
+      "action_id": "companies_get_company_attributes",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033629.f36e18.companies_get_company_attributes.json",
+      "chat": "e0487988",
+      "effect": "read"
+    },
+    {
+      "action_id": "consent_groups_get_consent_group",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "consent groups not enabled (consent_groups_get_consent_groups returned 403 CONSENT_GROUP_NOT_ENABLED)",
+      "evidence": "",
+      "chat": "e0487988",
+      "effect": "read"
+    },
+    {
+      "action_id": "consent_groups_get_consent_groups",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-033629.7b1031.consent_groups_get_consent_groups.json",
+      "chat": "e0487988",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_attributes",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033627.cecac8.contacts_get_attributes.json",
+      "chat": "e0487988",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_contact_info",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033716.37c372.contacts_get_contact_info.json",
+      "chat": "4f961abb",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_contact_stats",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033718.0662f3.contacts_get_contact_stats.json",
+      "chat": "4f961abb",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_contacts",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033714.809a3f.contacts_get_contacts.json",
+      "chat": "4f961abb",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_contacts_from_list",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033720.2e35bc.contacts_get_contacts_from_list.json",
+      "chat": "4f961abb",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_folder",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033707.c093a4.contacts_get_folder.json",
+      "chat": "4f961abb",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_folder_lists",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033709.3c97a2.contacts_get_folder_lists.json",
+      "chat": "4f961abb",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_folders",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033704.db236b.contacts_get_folders.json",
+      "chat": "4f961abb",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_list",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033712.bed37d.contacts_get_list.json",
+      "chat": "4f961abb",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_lists",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033710.9bd010.contacts_get_lists.json",
+      "chat": "4f961abb",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_segments",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033722.6372d1.contacts_get_segments.json",
+      "chat": "4f961abb",
+      "effect": "read"
+    },
+    {
+      "action_id": "conversations_get_amessage",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "couldn’t get any real message id (list_agent_chats returned chats: []).",
+      "evidence": "",
+      "chat": "181b0e65",
+      "effect": "read"
+    },
+    {
+      "action_id": "conversations_get_an_automated_message",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "couldn’t get any real automated message id (list_agent_chats returned chats: []).",
+      "evidence": "",
+      "chat": "181b0e65",
+      "effect": "read"
+    },
+    {
+      "action_id": "coupons_get_coupon_collection",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "couldn’t get any real collection UUID (coupons_get_coupon_collections failed with HTTP 403 auth_failed).",
+      "evidence": "",
+      "chat": "181b0e65",
+      "effect": "read"
+    },
+    {
+      "action_id": "coupons_get_coupon_collections",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-033742.fd9c59.coupons_get_coupon_collections.json",
+      "chat": "181b0e65",
+      "effect": "read"
+    },
+    {
+      "action_id": "custom_objects_get_associated_records",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "couldn’t get any source custom-object record id (custom_objects_getrecords returned count: 0).",
+      "evidence": "",
+      "chat": "181b0e65",
+      "effect": "read"
+    },
+    {
+      "action_id": "custom_objects_getrecords",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033752.3f813b.custom_objects_getrecords.json",
+      "chat": "181b0e65",
+      "effect": "read"
+    },
+    {
+      "action_id": "deals_get_adeal",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "couldn’t get any real deal id (deals_get_all_deals returned total: 0).",
+      "evidence": "",
+      "chat": "181b0e65",
+      "effect": "read"
+    },
+    {
+      "action_id": "deals_get_all_deals",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033744.0605c0.deals_get_all_deals.json",
+      "chat": "181b0e65",
+      "effect": "read"
+    },
+    {
+      "action_id": "deals_get_all_pipelines",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033746.a0b91d.deals_get_all_pipelines.json",
+      "chat": "181b0e65",
+      "effect": "read"
+    },
+    {
+      "action_id": "deals_get_apipeline",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033748.b43441.deals_get_apipeline.json",
+      "chat": "181b0e65",
+      "effect": "read"
+    },
+    {
+      "action_id": "deals_get_deal_attributes",
+      "visibility": "both",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "42c6e7b4",
+      "effect": "read"
+    },
+    {
+      "action_id": "deals_get_pipeline_stages",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033830.116a43.deals_get_pipeline_stages.json",
+      "chat": "42c6e7b4",
+      "effect": "read"
+    },
+    {
+      "action_id": "domains_get_domain_configuration",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "42c6e7b4",
+      "effect": "read"
+    },
+    {
+      "action_id": "domains_get_domains",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033818.9512b4.domains_get_domains.json",
+      "chat": "42c6e7b4",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_attributed_product_sales_for_asingle_brevo_campaign_or_workflow",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "42c6e7b4",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_attribution_metrics_for_one_or_more_brevo_campaigns_or_workflows",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "42c6e7b4",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_categories",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-033827.7cd1bf.ecommerce_get_categories.json",
+      "chat": "42c6e7b4",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_category_info",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "42c6e7b4",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_detailed_attribution_metrics_for_asingle_brevo_campaign_or_workflow",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "42c6e7b4",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_orders",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-033833.34fcf7.ecommerce_get_orders.json",
+      "chat": "42c6e7b4",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_product_info",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no productId available because ecommerce_get_products failed (403: eCommerce not activated)",
+      "evidence": "",
+      "chat": "931a476c",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_products",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-033927.11f6ea.ecommerce_get_products.json",
+      "chat": "931a476c",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_the_iso4217_compliant_display_currency_code_for_your_brevo_account",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-033926.40e112.ecommerce_get_the_iso4217_compliant_display_currency_code_for_your_brevo_account.json",
+      "chat": "931a476c",
+      "effect": "read"
+    },
+    {
+      "action_id": "ecommerce_get_wishlists",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-033942.00f396.ecommerce_get_wishlists.json",
+      "chat": "931a476c",
+      "effect": "read"
+    },
+    {
+      "action_id": "email_campaigns_get_ab_test_campaign_result",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no campaignId available (listing returned campaigns: [])",
+      "evidence": "",
+      "chat": "931a476c",
+      "effect": "read"
+    },
+    {
+      "action_id": "email_campaigns_get_email_campaign",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no campaignId available (listing returned campaigns: [])",
+      "evidence": "",
+      "chat": "931a476c",
+      "effect": "read"
+    },
+    {
+      "action_id": "email_campaigns_get_email_campaigns",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033935.8f6e43.email_campaigns_get_email_campaigns.json",
+      "chat": "931a476c",
+      "effect": "read"
+    },
+    {
+      "action_id": "email_campaigns_get_shared_template_url",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no campaignId available (listing returned campaigns: [])",
+      "evidence": "",
+      "chat": "931a476c",
+      "effect": "read"
+    },
+    {
+      "action_id": "event_get_events",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-033928.3aa98f.event_get_events.json",
+      "chat": "931a476c",
+      "effect": "read"
+    },
+    {
+      "action_id": "external_feeds_get_all_external_feeds",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-033928.9f8098.external_feeds_get_all_external_feeds.json",
+      "chat": "931a476c",
+      "effect": "read"
+    },
+    {
+      "action_id": "external_feeds_get_external_feed_by_uuid",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no feed UUID available (listing external feeds failed with HTTP 403: Enterprise-only feature)",
+      "evidence": "",
+      "chat": "2fb504f6",
+      "effect": "read"
+    },
+    {
+      "action_id": "files_download_afile",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no file id available (files_get_all_files returned empty list)",
+      "evidence": "",
+      "chat": "2fb504f6",
+      "effect": "read"
+    },
+    {
+      "action_id": "files_get_all_files",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034013.d52e87.files_get_all_files.json",
+      "chat": "2fb504f6",
+      "effect": "read"
+    },
+    {
+      "action_id": "files_get_file_details",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no file id available (files_get_all_files returned empty list)",
+      "evidence": "",
+      "chat": "2fb504f6",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_account_analytics_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034019.dc7041.get_account_analytics_info.json",
+      "chat": "2fb504f6",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_account_apps_information",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034020.93a07b.get_account_apps_information.json",
+      "chat": "2fb504f6",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_account_details",
+      "visibility": "private",
+      "status": "failed",
+      "route": "private",
+      "message": "HTTP 404",
+      "evidence": "replays/20261220-034021.435238.get_account_details.json",
+      "chat": "2fb504f6",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_account_files",
+      "visibility": "private",
+      "status": "failed",
+      "route": "private",
+      "message": "HTTP 404",
+      "evidence": "replays/20261220-034022.2966f5.get_account_files.json",
+      "chat": "2fb504f6",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_account_information",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034022.9724db.get_account_information.json",
+      "chat": "2fb504f6",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_account_permissions",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034023.148c1f.get_account_permissions.json",
+      "chat": "2fb504f6",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_account_settings_account_management_backend",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034044.deb974.get_account_settings_account_management_backend.json",
+      "chat": "59cdc7ca",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_agent_organization",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034044.a03338.get_agent_organization.json",
+      "chat": "59cdc7ca",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_ai_assistant_organization_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034045.788cf2.get_ai_assistant_organization_info.json",
+      "chat": "59cdc7ca",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_auth_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034046.92e0c4.get_auth_info.json",
+      "chat": "59cdc7ca",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_automation_catalog",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034047.001e09.get_automation_catalog.json",
+      "chat": "59cdc7ca",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_automation_step_schema",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034053.e8d057.get_automation_step_schema.json",
+      "chat": "59cdc7ca",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_categories",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034047.89b050.get_categories.json",
+      "chat": "59cdc7ca",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_client_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034041.c48df5.get_client_info.json",
+      "chat": "59cdc7ca",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_consent_groups_status",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034048.75b535.get_consent_groups_status.json",
+      "chat": "59cdc7ca",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_contact_association_paths",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034049.b34943.get_contact_association_paths.json",
+      "chat": "59cdc7ca",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_contacts_settings",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034106.b25531.get_contacts_settings.json",
+      "chat": "0f1b4c7a",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_conversion_goals_config",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034122.853ef9.get_conversion_goals_config.json",
+      "chat": "0f1b4c7a",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_credit_and_plan_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034133.dfc25d.get_credit_and_plan_info.json",
+      "chat": "0f1b4c7a",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_crm_account_settings",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034123.b77ee5.get_crm_account_settings.json",
+      "chat": "0f1b4c7a",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_custom_objects_plan",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034124.3ed210.get_custom_objects_plan.json",
+      "chat": "0f1b4c7a",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_custom_objects_schema",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034125.9890de.get_custom_objects_schema.json",
+      "chat": "0f1b4c7a",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_ecommerce_onboarding_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034126.990b68.get_ecommerce_onboarding_info.json",
+      "chat": "0f1b4c7a",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_email_campaign_config",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034126.4ed187.get_email_campaign_config.json",
+      "chat": "0f1b4c7a",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_expert_users",
+      "visibility": "private",
+      "status": "failed",
+      "route": "private",
+      "message": "the product refused the credential (HTTP 401): check that it is valid and not expired",
+      "evidence": "replays/20261220-034127.17749b.get_expert_users.json",
+      "chat": "0f1b4c7a",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_folder_details",
+      "visibility": "private",
+      "status": "failed",
+      "route": "private",
+      "message": "HTTP 400: invalid service: contacts",
+      "evidence": "replays/20261220-034135.612013.get_folder_details.json",
+      "chat": "0f1b4c7a",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_forms",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034200.c3dab7.get_forms.json",
+      "chat": "a55723f1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_forms_account_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034201.215e83.get_forms_account_info.json",
+      "chat": "a55723f1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_invitation_limit",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034202.a2f169.get_invitation_limit.json",
+      "chat": "a55723f1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_loyalty_programs",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034203.24c28f.get_loyalty_programs.json",
+      "chat": "a55723f1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_organization_config",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034206.1cce21.get_organization_config.json",
+      "chat": "a55723f1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_organization_currency",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034206.4e3cf0.get_organization_currency.json",
+      "chat": "a55723f1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_organization_currency_2",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034207.5923ed.get_organization_currency_2.json",
+      "chat": "a55723f1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_organization_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034208.77a120.get_organization_info.json",
+      "chat": "a55723f1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_paginated_segment_count",
+      "visibility": "private",
+      "status": "not_run",
+      "route": "",
+      "message": "invalid_input; “request body type text/plain is not supported yet”",
+      "evidence": "",
+      "chat": "a55723f1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_plan_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034209.a89af5.get_plan_info.json",
+      "chat": "a55723f1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_plan_manager_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034235.1c00b6.get_plan_manager_info.json",
+      "chat": "6fa9e272",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_profile_information",
+      "visibility": "private",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "6fa9e272",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_segment_count",
+      "visibility": "private",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "6fa9e272",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_segment_properties",
+      "visibility": "private",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "6fa9e272",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_segment_settings",
+      "visibility": "private",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "6fa9e272",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_sender_validation_status",
+      "visibility": "private",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "6fa9e272",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_sms_client_status",
+      "visibility": "private",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "6fa9e272",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_smstemplates",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034304.bd044f.get_smstemplates.json",
+      "chat": "6fa9e272",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_smtp_credentials",
+      "visibility": "private",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "6fa9e272",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_smtp_keys",
+      "visibility": "private",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "6fa9e272",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_ticketing_user_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034350.61b446.get_ticketing_user_info.json",
+      "chat": "cf7ee8d0",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_two_factor_authentication_setup",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034351.bb6698.get_two_factor_authentication_setup.json",
+      "chat": "cf7ee8d0",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_unified_segment_events",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034352.f87019.get_unified_segment_events.json",
+      "chat": "cf7ee8d0",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_user_info_transactional_app_backend",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034352.25d646.get_user_info_transactional_app_backend.json",
+      "chat": "cf7ee8d0",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_user_permissions",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034353.3a6727.get_user_permissions.json",
+      "chat": "cf7ee8d0",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_user_privileges",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034354.53ddea.get_user_privileges.json",
+      "chat": "cf7ee8d0",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_utm_settings",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034355.76d8d3.get_utm_settings.json",
+      "chat": "cf7ee8d0",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_validation_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034355.2aecb8.get_validation_info.json",
+      "chat": "cf7ee8d0",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_whatsapp_account_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034356.d33f8c.get_whatsapp_account_info.json",
+      "chat": "cf7ee8d0",
+      "effect": "read"
+    },
+    {
+      "action_id": "inbound_parsing_get_inbound_email_attachment",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "required downloadToken could not be obtained because inbound_parsing_get_inbound_email_events returned events: [].",
+      "evidence": "",
+      "chat": "cf7ee8d0",
+      "effect": "read"
+    },
+    {
+      "action_id": "inbound_parsing_get_inbound_email_events",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034413.1b0e82.inbound_parsing_get_inbound_email_events.json",
+      "chat": "8db797b6",
+      "effect": "read"
+    },
+    {
+      "action_id": "inbound_parsing_get_inbound_email_events_by_uuid",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "Could not find a real uuid because inbound_parsing_get_inbound_email_events returned an empty list.",
+      "evidence": "",
+      "chat": "8db797b6",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_active_senders",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034416.eb6d8f.list_active_senders.json",
+      "chat": "8db797b6",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_agent_chats",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034418.897826.list_agent_chats.json",
+      "chat": "8db797b6",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_ai_agents_settings",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034419.abffea.list_ai_agents_settings.json",
+      "chat": "8db797b6",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_all_contact_owners",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034420.de1926.list_all_contact_owners.json",
+      "chat": "8db797b6",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_attribute_group_views",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034422.3b7566.list_attribute_group_views.json",
+      "chat": "8db797b6",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_attribute_rules",
+      "visibility": "private",
+      "status": "failed",
+      "route": "private",
+      "message": "HTTP 400: get request data: object type is not valid",
+      "evidence": "replays/20261220-034423.ebd352.list_attribute_rules.json",
+      "chat": "8db797b6",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_contact_attributes_contacts_api_v2",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034425.ab8534.list_contact_attributes_contacts_api_v2.json",
+      "chat": "8db797b6",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_contact_folders",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034427.7f6625.list_contact_folders.json",
+      "chat": "8db797b6",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_contact_settings_attributes",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034443.9fb4fd.list_contact_settings_attributes.json",
+      "chat": "58787892",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_crm_accounts",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034444.93ba56.list_crm_accounts.json",
+      "chat": "58787892",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_crm_attributes",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034445.d5f1f2.list_crm_attributes.json",
+      "chat": "58787892",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_email_templates",
+      "visibility": "private",
+      "status": "failed",
+      "route": "private",
+      "message": "HTTP 424: do request with json response: {\"error\":\"parse request: invalid thumblink value: only 'true' is allowed\"}\n",
+      "evidence": "replays/20261220-034445.1929a3.list_email_templates.json",
+      "chat": "58787892",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_event_dates",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034446.46a952.list_event_dates.json",
+      "chat": "58787892",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_events",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034447.e50d30.list_events.json",
+      "chat": "58787892",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_hidden_views",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034448.15ea63.list_hidden_views.json",
+      "chat": "58787892",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_lists_and_segments",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034448.54776a.list_lists_and_segments.json",
+      "chat": "58787892",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_pipeline_templates",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034449.44df53.list_pipeline_templates.json",
+      "chat": "58787892",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_profile_forms",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034450.0beeea.list_profile_forms.json",
+      "chat": "58787892",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_segments",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034516.512772.list_segments.json",
+      "chat": "ed99ee9a",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_tags",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034517.15fcb2.list_tags.json",
+      "chat": "ed99ee9a",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_visible_views",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034519.7187cf.list_visible_views.json",
+      "chat": "ed99ee9a",
+      "effect": "read"
+    },
+    {
+      "action_id": "log_email_activity",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 201",
+      "evidence": "replays/20261220-034521.6af5ec.log_email_activity.json",
+      "chat": "ed99ee9a",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_agroup_details",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "ed99ee9a",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_corporate_invited_users_list",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-034528.bbd70f.master_account_get_corporate_invited_users_list.json",
+      "chat": "ed99ee9a",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_corporate_user_permission",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "ed99ee9a",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_sub_account_api_key",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "ed99ee9a",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_sub_account_details",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "ed99ee9a",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_sub_account_groups",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-034523.3ea5b9.master_account_get_sub_account_groups.json",
+      "chat": "ed99ee9a",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_the_details_of_requested_master_account",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-034552.b50171.master_account_get_the_details_of_requested_master_account.json",
+      "chat": "51299a9e",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_get_the_list_of_all_the_sub_accounts_of_the_master_account",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-034554.3527ab.master_account_get_the_list_of_all_the_sub_accounts_of_the_master_account.json",
+      "chat": "51299a9e",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_list_of_all_ips",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-034556.739e99.master_account_list_of_all_ips.json",
+      "chat": "51299a9e",
+      "effect": "read"
+    },
+    {
+      "action_id": "master_account_list_sub_account_api_keys",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "dependency missing: subAccountId couldn’t be retrieved (corporate 403)",
+      "evidence": "",
+      "chat": "51299a9e",
+      "effect": "read"
+    },
+    {
+      "action_id": "notes_get_all_notes",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034557.360e3c.notes_get_all_notes.json",
+      "chat": "51299a9e",
+      "effect": "read"
+    },
+    {
+      "action_id": "notes_get_anote",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "dependency missing: notes_get_all_notes returned no note IDs",
+      "evidence": "",
+      "chat": "51299a9e",
+      "effect": "read"
+    },
+    {
+      "action_id": "payments_get_payment_request",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "dependency missing: there’s no “list payment requests” action available to obtain a real payment request id",
+      "evidence": "",
+      "chat": "51299a9e",
+      "effect": "read"
+    },
+    {
+      "action_id": "process_get_process",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034601.8ceaf7.process_get_process.json",
+      "chat": "51299a9e",
+      "effect": "read"
+    },
+    {
+      "action_id": "process_get_processes",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034559.86a2db.process_get_processes.json",
+      "chat": "51299a9e",
+      "effect": "read"
+    },
+    {
+      "action_id": "program_get_loyalty_program_info",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "dependency missing: program_get_lplist returned no loyalty program items (no pid to use)",
+      "evidence": "",
+      "chat": "51299a9e",
+      "effect": "read"
+    },
+    {
+      "action_id": "program_get_lplist",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034626.92351c.program_get_lplist.json",
+      "chat": "dc63f6b3",
+      "effect": "read"
+    },
+    {
+      "action_id": "program_get_parameter_subscription_info",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "dc63f6b3",
+      "effect": "read"
+    },
+    {
+      "action_id": "reward_get_code_count",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "dc63f6b3",
+      "effect": "read"
+    },
+    {
+      "action_id": "reward_get_reward_information",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "dc63f6b3",
+      "effect": "read"
+    },
+    {
+      "action_id": "reward_get_reward_page_api",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "dc63f6b3",
+      "effect": "read"
+    },
+    {
+      "action_id": "reward_get_voucher_for_acontact",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "dc63f6b3",
+      "effect": "read"
+    },
+    {
+      "action_id": "search_segment_query_results",
+      "visibility": "private",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "dc63f6b3",
+      "effect": "read"
+    },
+    {
+      "action_id": "segments_get_segment",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "dc63f6b3",
+      "effect": "read"
+    },
+    {
+      "action_id": "segments_list_segment_folders",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034630.13b020.segments_list_segment_folders.json",
+      "chat": "dc63f6b3",
+      "effect": "read"
+    },
+    {
+      "action_id": "segments_list_segments",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034628.5f6a27.segments_list_segments.json",
+      "chat": "dc63f6b3",
+      "effect": "read"
+    },
+    {
+      "action_id": "senders_get_ips",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034653.5d09ee.senders_get_ips.json",
+      "chat": "27ddc66b",
+      "effect": "read"
+    },
+    {
+      "action_id": "senders_get_ips_from_sender",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034657.577513.senders_get_ips_from_sender.json",
+      "chat": "27ddc66b",
+      "effect": "read"
+    },
+    {
+      "action_id": "senders_get_senders",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034655.a57d5d.senders_get_senders.json",
+      "chat": "27ddc66b",
+      "effect": "read"
+    },
+    {
+      "action_id": "sms_campaigns_get_sms_campaign",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "sms_campaigns_get_sms_campaigns returned no campaign IDs to use",
+      "evidence": "",
+      "chat": "27ddc66b",
+      "effect": "read"
+    },
+    {
+      "action_id": "sms_campaigns_get_sms_campaigns",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034658.432e41.sms_campaigns_get_sms_campaigns.json",
+      "chat": "27ddc66b",
+      "effect": "read"
+    },
+    {
+      "action_id": "tasks_get_all_task_types",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034701.3cbece.tasks_get_all_task_types.json",
+      "chat": "27ddc66b",
+      "effect": "read"
+    },
+    {
+      "action_id": "tasks_get_all_tasks",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034702.0f600a.tasks_get_all_tasks.json",
+      "chat": "27ddc66b",
+      "effect": "read"
+    },
+    {
+      "action_id": "tasks_get_atask",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "tasks_get_all_tasks returned no task IDs to use",
+      "evidence": "",
+      "chat": "27ddc66b",
+      "effect": "read"
+    },
+    {
+      "action_id": "tier_get_list_of_tier_groups",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "program_get_lplist returned no loyalty programs (no pid available)",
+      "evidence": "",
+      "chat": "27ddc66b",
+      "effect": "read"
+    },
+    {
+      "action_id": "tier_get_loyalty_program_tier",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "program_get_lplist returned no loyalty programs (no pid available)",
+      "evidence": "",
+      "chat": "27ddc66b",
+      "effect": "read"
+    },
+    {
+      "action_id": "tier_get_tier_group",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no loyalty programs found (program_get_lplist returned empty), so pid/gid for tier group couldn’t be obtained",
+      "evidence": "",
+      "chat": "8e60ecb8",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_aggregated_smtp_report",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034733.47729e.transactional_emails_get_aggregated_smtp_report.json",
+      "chat": "8e60ecb8",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_blocked_domains",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034733.3ca184.transactional_emails_get_blocked_domains.json",
+      "chat": "8e60ecb8",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_email_event_report",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034734.3c178e.transactional_emails_get_email_event_report.json",
+      "chat": "8e60ecb8",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_scheduled_email_by_id",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "couldn’t find any scheduled/sent transactional email IDs (no messageId/uuid available to use as identifier)",
+      "evidence": "",
+      "chat": "8e60ecb8",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_smtp_report",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034735.d177f7.transactional_emails_get_smtp_report.json",
+      "chat": "8e60ecb8",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_smtp_template",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034753.1e0217.transactional_emails_get_smtp_template.json",
+      "chat": "8e60ecb8",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_smtp_templates",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034736.2cc95e.transactional_emails_get_smtp_templates.json",
+      "chat": "8e60ecb8",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_transac_blocked_contacts",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034736.c3bb7c.transactional_emails_get_transac_blocked_contacts.json",
+      "chat": "8e60ecb8",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_transac_email_content",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "couldn’t obtain a real transactional email uuid/messageId to query (transac emails list returned empty for available filters)",
+      "evidence": "",
+      "chat": "8e60ecb8",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_transac_emails_list",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034827.866ada.transactional_emails_get_transac_emails_list.json",
+      "chat": "e3f830d4",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_sms_get_sms_events",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034817.d8cd28.transactional_sms_get_sms_events.json",
+      "chat": "e3f830d4",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_sms_get_transac_aggregated_sms_report",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034818.8e35be.transactional_sms_get_transac_aggregated_sms_report.json",
+      "chat": "e3f830d4",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_sms_get_transac_sms_report",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034819.78d944.transactional_sms_get_transac_sms_report.json",
+      "chat": "e3f830d4",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_whats_app_get_whatsapp_event_report",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034819.b5fdd1.transactional_whats_app_get_whatsapp_event_report.json",
+      "chat": "e3f830d4",
+      "effect": "read"
+    },
+    {
+      "action_id": "user_get_custom_role",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "Could not run because user_get_custom_roles is forbidden (enterprise-only), so no real roleId could be obtained.",
+      "evidence": "",
+      "chat": "e3f830d4",
+      "effect": "read"
+    },
+    {
+      "action_id": "user_get_custom_roles",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-034820.b6e043.user_get_custom_roles.json",
+      "chat": "e3f830d4",
+      "effect": "read"
+    },
+    {
+      "action_id": "user_get_invited_users_list",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-034821.1ea7fb.user_get_invited_users_list.json",
+      "chat": "e3f830d4",
+      "effect": "read"
+    },
+    {
+      "action_id": "user_get_user_permission",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400",
+      "evidence": "replays/20261220-034836.4fcd55.user_get_user_permission.json",
+      "chat": "e3f830d4",
+      "effect": "read"
+    },
+    {
+      "action_id": "wallet_get_wallet_pass_install_url",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "Could not run because no “list wallet passes / get passId” action existed to obtain a real passId (required by the endpoint).",
+      "evidence": "",
+      "chat": "e3f830d4",
+      "effect": "read"
+    },
+    {
+      "action_id": "webhooks_get_webhook",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "9205edf8",
+      "effect": "read"
+    },
+    {
+      "action_id": "webhooks_get_webhooks",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400: Webhook record does not exist",
+      "evidence": "replays/20261220-034850.ee2b7e.webhooks_get_webhooks.json",
+      "chat": "9205edf8",
+      "effect": "read"
+    },
+    {
+      "action_id": "whats_app_campaigns_get_whats_app_campaign",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "the agent did not run it",
+      "evidence": "",
+      "chat": "9205edf8",
+      "effect": "read"
+    },
+    {
+      "action_id": "whats_app_campaigns_get_whats_app_campaigns",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-034851.2d7d1e.whats_app_campaigns_get_whats_app_campaigns.json",
+      "chat": "9205edf8",
+      "effect": "read"
+    },
+    {
+      "action_id": "whats_app_campaigns_get_whats_app_config",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-034851.61d61e.whats_app_campaigns_get_whats_app_config.json",
+      "chat": "9205edf8",
+      "effect": "read"
+    },
+    {
+      "action_id": "whats_app_campaigns_get_whats_app_templates",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-034852.82e989.whats_app_campaigns_get_whats_app_templates.json",
+      "chat": "9205edf8",
+      "effect": "read"
+    }
+  ],
+  "scenarios": []
+}

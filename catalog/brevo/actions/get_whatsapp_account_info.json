@@ -1,0 +1,156 @@
+{
+  "id": "get_whatsapp_account_info",
+  "name": "Get whatsapp account info (web app)",
+  "description": "Web app call GET /whatsapp-campaign/api/client/info, seen while using the app (rebuilt from its capture).",
+  "category": "whatsAppCampaigns",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://whatsapp-api.brevo.com",
+  "path": "/whatsapp-campaign/api/client/info",
+  "auth": [
+    "session"
+  ],
+  "parameters": [],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "account_id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "auth_token": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "activated_applications": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "feature_toggle": {
+              "type": "object",
+              "properties": {
+                "dedup-customization-enabled": {
+                  "type": "boolean"
+                },
+                "whatsapp-editor-ai": {
+                  "type": "boolean"
+                },
+                "whatsapp-feeds-product-block": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "dedup-customization-enabled",
+                "whatsapp-editor-ai",
+                "whatsapp-feeds-product-block"
+              ]
+            },
+            "free_messages": {
+              "type": "string"
+            },
+            "time_zone": {
+              "type": "string"
+            },
+            "time_format": {
+              "type": "string"
+            },
+            "email_account_invalidated": {
+              "type": "boolean"
+            },
+            "privileges": {
+              "type": "object",
+              "properties": {
+                "template_crud": {
+                  "type": "boolean"
+                },
+                "template_send": {
+                  "type": "boolean"
+                },
+                "template_share": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "template_crud",
+                "template_send",
+                "template_share"
+              ]
+            },
+            "whatsapp_disabled": {
+              "type": "boolean"
+            },
+            "is_enterprise": {
+              "type": "boolean"
+            },
+            "is_corporate_subaccount": {
+              "type": "boolean"
+            },
+            "excluded_conversion_user": {
+              "type": "boolean"
+            },
+            "newSignupFlow": {
+              "type": "boolean"
+            },
+            "phoneNumber": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "account_id",
+            "activated_applications",
+            "auth_token",
+            "email",
+            "email_account_invalidated",
+            "excluded_conversion_user",
+            "feature_toggle",
+            "free_messages",
+            "id",
+            "is_corporate_subaccount",
+            "is_enterprise",
+            "name",
+            "newSignupFlow",
+            "phoneNumber",
+            "privileges",
+            "time_format",
+            "time_zone",
+            "whatsapp_disabled"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_whatsapp_account_info.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "whats_app_campaigns_get_whats_app_config"
+  },
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-034356.d33f8c.get_whatsapp_account_info.json",
+    "verified_at": "2026-12-20T03:43:56+00:00",
+    "note": "HTTP 200"
+  }
+}

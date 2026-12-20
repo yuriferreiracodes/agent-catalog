@@ -11,10 +11,18 @@ def spec(document, url="https://docs.acme.test/specs/api.json"):
 OK_OP = {"summary": "List things", "responses": {"200": {"description": "ok"}}}
 
 
-def test_swagger_2_is_skipped_and_reported():
+def test_swagger_2_is_read_and_the_conversion_reported():
     events = []
     swagger = spec({"swagger": "2.0", "info": {"title": "old"}, "paths": {"/x": {"get": OK_OP}}})
     actions, _ = merge_public([swagger], emit=lambda stage, msg, **_: events.append((stage, msg)))
+    assert [a.path for a in actions] == ["/x"]
+    assert events and events[0][0] == "convert" and "read as OpenAPI 3.0" in events[0][1]
+
+
+def test_an_unknown_version_is_skipped_and_reported():
+    events = []
+    odd = spec({"swagger": "1.2", "info": {"title": "older"}, "paths": {"/x": {"get": OK_OP}}})
+    actions, _ = merge_public([odd], emit=lambda stage, msg, **_: events.append((stage, msg)))
     assert actions == []
     assert events and events[0][0] == "skipped" and "not supported" in events[0][1]
 

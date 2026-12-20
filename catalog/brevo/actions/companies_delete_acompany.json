@@ -123,14 +123,18 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "companies_deleteACompany"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221409.8c8bba.companies_delete_acompany.json",
-    "verified_at": "2026-12-19T22:14:09+00:00",
+    "evidence": "evidence/brevo/replays/20261220-061131.7691b4.companies_delete_acompany.json",
+    "verified_at": "2026-12-20T06:11:31+00:00",
     "note": "checked with companies_get_acompany: the item is gone"
   }
 }

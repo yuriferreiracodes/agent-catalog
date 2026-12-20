@@ -9,6 +9,7 @@
   "route": "public",
   "endpoint": "PUT https://api.brevo.com/v3/contacts/folders/12",
   "by_fresh_agent": true,
+  "chat": null,
   "started_at": "2026-12-19T18:42:58+00:00",
   "duration_ms": 1262,
   "outcome": "ok",

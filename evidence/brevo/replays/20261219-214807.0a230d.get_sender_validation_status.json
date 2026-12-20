@@ -9,6 +9,7 @@
   "route": "private",
   "endpoint": "GET https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/gmail.com/gmail.com/validate",
   "by_fresh_agent": true,
+  "chat": null,
   "started_at": "2026-12-19T21:48:07+00:00",
   "duration_ms": 772,
   "outcome": "ok",

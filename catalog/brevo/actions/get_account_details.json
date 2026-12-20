@@ -1,0 +1,91 @@
+{
+  "id": "get_account_details",
+  "name": "Get account details (web app)",
+  "description": "Web app call GET /{id}/account, seen while using the app (rebuilt from its capture).",
+  "category": "account",
+  "visibility": "private",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://content-library-api.brevo.com",
+  "path": "/{id}/account",
+  "auth": [
+    "session"
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "seen in the web app",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "lang": {
+              "type": "string"
+            },
+            "dateFormat": {
+              "type": "string"
+            },
+            "timeFormat": {
+              "type": "integer"
+            },
+            "timezone": {
+              "type": "string"
+            },
+            "features": {
+              "type": "object",
+              "properties": {
+                "canva-integration-cl": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "canva-integration-cl"
+              ]
+            }
+          },
+          "required": [
+            "dateFormat",
+            "features",
+            "id",
+            "lang",
+            "timeFormat",
+            "timezone"
+          ]
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/get_account_details.json"
+    }
+  ],
+  "replay_hints": {
+    "calls_seen": 1,
+    "sent_during_capture": true,
+    "headers_seen": [],
+    "same_as": "account_get_account"
+  },
+  "replay": {
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-034021.435238.get_account_details.json",
+    "verified_at": "2026-12-20T03:40:21+00:00",
+    "note": "HTTP 404"
+  }
+}

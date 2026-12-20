@@ -1,0 +1,161 @@
+{
+  "id": "get_automation_step_schema",
+  "name": "Get the fields of a trigger or step type",
+  "description": "Returns the JSON Schema of one trigger type or step type listed by `GET /automation/catalog`: its fields, which ones are required and their allowed values.\n\nFor a trigger, the fields go next to `type` in the trigger object. For a step, they go in an object named after the step type, for example `{\"id\": \"mail\", \"type\": \"send_email\", \"send_email\": {\"template_id\": 12}, \"next\": null}`.\n\nA field with `x-lookup` takes an ID from another resource. The value names that lookup: `lists_get_lists` is `GET /contacts/lists`, `segments_get_segments` is `GET /contacts/segments`, `attributes_get_attributes` is `GET /contacts/attributes`, `templates_get_smtp_templates` is `GET /smtp/templates`, `transac_templates_get_sms_templates` is `GET /transactionalSMS/templates`, `senders_get_senders` is `GET /senders` and `automation_list_workflows` is `GET /automation/workflows`.\n",
+  "category": "Automation",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/automation/catalog/{type}/schema",
+  "auth": [
+    "api-key",
+    "partner-key"
+  ],
+  "parameters": [
+    {
+      "name": "type",
+      "in": "path",
+      "required": true,
+      "description": "A trigger type or step type, exactly as listed by `GET /automation/catalog` (for example `send_email`, `start_another_workflow`, `go_to_step`, `percentage_split`). A type the catalog does not list is answered with 404.",
+      "schema": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$",
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Schema of the type",
+      "content": {
+        "application/json": {
+          "description": "JSON Schema of one trigger object (for `triggers[]`) or one step object (for `steps[]`), with `title` (the type), `description`, `x-kind` (`trigger` or `step`), `properties`, `required` and `additionalProperties: false`. A field with `x-lookup` takes an ID from another resource; the value names that lookup (see the operation description).\n",
+          "properties": {
+            "title": {
+              "description": "The type name",
+              "type": "string"
+            },
+            "description": {
+              "description": "What the trigger or step does",
+              "type": "string"
+            },
+            "x-kind": {
+              "description": "trigger or step",
+              "enum": [
+                "trigger",
+                "step"
+              ],
+              "type": "string"
+            },
+            "type": {
+              "description": "Always object",
+              "type": "string"
+            },
+            "properties": {
+              "additionalProperties": true,
+              "description": "The fields of the trigger or step object, as JSON Schema",
+              "type": "object"
+            },
+            "required": {
+              "description": "Fields that must be sent",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "additionalProperties": {
+              "description": "Always false. Unknown fields are refused.",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      }
+    },
+    "401": {
+      "description": "Authentication failed",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "403": {
+      "description": "The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "404": {
+      "description": "Unknown trigger or step type",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getAutomationStepSchema"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-061301.f0e10e.get_automation_step_schema.json",
+    "verified_at": "2026-12-20T06:13:01+00:00",
+    "note": "HTTP 200"
+  }
+}

@@ -180,14 +180,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_deleteAttribute"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "deleteAttribute"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "unverified",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184610.6fa56e.contacts_delete_attribute.json",
-    "verified_at": "2026-12-19T18:46:10+00:00",
+    "evidence": "evidence/brevo/replays/20261220-061606.3439a4.contacts_delete_attribute.json",
+    "verified_at": "2026-12-20T06:16:06+00:00",
     "note": "HTTP 204"
   }
 }

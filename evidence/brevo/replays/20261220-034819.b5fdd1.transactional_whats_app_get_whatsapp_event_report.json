@@ -1,0 +1,47 @@
+{
+  "id": "20261220-034819.b5fdd1.transactional_whats_app_get_whatsapp_event_report",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "transactional_whats_app_get_whatsapp_event_report",
+  "action_name": "Get all your WhatsApp activity (unaggregated events)",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/whatsapp/statistics/events",
+  "by_fresh_agent": true,
+  "chat": "e3f830d4a8b4",
+  "started_at": "2026-12-20T03:48:19+00:00",
+  "duration_ms": 610,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/whatsapp/statistics/events",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "events": []
+        }
+      }
+    }
+  ]
+}

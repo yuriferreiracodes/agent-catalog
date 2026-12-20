@@ -192,6 +192,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/wallet.json",
       "operation_id": "wallet_getWalletPassInstallUrl"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getWalletPassInstallUrl"
     }
   ],
   "replay_hints": {},

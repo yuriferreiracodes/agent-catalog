@@ -1,0 +1,59 @@
+{
+  "id": "20261220-061201.2b8e01.deals_link_and_unlink_adeal_with_contacts_and_companies",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "deals_link_and_unlink_adeal_with_contacts_and_companies",
+  "action_name": "Link and Unlink a deal with contacts and companies",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "PATCH https://api.brevo.com/v3/crm/deals/link-unlink/6b2771ad31232db1bf948755",
+  "by_fresh_agent": true,
+  "chat": "92b273be6775",
+  "started_at": "2026-12-20T06:12:01+00:00",
+  "duration_ms": 626,
+  "outcome": "ok",
+  "message": "HTTP 204",
+  "sent": true,
+  "status": "unverified",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "id": "***"
+    },
+    "body": {
+      "linkContactIds": [
+        27
+      ]
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "PATCH",
+        "url": "https://api.brevo.com/v3/crm/deals/link-unlink/***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "linkContactIds": [
+            27
+          ]
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": null
+      }
+    }
+  ]
+}

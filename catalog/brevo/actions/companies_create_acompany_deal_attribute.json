@@ -115,12 +115,18 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "companies_createACompanyDealAttribute"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
     }
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-060600.3923c4.companies_create_acompany_deal_attribute.json",
+    "verified_at": "2026-12-20T06:06:00+00:00",
+    "note": "check with deals_get_all_pipelines failed"
   }
 }

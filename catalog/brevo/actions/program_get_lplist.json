@@ -289,14 +289,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/loyalty.json",
       "operation_id": "program_getLPList"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getLPList"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221151.f321cb.program_get_lplist.json",
-    "verified_at": "2026-12-19T22:11:51+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034728.cee828.program_get_lplist.json",
+    "verified_at": "2026-12-20T03:47:28+00:00",
     "note": "HTTP 200"
   }
 }

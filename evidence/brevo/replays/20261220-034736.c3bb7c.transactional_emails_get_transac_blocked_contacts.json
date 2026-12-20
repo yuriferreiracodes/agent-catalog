@@ -1,0 +1,53 @@
+{
+  "id": "20261220-034736.c3bb7c.transactional_emails_get_transac_blocked_contacts",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "transactional_emails_get_transac_blocked_contacts",
+  "action_name": "Get the list of blocked or unsubscribed transactional contacts",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/smtp/blockedContacts",
+  "by_fresh_agent": true,
+  "chat": "8e60ecb8c719",
+  "started_at": "2026-12-20T03:47:36+00:00",
+  "duration_ms": 627,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "limit": 5,
+      "offset": 0
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/smtp/blockedContacts?limit=5&offset=0",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "contacts": [],
+          "count": 0
+        }
+      }
+    }
+  ]
+}

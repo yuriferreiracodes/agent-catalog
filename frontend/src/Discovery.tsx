@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Bot, FileUp, Globe, Lock, Play, ShieldCheck } from 'lucide-react'
 import { api, errorText } from './api'
 import type { Workspace } from './App'
+import { splitUrls } from './format'
 import RunProgress from './RunProgress'
 import type { Run } from './types'
 import { Alert, Badge, ErrorAlert, Panel, PageHead, Tabs } from './ui'
@@ -10,11 +11,24 @@ import { isRunning, useRun } from './useRun'
 
 type Tab = 'public' | 'private'
 
-function useStart() {
+/** The run of this kind started last: after a reload the page shows it again (and follows it if it still runs). */
+function useStart(kind: Run['kind']) {
   const [started, setStarted] = useState<Run | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const run = useRun(started)
+  useEffect(() => {
+    let stop = false
+    api<Run[]>('/api/discoveries?limit=20')
+      .then((runs) => {
+        const last = runs.find((r) => r.kind === kind)
+        if (!stop && last) setStarted((current) => current ?? last)
+      })
+      .catch(() => undefined) // no history yet: nothing to show
+    return () => {
+      stop = true
+    }
+  }, [kind])
   async function start(request: () => Promise<Run>) {
     setBusy(true)
     setError(null)
@@ -41,11 +55,12 @@ function ProgressPanel({ run, onOpenCatalog }: { run: Run | null; onOpenCatalog:
 function PublicDiscovery({ ws }: { ws: Workspace }) {
   const [productUrl, setProductUrl] = useState(ws.version?.meta.product_url ?? '')
   const [specUrl, setSpecUrl] = useState('')
-  const { run, error, running, start } = useStart()
+  const { run, error, running, start } = useStart('public')
 
   function submit(e: FormEvent) {
     e.preventDefault()
-    const body = { product_url: productUrl, spec_urls: specUrl.trim() ? [specUrl.trim()] : [] }
+    // one URL or several (a product may publish more than one spec): one per line, or separated by spaces
+    const body = { product_url: productUrl, spec_urls: splitUrls(specUrl) }
     void start(() => api<Run>('/api/discoveries', { method: 'POST', body: JSON.stringify(body) }))
   }
 
@@ -64,8 +79,9 @@ function PublicDiscovery({ ws }: { ws: Workspace }) {
           <details className="box">
             <summary>Advanced settings</summary>
             <label className="field">
-              OpenAPI URL <span className="hint">Optional. Skips the search and reads this spec (or an index page of specs).</span>
-              <input value={specUrl} onChange={(e) => setSpecUrl(e.target.value)} placeholder="https://…/openapi.json" />
+              OpenAPI URLs{' '}
+              <span className="hint">Optional. Skips the search and reads these specs (or index pages of specs), one per line. With two specs, an operation in both comes from the first.</span>
+              <textarea rows={2} value={specUrl} onChange={(e) => setSpecUrl(e.target.value)} placeholder="https://…/openapi.json" />
             </label>
           </details>
           <div className="row">
@@ -88,9 +104,12 @@ function PrivateDiscovery({ ws }: { ws: Workspace }) {
   const [maxPages, setMaxPages] = useState(30)
   const [replace, setReplace] = useState(false)
   const [har, setHar] = useState<File | null>(null)
-  const { run, error, running, start } = useStart()
+  const { run, error, running, start } = useStart('private')
   const session = ws.connection?.session
   const sessionOk = !!session && !session.expired && session.test.ok
+  // with no catalog yet the app does not know the connection here: the server checks the session itself
+  const known = ws.connection !== null
+  const blocked = known && !sessionOk
 
   function explore(e: FormEvent) {
     e.preventDefault()
@@ -107,7 +126,7 @@ function PrivateDiscovery({ ws }: { ws: Workspace }) {
     if (!har) return
     const url = `/api/discoveries/private/har?product_url=${encodeURIComponent(productUrl)}&replace=${replace}`
     // the file goes straight to our backend, which reads it in memory and never stores it
-    void start(() => api<Run>(url, { method: 'POST', body: har }))
+    void start(() => api<Run>(url, { method: 'POST', body: har, headers: { 'content-type': 'application/octet-stream' } }))
   }
 
   const fresh = (
@@ -127,8 +146,8 @@ function PrivateDiscovery({ ws }: { ws: Workspace }) {
         <input value={productUrl} onChange={(e) => setProductUrl(e.target.value)} placeholder="https://www.example.com" />
       </label>
       <div className="grid cols-2">
-        <Panel title="AI-guided exploration" icon={<Bot size={16} />} actions={sessionOk ? <Badge tone="success">Session ready</Badge> : <Badge tone="warning">Needs a session</Badge>}>
-          {!sessionOk && (
+        <Panel title="AI-guided exploration" icon={<Bot size={16} />} actions={sessionOk ? <Badge tone="success">Session ready</Badge> : known ? <Badge tone="warning">Needs a session</Badge> : <Badge>Session checked on start</Badge>}>
+          {blocked && (
             <Alert tone="warning">
               Connect a browser session first.{' '}
               <button type="button" className="btn link" onClick={() => ws.go('connections')}>
@@ -192,7 +211,7 @@ function PrivateDiscovery({ ws }: { ws: Workspace }) {
               </ul>
             </details>
             <div className="row">
-              <button type="submit" className="btn primary" disabled={running || !sessionOk || !productUrl.trim()}>
+              <button type="submit" className="btn primary" disabled={running || blocked || !productUrl.trim()}>
                 <Play size={16} /> Explore with my session
               </button>
             </div>

@@ -1,4 +1,4 @@
-"""Turn OpenAPI 3.x documents into catalog actions.
+"""Turn OpenAPI 3.x documents (and Swagger 2.0, read as 3.0 by `swagger2.py`) into catalog actions.
 
 Rule: the spec is the source of truth for public actions. We never invent or
 "improve" schemas here; we only
@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import copy
 import re
+from dataclasses import replace
 from typing import Any
 from urllib.parse import urljoin, urlparse
 
@@ -26,6 +27,7 @@ from agentcatalog.catalog.model import (
     Source,
 )
 from agentcatalog.discovery.spec_finder import Emit, FoundSpec, noop
+from agentcatalog.discovery.swagger2 import is_swagger2, to_openapi3
 
 HTTP_METHODS = ("get", "post", "put", "patch", "delete")
 
@@ -198,10 +200,12 @@ def merge_public(specs: list[FoundSpec], emit: Emit = noop) -> tuple[list[Action
     by_key: dict[tuple[str, str], Action] = {}
     auth: dict[str, AuthMethod] = {}
     for spec in specs:
+        if is_swagger2(spec.document):
+            # another shape (no requestBody/content): read as 3.0, every value moved, nothing invented
+            emit("convert", f"{spec.url}: Swagger/OpenAPI {spec.version}, read as OpenAPI 3.0")
+            spec = replace(spec, document=to_openapi3(spec.document))
         if not is_openapi3(spec):
-            # Swagger 2.0 has another shape (no requestBody/content); reading it as 3.x
-            # would give wrong schemas, so we say so instead of guessing.
-            emit("skipped", f"{spec.url}: Swagger/OpenAPI {spec.version} is not supported yet (only 3.x)")
+            emit("skipped", f"{spec.url}: Swagger/OpenAPI {spec.version} is not supported (only 2.0 and 3.x)")
             continue
         for method in auth_methods_from(spec.document):
             auth.setdefault(method.id, method)

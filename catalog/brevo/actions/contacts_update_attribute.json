@@ -224,12 +224,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_updateAttribute"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "updateAttribute"
     }
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-061007.693bfb.contacts_update_attribute.json",
+    "verified_at": "2026-12-20T06:10:07+00:00",
+    "note": "HTTP 400: No inputs in the body"
   }
 }

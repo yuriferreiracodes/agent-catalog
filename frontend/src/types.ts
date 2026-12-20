@@ -77,6 +77,7 @@ export type ReplayRecord = {
   route: 'public' | 'private'
   endpoint: string
   by_fresh_agent: boolean
+  chat: string | null
   started_at: string
   duration_ms: number
   outcome: string

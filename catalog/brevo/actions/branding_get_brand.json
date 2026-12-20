@@ -147,14 +147,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
       "operation_id": "branding_getBrand"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getBrand"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220102.be9fc3.branding_get_brand.json",
-    "verified_at": "2026-12-19T22:01:02+00:00",
+    "evidence": "evidence/brevo/replays/20261220-033626.b5674a.branding_get_brand.json",
+    "verified_at": "2026-12-20T03:36:26+00:00",
     "note": "HTTP 200"
   }
 }

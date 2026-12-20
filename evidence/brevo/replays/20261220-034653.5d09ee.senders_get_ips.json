@@ -1,0 +1,47 @@
+{
+  "id": "20261220-034653.5d09ee.senders_get_ips",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "senders_get_ips",
+  "action_name": "Get all the dedicated IPs for your account",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/senders/ips",
+  "by_fresh_agent": true,
+  "chat": "27ddc66be32f",
+  "started_at": "2026-12-20T03:46:53+00:00",
+  "duration_ms": 639,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/senders/ips",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "ips": []
+        }
+      }
+    }
+  ]
+}

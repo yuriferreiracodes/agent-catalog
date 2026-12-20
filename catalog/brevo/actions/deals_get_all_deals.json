@@ -248,6 +248,10 @@
       "operation_id": "deals_getAllDeals"
     },
     {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
+    },
+    {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_deals.json"
     },
@@ -257,7 +261,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 1,
+    "calls_seen": 2,
     "sent_during_capture": true,
     "headers_seen": [],
     "same_as": "deals_get_all_deals",
@@ -269,8 +273,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221336.097a9e.deals_get_all_deals.json",
-    "verified_at": "2026-12-19T22:13:36+00:00",
+    "evidence": "evidence/brevo/replays/20261220-061147.275907.deals_get_all_deals.json",
+    "verified_at": "2026-12-20T06:11:47+00:00",
     "note": "HTTP 200"
   }
 }

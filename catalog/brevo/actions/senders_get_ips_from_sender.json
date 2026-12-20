@@ -163,14 +163,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "senders_getIpsFromSender"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getIpsFromSender"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220848.3dd106.senders_get_ips_from_sender.json",
-    "verified_at": "2026-12-19T22:08:48+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034657.577513.senders_get_ips_from_sender.json",
+    "verified_at": "2026-12-20T03:46:57+00:00",
     "note": "HTTP 200"
   }
 }

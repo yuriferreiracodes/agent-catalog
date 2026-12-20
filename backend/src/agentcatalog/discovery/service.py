@@ -17,6 +17,7 @@ from typing import Any
 from agentcatalog.catalog.classify import classify
 from agentcatalog.catalog.model import Action, CatalogMeta
 from agentcatalog.catalog.repository import CatalogRepository, NotFound
+from agentcatalog.discovery.private_service import with_session_auth
 from agentcatalog.discovery.public import discover_public
 from agentcatalog.discovery.runs import DiscoveryRunRepository, RunResult
 from agentcatalog.verify.openapi_diff import fetch_official
@@ -49,7 +50,7 @@ def web_app_side(action: Action) -> Action | None:
             "path": endpoint["path"],
             "auth": ["session"],
             "sources": captures,
-            "replay_hints": {**hints, "same_as": action.id},
+            "replay_hints": {**hints, "same_as": action.id, "linked_before": True},
             "parameters": [],
             "request_body": None,
             "responses": {},
@@ -103,6 +104,7 @@ async def run_public_discovery(
         if not public:
             raise NothingFound("no public actions found; try giving the OpenAPI URL")
         actions = classify(public, await known_private_actions(catalog, meta.slug))
+        meta = with_session_auth(meta, actions)
         version, created = await catalog.save(meta, actions, source="discover")
         state = f"saved as version {version.version}" if created else f"no changes, kept version {version.version}"
         await runs.add_event(run_id, "saved", f"{len(actions)} actions {state}", {"version": version.version})

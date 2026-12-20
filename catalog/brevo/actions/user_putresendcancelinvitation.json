@@ -131,6 +131,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "user_putresendcancelinvitation"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "putresendcancelinvitation"
     }
   ],
   "replay_hints": {},

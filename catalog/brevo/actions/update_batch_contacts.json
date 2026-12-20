@@ -1,0 +1,191 @@
+{
+  "id": "update_batch_contacts",
+  "name": "Update multiple contacts",
+  "description": "Update multiple contacts in a single API call by passing an array of contact objects. Each contact in the array must be identified by one of: email, id, or sms (only one identifier per contact). You can update attributes, blacklist status, list memberships, ext_id, and transactional email forbidden senders for each contact in the batch.",
+  "category": "Contacts",
+  "visibility": "public",
+  "effect": "write",
+  "method": "POST",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/contacts/batch",
+  "auth": [
+    "api-key",
+    "partner-key"
+  ],
+  "parameters": [],
+  "request_body": {
+    "required": true,
+    "description": "Values to update multiple contacts",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "properties": {
+          "contacts": {
+            "description": "List of contacts to be updated",
+            "items": {
+              "properties": {
+                "attributes": {
+                  "additionalProperties": {},
+                  "description": "Pass the set of attributes to be updated. **These attributes must be present in your account**. To update existing email address of a contact with the new one please pass EMAIL in attribtes. For example, **{ \"EMAIL\":\"newemail@domain.com\", \"FNAME\":\"Ellie\", \"LNAME\":\"Roger\"}**. Keep in mind transactional attributes can be updated the same way as normal attributes. Mobile Number in **SMS** field should be passed with proper country code. For example: **{\"SMS\":\"+91xxxxxxxxxx\"} or {\"SMS\":\"0091xxxxxxxxxx\"}**\n",
+                  "example": {
+                    "EMAIL": "newemail@domain.com",
+                    "FNAME": "Ellie",
+                    "LNAME": "Roger"
+                  },
+                  "type": "object"
+                },
+                "email": {
+                  "description": "Email address of the user to be updated (For each operation only pass one of the supported contact identifiers. Email, id or sms)",
+                  "example": "elly@example.com",
+                  "format": "email",
+                  "type": "string"
+                },
+                "emailBlacklisted": {
+                  "description": "Set/unset this field to blacklist/allow the contact for emails (emailBlacklisted = true)",
+                  "example": false,
+                  "type": "boolean"
+                },
+                "ext_id": {
+                  "description": "Pass your own Id to update ext_id of a contact.",
+                  "example": "UpdateExternalId",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "id of the user to be updated (For each operation only pass one of the supported contact identifiers. Email, id or sms)",
+                  "example": 31,
+                  "format": "int64",
+                  "type": "integer"
+                },
+                "listIds": {
+                  "description": "Ids of the lists to add the contact to",
+                  "items": {
+                    "description": "Id of the list to add the contact to",
+                    "example": 65,
+                    "format": "int64",
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                "sms": {
+                  "description": "SMS of the user to be updated (For each operation only pass one of the supported contact identifiers. Email, id or sms)",
+                  "example": "+91xxxxxxxxxx",
+                  "type": "string"
+                },
+                "smsBlacklisted": {
+                  "description": "Set/unset this field to blacklist/allow the contact for SMS (smsBlacklisted = true)",
+                  "example": true,
+                  "type": "boolean"
+                },
+                "smtpBlacklistSender": {
+                  "description": "transactional email forbidden sender for contact. Use only for email Contact",
+                  "items": {
+                    "format": "email",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "unlinkListIds": {
+                  "description": "Ids of the lists to remove the contact from",
+                  "items": {
+                    "description": "Id of the list to remove the contact from",
+                    "example": 36,
+                    "format": "int64",
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  "responses": {
+    "204": {
+      "description": "All contacts updated",
+      "content": {}
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "updateBatchContacts"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "unverified",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-060938.9c5312.update_batch_contacts.json",
+    "verified_at": "2026-12-20T06:09:38+00:00",
+    "note": "HTTP 204"
+  }
+}

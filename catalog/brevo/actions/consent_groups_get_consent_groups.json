@@ -239,14 +239,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "consentGroups_getConsentGroups"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getConsentGroups"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220046.a42673.consent_groups_get_consent_groups.json",
-    "verified_at": "2026-12-19T22:00:46+00:00",
+    "evidence": "evidence/brevo/replays/20261220-060616.342a99.consent_groups_get_consent_groups.json",
+    "verified_at": "2026-12-20T06:06:16+00:00",
     "note": "the product refused the credential (HTTP 403): check that it is valid and not expired"
   }
 }

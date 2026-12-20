@@ -308,14 +308,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "externalFeeds_getAllExternalFeeds"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getAllExternalFeeds"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220609.f5e546.external_feeds_get_all_external_feeds.json",
-    "verified_at": "2026-12-19T22:06:09+00:00",
+    "evidence": "evidence/brevo/replays/20261220-060629.664f02.external_feeds_get_all_external_feeds.json",
+    "verified_at": "2026-12-20T06:06:29+00:00",
     "note": "the product refused the credential (HTTP 403): check that it is valid and not expired"
   }
 }

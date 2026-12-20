@@ -1,0 +1,80 @@
+{
+  "id": "20261220-035717.71d62a.deals_get_all_deals",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "deals_get_all_deals",
+  "action_name": "Get all deals",
+  "visibility": "both",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/crm/deals",
+  "by_fresh_agent": false,
+  "chat": null,
+  "started_at": "2026-12-20T03:57:17+00:00",
+  "duration_ms": 656,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "limit": 50
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/deals?limit=50",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "items": [
+            {
+              "id": "***",
+              "attributes": {
+                "created_at": "2026-12-20T03:53:58Z",
+                "deal_name": "replaytest12200350x6-b",
+                "deal_owner": "***",
+                "deal_stage": "***",
+                "last_updated_date": "2026-12-20T03:54:01Z",
+                "number_of_contacts": 0,
+                "pipeline": "***",
+                "stage_updated_at": "2026-12-20T03:53:58Z"
+              },
+              "linkedContactsIds": [],
+              "linkedCompaniesIds": [],
+              "createdBy": "***",
+              "companyTimelineEnabledFrom": null,
+              "refs": {}
+            }
+          ],
+          "pager": {
+            "current": 1,
+            "limit": 50,
+            "from": 0,
+            "to": 50,
+            "count": 1,
+            "total": 1,
+            "max": 1
+          },
+          "refs": {}
+        }
+      }
+    }
+  ]
+}

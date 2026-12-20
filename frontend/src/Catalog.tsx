@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { FunnelX, Library, Play, Search } from 'lucide-react'
-import { api, errorText } from './api'
+import { allActions, api, errorText } from './api'
 import type { Workspace } from './App'
 import { ReplayById, ReplayCard } from './ReplayView'
 import type { Action, ActionSummary, ReplayRecord, Visibility } from './types'
@@ -250,7 +250,7 @@ export default function Catalog({ ws }: { ws: Workspace }) {
 
   useEffect(() => {
     if (!product) return
-    api<ActionSummary[]>(`/api/catalogs/${product}/actions?limit=500`)
+    allActions<ActionSummary>(product)
       .then(setActions)
       .catch((e: unknown) => setError(errorText(e)))
   }, [product])

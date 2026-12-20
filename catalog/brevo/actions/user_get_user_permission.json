@@ -140,14 +140,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "user_getUserPermission"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getUserPermission"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221114.593680.user_get_user_permission.json",
-    "verified_at": "2026-12-19T22:11:14+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034836.4fcd55.user_get_user_permission.json",
+    "verified_at": "2026-12-20T03:48:36+00:00",
     "note": "HTTP 400"
   }
 }

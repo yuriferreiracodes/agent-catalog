@@ -3,7 +3,7 @@
   "name": "Get all segments",
   "description": "Returns the segments in your account, newest first by default. This endpoint returns metadata only: ID, name, folder, creation date, and last update date. To get a segment’s contact count and definition, use [Get segment details](https://developers.brevo.com/reference/get-segment).",
   "category": "segments",
-  "visibility": "both",
+  "visibility": "public",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -322,27 +322,14 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/segments-management.json",
       "operation_id": "segments_listSegments"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/list_segments.json"
     }
   ],
-  "replay_hints": {
-    "calls_seen": 1,
-    "sent_during_capture": true,
-    "headers_seen": [],
-    "same_as": "segments_list_segments",
-    "private_endpoint": {
-      "base_url": "https://segments-api.brevo.com",
-      "path": "/segment/listing"
-    }
-  },
+  "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221227.1d22a7.segments_list_segments.json",
-    "verified_at": "2026-12-19T22:12:27+00:00",
+    "evidence": "evidence/brevo/replays/20261220-060658.9d3144.segments_list_segments.json",
+    "verified_at": "2026-12-20T06:06:58+00:00",
     "note": "HTTP 200"
   }
 }

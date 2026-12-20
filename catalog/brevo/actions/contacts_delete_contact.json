@@ -171,14 +171,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_deleteContact"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "deleteContact"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-194206.ab7ebf.contacts_delete_contact.json",
-    "verified_at": "2026-12-19T19:42:06+00:00",
+    "evidence": "evidence/brevo/replays/20261220-061208.c1fd02.contacts_delete_contact.json",
+    "verified_at": "2026-12-20T06:12:08+00:00",
     "note": "checked with contacts_get_contact_info: the item is gone"
   }
 }

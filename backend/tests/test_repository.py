@@ -25,6 +25,21 @@ async def test_same_actions_do_not_make_a_new_version(repo):
     assert len(await repo.list_versions("acme")) == 1
 
 
+async def test_import_into_an_empty_database_keeps_the_file_version(repo):
+    """The seed loads the committed catalog (v26): it must stay v26, and the next change makes v27."""
+    actions = contact_actions()
+    v26, created = await repo.save(meta().model_copy(update={"version": 26}), actions, source="import")
+    assert (v26.version, created, v26.meta.version) == (26, True, 26)
+    actions.append(action("lists_create", "POST", "/lists"))
+    v27, _ = await repo.save(meta(), actions, source="discover")
+    assert v27.version == 27
+
+
+async def test_a_discovery_into_an_empty_database_is_version_1_whatever_the_meta_says(repo):
+    version, _ = await repo.save(meta().model_copy(update={"version": 26}), contact_actions(), source="discover")
+    assert version.version == 1
+
+
 async def test_a_change_makes_a_new_version_and_old_one_is_kept(repo):
     actions = contact_actions()
     await repo.save(meta(), actions, source="discover")
@@ -54,6 +69,8 @@ async def test_search_by_visibility_and_text(repo):
     assert [s.id for s in await repo.search("acme", visibility="private")] == ["web_stats"]
     assert [s.id for s in await repo.search("acme", text="stats")] == ["web_stats"]
     assert len(await repo.search("acme")) == 4
+    pages = [await repo.search("acme", limit=3, offset=o) for o in (0, 3)]  # a client reads page after page
+    assert [len(p) for p in pages] == [3, 1] and len({s.id for p in pages for s in p}) == 4
 
 
 async def test_unknown_things_raise_not_found(repo):
@@ -93,3 +110,19 @@ async def test_import_export_round_trip(repo, tmp_path):
     # importing the export again changes nothing
     again, created = await import_catalog(repo, target)
     assert (again.version, created) == (1, False)
+
+
+async def test_a_replay_stays_while_the_call_is_the_same(repo):
+    """A second spec that documents the action adds a source: the replay result is still true."""
+    from agentcatalog.catalog.model import Replay, Source
+
+    passed = Replay(status="passed", by_fresh_agent=True, evidence="evidence/acme/replays/x.json")
+    actions = [a.model_copy(update={"replay": passed}) for a in contact_actions()]
+    await repo.save(meta(), actions, source="discover")
+
+    again = contact_actions()  # a new discovery: no replay yet, one more source, one changed call
+    again[0].sources.append(Source(kind="openapi", ref="https://acme.test/older.yml"))
+    again[1] = again[1].model_copy(update={"path": "/v2/contacts/{identifier}"})
+    v2, _ = await repo.save(meta(), again, source="discover")
+    found = {a.id: a.replay.status for a in (await repo.load_all("acme", v2.version))[1]}
+    assert found == {"contacts_create": "passed", "contacts_get": "not_run", "contacts_delete": "passed"}

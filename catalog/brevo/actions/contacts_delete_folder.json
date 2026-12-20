@@ -124,14 +124,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_deleteFolder"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "deleteFolder"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184301.59a808.contacts_delete_folder.json",
-    "verified_at": "2026-12-19T18:43:01+00:00",
+    "evidence": "evidence/brevo/replays/20261220-035028.4f6f47.contacts_delete_folder.json",
+    "verified_at": "2026-12-20T03:50:28+00:00",
     "note": "checked with contacts_get_folder: the item is gone"
   }
 }

@@ -3,7 +3,7 @@
   "name": "Get events",
   "description": "<Note>\nThis endpoint currently only supports custom events.\n</Note>\n\nRetrieve a list of events filtered by various criteria.",
   "category": "event",
-  "visibility": "both",
+  "visibility": "public",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -353,25 +353,17 @@
       "operation_id": "event_getEvents"
     },
     {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_events_list.json"
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getEvents"
     }
   ],
-  "replay_hints": {
-    "calls_seen": 2,
-    "sent_during_capture": true,
-    "headers_seen": [],
-    "same_as": "event_get_events",
-    "private_endpoint": {
-      "base_url": "https://onboarding-backend-api.brevo.com",
-      "path": "/events/list"
-    }
-  },
+  "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-181948.cddcd3.event_get_events.json",
-    "verified_at": "2026-12-19T18:19:48+00:00",
+    "evidence": "evidence/brevo/replays/20261220-033928.3aa98f.event_get_events.json",
+    "verified_at": "2026-12-20T03:39:28+00:00",
     "note": "HTTP 200"
   }
 }

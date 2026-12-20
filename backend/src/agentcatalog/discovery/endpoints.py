@@ -32,6 +32,14 @@ ID_SEGMENT = re.compile(
 )
 NOISE_WORD = re.compile(r"^(api|apis|backend|internal|public|rest|service|services|v\d+)$", re.IGNORECASE)
 SAFE_EXAMPLE = re.compile(r"^[A-Za-z_.-]{1,40}$")  # words only: no ids, emails or free text
+# Web apps often read with POST (a search with a big filter in the body). These words, as the last path
+# segment, or a body with only paging and filter fields, mean the call reads: it changes nothing.
+READ_WORDS = {"search", "query", "count", "filter", "find", "lookup", "list", "listing", "preview", "stats"}
+QUERY_FIELDS = {
+    "page", "limit", "offset", "size", "pagesize", "perpage", "cursor", "sort", "sortby", "order", "orderby",
+    "startdate", "enddate", "from", "to", "filter", "filters", "q", "query", "search", "searchby", "fields",
+    "forcerefresh",
+}  # fmt: skip
 MAX_SAMPLES = 20
 
 
@@ -111,6 +119,24 @@ def _singular(word: str) -> str:
     if word.endswith("s") and not word.endswith("ss") and len(word) > 3:
         return word[:-1]
     return word
+
+
+def infer_effect(method: str, path: str, body_fields: set[str] | frozenset[str] = frozenset()) -> str:
+    """read / write / delete from the call itself. A POST is a read when its last path word is a read word
+    (`/segment/count`, `/contacts/search`) or when its body has only paging and filter fields."""
+    method = method.upper()
+    if method in ("GET", "HEAD"):
+        return "read"
+    if method == "DELETE":
+        return "delete"
+    if method == "POST":
+        last = next((w for w in reversed(path.lower().split("/")) if w and not w.startswith("{")), "")
+        if set(re.split(r"[^a-z0-9]+", last)) & READ_WORDS:
+            return "read"
+        fields = {re.sub(r"[^a-z0-9]", "", f.lower()) for f in body_fields}
+        if fields and fields <= QUERY_FIELDS:
+            return "read"
+    return "write"
 
 
 def template(path: str) -> tuple[str, list[tuple[str, str]]]:
@@ -235,7 +261,7 @@ def to_action(
         description=description,
         category=category,
         visibility="private",
-        effect={"GET": "read", "DELETE": "delete"}.get(endpoint.method, "write"),
+        effect=infer_effect(endpoint.method, endpoint.path, set(request_schema.get("properties", {}))),
         method=endpoint.method,
         base_url=endpoint.base_url,
         path=endpoint.path,

@@ -106,6 +106,10 @@
       "operation_id": "tasks_getAllTaskTypes"
     },
     {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
+    },
+    {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_task_types.json"
     },
@@ -115,7 +119,7 @@
     }
   ],
   "replay_hints": {
-    "calls_seen": 2,
+    "calls_seen": 4,
     "sent_during_capture": true,
     "headers_seen": [],
     "same_as": "tasks_get_all_task_types",
@@ -127,8 +131,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-215454.621ce5.tasks_get_all_task_types.json",
-    "verified_at": "2026-12-19T21:54:54+00:00",
+    "evidence": "evidence/brevo/replays/20261220-035502.507975.tasks_get_all_task_types.json",
+    "verified_at": "2026-12-20T03:55:02+00:00",
     "note": "HTTP 200"
   }
 }

@@ -1,0 +1,61 @@
+{
+  "id": "20261220-061319.9a71e2.email_editor_convert_html",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "email_editor_convert_html",
+  "action_name": "Convert HTML into a drag-and-drop design",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/smtp/template/convert-html",
+  "by_fresh_agent": true,
+  "chat": "d5210317e22a",
+  "started_at": "2026-12-20T06:13:19+00:00",
+  "duration_ms": 590,
+  "outcome": "http_error",
+  "message": "HTTP 422: the HTML could not be converted to a drag-and-drop design",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "html": "<p>Hello replaytest12200605x16</p>",
+      "normalize": true,
+      "format": "json",
+      "subject": ""
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/smtp/template/convert-html",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "html": "<p>Hello replaytest12200605x16</p>",
+          "normalize": true,
+          "format": "json",
+          "subject": ""
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "the HTML could not be converted to a drag-and-drop design",
+          "devMessage": "convert HTML to design: could not find email container table (expected width=600 or max-width:600px)"
+        }
+      }
+    }
+  ]
+}

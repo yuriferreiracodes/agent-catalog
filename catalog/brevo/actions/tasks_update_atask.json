@@ -225,14 +225,18 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "tasks_updateATask"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-185113.47e69e.tasks_update_atask.json",
-    "verified_at": "2026-12-19T18:51:13+00:00",
-    "note": "checked with tasks_get_atask: the item shows the new values"
+    "evidence": "evidence/brevo/replays/20261220-035518.7e5ef8.tasks_update_atask.json",
+    "verified_at": "2026-12-20T03:55:18+00:00",
+    "note": "checked with tasks_get_atask: the item shows the 1 new value(s)"
   }
 }

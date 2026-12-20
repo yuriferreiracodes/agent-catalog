@@ -1,0 +1,50 @@
+{
+  "id": "20261220-034734.3c178e.transactional_emails_get_email_event_report",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "transactional_emails_get_email_event_report",
+  "action_name": "Get all your transactional email activity (unaggregated events)",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/smtp/statistics/events",
+  "by_fresh_agent": true,
+  "chat": "8e60ecb8c719",
+  "started_at": "2026-12-20T03:47:34+00:00",
+  "duration_ms": 664,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "days": 7,
+      "limit": 10
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/smtp/statistics/events?days=***&limit=10",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "id": "update_workflow_status",
+  "name": "Update the status of an automation workflow",
+  "description": "Activates (`active`), pauses (`pause`) or stops (`inactive`) an automation workflow.\n\n- `active` starts it for real contacts. Before activating, resolve the warnings returned when the workflow was created (for example an email template with no sender).\n- `pause` stops new contacts from entering. The contacts already in the workflow continue through it.\n- `inactive` stops the workflow, and every contact still in it leaves it. This cannot be undone for those contacts.\n\nA status change is applied asynchronously: while the previous one is still running, the request is refused with 409 `status_change_in_progress`; wait the `Retry-After` seconds and read the workflow to see its status.\n\nSome refusals currently come back as `{\"error\": \"<text>\"}`, without `code` and `message`: see the 400 and 500 responses.\n",
+  "category": "Automation",
+  "visibility": "public",
+  "effect": "write",
+  "method": "PUT",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/automation/workflows/{workflowId}/status",
+  "auth": [
+    "api-key",
+    "partner-key"
+  ],
+  "parameters": [
+    {
+      "name": "workflowId",
+      "in": "path",
+      "required": true,
+      "description": "ID of the automation workflow",
+      "schema": {
+        "format": "int64",
+        "minimum": 1,
+        "type": "integer"
+      }
+    }
+  ],
+  "request_body": {
+    "required": true,
+    "description": "The new status. No other field is accepted.",
+    "content_type": "application/json",
+    "content": {
+      "application/json": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "description": "active starts the automation for real contacts; pause stops new contacts from entering while the contacts already in it continue; inactive stops it, and every contact still in it leaves the automation",
+            "enum": [
+              "active",
+              "pause",
+              "inactive"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Status updated",
+      "content": {
+        "application/json": {
+          "properties": {
+            "status": {
+              "description": "True when the status changed",
+              "type": "boolean"
+            },
+            "reason": {
+              "description": "Why the status was not changed, when it was not",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      }
+    },
+    "400": {
+      "description": "The body is not `{\"status\": \"active\"}`, `{\"status\": \"pause\"}` or `{\"status\": \"inactive\"}`, or the change is not possible from the current status (code `invalid_state`, for example pausing a stopped or never-activated workflow). Other refusals currently come back as `{\"error\": \"<text>\"}` without `code` or `message`: activating a workflow with no complete trigger or no complete step, pausing a workflow that is already paused, or a failed lookup.",
+      "content": {
+        "application/json": {
+          "oneOf": [
+            {
+              "properties": {
+                "code": {
+                  "description": "Error code displayed in case of a failure",
+                  "example": "method_not_allowed",
+                  "type": "string"
+                },
+                "message": {
+                  "description": "Readable message associated to the failure",
+                  "example": "POST Method is not allowed on this path",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "message"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "error": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "error"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      }
+    },
+    "401": {
+      "description": "Authentication failed",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "403": {
+      "description": "The API key or OAuth token is not allowed to activate automations: the OAuth token lacks the `automation:write` scope, the user lacks the automation permission, or the API key is restricted.",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "404": {
+      "description": "No automation workflow with this ID in the account (code `not_found`).",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "409": {
+      "description": "A previous status change of this workflow is still being applied (code `status_change_in_progress`). Retry after the `Retry-After` seconds.",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "500": {
+      "description": "The status change failed. Currently returned as `{\"error\": \"<text>\"}`. Try again later.",
+      "content": {
+        "application/json": {
+          "properties": {
+            "error": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "503": {
+      "description": "A lookup the request needs is unavailable. Try again later.",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "updateWorkflowStatus"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

@@ -188,26 +188,59 @@ def _duplicate_endpoint(acts):
     acts.append(copy_)
 
 
+def _wrong_base_url(acts):
+    by_id(acts, "get_contacts").base_url = "https://api.example.com/v2"
+
+
+def _wrong_content_type(acts):
+    body = by_id(acts, "create_contact").request_body
+    body.content_type = "application/x-www-form-urlencoded"
+
+
+def _new_description(acts):
+    by_id(acts, "get_contacts").description = "Something else"
+
+
+def where(kind):
+    return lambda report: any(m.where.startswith(kind) for m in report.mismatches)
+
+
+def detail(text):
+    return lambda report: any(text in m.detail for m in report.mismatches)
+
+
 @pytest.mark.parametrize(
-    "mutate",
+    ("mutate", "found"),
     [
-        _mutate_request_type,
-        _drop_request_property,
-        _drop_required_list,
-        _flip_body_required,
-        _drop_param,
-        _param_schema,
-        _drop_response,
-        _response_schema,
-        _break_recursion,
-        _rename,
-        _wrong_auth,
-        _drop_action,
-        _wrong_method,
-        _duplicate_endpoint,
+        (_mutate_request_type, detail("requestBody[application/json].properties.email.type")),
+        (_drop_request_property, detail("properties")),
+        (_drop_required_list, detail("requestBody[application/json]")),
+        (_flip_body_required, where("requestBody.required")),
+        (_drop_param, where("parameters")),
+        (_param_schema, detail("parameters.limit.schema")),
+        (_drop_response, where("responses")),
+        (_response_schema, detail("responses.200[application/json]")),
+        (_break_recursion, detail("children")),
+        (_rename, where("summary")),
+        (_wrong_auth, where("security")),
+        (_drop_action, lambda r: r.missing == ["GET /folders"]),
+        (_wrong_method, lambda r: r.missing == ["DELETE /contacts/{id}"] and r.extra == ["POST /contacts/{id}"]),
+        (_duplicate_endpoint, lambda r: any(d.kind == "same_endpoint" and d.is_error for d in r.duplicates)),
+        (_wrong_base_url, where("servers")),
+        (_wrong_content_type, where("requestBody.content_type")),
+        (_new_description, where("description")),
     ],
 )
-def test_each_mutation_is_reported(mutate):
+def test_each_mutation_is_reported_as_what_it_is(mutate, found):
+    """Not only "something failed": the report names the part that was broken."""
     acts = catalog()
     mutate(acts)
-    assert not run(acts).ok
+    report = run(acts)
+    assert not report.ok and found(report), [(m.where, m.detail) for m in report.mismatches]
+
+
+def test_true_is_not_1():
+    from agentcatalog.verify.openapi_diff import Walker
+
+    assert Walker({}).compare({"minimum": True}, {"minimum": 1}, "x") != []
+    assert Walker({}).compare({"minimum": 1}, {"minimum": 1}, "x") == []

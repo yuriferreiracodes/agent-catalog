@@ -195,14 +195,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/email-api.json",
       "operation_id": "inboundParsing_getInboundEmailEvents"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getInboundEmailEvents"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220648.a51819.inbound_parsing_get_inbound_email_events.json",
-    "verified_at": "2026-12-19T22:06:48+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034413.1b0e82.inbound_parsing_get_inbound_email_events.json",
+    "verified_at": "2026-12-20T03:44:13+00:00",
     "note": "HTTP 200"
   }
 }

@@ -1,0 +1,55 @@
+{
+  "id": "20261220-034655.a57d5d.senders_get_senders",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "senders_get_senders",
+  "action_name": "Get email senders",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/senders",
+  "by_fresh_agent": true,
+  "chat": "27ddc66be32f",
+  "started_at": "2026-12-20T03:46:55+00:00",
+  "duration_ms": 647,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/senders",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "senders": [
+            {
+              "id": "***",
+              "name": "***",
+              "email": "***",
+              "active": true,
+              "ips": []
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -210,14 +210,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/transactional-sms.json",
       "operation_id": "transactionalSms_getTransacSmsReport"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getTransacSmsReport"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220958.40d24c.transactional_sms_get_transac_sms_report.json",
-    "verified_at": "2026-12-19T22:09:58+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034819.78d944.transactional_sms_get_transac_sms_report.json",
+    "verified_at": "2026-12-20T03:48:19+00:00",
     "note": "HTTP 200"
   }
 }

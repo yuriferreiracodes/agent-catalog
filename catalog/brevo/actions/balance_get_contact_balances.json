@@ -251,6 +251,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/loyalty.json",
       "operation_id": "balance_getContactBalances"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getContactBalances"
     }
   ],
   "replay_hints": {},

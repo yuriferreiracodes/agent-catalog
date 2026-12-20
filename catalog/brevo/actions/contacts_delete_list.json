@@ -126,6 +126,11 @@
       "operation_id": "contacts_deleteList"
     },
     {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "deleteList"
+    },
+    {
       "kind": "capture",
       "ref": "evidence/brevo/captures/delete_list.json"
     }
@@ -143,8 +148,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184551.fd3df5.contacts_delete_list.json",
-    "verified_at": "2026-12-19T18:45:51+00:00",
+    "evidence": "evidence/brevo/replays/20261220-035230.28b351.contacts_delete_list.json",
+    "verified_at": "2026-12-20T03:52:30+00:00",
     "note": "checked with contacts_get_list: the item is gone"
   }
 }

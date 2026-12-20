@@ -224,14 +224,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/email-api.json",
       "operation_id": "transactionalEmails_getTransacBlockedContacts"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getTransacBlockedContacts"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220957.d0def7.transactional_emails_get_transac_blocked_contacts.json",
-    "verified_at": "2026-12-19T22:09:57+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034736.c3bb7c.transactional_emails_get_transac_blocked_contacts.json",
+    "verified_at": "2026-12-20T03:47:36+00:00",
     "note": "HTTP 200"
   }
 }

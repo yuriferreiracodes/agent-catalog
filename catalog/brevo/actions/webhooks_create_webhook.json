@@ -215,14 +215,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "webhooks_createWebhook"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "createWebhook"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-215802.214bc3.webhooks_create_webhook.json",
-    "verified_at": "2026-12-19T21:58:02+00:00",
-    "note": "checked with webhooks_get_webhook: the new item (2747708) can be read back with webhooks_get_webhook"
+    "evidence": "evidence/brevo/replays/20261220-035540.59eb32.webhooks_create_webhook.json",
+    "verified_at": "2026-12-20T03:55:40+00:00",
+    "note": "checked with webhooks_get_webhook: the new item (2747841) can be read back with webhooks_get_webhook"
   }
 }

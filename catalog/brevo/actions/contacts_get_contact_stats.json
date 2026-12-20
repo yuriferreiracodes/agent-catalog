@@ -435,14 +435,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_getContactStats"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getContactStats"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220050.37a9ec.contacts_get_contact_stats.json",
-    "verified_at": "2026-12-19T22:00:50+00:00",
+    "evidence": "evidence/brevo/replays/20261220-033718.0662f3.contacts_get_contact_stats.json",
+    "verified_at": "2026-12-20T03:37:18+00:00",
     "note": "HTTP 200"
   }
 }

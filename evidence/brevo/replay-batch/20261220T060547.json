@@ -1,0 +1,445 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-20T06:05:47+00:00",
+  "model": "openai:gpt-5.4-nano",
+  "redacted": true,
+  "counts": {
+    "failed": 8,
+    "unverified": 6,
+    "passed": 13
+  },
+  "extra_runs": 0,
+  "usage": {
+    "calls": 175,
+    "input_tokens": 1745111,
+    "cached_input_tokens": 1301504,
+    "output_tokens": 47772,
+    "reasoning_tokens": 35033
+  },
+  "results": [
+    {
+      "action_id": "companies_create_acompany_deal_attribute",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "check with deals_get_all_pipelines failed",
+      "evidence": "replays/20261220-060600.3923c4.companies_create_acompany_deal_attribute.json",
+      "chat": "c755e4be",
+      "effect": "write"
+    },
+    {
+      "action_id": "external_feeds_create_external_feed",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+      "evidence": "replays/20261220-060638.3fd868.external_feeds_create_external_feed.json",
+      "chat": "2242382a",
+      "effect": "write"
+    },
+    {
+      "action_id": "senders_create_sender",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400: Your DMARC policy requires your domain to be authenticated before creating a sender with this domain. Authenticate domain and then create a sender.",
+      "evidence": "replays/20261220-060742.142e78.senders_create_sender.json",
+      "chat": "1d517212",
+      "effect": "write"
+    },
+    {
+      "action_id": "senders_create_sender",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400: Your DMARC policy requires your domain to be authenticated before creating a sender with this domain. Authenticate domain and then create a sender.",
+      "evidence": "replays/20261220-060829.fdde76.senders_create_sender.json",
+      "chat": "285e5b1d",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_create_attribute",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 201",
+      "evidence": "replays/20261220-060855.e32326.contacts_create_attribute.json",
+      "chat": "872c90fc",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_create_contact",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_contact_info: the new item (23) can be read back with contacts_get_contact_info",
+      "evidence": "replays/20261220-060857.467cd2.contacts_create_contact.json",
+      "chat": "872c90fc",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_update_contact",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_contact_info: the item can still be read",
+      "evidence": "replays/20261220-060901.d4261a.contacts_update_contact.json",
+      "chat": "872c90fc",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_delete_contact",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_contact_info: the item is gone",
+      "evidence": "replays/20261220-060906.0ec3fa.contacts_delete_contact.json",
+      "chat": "872c90fc",
+      "effect": "delete"
+    },
+    {
+      "action_id": "contacts_create_contact",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_contact_info: the new item (24) can be read back with contacts_get_contact_info",
+      "evidence": "replays/20261220-060933.354974.contacts_create_contact.json",
+      "chat": "9a0a48de",
+      "effect": "write"
+    },
+    {
+      "action_id": "update_batch_contacts",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 204",
+      "evidence": "replays/20261220-060938.9c5312.update_batch_contacts.json",
+      "chat": "9a0a48de",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_delete_contact",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_contact_info: the item is gone",
+      "evidence": "replays/20261220-060943.286a50.contacts_delete_contact.json",
+      "chat": "9a0a48de",
+      "effect": "delete"
+    },
+    {
+      "action_id": "contacts_create_attribute",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 201",
+      "evidence": "replays/20261220-061006.2cabb7.contacts_create_attribute.json",
+      "chat": "77518ba1",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_update_attribute",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400: No inputs in the body",
+      "evidence": "replays/20261220-061007.693bfb.contacts_update_attribute.json",
+      "chat": "77518ba1",
+      "effect": "write"
+    },
+    {
+      "action_id": "domains_create_domain",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "check with domains_get_domain_configuration failed",
+      "evidence": "replays/20261220-061019.071663.domains_create_domain.json",
+      "chat": "eb1475cc",
+      "effect": "write"
+    },
+    {
+      "action_id": "senders_create_sender",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400: Your DMARC policy requires your domain to be authenticated before creating a sender with this domain. Authenticate domain and then create a sender.",
+      "evidence": "replays/20261220-061043.f3f149.senders_create_sender.json",
+      "chat": "1a6c2860",
+      "effect": "write"
+    },
+    {
+      "action_id": "companies_create_acompany",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with companies_get_acompany: the new item (***) can be read back with companies_get_acompany",
+      "evidence": "replays/20261220-061123.2551b2.companies_create_acompany.json",
+      "chat": "f5cb9eaa",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_create_contact",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_contact_info: the new item (26) can be read back with contacts_get_contact_info",
+      "evidence": "replays/20261220-061125.ba9d5e.contacts_create_contact.json",
+      "chat": "f5cb9eaa",
+      "effect": "write"
+    },
+    {
+      "action_id": "companies_link_and_unlink_company_with_contact_and_deal",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 204",
+      "evidence": "replays/20261220-061128.ef9536.companies_link_and_unlink_company_with_contact_and_deal.json",
+      "chat": "f5cb9eaa",
+      "effect": "write"
+    },
+    {
+      "action_id": "companies_delete_acompany",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with companies_get_acompany: the item is gone",
+      "evidence": "replays/20261220-061131.7691b4.companies_delete_acompany.json",
+      "chat": "f5cb9eaa",
+      "effect": "delete"
+    },
+    {
+      "action_id": "contacts_delete_contact",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_contact_info: the item is gone",
+      "evidence": "replays/20261220-061134.887737.contacts_delete_contact.json",
+      "chat": "f5cb9eaa",
+      "effect": "delete"
+    },
+    {
+      "action_id": "deals_create_adeal",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with deals_get_adeal: the new item (***) can be read back with deals_get_adeal",
+      "evidence": "replays/20261220-061156.57fddc.deals_create_adeal.json",
+      "chat": "92b273be",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_create_contact",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_contact_info: the new item (27) can be read back with contacts_get_contact_info",
+      "evidence": "replays/20261220-061159.09cf2e.contacts_create_contact.json",
+      "chat": "92b273be",
+      "effect": "write"
+    },
+    {
+      "action_id": "deals_link_and_unlink_adeal_with_contacts_and_companies",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 204",
+      "evidence": "replays/20261220-061201.2b8e01.deals_link_and_unlink_adeal_with_contacts_and_companies.json",
+      "chat": "92b273be",
+      "effect": "write"
+    },
+    {
+      "action_id": "deals_delete_adeal",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with deals_get_adeal: the item is gone",
+      "evidence": "replays/20261220-061205.3aa3ea.deals_delete_adeal.json",
+      "chat": "92b273be",
+      "effect": "delete"
+    },
+    {
+      "action_id": "contacts_delete_contact",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with contacts_get_contact_info: the item is gone",
+      "evidence": "replays/20261220-061208.c1fd02.contacts_delete_contact.json",
+      "chat": "92b273be",
+      "effect": "delete"
+    },
+    {
+      "action_id": "validate_workflow",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-061309.2cd078.validate_workflow.json",
+      "chat": "0a13e838",
+      "effect": "write"
+    },
+    {
+      "action_id": "email_editor_convert_html",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 422: the HTML could not be converted to a drag-and-drop design",
+      "evidence": "replays/20261220-061319.9a71e2.email_editor_convert_html.json",
+      "chat": "d5210317",
+      "effect": "write"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "crm attribute",
+      "request": "Create a deal attribute with the label replaytest12200605x1 of type text, change its label to replaytest12200605x1-b, then delete the attribute.",
+      "writes": {
+        "companies_create_acompany_deal_attribute": "failed"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "c755e4be"
+    },
+    {
+      "name": "consent group",
+      "request": "Create a consent group named replaytest12200605x2, rename it to replaytest12200605x2-b, then delete the consent group.",
+      "writes": {},
+      "cleanup": "nothing to clean: only changes, no item was created",
+      "chat": "6c66ca46"
+    },
+    {
+      "name": "external feed",
+      "request": "Create an external feed named replaytest12200605x3 with the URL https://example.com/replaytest12200605x3.json, rename it to replaytest12200605x3-b, then delete the feed.",
+      "writes": {
+        "external_feeds_create_external_feed": "failed"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "2242382a"
+    },
+    {
+      "name": "segment",
+      "request": "Create a contact segment named replaytest12200605x4 for contacts whose email contains example.com, rename it to replaytest12200605x4-b, then delete the segment.",
+      "writes": {},
+      "cleanup": "nothing to clean: only changes, no item was created",
+      "chat": "71af49b8"
+    },
+    {
+      "name": "sender",
+      "request": "Create a sender named replaytest12200605x5 with the email ***, rename the sender to replaytest12200605x5-b, then delete the sender. Do not validate it.",
+      "writes": {
+        "senders_create_sender": "failed"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "1d517212"
+    },
+    {
+      "name": "custom role",
+      "request": "Create a custom user role named replaytest12200605x6, rename it to replaytest12200605x6-b, then delete the role.",
+      "writes": {},
+      "cleanup": "nothing to clean: only changes, no item was created",
+      "chat": "c6dacedf"
+    },
+    {
+      "name": "email template",
+      "request": "Create an email template named replaytest12200605x7 with the subject Test and the sender ***, change its subject to Test b, then delete the template.",
+      "writes": {
+        "senders_create_sender": "failed"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "285e5b1d"
+    },
+    {
+      "name": "contact update",
+      "request": "Create a contact with the email ***, update the contact to set FIRSTNAME to Test, then delete the contact.",
+      "writes": {
+        "contacts_create_attribute": "unverified",
+        "contacts_create_contact": "passed",
+        "contacts_update_contact": "passed",
+        "contacts_delete_contact": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "872c90fc"
+    },
+    {
+      "name": "contacts batch",
+      "request": "Create two contacts, *** and ***, update both in one batch to set FIRSTNAME to Test, then delete both contacts.",
+      "writes": {
+        "contacts_create_contact": "passed",
+        "update_batch_contacts": "unverified",
+        "contacts_delete_contact": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "9a0a48de"
+    },
+    {
+      "name": "contact attribute update",
+      "request": "Create a normal contact attribute named REPLAYTEST12200605X10 of type text, update the attribute, then delete it.",
+      "writes": {
+        "contacts_create_attribute": "unverified",
+        "contacts_update_attribute": "failed"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "77518ba1"
+    },
+    {
+      "name": "domain",
+      "request": "Add the sender domain replaytest12200605x11.example.com, then delete that domain. Do not authenticate it.",
+      "writes": {
+        "domains_create_domain": "failed"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "eb1475cc"
+    },
+    {
+      "name": "campaign update",
+      "request": "Create a draft email campaign named replaytest12200605x12 with the subject Test, sender *** and html <p>test</p>, change its subject to Test b, then delete the campaign. Do not send it.",
+      "writes": {
+        "senders_create_sender": "failed"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "1a6c2860"
+    },
+    {
+      "name": "company link",
+      "request": "Create a company named replaytest12200605x13 and a contact ***, link the contact to the company, unlink it, then delete the company and the contact.",
+      "writes": {
+        "companies_create_acompany": "passed",
+        "contacts_create_contact": "passed",
+        "companies_link_and_unlink_company_with_contact_and_deal": "unverified",
+        "companies_delete_acompany": "passed",
+        "contacts_delete_contact": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "f5cb9eaa"
+    },
+    {
+      "name": "deal link",
+      "request": "Create a deal named replaytest12200605x14 and a contact ***, link the contact to the deal, unlink it, then delete the deal and the contact.",
+      "writes": {
+        "deals_create_adeal": "passed",
+        "contacts_create_contact": "passed",
+        "deals_link_and_unlink_adeal_with_contacts_and_companies": "unverified",
+        "deals_delete_adeal": "passed",
+        "contacts_delete_contact": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "92b273be"
+    },
+    {
+      "name": "workflow",
+      "request": "Create an automation workflow named replaytest12200605x15 and keep it inactive, rename it to replaytest12200605x15-b, then delete the workflow. Do not activate it.",
+      "writes": {
+        "validate_workflow": "unverified"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "0a13e838"
+    },
+    {
+      "name": "html to template",
+      "request": "Convert this HTML into the email editor format: <p>Hello replaytest12200605x16</p>. Do not save a template.",
+      "writes": {
+        "email_editor_convert_html": "failed"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "d5210317"
+    }
+  ]
+}

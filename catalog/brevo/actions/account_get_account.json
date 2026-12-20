@@ -350,32 +350,13 @@
       "operation_id": "account_getAccount"
     },
     {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_account_information.json"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_account_analytics_info.json"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_account_details.json"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_account_settings_crm_backend_api.json"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_all_accounts.json"
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getAccount"
     },
     {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_external_feed_account_info.json"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_forms_account_info.json"
     }
   ],
   "replay_hints": {
@@ -384,15 +365,15 @@
     "headers_seen": [],
     "same_as": "account_get_account",
     "private_endpoint": {
-      "base_url": "https://user-management-api.brevo.com",
-      "path": "/user/account/information"
+      "base_url": "https://external-feeds-api.brevo.com",
+      "path": "/feeds/account"
     }
   },
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220707.4f4faa.account_get_account.json",
-    "verified_at": "2026-12-19T22:07:07+00:00",
+    "evidence": "evidence/brevo/replays/20261220-033546.b2ce42.account_get_account.json",
+    "verified_at": "2026-12-20T03:35:46+00:00",
     "note": "HTTP 200"
   }
 }

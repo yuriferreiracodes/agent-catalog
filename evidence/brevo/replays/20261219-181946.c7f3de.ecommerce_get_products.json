@@ -9,6 +9,7 @@
   "route": "public",
   "endpoint": "GET https://api.brevo.com/v3/products",
   "by_fresh_agent": true,
+  "chat": null,
   "started_at": "2026-12-19T18:19:46+00:00",
   "duration_ms": 607,
   "outcome": "auth_failed",

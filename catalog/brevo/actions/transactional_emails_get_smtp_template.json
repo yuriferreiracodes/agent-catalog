@@ -221,14 +221,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/email-api.json",
       "operation_id": "transactionalEmails_getSmtpTemplate"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getSmtpTemplate"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221001.320263.transactional_emails_get_smtp_template.json",
-    "verified_at": "2026-12-19T22:10:01+00:00",
+    "evidence": "evidence/brevo/replays/20261220-061812.9c1ba2.transactional_emails_get_smtp_template.json",
+    "verified_at": "2026-12-20T06:18:12+00:00",
     "note": "HTTP 200"
   }
 }

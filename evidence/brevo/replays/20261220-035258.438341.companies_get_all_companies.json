@@ -1,0 +1,65 @@
+{
+  "id": "20261220-035258.438341.companies_get_all_companies",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "companies_get_all_companies",
+  "action_name": "Get all Companies",
+  "visibility": "both",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/companies",
+  "by_fresh_agent": true,
+  "chat": "4013f2691c3b",
+  "started_at": "2026-12-20T03:52:58+00:00",
+  "duration_ms": 636,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "filters[attributes.name]": "replaytest12200350x5",
+      "limit": 50,
+      "page": 1
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/companies?filters%5Battributes.name%5D=***&limit=50&page=1",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "items": [],
+          "pager": {
+            "current": 1,
+            "limit": 50,
+            "from": 0,
+            "to": 50,
+            "count": 0,
+            "total": 0,
+            "max": 0
+          },
+          "refs": {
+            "linkedContacts": []
+          }
+        }
+      }
+    }
+  ]
+}

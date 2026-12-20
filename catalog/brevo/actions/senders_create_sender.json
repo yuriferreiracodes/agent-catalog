@@ -163,12 +163,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "senders_createSender"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "createSender"
     }
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-061043.f3f149.senders_create_sender.json",
+    "verified_at": "2026-12-20T06:10:43+00:00",
+    "note": "HTTP 400: Your DMARC policy requires your domain to be authenticated before creating a sender with this domain. Authenticate domain and then create a sender."
   }
 }

@@ -9,6 +9,7 @@
   "route": "private",
   "endpoint": "GET https://compliance-centre.brevo.com/sms/client/13202883/status",
   "by_fresh_agent": true,
+  "chat": null,
   "started_at": "2026-12-19T18:23:26+00:00",
   "duration_ms": 704,
   "outcome": "ok",

@@ -1,0 +1,106 @@
+{
+  "id": "20261220-034020.93a07b.get_account_apps_information",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "get_account_apps_information",
+  "action_name": "Get account applications information",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://account-app.brevo.com/account/apps/information",
+  "by_fresh_agent": true,
+  "chat": "2fb504f645ca",
+  "started_at": "2026-12-20T03:40:20+00:00",
+  "duration_ms": 1091,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "t": 1750000000
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://account-app.brevo.com/account/apps/information?t=***",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "en-US,en;q=0.9",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "userId": 13202883,
+          "userTokenId": "***",
+          "userValidationStatus": 1,
+          "isOrganizationValidated": true,
+          "isPremium": false,
+          "pricingVersion": "v5",
+          "isEnterprise": false,
+          "activatedApplications": [
+            "automation",
+            "email-campaigns",
+            "transactional-emails",
+            "... 4 more"
+          ],
+          "isRedirectedFromProfile": false,
+          "isPaidPlan": false,
+          "showAppsDiscoverabilityModal": false,
+          "isClientPaginationEnabled": true,
+          "isAgency": false,
+          "dateFormat": "dd-mm-yyyy",
+          "partnerUserClientInvitation": true,
+          "isENTv4SubAccount": false,
+          "isUserRoleManagementEnabled": false,
+          "organization_type": "***",
+          "isPushowlUser": false,
+          "isPartnerForPushowlEnabled": false,
+          "accountInfo": {
+            "id": "***",
+            "email": "***",
+            "organizationName": "***",
+            "isReseller": false,
+            "isProfileComplete": true,
+            "selectedLanguage": "pt",
+            "isOwner": true,
+            "hasMultipleOrganizations": false,
+            "isChargebee": true,
+            "isPackagePricingEnabled": false,
+            "localization": "international",
+            "hasApiGranted": true,
+            "canManageOrganizationMembers": true,
+            "isSubAccount": false,
+            "isCorporate": false,
+            "canManagePlans": true,
+            "isSSOUser": true,
+            "isAppleSSOUser": false,
+            "accountCreationDate": "2026-12-18T21:24:11+00:00",
+            "oauth_user": false,
+            "canManageSaml": false,
+            "phoneNumber": "***",
+            "newSignupFlow": true,
+            "isInternalUser": false,
+            "rbacApiKey": true
+          },
+          "newAuthorizedIpUI": false
+        }
+      }
+    }
+  ]
+}

@@ -31,8 +31,9 @@ async def list_replays(
     service: Service,
     action_id: str | None = None,
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    offset: Annotated[int, Query(ge=0)] = 0,  # pages, newest first: a client reads until a page is short
 ) -> list[ReplayRecord]:
-    return await service.replays.list(product, action_id, limit)
+    return await service.replays.list(product, action_id, limit, offset)
 
 
 @router.get("/api/replays/{product}/{replay_id}")

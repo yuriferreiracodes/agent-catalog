@@ -1,0 +1,53 @@
+{
+  "id": "20261220-035530.02ef73.webhooks_get_webhooks",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "webhooks_get_webhooks",
+  "action_name": "Get all webhooks",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/webhooks",
+  "by_fresh_agent": true,
+  "chat": "77d37309e927",
+  "started_at": "2026-12-20T03:55:30+00:00",
+  "duration_ms": 622,
+  "outcome": "http_error",
+  "message": "HTTP 400: Webhook record does not exist",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "type": "transactional",
+      "sort": "desc"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/webhooks?type=transactional&sort=desc",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "document_not_found",
+          "message": "Webhook record does not exist"
+        }
+      }
+    }
+  ]
+}

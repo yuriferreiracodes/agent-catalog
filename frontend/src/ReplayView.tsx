@@ -15,7 +15,7 @@ export function ReplayCard({ record }: { record: ReplayRecord }) {
         <strong>{record.action_name}</strong>
         <VisibilityBadge value={record.visibility} />
         <Badge tone={record.route === 'private' ? 'primary' : 'neutral'}>via {routeLabel(record.route)}</Badge>
-        {record.by_fresh_agent && <Badge>fresh agent</Badge>}
+        {record.by_fresh_agent && <Badge title={record.chat ? `Run in chat ${record.chat}` : undefined}>fresh agent{record.chat ? ` · chat ${record.chat}` : ''}</Badge>}
       </div>
       {record.endpoint && <div className="endpoint wrap-any">{record.endpoint}</div>}
       <dl className="kv small">

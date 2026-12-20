@@ -19,3 +19,50 @@ export function duration(ms: number): string {
 export const routeLabel = (route: string) => (route === 'private' ? 'web app session' : 'public API')
 
 export const runTone = (s: 'queued' | 'running' | 'succeeded' | 'failed') => (s === 'succeeded' ? 'success' : s === 'failed' ? 'danger' : 'primary')
+
+/** Spec URLs typed in one box: one per line, or separated by spaces or commas. */
+export const splitUrls = (text: string) => text.split(/[\s,]+/).filter(Boolean)
+
+/** A piece of an agent answer: plain, **bold** or `code` (the model writes a little Markdown). */
+export type Span = { text: string; bold?: boolean; code?: boolean }
+
+/**
+ * Reads only **bold** and `code`, each closed on the same line; anything else stays as typed (a lone ** too).
+ * It returns text pieces, not HTML, so React escapes them: an answer can never inject markup.
+ */
+export function inlineMarkdown(text: string): Span[] {
+  const out: Span[] = []
+  let bold = false
+  let plain = ''
+  const closes = (mark: string, from: number) => {
+    const end = text.indexOf(mark, from)
+    const line = text.indexOf('\n', from)
+    return end > from && (line === -1 || end < line) ? end : -1
+  }
+  const flush = () => {
+    if (plain) out.push(bold ? { text: plain, bold } : { text: plain })
+    plain = ''
+  }
+  let i = 0
+  while (i < text.length) {
+    if (text[i] === '`') {
+      const end = closes('`', i + 1)
+      if (end !== -1) {
+        flush()
+        out.push(bold ? { text: text.slice(i + 1, end), code: true, bold } : { text: text.slice(i + 1, end), code: true })
+        i = end + 1
+        continue
+      }
+    }
+    if (text.startsWith('**', i) && (bold || closes('**', i + 2) !== -1)) {
+      flush()
+      bold = !bold
+      i += 2
+      continue
+    }
+    plain += text[i]
+    i += 1
+  }
+  flush()
+  return out
+}

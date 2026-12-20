@@ -22,18 +22,20 @@ product-specific facts belong in data (catalog, config), not in `if product == .
 backend/   Python 3.12, FastAPI, uv
   src/agentcatalog/
     api/          FastAPI app (app.py), MongoDB client (db.py), deps.py,
-                  routes/ (discovery, private_discovery, catalog, connections)
+                  routes/ (discovery, private_discovery, catalog, connections, chat, replays)
     catalog/      model.py (Action), classify.py (public/private/both), invocation.py (inputs -> HTTP request),
                   store.py (JSON files), repository.py (MongoDB + versions), sync.py (import/export)
     discovery/    spec_finder.py (find specs from a URL), url_guard.py (public addresses only),
-                  openapi_extract.py (spec -> actions), public.py, runs.py (runs in MongoDB), service.py (run -> version),
+                  openapi_extract.py (spec -> actions), swagger2.py (2.0 read as 3.0), public.py,
+                  runs.py (runs in MongoDB), service.py (run -> version),
                   auth_detect.py (login methods of a product),
                   private discovery: capture.py (HAR -> API calls), endpoints.py (group, templates, action),
                   schema_infer.py, describe.py (LLM or rules), redact.py, private.py, private_service.py,
                   recorder.py (Playwright auto-explore / record), evidence.py (captures in MongoDB -> files),
-                  ai_explorer.py (LLM picks the next step on each screen), safety.py (policy + limits)
-    verify/       openapi_diff.py (compare with the official spec), duplicates.py, report.py (JSON + Markdown),
-                  service.py (run + store verifications), evidence_scan.py (no secrets / personal data in evidence)
+                  ai_explorer.py (LLM picks the next step on each screen), safety.py (policy + limits),
+                  relink.py (check the public/private links again from saved captures)
+    verify/       openapi_diff.py (compare with the official spec), swagger2.py (own reading of 2.0), duplicates.py,
+                  report.py (JSON + Markdown), service.py (run + store verifications), evidence_scan.py (no secrets / personal data in evidence)
     connections/  secrets.py (encrypted vault, log redaction), probe.py (test a key or session, cURL parser),
                   browser_login.py (sign-in window: Chromium on TigerVNC, shown through noVNC),
                   service.py (connect, status in MongoDB without secrets, credentials for the executor)
@@ -42,13 +44,14 @@ backend/   Python 3.12, FastAPI, uv
     agent/        tools.py (search_actions, use_actions, actions as LLM tools), chat.py (agent loop, approvals,
                   chats in MongoDB), grounding.py (every id of a write must come from the chat and match what the user named)
     settings.py   all config from env vars
-    llm.py        LLM client: structured outputs and tool calling (OpenAI), `default_llm()`
+    llm.py        LLM client: structured outputs and tool calling (OpenAI); `default_chat_llm()` (LLM_MODEL, chat)
+                  and `default_llm()` (LLM_DISCOVERY_MODEL, private discovery)
     e2e.py        end-to-end check on a real account through the running app's API -> evidence/<product>/e2e/
     batch_replay.py  fresh agents re-run read actions and write scenarios (scenarios/<product>-writes.json) -> evidence/<product>/replay-batch/
     seed.py       first start with an empty database: load the committed catalogs and evidence (SEED_CATALOG)
-    cli.py        `agentcatalog discover|verify|import|export|versions|diff|record|discover-private|run|e2e|replay-batch`
+    cli.py        `agentcatalog discover|verify|import|export|versions|diff|record|discover-private|run|e2e|replay-batch|relink`
   tests/
-frontend/  React, TypeScript, Vite, lucide-react icons, Inter font (calls the backend on /api): App.tsx (sidebar, header,
+frontend/  React, TypeScript, Vite, lucide-react icons, Inter font (calls the backend on /api), tests/ (Node's test runner): App.tsx (sidebar, header,
            page by URL hash), pages Dashboard.tsx (Overview with the verification), Connect.tsx (Connections), Discovery,
            Catalog, Chat; ui.tsx (shared components), format.ts, index.css (design tokens). Show only real API data.
 catalog/   the generated catalogs (committed), one folder per product: <product>/catalog.json, actions/, verification/
@@ -77,7 +80,7 @@ uv run pytest -q -m "not slow"            # fast loop: skips the real-browser te
 
 cd frontend
 npm ci && npm run dev
-npm run lint && npm run typecheck && npm run build
+npm run lint && npm run typecheck && npm test && npm run build
 ```
 
 ## Rules

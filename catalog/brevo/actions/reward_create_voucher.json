@@ -275,6 +275,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/loyalty.json",
       "operation_id": "reward_createVoucher"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "createVoucher"
     }
   ],
   "replay_hints": {},

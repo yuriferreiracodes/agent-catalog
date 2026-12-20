@@ -161,6 +161,10 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/ecommerce.json",
       "operation_id": "ecommerce_getAttributedProductSalesForASingleBrevoCampaignOrWorkflow"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
     }
   ],
   "replay_hints": {},

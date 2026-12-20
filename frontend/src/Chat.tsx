@@ -3,9 +3,21 @@ import type { FormEvent } from 'react'
 import { Bot, CircleX, Hand, ListChecks, ShieldAlert, LoaderCircle, MessageSquare, Plus, Search, Send, ShieldCheck, User, Wrench, Zap } from 'lucide-react'
 import { api, errorText } from './api'
 import type { Workspace } from './App'
-import { routeLabel } from './format'
+import { inlineMarkdown, routeLabel } from './format'
 import { ReplayById } from './ReplayView'
 import { Badge, Empty, ErrorAlert, MethodBadge, PageHead, ReplayBadge, VisibilityBadge } from './ui'
+
+/** The agent's words with its **bold** and `code` shown, not as raw marks (see inlineMarkdown). */
+function Answer({ text }: { text: string }) {
+  return (
+    <>
+      {inlineMarkdown(text).map((span, i) => {
+        const piece = span.code ? <code>{span.text}</code> : span.text
+        return span.bold ? <strong key={i}>{piece}</strong> : <span key={i}>{piece}</span>
+      })}
+    </>
+  )
+}
 
 type Step = {
   kind: 'user' | 'assistant' | 'search' | 'load' | 'action' | 'plan' | 'declined' | 'blocked' | 'error'
@@ -85,7 +97,9 @@ function StepView({ step, product }: { step: Step; product: string }) {
           <span className="avatar">
             <Bot size={16} />
           </span>
-          <div className="bubble">{step.text}</div>
+          <div className="bubble">
+            <Answer text={step.text} />
+          </div>
         </div>
       )
     case 'search':
@@ -153,6 +167,23 @@ export default function Chat({ ws }: { ws: Workspace }) {
   useEffect(() => {
     void end.current?.scrollIntoView({ block: 'nearest' })
   }, [chat, sending, busy])
+
+  // the open chat survives a reload (it is saved on the server, with a pending approval if there is one)
+  const saved = product ? `chat:${product}` : null
+  useEffect(() => {
+    const id = saved ? sessionStorage.getItem(saved) : null
+    if (!id) return
+    let stop = false
+    api<ChatView>(`/api/chats/${id}`)
+      .then((found) => !stop && setChat((current) => current ?? found))
+      .catch(() => saved && sessionStorage.removeItem(saved)) // gone: start a new one
+    return () => {
+      stop = true
+    }
+  }, [saved])
+  useEffect(() => {
+    if (saved && chat) sessionStorage.setItem(saved, chat.id)
+  }, [saved, chat])
 
   async function call(work: () => Promise<ChatView>) {
     setBusy(true)
@@ -243,7 +274,7 @@ export default function Chat({ ws }: { ws: Workspace }) {
                   <div className="approve" role="alertdialog" aria-label="Approval needed">
                     <strong>
                       {chat.pending.some((p) => p.steps.length > 0)
-                        ? 'Approve this plan? The changes below run one after the other, without asking again.'
+                        ? 'Approve this plan? Each change below runs once, one after the other, without asking again.'
                         : `Approve ${chat.pending.length === 1 ? 'this action' : `these ${chat.pending.length} actions`}? They change data in your account.`}
                     </strong>
                     {chat.pending

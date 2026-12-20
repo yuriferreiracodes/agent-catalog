@@ -12,7 +12,7 @@ from agentcatalog.api.app import create_app
 from agentcatalog.api.deps import get_chat_llm
 from agentcatalog.catalog.model import Action, RequestBody
 from agentcatalog.llm import LLMError, OpenAIClient
-from agentcatalog.replay.service import RunRequest, execute_full
+from agentcatalog.replay.service import AgentRequest, execute_full
 
 from .factories import action, contact_actions, meta
 from .test_replay import KEY, FakeProduct, executor
@@ -100,7 +100,7 @@ def agent(llm, product, actions=None, **kwargs):
     records = []
 
     async def run(action_id, inputs, confirmed):
-        request = RunRequest(inputs=inputs, confirm=confirmed, by_fresh_agent=True)
+        request = AgentRequest(inputs=inputs, confirm=confirmed, chat="c0ffee00chat1234")
         found = execute_full("acme", 1, by_id[action_id], actions, executor(product), request, sleep=lambda s: None)
         records.append(found[0])
         return found
@@ -334,18 +334,48 @@ def test_structured_calls_never_use_reasoning():
     assert seen["body"]["temperature"] == 0 and "reasoning" not in seen["body"]
 
 
-def test_default_llm_reads_the_reasoning_setting(monkeypatch):
+def test_chat_llm_reads_the_reasoning_setting(monkeypatch):
     from agentcatalog import llm as llm_module
     from agentcatalog.settings import Settings
 
     monkeypatch.setattr(llm_module, "get_settings", lambda: Settings(openai_api_key="sk-test", _env_file=None))
-    assert llm_module.default_llm().reasoning_effort == "medium"
+    assert llm_module.default_chat_llm().reasoning_effort == "medium"
     monkeypatch.setattr(
         llm_module,
         "get_settings",
         lambda: Settings(openai_api_key="sk-test", llm_reasoning_effort="", _env_file=None),
     )
-    assert llm_module.default_llm().reasoning_effort == ""
+    assert llm_module.default_chat_llm().reasoning_effort == ""
+
+
+def test_chat_and_discovery_use_their_own_model(monkeypatch):
+    """A small model is fine for the chat but drops most private actions in discovery (model check)."""
+    from agentcatalog import llm as llm_module
+    from agentcatalog.settings import Settings
+
+    monkeypatch.setattr(llm_module, "get_settings", lambda: Settings(openai_api_key="sk-test", _env_file=None))
+    assert llm_module.default_chat_llm().model == "gpt-5.4-nano"
+    assert llm_module.default_llm().model == "gpt-5.4"
+
+    settings = Settings(openai_api_key="sk-test", llm_model="chat-x", llm_discovery_model="disc-y", _env_file=None)
+    monkeypatch.setattr(llm_module, "get_settings", lambda: settings)
+    assert llm_module.default_chat_llm().model == "chat-x"
+    assert llm_module.default_llm().model == "disc-y"
+    # LLM_MODEL alone does not change discovery
+    settings = Settings(openai_api_key="sk-test", llm_model="chat-x", _env_file=None)
+    monkeypatch.setattr(llm_module, "get_settings", lambda: settings)
+    assert llm_module.default_llm().model == "gpt-5.4"
+
+
+def test_no_key_means_no_llm(monkeypatch):
+    from agentcatalog import llm as llm_module
+    from agentcatalog.settings import Settings
+
+    monkeypatch.setattr(llm_module, "get_settings", lambda: Settings(openai_api_key="", _env_file=None))
+    assert llm_module.default_llm() is None and llm_module.default_chat_llm() is None
+    other = Settings(openai_api_key="sk-test", llm_provider="other", _env_file=None)
+    monkeypatch.setattr(llm_module, "get_settings", lambda: other)
+    assert llm_module.default_llm() is None and llm_module.default_chat_llm() is None
 
 
 # -- API ------------------------------------------------------------------------------
@@ -380,7 +410,7 @@ def test_chat_api(client, product):
     assert done["pending"] == [] and done["steps"][-1]["text"].startswith("Done")
     replays = client.get("/api/replays/acme").json()
     assert {r["action_id"] for r in replays} == {"contacts_get_lists", "contacts_create"}
-    assert all(r["by_fresh_agent"] for r in replays)
+    assert all(r["by_fresh_agent"] and r["chat"] == chat_id[:12] for r in replays)  # the chat that ran it
     assert client.get("/api/chats/unknown").status_code == 404
 
 

@@ -123,14 +123,18 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "deals_deleteADeal"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221345.c17138.deals_delete_adeal.json",
-    "verified_at": "2026-12-19T22:13:45+00:00",
+    "evidence": "evidence/brevo/replays/20261220-061205.3aa3ea.deals_delete_adeal.json",
+    "verified_at": "2026-12-20T06:12:05+00:00",
     "note": "checked with deals_get_adeal: the item is gone"
   }
 }

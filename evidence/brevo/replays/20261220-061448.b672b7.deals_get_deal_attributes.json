@@ -1,0 +1,93 @@
+{
+  "id": "20261220-061448.b672b7.deals_get_deal_attributes",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "deals_get_deal_attributes",
+  "action_name": "Get deal attributes",
+  "visibility": "both",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/crm/attributes/deals",
+  "by_fresh_agent": true,
+  "chat": "69ea30b8c28c",
+  "started_at": "2026-12-20T06:14:48+00:00",
+  "duration_ms": 640,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/attributes/deals",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "internalName": "replaytest12200605x1",
+            "attributeTypeName": "text",
+            "isRequired": false,
+            "label": "replaytest12200605x1",
+            "attributeOptions": [],
+            "isValueReadonly": false
+          },
+          {
+            "internalName": "deal_stage",
+            "attributeTypeName": "single-select",
+            "isRequired": false,
+            "label": "Fase de negociação",
+            "attributeOptions": [
+              {
+                "key": "***",
+                "value": "Novo",
+                "pipelineID": "***"
+              },
+              {
+                "key": "***",
+                "value": "Em fase de qualificação",
+                "pipelineID": "***"
+              },
+              {
+                "key": "***",
+                "value": "Demo agendada",
+                "pipelineID": "***"
+              },
+              "... 4 more"
+            ],
+            "isValueReadonly": false
+          },
+          {
+            "internalName": "pipeline",
+            "attributeTypeName": "single-select",
+            "isRequired": false,
+            "label": "Funil de vendas",
+            "attributeOptions": [
+              {
+                "key": "***",
+                "value": "Pipeline de oportunidades"
+              }
+            ],
+            "isValueReadonly": false
+          },
+          "... 15 more"
+        ]
+      }
+    }
+  ]
+}

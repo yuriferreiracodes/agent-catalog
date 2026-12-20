@@ -165,12 +165,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "domains_deleteDomain"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "deleteDomain"
     }
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-061524.f741b3.domains_delete_domain.json",
+    "verified_at": "2026-12-20T06:15:24+00:00",
+    "note": "checked with domains_get_domain_configuration: the item is gone"
   }
 }

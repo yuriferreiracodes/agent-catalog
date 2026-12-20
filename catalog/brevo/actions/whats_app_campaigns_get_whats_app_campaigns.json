@@ -256,14 +256,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
       "operation_id": "whatsAppCampaigns_getWhatsAppCampaigns"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getWhatsAppCampaigns"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221105.b96d97.whats_app_campaigns_get_whats_app_campaigns.json",
-    "verified_at": "2026-12-19T22:11:05+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034851.2d7d1e.whats_app_campaigns_get_whats_app_campaigns.json",
+    "verified_at": "2026-12-20T03:48:51+00:00",
     "note": "the product refused the credential (HTTP 403): check that it is valid and not expired"
   }
 }

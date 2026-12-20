@@ -1,0 +1,50 @@
+{
+  "id": "20261220-061016.cf04b2.domains_get_domains",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "domains_get_domains",
+  "action_name": "Get the list of all sender domains",
+  "visibility": "both",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/senders/domains",
+  "by_fresh_agent": true,
+  "chat": "eb1475cc5835",
+  "started_at": "2026-12-20T06:10:16+00:00",
+  "duration_ms": 623,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/senders/domains",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "domains": [],
+          "count": 0,
+          "current_page": 1,
+          "total_pages": 1
+        }
+      }
+    }
+  ]
+}

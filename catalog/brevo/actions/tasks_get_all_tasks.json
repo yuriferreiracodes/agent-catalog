@@ -309,14 +309,18 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "tasks_getAllTasks"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221319.3e3087.tasks_get_all_tasks.json",
-    "verified_at": "2026-12-19T22:13:19+00:00",
+    "evidence": "evidence/brevo/replays/20261220-035503.be5d85.tasks_get_all_tasks.json",
+    "verified_at": "2026-12-20T03:55:03+00:00",
     "note": "HTTP 200"
   }
 }

@@ -193,14 +193,18 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "companies_updateACompany"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184641.0f4e2c.companies_update_acompany.json",
-    "verified_at": "2026-12-19T18:46:41+00:00",
-    "note": "checked with companies_get_acompany: the item shows the new values"
+    "evidence": "evidence/brevo/replays/20261220-035324.644475.companies_update_acompany.json",
+    "verified_at": "2026-12-20T03:53:24+00:00",
+    "note": "checked with companies_get_acompany: the item shows the 1 new value(s)"
   }
 }

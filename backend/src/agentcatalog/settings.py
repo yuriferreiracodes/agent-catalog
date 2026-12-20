@@ -33,7 +33,10 @@ class Settings(BaseSettings):
 
     # used from the agent PR onwards
     llm_provider: str = "openai"
-    llm_model: str = ""
+    llm_model: str = ""  # the chat agent (and the batch replay); empty = gpt-5.4-nano
+    # private discovery: naming web app calls, noise, `same_as` links, AI exploration; empty = gpt-5.4.
+    # A small model is fine for the chat but drops most private actions here (evidence/brevo/model-check/).
+    llm_discovery_model: str = ""
     # chat agent only: none | low | medium | high | xhigh; empty = do not send it (models without reasoning)
     llm_reasoning_effort: str = "medium"
     openai_api_key: SecretStr | None = None

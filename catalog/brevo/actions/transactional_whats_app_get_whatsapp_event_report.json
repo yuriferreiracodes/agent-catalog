@@ -251,14 +251,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/transactional-whatsapp.json",
       "operation_id": "transactionalWhatsApp_getWhatsappEventReport"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getWhatsappEventReport"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221101.b778cb.transactional_whats_app_get_whatsapp_event_report.json",
-    "verified_at": "2026-12-19T22:11:01+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034819.b5fdd1.transactional_whats_app_get_whatsapp_event_report.json",
+    "verified_at": "2026-12-20T03:48:19+00:00",
     "note": "HTTP 200"
   }
 }

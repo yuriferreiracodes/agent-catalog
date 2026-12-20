@@ -3,7 +3,7 @@
   "name": "Return all your categories",
   "description": "Retrieve a paginated list of all ecommerce categories stored in your Brevo account. Results are sorted by creation date in descending order by default, and can be filtered by category IDs, name, modification date, creation date, or deletion status. The response includes a `count` field with the total number of matching categories, and pagination defaults to 50 categories per page (maximum 100).",
   "category": "ecommerce",
-  "visibility": "both",
+  "visibility": "public",
   "effect": "read",
   "method": "GET",
   "base_url": "https://api.brevo.com/v3",
@@ -234,33 +234,17 @@
       "operation_id": "ecommerce_getCategories"
     },
     {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_categories.json"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/get_event_categories.json"
-    },
-    {
-      "kind": "capture",
-      "ref": "evidence/brevo/captures/list_event_categories.json"
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getCategories"
     }
   ],
-  "replay_hints": {
-    "calls_seen": 2,
-    "sent_during_capture": true,
-    "headers_seen": [],
-    "same_as": "ecommerce_get_categories",
-    "private_endpoint": {
-      "base_url": "https://events-management-http.brevo.com",
-      "path": "/categories"
-    }
-  },
+  "replay_hints": {},
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220402.888940.ecommerce_get_categories.json",
-    "verified_at": "2026-12-19T22:04:02+00:00",
+    "evidence": "evidence/brevo/replays/20261220-033827.7cd1bf.ecommerce_get_categories.json",
+    "verified_at": "2026-12-20T03:38:27+00:00",
     "note": "the product refused the credential (HTTP 403): check that it is valid and not expired"
   }
 }

@@ -175,14 +175,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "senders_getSenders"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getSenders"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220839.aea9de.senders_get_senders.json",
-    "verified_at": "2026-12-19T22:08:39+00:00",
+    "evidence": "evidence/brevo/replays/20261220-061038.162b12.senders_get_senders.json",
+    "verified_at": "2026-12-20T06:10:38+00:00",
     "note": "HTTP 200"
   }
 }

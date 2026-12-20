@@ -1,0 +1,55 @@
+{
+  "id": "20261220-033942.00f396.ecommerce_get_wishlists",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "ecommerce_get_wishlists",
+  "action_name": "Return the wishlists of a contact",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/wishlists",
+  "by_fresh_agent": true,
+  "chat": "931a476c4a44",
+  "started_at": "2026-12-20T03:39:42+00:00",
+  "duration_ms": 612,
+  "outcome": "auth_failed",
+  "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "email_id": "***"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/wishlists?email_id=***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "error": {
+            "code": "ECOMMERCE_NOT_ACTIVATED",
+            "status": 403,
+            "message": "user is not activated for ecommerce"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -538,14 +538,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_getContactInfo"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getContactInfo"
     }
   ],
   "replay_hints": {},
   "replay": {
-    "status": "passed",
+    "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220045.77f93c.contacts_get_contact_info.json",
-    "verified_at": "2026-12-19T22:00:45+00:00",
-    "note": "HTTP 200"
+    "evidence": "evidence/brevo/replays/20261220-061148.412589.contacts_get_contact_info.json",
+    "verified_at": "2026-12-20T06:11:48+00:00",
+    "note": "HTTP 404: Contact does not exist"
   }
 }

@@ -1,0 +1,100 @@
+{
+  "id": "20261220-035324.644475.companies_update_acompany",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "companies_update_acompany",
+  "action_name": "Update a company",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "PATCH https://api.brevo.com/v3/companies/6b2751320ef269f595e17605",
+  "by_fresh_agent": true,
+  "chat": "4013f2691c3b",
+  "started_at": "2026-12-20T03:53:24+00:00",
+  "duration_ms": 1314,
+  "outcome": "ok",
+  "message": "HTTP 204",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": {
+    "action_id": "companies_get_acompany",
+    "reason": "the item shows the 1 new value(s)",
+    "expected_status": null,
+    "expected_values": 1,
+    "passed": true,
+    "message": "checked with companies_get_acompany: the item shows the 1 new value(s)",
+    "problems": [],
+    "attempts": 1
+  },
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "id": "***"
+    },
+    "body": {
+      "name": "replaytest12200350x5-b"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "PATCH",
+        "url": "https://api.brevo.com/v3/companies/***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "replaytest12200350x5-b"
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": null
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/companies/***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "***",
+          "attributes": {
+            "created_at": "***",
+            "last_updated_at": "2026-12-20T03:53:24.557Z",
+            "name": "***",
+            "number_of_contacts": 0,
+            "owner": "***",
+            "owner_assign_date": "***"
+          },
+          "linkedContactsIds": [],
+          "createdBy": "***",
+          "linkedDealsIds": [],
+          "refs": {
+            "linkedContacts": null
+          }
+        }
+      }
+    }
+  ]
+}

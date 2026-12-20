@@ -34,7 +34,24 @@ def test_pick_reads_keeps_reads_in_a_stable_order():
     assert [a["id"] for a in batch_replay.pick_reads(actions, None, 0, None, ["b", "c"])] == ["b"]  # reads only
 
 
-def test_the_summary_keeps_the_latest_result_of_each_action(tmp_path):
+def _action(action_id, status, effect="read", visibility="public", fresh=True, note=""):
+    from agentcatalog.catalog.model import Action, Replay
+
+    return Action(
+        id=action_id,
+        name=action_id,
+        visibility=visibility,
+        effect=effect,
+        method="GET",
+        base_url="https://api.acme.test",
+        path=f"/{action_id}",
+        replay=Replay(status=status, by_fresh_agent=fresh and status != "not_run", note=note),
+    )
+
+
+def test_the_summary_takes_its_numbers_from_the_catalog(tmp_path):
+    """The batch files only add the reason: the numbers are the catalog's, and old ids are left out."""
+
     def run(name, rows):
         results = [
             {"action_id": a, "visibility": "public", "status": st, "route": "", "message": m, "evidence": ""}
@@ -42,11 +59,21 @@ def test_the_summary_keeps_the_latest_result_of_each_action(tmp_path):
         ]
         (tmp_path / f"{name}.json").write_text(json.dumps({"results": results, "usage": {"calls": 2}}))
 
-    run("20260101T000000", [("a", "passed", ""), ("b", "not_run", "unknown tool")])
-    run("20260102T000000", [("b", "passed", "")])  # b again, after a fix
-    text = batch_replay.write_summary(tmp_path).read_text()
-    assert "| **all** | **2** | **0** | **0** | **0** | **2** |" in text
-    assert "unknown tool" not in text and "LLM use over all runs: 4 calls" in text
+    run("20260101T000000", [("a", "passed", ""), ("b", "not_run", "unknown tool"), ("old", "passed", "")])
+    run("20260102T000000", [("b", "failed", "HTTP 403"), ("c", "not_run", "no deal id")])
+    catalog = [
+        _action("a", "passed"),
+        _action("b", "passed", note="HTTP 200"),  # passed later, outside the batches (the chat)
+        _action("c", "not_run"),
+        _action("d", "not_run", effect="write"),  # never tried: counted, not listed
+    ]
+    text = batch_replay.write_summary(tmp_path, catalog).read_text()
+    assert "| **all** | **2** | **0** | **0** | **2** | **4** |" in text
+    assert "| read, public | 2 | 0 | 0 | 1 | 3 |" in text and "| write, public | 0 | 0 | 0 | 1 | 1 |" in text
+    assert "| b | public | read | passed | yes | HTTP 200 |" in text  # the catalog wins over the batch
+    assert "| c | public | read | not_run | no | no deal id |" in text  # the agent's reason is kept
+    assert "| d |" not in text and "| old |" not in text and "Left out: 1 action(s)" in text
+    assert "LLM use over all batch runs: 4 calls" in text
 
 
 def test_a_fresh_agent_runs_the_reads_and_the_report_says_what_did_not_run(client, tmp_path):  # noqa: F811
@@ -121,7 +148,8 @@ def test_a_write_scenario_creates_and_deletes_and_the_delete_is_checked(client, 
 
     path = batch_replay.write_report(tmp_path / "replay-batch", report)
     assert "## Write scenarios" in path.read_text() and email not in path.read_text()
-    summary = batch_replay.write_summary(tmp_path / "replay-batch").read_text()
+    catalog = [_action(r.action_id, r.status, effect=r.effect) for r in report.results]
+    summary = batch_replay.write_summary(tmp_path / "replay-batch", catalog).read_text()
     assert "| write, public | 2 | 0 | 0 | 0 | 2 |" in summary
 
 

@@ -182,14 +182,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "account_getAccountActivity"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getAccountActivity"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220002.3e6d1c.account_get_account_activity.json",
-    "verified_at": "2026-12-19T22:00:02+00:00",
+    "evidence": "evidence/brevo/replays/20261220-033548.7d14e6.account_get_account_activity.json",
+    "verified_at": "2026-12-20T03:35:48+00:00",
     "note": "HTTP 400: Upgrade to Enterprise plan to access this API."
   }
 }

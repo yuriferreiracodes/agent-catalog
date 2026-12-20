@@ -4,7 +4,7 @@
   "description": "Returns contact and total counts for a segment query. Main inputs are fe_query and searchBy.",
   "category": "segments",
   "visibility": "private",
-  "effect": "write",
+  "effect": "read",
   "method": "POST",
   "base_url": "https://segments-api.brevo.com",
   "path": "/segment/count",
@@ -66,12 +66,17 @@
     {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_segment_count.json"
+    },
+    {
+      "kind": "capture",
+      "ref": "evidence/brevo/captures/create_segment_count.json"
     }
   ],
   "replay_hints": {
     "calls_seen": 1,
     "sent_during_capture": true,
-    "headers_seen": []
+    "headers_seen": [],
+    "same_as": "segments_create_segment"
   },
   "replay": {
     "status": "not_run",

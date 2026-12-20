@@ -126,14 +126,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_createList"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "createList"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-215150.542d8d.contacts_create_list.json",
-    "verified_at": "2026-12-19T21:51:50+00:00",
-    "note": "checked with contacts_get_list: the new item (18) can be read back with contacts_get_list"
+    "evidence": "evidence/brevo/replays/20261220-035217.7e2e51.contacts_create_list.json",
+    "verified_at": "2026-12-20T03:52:17+00:00",
+    "note": "checked with contacts_get_list: the new item (24) can be read back with contacts_get_list"
   }
 }

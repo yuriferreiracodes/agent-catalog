@@ -282,12 +282,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "domains_getDomainConfiguration"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getDomainConfiguration"
     }
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-061527.c17290.domains_get_domain_configuration.json",
+    "verified_at": "2026-12-20T06:15:27+00:00",
+    "note": "HTTP 404: Domain does not exist"
   }
 }

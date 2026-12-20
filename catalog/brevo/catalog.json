@@ -2,9 +2,10 @@
   "meta": {
     "product": "Brevo",
     "product_url": "https://brevo.com",
-    "generated_at": "2026-12-19T22:34:21+00:00",
+    "generated_at": "2026-12-20T01:54:52+00:00",
     "spec_sources": [
-      "https://developers.brevo.com/openapi.json"
+      "https://developers.brevo.com/openapi.json",
+      "https://api.brevo.com/v3/swagger_definition_v3.yml"
     ],
     "auth_methods": [
       {
@@ -24,6 +25,14 @@
         "how_to_get": ""
       },
       {
+        "id": "partner-key",
+        "kind": "apiKey",
+        "location": "header",
+        "name": "partner-key",
+        "description": "The partner key should be passed in the request headers as `partner-key` along with `api-key` pair for successful authentication of partner (Optional).",
+        "how_to_get": ""
+      },
+      {
         "id": "session",
         "kind": "session",
         "location": "cookie",
@@ -33,13 +42,13 @@
       }
     ],
     "counts": {
-      "total": 400,
-      "both": 20,
-      "public": 304,
-      "private": 76
+      "total": 415,
+      "both": 14,
+      "public": 321,
+      "private": 80
     },
-    "version": 24,
-    "content_hash": "33718eeba6909f817d7d70c3f1eac066a76c083c1c951c65646c38b02e1b3b3f"
+    "version": 26,
+    "content_hash": "add1fe58efd9ffb9107efbe38ae61e2b6374be1fb65342e06459c8012320c2f4"
   },
   "actions": [
     {
@@ -350,7 +359,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/crm/attributes",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "companies_delete_acompany",
@@ -410,7 +419,7 @@
       "effect": "write",
       "method": "PATCH",
       "path": "/companies/link-unlink/{id}",
-      "replay": "not_run"
+      "replay": "unverified"
     },
     {
       "id": "companies_update_acompany",
@@ -600,7 +609,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/{identifier}",
-      "replay": "passed"
+      "replay": "failed"
     },
     {
       "id": "contacts_get_contact_stats",
@@ -730,7 +739,7 @@
       "effect": "write",
       "method": "PUT",
       "path": "/contacts/attributes/{attributeCategory}/{attributeName}",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "contacts_update_contact",
@@ -740,7 +749,7 @@
       "effect": "write",
       "method": "PUT",
       "path": "/contacts/{identifier}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_update_folder",
@@ -923,6 +932,16 @@
       "replay": "passed"
     },
     {
+      "id": "create_workflow",
+      "name": "Create an automation workflow",
+      "category": "Automation",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/automation/workflows",
+      "replay": "not_run"
+    },
+    {
       "id": "custom_objects_batch_delete_object_records",
       "name": "Delete multiple object records (up to 1000) asynchronously",
       "category": "customObjects",
@@ -990,7 +1009,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/deals/{id}",
-      "replay": "passed"
+      "replay": "failed"
     },
     {
       "id": "deals_get_all_deals",
@@ -1036,7 +1055,7 @@
       "id": "deals_get_pipeline_stages",
       "name": "Get pipeline stages",
       "category": "deals",
-      "visibility": "both",
+      "visibility": "public",
       "effect": "read",
       "method": "GET",
       "path": "/crm/pipeline/details",
@@ -1060,7 +1079,7 @@
       "effect": "write",
       "method": "PATCH",
       "path": "/crm/deals/link-unlink/{id}",
-      "replay": "not_run"
+      "replay": "unverified"
     },
     {
       "id": "deals_update_adeal",
@@ -1070,7 +1089,17 @@
       "effect": "write",
       "method": "PATCH",
       "path": "/crm/deals/{id}",
-      "replay": "passed"
+      "replay": "failed"
+    },
+    {
+      "id": "delete_crm_attributes_id",
+      "name": "Delete an attribute",
+      "category": "companies",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/crm/attributes/{id}",
+      "replay": "failed"
     },
     {
       "id": "delete_view_order",
@@ -1100,7 +1129,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/senders/domains",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "domains_delete_domain",
@@ -1110,7 +1139,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/senders/domains/{domainName}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "domains_get_domain_configuration",
@@ -1120,7 +1149,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/senders/domains/{domainName}",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "domains_get_domains",
@@ -1296,7 +1325,7 @@
       "id": "ecommerce_get_categories",
       "name": "Return all your categories",
       "category": "ecommerce",
-      "visibility": "both",
+      "visibility": "public",
       "effect": "read",
       "method": "GET",
       "path": "/categories",
@@ -1530,7 +1559,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/smtp/template/convert-html",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "email_editor_create_template",
@@ -1576,7 +1605,7 @@
       "id": "event_get_events",
       "name": "Get events",
       "category": "event",
-      "visibility": "both",
+      "visibility": "public",
       "effect": "read",
       "method": "GET",
       "path": "/events",
@@ -1590,7 +1619,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/feeds",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "external_feeds_delete_external_feed",
@@ -1683,6 +1712,16 @@
       "replay": "not_run"
     },
     {
+      "id": "get_account_analytics_info",
+      "name": "Get account analytics info (web app)",
+      "category": "account",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/account",
+      "replay": "passed"
+    },
+    {
       "id": "get_account_apps_information",
       "name": "Get account applications information",
       "category": "account",
@@ -1693,6 +1732,16 @@
       "replay": "passed"
     },
     {
+      "id": "get_account_details",
+      "name": "Get account details (web app)",
+      "category": "account",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/{id}/account",
+      "replay": "failed"
+    },
+    {
       "id": "get_account_files",
       "name": "Get account files",
       "category": "files",
@@ -1701,6 +1750,16 @@
       "method": "GET",
       "path": "/{id}/files",
       "replay": "failed"
+    },
+    {
+      "id": "get_account_information",
+      "name": "Get account information (web app)",
+      "category": "account",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/user/account/information",
+      "replay": "passed"
     },
     {
       "id": "get_account_permissions",
@@ -1753,6 +1812,36 @@
       "replay": "passed"
     },
     {
+      "id": "get_automation_catalog",
+      "name": "List automation trigger and step types",
+      "category": "Automation",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/automation/catalog",
+      "replay": "passed"
+    },
+    {
+      "id": "get_automation_step_schema",
+      "name": "Get the fields of a trigger or step type",
+      "category": "Automation",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/automation/catalog/{type}/schema",
+      "replay": "passed"
+    },
+    {
+      "id": "get_categories",
+      "name": "Get categories (web app)",
+      "category": "ecommerce",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/categories",
+      "replay": "passed"
+    },
+    {
       "id": "get_client_info",
       "name": "Get client account info",
       "category": "account",
@@ -1780,16 +1869,6 @@
       "effect": "read",
       "method": "GET",
       "path": "/segment/unified_object/paths/contact/associations",
-      "replay": "passed"
-    },
-    {
-      "id": "get_contact_attributes_for_crm",
-      "name": "Get contact attributes for CRM",
-      "category": "contacts",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/backend/contact-attributes",
       "replay": "passed"
     },
     {
@@ -1903,6 +1982,16 @@
       "replay": "passed"
     },
     {
+      "id": "get_forms_account_info",
+      "name": "Get forms account info (web app)",
+      "category": "account",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/forms-api/account",
+      "replay": "passed"
+    },
+    {
       "id": "get_invitation_limit",
       "name": "Get invitation limit",
       "category": "user_management",
@@ -1967,7 +2056,7 @@
       "name": "Count segment contacts with cache status",
       "category": "segments",
       "visibility": "private",
-      "effect": "write",
+      "effect": "read",
       "method": "POST",
       "path": "/segment/paginated_count",
       "replay": "not_run"
@@ -2007,7 +2096,7 @@
       "name": "Count segment contacts",
       "category": "segments",
       "visibility": "private",
-      "effect": "write",
+      "effect": "read",
       "method": "POST",
       "path": "/segment/count",
       "replay": "not_run"
@@ -2050,6 +2139,16 @@
       "effect": "read",
       "method": "GET",
       "path": "/sms/client/{clientId}/status",
+      "replay": "passed"
+    },
+    {
+      "id": "get_smstemplates",
+      "name": "Return all your created SMS templates",
+      "category": "SMS Templates",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/transactionalSMS/templates",
       "replay": "passed"
     },
     {
@@ -2150,6 +2249,16 @@
       "effect": "read",
       "method": "GET",
       "path": "/compliance/validation-info",
+      "replay": "passed"
+    },
+    {
+      "id": "get_whatsapp_account_info",
+      "name": "Get whatsapp account info (web app)",
+      "category": "whatsAppCampaigns",
+      "visibility": "private",
+      "effect": "read",
+      "method": "GET",
+      "path": "/whatsapp-campaign/api/client/info",
       "replay": "passed"
     },
     {
@@ -2270,7 +2379,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contact/backend/settings/get-attributes",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "list_crm_accounts",
@@ -2363,13 +2472,13 @@
       "replay": "passed"
     },
     {
-      "id": "list_segment_lists",
-      "name": "List lists for segmentation",
+      "id": "list_segments",
+      "name": "List segments (web app)",
       "category": "segments",
       "visibility": "private",
       "effect": "read",
       "method": "GET",
-      "path": "/segment/lists",
+      "path": "/segment/listing",
       "replay": "passed"
     },
     {
@@ -2390,17 +2499,17 @@
       "effect": "read",
       "method": "GET",
       "path": "/view/listing/visible",
-      "replay": "passed"
+      "replay": "failed"
     },
     {
       "id": "log_email_activity",
       "name": "Log email activity",
       "category": "email",
       "visibility": "private",
-      "effect": "write",
+      "effect": "read",
       "method": "POST",
       "path": "/api/email/logs",
-      "replay": "unverified"
+      "replay": "passed"
     },
     {
       "id": "master_account_associate_an_ip_to_sub_accounts",
@@ -2763,6 +2872,16 @@
       "replay": "passed"
     },
     {
+      "id": "patch_crm_attributes_id",
+      "name": "Update an attribute",
+      "category": "companies",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PATCH",
+      "path": "/crm/attributes/{id}",
+      "replay": "not_run"
+    },
+    {
       "id": "payments_create_payment_request",
       "name": "Create a payment request",
       "category": "payments",
@@ -3033,21 +3152,11 @@
       "replay": "not_run"
     },
     {
-      "id": "search_contacts_preview",
-      "name": "Search contact previews",
-      "category": "contacts",
-      "visibility": "private",
-      "effect": "read",
-      "method": "GET",
-      "path": "/crm/backend/contacts/preview",
-      "replay": "passed"
-    },
-    {
       "id": "search_segment_query_results",
       "name": "Search segments",
       "category": "segments",
       "visibility": "private",
-      "effect": "write",
+      "effect": "read",
       "method": "POST",
       "path": "/segment/query",
       "replay": "not_run"
@@ -3056,7 +3165,7 @@
       "id": "segments_create_segment",
       "name": "Create a segment",
       "category": "segments",
-      "visibility": "both",
+      "visibility": "public",
       "effect": "write",
       "method": "POST",
       "path": "/segments",
@@ -3096,7 +3205,7 @@
       "id": "segments_list_segments",
       "name": "Get all segments",
       "category": "segments",
-      "visibility": "both",
+      "visibility": "public",
       "effect": "read",
       "method": "GET",
       "path": "/segments",
@@ -3123,6 +3232,16 @@
       "replay": "not_run"
     },
     {
+      "id": "send_transac_sms",
+      "name": "Send SMS message to a mobile number",
+      "category": "Transactional SMS",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/transactionalSMS/sms",
+      "replay": "not_run"
+    },
+    {
       "id": "senders_create_sender",
       "name": "Create email sender",
       "category": "senders",
@@ -3130,7 +3249,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/senders",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "senders_delete_sender",
@@ -3743,6 +3862,16 @@
       "replay": "unverified"
     },
     {
+      "id": "update_batch_contacts",
+      "name": "Update multiple contacts",
+      "category": "Contacts",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/contacts/batch",
+      "replay": "unverified"
+    },
+    {
       "id": "update_contacts_by_bulk_action",
       "name": "Run bulk action on contacts",
       "category": "contacts",
@@ -3761,6 +3890,26 @@
       "method": "PATCH",
       "path": "/settings/utm-settings",
       "replay": "passed"
+    },
+    {
+      "id": "update_workflow",
+      "name": "Update an automation workflow",
+      "category": "Automation",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/automation/workflows/{workflowId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "update_workflow_status",
+      "name": "Update the status of an automation workflow",
+      "category": "Automation",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/automation/workflows/{workflowId}/status",
+      "replay": "not_run"
     },
     {
       "id": "user_create_custom_role",
@@ -3871,6 +4020,16 @@
       "method": "PUT",
       "path": "/organization/roles/{roleId}",
       "replay": "not_run"
+    },
+    {
+      "id": "validate_workflow",
+      "name": "Validate an automation workflow",
+      "category": "Automation",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/automation/workflows/validate",
+      "replay": "unverified"
     },
     {
       "id": "wallet_get_wallet_pass_install_url",
@@ -4006,7 +4165,7 @@
       "id": "whats_app_campaigns_get_whats_app_config",
       "name": "Get your WhatsApp API account information",
       "category": "whatsAppCampaigns",
-      "visibility": "both",
+      "visibility": "public",
       "effect": "read",
       "method": "GET",
       "path": "/whatsappCampaigns/config",

@@ -303,14 +303,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_getContactsFromList"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getContactsFromList"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220047.ad6bd5.contacts_get_contacts_from_list.json",
-    "verified_at": "2026-12-19T22:00:47+00:00",
+    "evidence": "evidence/brevo/replays/20261220-033720.2e35bc.contacts_get_contacts_from_list.json",
+    "verified_at": "2026-12-20T03:37:20+00:00",
     "note": "HTTP 200"
   }
 }

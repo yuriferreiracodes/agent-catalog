@@ -305,14 +305,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/email-api.json",
       "operation_id": "transactionalEmails_getEmailEventReport"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getEmailEventReport"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221022.098794.transactional_emails_get_email_event_report.json",
-    "verified_at": "2026-12-19T22:10:22+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034734.3c178e.transactional_emails_get_email_event_report.json",
+    "verified_at": "2026-12-20T03:47:34+00:00",
     "note": "HTTP 200"
   }
 }

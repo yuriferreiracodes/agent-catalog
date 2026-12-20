@@ -1,0 +1,21 @@
+{
+  "about": "More safe write scenarios for the batch replay on a free Brevo account, for public write actions that had no run yet. Same rules as brevo-writes.json: each one creates a test item, changes it and deletes it, in plain words for a fresh agent; {tag} becomes a unique test name ({TAG} in capitals). The app checks each write in the product; a delete passes only when reading the item back answers 404. No scenario sends email or SMS to a real address: test addresses use example.com (a reserved domain). Not here on purpose: sending (campaigns, transactional, invitations), paid features (sub-accounts, loyalty, SMS, WhatsApp, ecommerce), and writes that leave data with no delete (events, exports, coupons, branding).",
+  "scenarios": [
+    {"name": "crm attribute", "request": "Create a deal attribute with the label {tag} of type text, change its label to {tag}-b, then delete the attribute."},
+    {"name": "consent group", "request": "Create a consent group named {tag}, rename it to {tag}-b, then delete the consent group."},
+    {"name": "external feed", "request": "Create an external feed named {tag} with the URL https://example.com/{tag}.json, rename it to {tag}-b, then delete the feed."},
+    {"name": "segment", "request": "Create a contact segment named {tag} for contacts whose email contains example.com, rename it to {tag}-b, then delete the segment."},
+    {"name": "sender", "request": "Create a sender named {tag} with the email {tag}@example.com, rename the sender to {tag}-b, then delete the sender. Do not validate it."},
+    {"name": "custom role", "request": "Create a custom user role named {tag}, rename it to {tag}-b, then delete the role."},
+    {"name": "email template", "request": "Create an email template named {tag} with the subject Test and the sender {tag}@example.com, change its subject to Test b, then delete the template."},
+    {"name": "contact update", "request": "Create a contact with the email {tag}@example.com, update the contact to set FIRSTNAME to Test, then delete the contact."},
+    {"name": "contacts batch", "request": "Create two contacts, {tag}1@example.com and {tag}2@example.com, update both in one batch to set FIRSTNAME to Test, then delete both contacts."},
+    {"name": "contact attribute update", "request": "Create a normal contact attribute named {TAG} of type text, update the attribute, then delete it."},
+    {"name": "domain", "request": "Add the sender domain {tag}.example.com, then delete that domain. Do not authenticate it."},
+    {"name": "campaign update", "request": "Create a draft email campaign named {tag} with the subject Test, sender {tag}@example.com and html <p>test</p>, change its subject to Test b, then delete the campaign. Do not send it."},
+    {"name": "company link", "request": "Create a company named {tag} and a contact {tag}@example.com, link the contact to the company, unlink it, then delete the company and the contact."},
+    {"name": "deal link", "request": "Create a deal named {tag} and a contact {tag}@example.com, link the contact to the deal, unlink it, then delete the deal and the contact."},
+    {"name": "workflow", "request": "Create an automation workflow named {tag} and keep it inactive, rename it to {tag}-b, then delete the workflow. Do not activate it."},
+    {"name": "html to template", "request": "Convert this HTML into the email editor format: <p>Hello {tag}</p>. Do not save a template."}
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "id": "get_automation_catalog",
+  "name": "List automation trigger and step types",
+  "description": "Returns the trigger types and step types your account can use in an automation workflow, each with a short description.\n\nOnly the types listed are accepted by `POST /automation/workflows`: a type that is missing is not available for your account (plan or setup). The API supports these triggers: `added_to_lists`, `removed_from_lists`, `order_created`, `cart_updated`, `custom_event`, `contact_match_one_segment`, `anniversary`, `page_visited` and `manual_trigger`; and these steps: `send_email`, `time_delay`, `add_to_list`, `remove_from_list`, `update_contact_attribute`, `call_webhook`, `send_sms`, `delete_contact`, `blocklist_contact`, `start_another_workflow`, `go_to_step` and `percentage_split`. Steps run one after the other; a `percentage_split` divides contacts between paths and a `go_to_step` jumps back to an earlier step. Conditions and other splits (if/else, wait until an event) can only be set in the Brevo automation editor.\n\nA step can list `unavailable_fields`: fields not enabled for your account, refused when sent (for example `auth` and `headers` of `call_webhook` when webhook authentication is not enabled). `order_created` and `cart_updated` need eCommerce enabled for the account: until it is, they are returned in `unavailable_triggers` with a `message` saying what to set up in Brevo.\n\nUse `category` to list one category only, for example `contacts`, `ecommerce` or `messaging`. Each returned type also has its `category`.\n",
+  "category": "Automation",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/automation/catalog",
+  "auth": [
+    "api-key",
+    "partner-key"
+  ],
+  "parameters": [
+    {
+      "name": "category",
+      "in": "query",
+      "required": false,
+      "description": "Optional. Return only the trigger and step types of one category, the editor's sidebar categories in lower case. `crm` is accepted for `deals`. The value is case-sensitive; any other value is refused with 400.",
+      "schema": {
+        "enum": [
+          "contacts",
+          "messaging",
+          "forms",
+          "ecommerce",
+          "email",
+          "whatsapp",
+          "webhooks",
+          "automations",
+          "conversations",
+          "wallet",
+          "deals",
+          "meetings",
+          "quote",
+          "loyalty",
+          "phone",
+          "website",
+          "payment",
+          "push",
+          "product",
+          "custom",
+          "conditions",
+          "crm"
+        ],
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "Types available to this account",
+      "content": {
+        "application/json": {
+          "description": "The trigger types and step types this account can use, each with its name and a short description.",
+          "properties": {
+            "triggers": {
+              "description": "Trigger types this account can use",
+              "items": {
+                "properties": {
+                  "type": {
+                    "description": "The trigger type, as used in `triggers[].type`",
+                    "type": "string"
+                  },
+                  "category": {
+                    "description": "Category of the type, as accepted by the `category` parameter",
+                    "example": "contacts",
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "event_names": {
+                    "description": "custom_event only. The custom events the account already receives; `event_name` must be one of them.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "readiness": {
+                    "description": "no_event_yet for order_created or cart_updated when eCommerce is active but the account has not received such an event yet; the automation starts with the first one. Absent otherwise.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "unavailable_triggers": {
+              "description": "Triggers this account cannot use yet, with what they need. Always present (empty when none).",
+              "items": {
+                "properties": {
+                  "type": {
+                    "description": "The trigger type",
+                    "type": "string"
+                  },
+                  "category": {
+                    "description": "Category of the type, as accepted by the `category` parameter",
+                    "example": "contacts",
+                    "type": "string"
+                  },
+                  "requires": {
+                    "description": "What is missing, for example ecommerce_activation",
+                    "type": "string"
+                  },
+                  "message": {
+                    "description": "What must be set up in Brevo before the trigger can be used.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "steps": {
+              "description": "Step types this account can use",
+              "items": {
+                "properties": {
+                  "type": {
+                    "description": "The step type, as used in `steps[].type`",
+                    "type": "string"
+                  },
+                  "category": {
+                    "description": "Category of the type, as accepted by the `category` parameter",
+                    "example": "contacts",
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "unavailable_fields": {
+                    "description": "Fields of this step that are not enabled for this account and are refused with `not_available`, for example [\"auth\", \"headers\"] on call_webhook when webhook authentication is not enabled. Absent when every field is available.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        }
+      }
+    },
+    "400": {
+      "description": "`category` is not one of the listed values (code `bad_request`, message `unknown category \"...\"` listing the valid values).",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "401": {
+      "description": "Authentication failed",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "403": {
+      "description": "The API key or OAuth token is not allowed to read automations: the OAuth token lacks the `automation:read` scope, or the API key is restricted.",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "503": {
+      "description": "A lookup the catalog needs is unavailable. Try again later.",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getAutomationCatalog"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-034047.001e09.get_automation_catalog.json",
+    "verified_at": "2026-12-20T03:40:47+00:00",
+    "note": "HTTP 200"
+  }
+}

@@ -184,14 +184,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_createAttribute"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "createAttribute"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "unverified",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184608.eef88b.contacts_create_attribute.json",
-    "verified_at": "2026-12-19T18:46:08+00:00",
+    "evidence": "evidence/brevo/replays/20261220-061006.2cabb7.contacts_create_attribute.json",
+    "verified_at": "2026-12-20T06:10:06+00:00",
     "note": "HTTP 201"
   }
 }

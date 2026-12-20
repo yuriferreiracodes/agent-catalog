@@ -164,14 +164,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "webhooks_deleteWebhook"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "deleteWebhook"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221218.3d2908.webhooks_delete_webhook.json",
-    "verified_at": "2026-12-19T22:12:18+00:00",
+    "evidence": "evidence/brevo/replays/20261220-035545.147ce6.webhooks_delete_webhook.json",
+    "verified_at": "2026-12-20T03:55:45+00:00",
     "note": "checked with webhooks_get_webhook: the item is gone"
   }
 }

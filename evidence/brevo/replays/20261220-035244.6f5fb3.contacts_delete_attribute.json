@@ -1,0 +1,50 @@
+{
+  "id": "20261220-035244.6f5fb3.contacts_delete_attribute",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "contacts_delete_attribute",
+  "action_name": "Delete an attribute",
+  "visibility": "public",
+  "effect": "delete",
+  "route": "public",
+  "endpoint": "DELETE https://api.brevo.com/v3/contacts/attributes/normal/REPLAYTEST12200350X4",
+  "by_fresh_agent": true,
+  "chat": "edaf18201c4a",
+  "started_at": "2026-12-20T03:52:44+00:00",
+  "duration_ms": 772,
+  "outcome": "ok",
+  "message": "HTTP 204",
+  "sent": true,
+  "status": "unverified",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "attributeCategory": "normal",
+      "attributeName": "REPLAYTEST12200350X4"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.brevo.com/v3/contacts/attributes/normal/REPLAYTEST12200350X4",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": null
+      }
+    }
+  ]
+}

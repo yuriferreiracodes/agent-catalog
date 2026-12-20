@@ -164,14 +164,18 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "notes_createANote"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-215438.dd57f1.notes_create_anote.json",
-    "verified_at": "2026-12-19T21:54:38+00:00",
-    "note": "checked with notes_get_anote: the new item (6b26fd1e3f954784ff3d0591) can be read back with notes_get_anote"
+    "evidence": "evidence/brevo/replays/20261220-035444.0bbc4c.notes_create_anote.json",
+    "verified_at": "2026-12-20T03:54:44+00:00",
+    "note": "checked with notes_get_anote: the new item (6b27518431232db1bf943184) can be read back with notes_get_anote"
   }
 }

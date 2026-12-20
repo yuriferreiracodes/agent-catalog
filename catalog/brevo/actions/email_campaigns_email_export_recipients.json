@@ -209,6 +209,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
       "operation_id": "emailCampaigns_emailExportRecipients"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "emailExportRecipients"
     }
   ],
   "replay_hints": {},

@@ -24,6 +24,7 @@ from agentcatalog.catalog.model import Action
 from agentcatalog.discovery.spec_finder import USER_AGENT, parse_spec
 from agentcatalog.discovery.url_guard import guarded_client
 from agentcatalog.verify.duplicates import Duplicate, find_duplicates
+from agentcatalog.verify.swagger2 import as_v3, is_v2, same_ref
 
 HTTP_METHODS = ("get", "post", "put", "patch", "delete")
 MAX_DEPTH = 40
@@ -118,7 +119,7 @@ class Walker:
         if isinstance(theirs, dict) and isinstance(theirs.get("$ref"), str):
             ref = theirs["$ref"]
             siblings = {k: v for k, v in theirs.items() if k != "$ref"}
-            if isinstance(ours, dict) and ours.get("$recursive") == ref:
+            if isinstance(ours, dict) and same_ref(str(ours.get("$recursive") or ""), ref):
                 ours_rest = {k: v for k, v in ours.items() if k != "$recursive"}
                 return self.compare(ours_rest, siblings, where, refs)
             if ref in refs:
@@ -145,7 +146,7 @@ class Walker:
             for i, (a, b) in enumerate(zip(ours, theirs, strict=True)):
                 problems += self.compare(a, b, f"{where}[{i}]", refs)
             return problems
-        if ours != theirs:
+        if ours != theirs or isinstance(ours, bool) != isinstance(theirs, bool):  # in Python, True == 1
             return [f"{where}: catalog {ours!r:.80} != official {theirs!r:.80}"]
         return []
 
@@ -169,12 +170,15 @@ class OperationCheck:
         walker: Walker,
         document: dict[str, Any],
         report: Report,
+        url: str = "",
     ):
         self.action, self.op, self.path_item = action, op, path_item
         self.walker, self.document, self.report = walker, document, report
+        self.url = url  # where the document was downloaded: a relative server URL is relative to it
 
     def run(self) -> None:
         self.metadata()
+        self.servers()
         self.parameters()
         self.request_body()
         self.responses()
@@ -220,6 +224,19 @@ class OperationCheck:
         if sorted(action.auth) != sorted(expected_auth):
             self.bad("security", f"{action.auth} != {expected_auth}")
 
+    def servers(self) -> None:
+        """The action calls one of the URLs the spec gives (operation, path or document servers, first level that
+        has any), with the default value of each `{variable}`."""
+        servers = self.op.get("servers") or self.path_item.get("servers") or self.document.get("servers") or []
+        allowed = set()
+        for server in servers:
+            url = str(server.get("url", ""))
+            for name, variable in (server.get("variables") or {}).items():
+                url = url.replace("{" + name + "}", str(variable.get("default", "")))
+            allowed.add(urljoin(self.url, url).rstrip("/"))
+        if allowed and self.action.base_url.rstrip("/") not in allowed:
+            self.bad("servers", f"{self.action.base_url} not in {sorted(allowed)}")
+
     def parameters(self) -> None:
         official: dict[tuple[str, str], dict[str, Any]] = {}
         for raw in self.path_item.get("parameters", []) + self.op.get("parameters", []):
@@ -253,6 +270,8 @@ class OperationCheck:
             self.bad("requestBody.required", f"{ours.required} != {official.get('required')}")
         if ours.description != official.get("description", ""):
             self.bad("requestBody.description", "differs")
+        if official.get("content") and ours.content_type not in official["content"]:
+            self.bad("requestBody.content_type", f"{ours.content_type} not in {sorted(official['content'])}")
         self.content("requestBody", ours.content, official.get("content", {}), "request_schemas")
 
     def responses(self) -> None:
@@ -269,36 +288,46 @@ class OperationCheck:
             )
 
 
+def _spec_of(action: Action) -> str | None:
+    """The spec the action was taken from: its first OpenAPI source."""
+    return next((s.ref for s in action.sources if s.kind == "openapi"), None)
+
+
 def verify(actions: list[Action], official: list[tuple[str, dict[str, Any]]]) -> Report:
+    """Every operation of every official document, against the catalog. An operation declared in more than one
+    document (a product may publish two specs) is compared with the document its action names as its source,
+    so each action is checked against the spec it was copied from; the other declarations are listed as info."""
     report = Report(duplicates=find_duplicates(actions))
     public = {(a.method, a.path): a for a in actions if a.visibility in ("public", "both")}
     report.catalog_public_ops = len(public)
-    seen: set[tuple[str, str]] = set()
-    for _url, document in official:
+    declared: dict[tuple[str, str], list[tuple[str, Walker, dict[str, Any], dict[str, Any], dict[str, Any]]]] = {}
+    for url, document in official:
+        if is_v2(document):  # Swagger 2.0: shown in OpenAPI 3 places by the verifier's own reading
+            document = as_v3(document)
         walker = Walker(document)
         for path, path_item in document.get("paths", {}).items():
             path_item = walker.deref(path_item)
             for method in HTTP_METHODS:
-                if method not in path_item:
-                    continue
-                key = (method.upper(), path)
-                if key in seen:
-                    report.official_repeats.append(f"{key[0]} {key[1]}")
-                    continue
-                seen.add(key)
-                op = path_item[method]
-                category = report.by_category.setdefault((op.get("tags") or ["general"])[0], CategoryCoverage())
-                category.official += 1
-                report.official_ops += 1
-                action = public.get(key)
-                if action is None:
-                    report.missing.append(f"{key[0]} {key[1]}")
-                    category.missing += 1
-                    continue
-                report.matched_ops += 1
-                category.matched += 1
-                before = len(report.mismatches)
-                OperationCheck(action, op, path_item, walker, document, report).run()
-                category.exact += len(report.mismatches) == before
-    report.extra = sorted(f"{m} {p}" for (m, p) in public.keys() - seen)
+                if method in path_item:
+                    declared.setdefault((method.upper(), path), []).append(
+                        (url, walker, document, path_item, path_item[method])
+                    )
+    for key, places in declared.items():
+        action = public.get(key)
+        source = _spec_of(action) if action else None
+        url, walker, document, path_item, op = next((p for p in places if p[0] == source), places[0])
+        report.official_repeats += [f"{key[0]} {key[1]} (also in {other[0]})" for other in places if other[0] != url]
+        category = report.by_category.setdefault((op.get("tags") or ["general"])[0], CategoryCoverage())
+        category.official += 1
+        report.official_ops += 1
+        if action is None:
+            report.missing.append(f"{key[0]} {key[1]}")
+            category.missing += 1
+            continue
+        report.matched_ops += 1
+        category.matched += 1
+        before = len(report.mismatches)
+        OperationCheck(action, op, path_item, walker, document, report, url).run()
+        category.exact += len(report.mismatches) == before
+    report.extra = sorted(f"{m} {p}" for (m, p) in public.keys() - declared.keys())
     return report

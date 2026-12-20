@@ -142,6 +142,11 @@
       "operation_id": "user_getInvitedUsersList"
     },
     {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getInvitedUsersList"
+    },
+    {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_invited_users_list.json"
     }
@@ -159,8 +164,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221103.b24c9d.user_get_invited_users_list.json",
-    "verified_at": "2026-12-19T22:11:03+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034821.1ea7fb.user_get_invited_users_list.json",
+    "verified_at": "2026-12-20T03:48:21+00:00",
     "note": "HTTP 200"
   }
 }

@@ -238,14 +238,19 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/email-api.json",
       "operation_id": "transactionalEmails_getTransacEmailsList"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getTransacEmailsList"
     }
   ],
   "replay_hints": {},
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221009.b699eb.transactional_emails_get_transac_emails_list.json",
-    "verified_at": "2026-12-19T22:10:09+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034827.866ada.transactional_emails_get_transac_emails_list.json",
+    "verified_at": "2026-12-20T03:48:27+00:00",
     "note": "HTTP 200"
   }
 }

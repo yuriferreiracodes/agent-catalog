@@ -161,14 +161,18 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "deals_updateADeal"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
     }
   ],
   "replay_hints": {},
   "replay": {
-    "status": "passed",
+    "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184709.cd35ec.deals_update_adeal.json",
-    "verified_at": "2026-12-19T18:47:09+00:00",
-    "note": "checked with deals_get_adeal: the item shows the new values"
+    "evidence": "evidence/brevo/replays/20261220-035400.837e33.deals_update_adeal.json",
+    "verified_at": "2026-12-20T03:54:00+00:00",
+    "note": "check with deals_get_adeal failed"
   }
 }

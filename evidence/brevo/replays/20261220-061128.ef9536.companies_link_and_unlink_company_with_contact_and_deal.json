@@ -1,0 +1,59 @@
+{
+  "id": "20261220-061128.ef9536.companies_link_and_unlink_company_with_contact_and_deal",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "companies_link_and_unlink_company_with_contact_and_deal",
+  "action_name": "Link and Unlink company with contact and deal",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "PATCH https://api.brevo.com/v3/companies/link-unlink/6b27718b0ef269f595e1ccdb",
+  "by_fresh_agent": true,
+  "chat": "f5cb9eaadc59",
+  "started_at": "2026-12-20T06:11:28+00:00",
+  "duration_ms": 643,
+  "outcome": "ok",
+  "message": "HTTP 204",
+  "sent": true,
+  "status": "unverified",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "id": "***"
+    },
+    "body": {
+      "linkContactIds": [
+        26
+      ]
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "PATCH",
+        "url": "https://api.brevo.com/v3/companies/link-unlink/***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "linkContactIds": [
+            26
+          ]
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": null
+      }
+    }
+  ]
+}
