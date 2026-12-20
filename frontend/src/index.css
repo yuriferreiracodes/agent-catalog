@@ -276,6 +276,8 @@ td.name strong { display: block; overflow: hidden; text-overflow: ellipsis; whit
 .msg.user { align-self: flex-end; flex-direction: row-reverse; }
 .avatar { flex: none; width: 28px; height: 28px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--muted); }
 .msg.user .avatar { background: var(--primary-soft); color: var(--primary); }
+/* the avatar sits on the first line of text (bubble border 1 + padding 9 + half of a 21px line), not on the bubble top */
+.msg .avatar { margin-top: 6px; }
 .bubble { padding: 9px 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); white-space: pre-wrap; overflow-wrap: anywhere; }
 .msg.user .bubble { background: var(--primary); color: #fff; border-color: var(--primary); }
 .toolcall { margin-left: 38px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); font-size: 13px; max-width: 842px; }
