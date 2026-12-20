@@ -2,7 +2,7 @@
 // `npm test`. Node strips the types (the project uses erasable syntax only).
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
-import { ApiError, allActions, api, errorText } from '../src/api.ts'
+import { ApiError, allActions, allPages, api, errorText } from '../src/api.ts'
 import { duration, routeLabel, splitUrls } from '../src/format.ts'
 
 const realFetch = globalThis.fetch
@@ -81,4 +81,10 @@ test('formatting helpers', () => {
   assert.equal(duration(-5), '0s')
   assert.equal(routeLabel('private'), 'web app session')
   assert.equal(routeLabel('public'), 'public API')
+})
+
+test('allPages keeps the query of the path', async () => {
+  const calls = serve(() => json([]))
+  await allPages('/api/replays/acme?action_id=x', 200)
+  assert.equal(calls[0].url, '/api/replays/acme?action_id=x&limit=200&offset=0')
 })

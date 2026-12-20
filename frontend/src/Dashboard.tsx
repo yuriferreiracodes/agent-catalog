@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Bot, FileSearch, Library, RefreshCw, ScanSearch, ShieldCheck } from 'lucide-react'
-import { allActions, api, errorText } from './api'
+import { allActions, allPages, api, errorText } from './api'
 import type { Workspace } from './App'
 import { ago, when } from './format'
 import { ReplayCard } from './ReplayView'
@@ -14,7 +14,7 @@ type Overview = { verification: VerificationDetail | null; actions: ActionSummar
 async function fetchOverview(product: string): Promise<Overview> {
   const [actions, replays, verification] = await Promise.all([
     allActions<ActionSummary>(product),
-    api<ReplayRecord[]>(`/api/replays/${product}?limit=200`),
+    allPages<ReplayRecord>(`/api/replays/${product}`, 200), // every run: the metric counts all of them
     api<VerificationDetail>(`/api/catalogs/${product}/verifications/latest`).catch(() => null),
   ])
   return { verification, actions, replays }

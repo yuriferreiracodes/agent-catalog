@@ -79,3 +79,11 @@ def test_session_route_and_failures_are_reported(client, product):
     assert via_app["endpoint"] == "GET https://app.acme.test/web/contacts"
     missing = run(client, "contacts_get", inputs={"path": {"identifier": "77"}}).json()
     assert missing["status"] == "failed" and missing["message"] == "HTTP 404: Contact does not exist"
+
+
+def test_replays_come_page_by_page_newest_first(client):
+    ids = [run(client, "web_permissions").json()["id"] for _ in range(5)]
+    pages = [client.get(f"/api/replays/acme?limit=2&offset={o}").json() for o in (0, 2, 4)]
+    assert [len(p) for p in pages] == [2, 2, 1]
+    seen = [r["id"] for p in pages for r in p]
+    assert sorted(seen) == sorted(ids)  # each record once: the order is stable (time, then id) across pages

@@ -216,7 +216,7 @@ Other commands: `import`, `export`, `versions`, `diff OLD NEW`, `discover-privat
 | `POST` | `/api/chats/{id}/messages` | Send a message; the agent works until it answers or needs approval. |
 | `GET` | `/api/chats/{id}` | One chat with its steps and pending approval. |
 | `POST` | `/api/chats/{id}/confirm` | Approve or decline the pending actions. |
-| `GET` | `/api/replays/{product}` | Replay records (the evidence of each run). |
+| `GET` | `/api/replays/{product}?action_id=&limit=&offset=` | Replay records (the evidence of each run), newest first, page by page. |
 | `GET` | `/api/health` | MongoDB and catalog status. |
 
 Full list and interactive docs: http://localhost:8000/docs. Discovery only calls public internet addresses; `localhost`, private networks and cloud metadata addresses are blocked.

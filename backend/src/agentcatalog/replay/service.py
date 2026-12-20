@@ -233,11 +233,14 @@ class ReplayRepository:
         doc = await self.items.find_one({"id": replay_id}, {"_id": 0})
         return ReplayRecord.model_validate(doc) if doc else None
 
-    async def list(self, product: str, action_id: str | None = None, limit: int = 50) -> list[ReplayRecord]:
+    async def list(
+        self, product: str, action_id: str | None = None, limit: int = 50, offset: int = 0
+    ) -> list[ReplayRecord]:
         query: dict[str, Any] = {"product": product}
         if action_id:
             query["action_id"] = action_id
-        cursor = self.items.find(query, {"_id": 0}).sort("started_at", DESCENDING).limit(limit)
+        cursor = self.items.find(query, {"_id": 0}).sort([("started_at", DESCENDING), ("id", DESCENDING)])
+        cursor = cursor.skip(offset).limit(limit)
         return [ReplayRecord.model_validate(doc) async for doc in cursor]
 
 

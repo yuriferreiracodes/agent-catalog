@@ -20,12 +20,16 @@ export function errorText(e: unknown): string {
   return e instanceof Error ? e.message : String(e)
 }
 
-/** Every action of a catalog, page by page: a big catalog is not cut at one page. */
-export async function allActions<T>(product: string, page = 500): Promise<T[]> {
+/** Every item of a list route, page by page (`limit` + `offset`): a big list is not cut at one page. */
+export async function allPages<T>(path: string, page: number): Promise<T[]> {
   const found: T[] = []
+  const join = path.includes('?') ? '&' : '?'
   for (let offset = 0; ; offset += page) {
-    const batch = await api<T[]>(`/api/catalogs/${product}/actions?limit=${page}&offset=${offset}`)
+    const batch = await api<T[]>(`${path}${join}limit=${page}&offset=${offset}`)
     found.push(...batch)
     if (batch.length < page) return found
   }
 }
+
+/** Every action of a catalog. */
+export const allActions = <T>(product: string, page = 500) => allPages<T>(`/api/catalogs/${product}/actions`, page)
