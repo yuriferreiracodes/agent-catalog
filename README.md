@@ -32,7 +32,7 @@ On the first start the backend loads the committed Brevo catalog (400 actions), 
 After the Quickstart, open http://localhost:5173:
 
 1. **Overview** — catalog counts, public API coverage, the public / private / both split, and the private actions a fresh agent replayed (with evidence). **Verify now** downloads the official specs again.
-2. **Connections** — enter `https://www.brevo.com`. The app finds the login methods and shows how to connect a **browser session** (sign in, copy one request as cURL, paste it). This works before any discovery.
+2. **Connections** — enter `https://www.brevo.com`. The app finds the login methods and connects a **browser session**: **Sign in in a window** opens the login page in a window inside the app; sign in as usual and the app keeps the session by itself (or paste one request as cURL). This works before any discovery.
 3. **Discovery** — **Start discovery** builds the public catalog from `https://www.brevo.com` with live progress (about a minute). **Private discovery > Explore with my session** runs the AI explorer; writes are held back, so your data does not change.
 4. **Action Catalog** — filter **Public / Private / Both**, open an action, **Run this action** (for example a private one like `get_account_permissions`).
 5. **Agent Chat > New chat** — *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*. The agent reads first, shows its plan, runs it after one **Approve**, and shows how each result was checked.
@@ -71,7 +71,10 @@ The app shows how a product lets users sign in, then connects your own account.
 
 - **Login methods**: API methods come from the spec's `securitySchemes`; the browser login page is found from the "Log in" link on the homepage.
 - **API key**: paste it, or use `<PRODUCT>_API_KEY` from the server `.env` (for example `BREVO_API_KEY`). The app tests it with one read-only call and saves it only if the call works.
-- **Browser session**: sign in yourself, then copy one Fetch/XHR GET request from DevTools > Network as cURL and paste it. The app keeps only the cookies and auth headers, and accepts the session only if the request returns data **with** them and **fails without** them. Sessions expire after 1–24 hours. No clicks are automated.
+- **Browser session**: two ways, the same check.
+  - **Sign in in a window**: the backend opens Chromium on a virtual screen (TigerVNC) and shows it in a modal through noVNC (port 6080, this machine only). You sign in as usual; the app never types or clicks. It watches the window's network calls, and the first signed-in GET to the product's domain that returns data is tested and saved. Then the window closes.
+  - **Paste a cURL**: copy one Fetch/XHR GET request from DevTools > Network as cURL and paste it.
+  - Either way the app keeps only the cookies and auth headers, and accepts the session only if the request returns data **with** them and **fails without** them. Sessions expire after 1–24 hours.
 - **Secrets**: stored encrypted (Fernet) in `DATA_DIR` (git-ignored; a Docker volume), never in MongoDB, the catalog, evidence, logs or API answers. MongoDB keeps only the method, a masked hint, cookie names, expiry and the last test. **Disconnect** deletes them.
 
 ## Private discovery
@@ -189,6 +192,7 @@ Other commands: `import`, `export`, `versions`, `diff OLD NEW`, `discover-privat
 | `GET` | `/api/connections/options?product_url=` | Login methods for a product. |
 | `PUT` | `/api/connections/{product}/api-key` | Test, then save an API key encrypted. |
 | `PUT` | `/api/connections/{product}/session` | Test, then save a session (copied cURL) encrypted. |
+| `POST` / `GET` / `DELETE` | `/api/connections/{product}/browser-login` | Open the sign-in window, follow it, cancel it. |
 | `POST` | `/api/discoveries/private` | Explore the web app with the connected session. |
 | `GET` | `/api/discoveries/{id}/events` | Live progress (Server-Sent Events). |
 | `POST` | `/api/catalogs/{product}/actions/{id}/run` | Run the action over HTTP, check it, save the replay. |
@@ -204,7 +208,7 @@ Full list and interactive docs: http://localhost:8000/docs. Discovery only calls
 - **Private writes** come from held-back requests (answers unknown until a real run) or a HAR where the change is made on purpose. Brevo has 4 private writes with a capture, a fresh-agent replay and a passing check. `update_apple_mpp_setting` ran but stays `unverified` (it sends no body, so there is nothing to read back).
 - **`both` actions through the web app** send path values only; the web app's own query and body fields are not known well enough to send public inputs there.
 - **Read-back checks** need REST-like paths (`POST /things` + `GET /things/{id}`); otherwise the caller gives its own check, or the result is `unverified`.
-- **Sessions** come from a copied cURL and expire; apps that keep the token in browser storage (not cookies) need the HAR or the recorder. No automated login (2FA, captchas).
+- **Sessions** come from the sign-in window or a copied cURL and expire; apps that keep the token in browser storage (not cookies) need the HAR or the recorder. No automated login (2FA, captchas).
 - **Replay numbers depend on the account**: a new free account has no workflows, deals or campaigns, so many reads have no real id, and the free plan refuses more. I did not create data only to raise the number.
 - **LLM**: OpenAI only (`gpt-5.4` by default); without a key, exploration and naming fall back to rules and the chat agent is off.
 - **One product at a time** in the UI (the backend and CLI are multi-product).
@@ -213,7 +217,7 @@ Full list and interactive docs: http://localhost:8000/docs. Discovery only calls
 
 - **Auto-discover private writes** ("submit, but hold back"): tried (PR #23, closed). The explorer filled forms and the guard held the write; 80 writes held with nothing reaching the account, and +24 reads found, but no new private *write* (the LLM clicked the wrong element). Next: find the submit button from the dialog's own DOM instead of letting the LLM pick it.
 - **Record one change in the UI** (start, do the change, stop) with CSRF handling, instead of one HAR per private write.
-- **Sessions without copying cURL**: a sign-in flow in a browser the app controls, with refresh, and OAuth where offered.
+- **Session refresh** before it expires, and OAuth where offered.
 - **More replay coverage**: create sample data first (a workflow, a deal, a draft) so the reads that need an id can run.
 - **More LLM providers** (the client is one small module) and the token cost of each chat in the UI.
 - **Several products in the UI** (the backend and CLI already handle more than one).

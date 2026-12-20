@@ -24,6 +24,7 @@ from agentcatalog.catalog.repository import CatalogRepository, CatalogVersion, N
 from agentcatalog.catalog.store import now_iso
 from agentcatalog.connections.probe import (
     CheckResult,
+    CopiedRequest,
     CurlError,
     check_api_key,
     check_session,
@@ -182,15 +183,26 @@ class ConnectionService:
         self, product: str, curl: str, hours: int = SESSION_HOURS_DEFAULT, product_url: str | None = None
     ) -> ConnectionStatus:
         """No catalog is needed: it only gives the product's domain, and so does the URL the user typed."""
-        found = await self.catalog.latest(product)
-        if found is not None:
-            product_url = found.meta.product_url
-        elif not product_url:
-            raise NotFound(f"no catalog for {product}: enter the product URL first")
         try:
             copied = parse_curl(curl)
         except CurlError as exc:
             raise ConnectError(str(exc)) from None
+        return await self.connect_copied(product, copied, hours, product_url)
+
+    async def product_url(self, product: str, product_url: str | None = None) -> str:
+        """The product's URL: from its catalog, else the one the user typed."""
+        found = await self.catalog.latest(product)
+        if found is not None:
+            return found.meta.product_url
+        if not product_url:
+            raise NotFound(f"no catalog for {product}: enter the product URL first")
+        return product_url
+
+    async def connect_copied(
+        self, product: str, copied: CopiedRequest, hours: int = SESSION_HOURS_DEFAULT, product_url: str | None = None
+    ) -> ConnectionStatus:
+        """Test a signed-in request (pasted as cURL, or seen in the sign-in window); keep its session if it works."""
+        product_url = await self.product_url(product, product_url)
         if copied.method != "GET":
             raise ConnectError("copy a GET request: the test sends the request again, and only GET is safe to repeat")
         domain = registrable_domain(product_url)

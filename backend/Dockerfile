@@ -11,11 +11,12 @@ WORKDIR /app
 COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --frozen --no-dev --no-install-project
 
-# headless Chromium for private discovery (auto-explore with the connected session).
+# Chromium for private discovery (headless auto-explore) and for the sign-in window, which runs
+# headed on a virtual screen (TigerVNC Xvnc) shown in the page through noVNC (websockify).
 # Before `COPY src`: the browser is big and slow to download, and code changes must not download it again.
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
-RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
-  && /app/.venv/bin/playwright install --with-deps --only-shell chromium \
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 tigervnc-standalone-server novnc websockify \
+  && /app/.venv/bin/playwright install --with-deps chromium \
   && rm -rf /var/lib/apt/lists/*
 
 # do not run as root
@@ -31,7 +32,7 @@ USER app
 ENV DATA_DIR=/data
 
 ENV PATH="/app/.venv/bin:$PATH"
-EXPOSE 8000
+EXPOSE 8000 6080
 
 HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=5 \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health/live')" || exit 1

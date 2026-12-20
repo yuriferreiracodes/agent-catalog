@@ -43,6 +43,8 @@ class Settings(BaseSettings):
     # A product's API key can also come from <PRODUCT>_API_KEY (e.g. BREVO_API_KEY).
     data_dir: Path = REPO_ROOT / ".data"
     secret_key: SecretStr | None = None
+    # where the browser shows the sign-in window (noVNC); Docker Compose maps it to the host
+    browser_viewer_url: str = "http://localhost:6080"
 
 
 @lru_cache

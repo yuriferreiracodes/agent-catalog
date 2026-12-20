@@ -138,13 +138,21 @@ def parse_curl(text: str) -> CopiedRequest:
             url = arg
     if url is None:
         raise CurlError("no URL found in the cURL command")
+    return copied_request(method or ("POST" if has_body else "GET"), url, headers)
+
+
+def copied_request(method: str, url: str, headers: dict[str, str]) -> CopiedRequest:
+    """Keep only what signs the user in (cookies, auth headers) and the browser context.
+    Used for a pasted cURL and for a request seen in the sign-in window."""
+    # HTTP/2 pseudo-headers (`:authority`, `:path`...) are not headers: a browser reports them, cURL drops them
+    headers = {k.lower(): v for k, v in headers.items() if not k.startswith(":")}
     cookies = {}
     for part in headers.pop("cookie", "").split(";"):
         name, _, value = part.strip().partition("=")
         if name and value:
             cookies[name] = value
     return CopiedRequest(
-        method=method or ("POST" if has_body else "GET"),
+        method=method.upper(),
         url=url,
         cookies=cookies,
         session_headers={k: v for k, v in headers.items() if SESSION_HEADER.search(k)},
