@@ -93,13 +93,13 @@ async def _export(repo: CatalogRepository, product: str, store: CatalogStore, ve
     missing = sorted(set(ids) - set(captures))
     evidence = get_settings().evidence_dir / product
     count = write_evidence(evidence / "captures", captures)
-    replays = await ReplayRepository(repo.versions.database).list(product, limit=10_000)
-    written = write_replays(evidence / "replays", replays, keep=linked_replays(evidence, actions))
     batches = evidence / "replay-batch"
     if batches.is_dir():  # the summary is built from the catalog, so it never disagrees with it
         from agentcatalog.batch_replay import write_summary
 
-        write_summary(batches, actions)
+        write_summary(batches, actions)  # before the links are read: an old summary would keep old runs
+    replays = await ReplayRepository(repo.versions.database).list(product, limit=10_000)
+    written = write_replays(evidence / "replays", replays, keep=linked_replays(evidence, actions))
     print(f"{product}: exported version {found.version} to {store.dir}, {count} captures and {written} replays")
     if missing:
         print(f"  warning: no capture stored for {', '.join(missing[:10])}")

@@ -14,7 +14,7 @@ type Overview = { verification: VerificationDetail | null; actions: ActionSummar
 async function fetchOverview(product: string): Promise<Overview> {
   const [actions, replays, verification] = await Promise.all([
     allActions<ActionSummary>(product),
-    allPages<ReplayRecord>(`/api/replays/${product}`, 200), // every run: the metric counts all of them
+    allPages<ReplayRecord>(`/api/replays/${product}`, 200), // every run: the table shows each counted action's latest fresh-agent pass
     api<VerificationDetail>(`/api/catalogs/${product}/verifications/latest`).catch(() => null),
   ])
   return { verification, actions, replays }

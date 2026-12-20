@@ -299,22 +299,23 @@ LINK = re.compile(r"replays/([\w.-]+?)\.json")
 
 
 def linked_replays(product_evidence: Path, actions: list[Action]) -> set[str]:
-    """Replay ids that a committed file points to: each action's last run, the e2e report and the
+    """Replay ids that something committed points to: each action's last run, the e2e report and the
     batch reports. Only these are evidence; MongoDB keeps every run."""
-    texts = [a.replay.evidence or "" for a in actions]
-    texts += [p.read_text() for p in product_evidence.rglob("*") if p.is_file() and p.parent.name != "replays"]
-    return {replay_id for text in texts for replay_id in LINK.findall(text)}
+    linked = {Path(a.replay.evidence).stem for a in actions if a.replay.evidence}
+    for path in product_evidence.rglob("*"):
+        # reports only: a stray screenshot or *.har in the folder is never read
+        if path.suffix in {".md", ".json"} and path.parent.name != "replays":
+            linked.update(LINK.findall(path.read_text(errors="replace")))
+    return linked
 
 
-def write_replays(directory: Path, records: list[ReplayRecord], keep: set[str] | None = None) -> int:
-    """One file per replay. With `keep`, only those are written and any other file is removed, so the
-    folder holds what something links to, not every run (a file still linked is never removed)."""
+def write_replays(directory: Path, records: list[ReplayRecord], keep: set[str]) -> int:
+    """One file per linked replay; a file nothing links to any more is removed (like `write_evidence`)."""
     directory.mkdir(parents=True, exist_ok=True)
-    records = [r for r in records if keep is None or r.id in keep]
+    for stale in directory.glob("*.json"):
+        if stale.stem not in keep:
+            stale.unlink()
+    records = [r for r in records if r.id in keep]
     for record in records:
         (directory / f"{record.id}.json").write_text(record.model_dump_json(indent=2) + "\n")
-    if keep is not None:
-        for old in directory.glob("*.json"):
-            if old.stem not in keep:
-                old.unlink()
     return len(records)

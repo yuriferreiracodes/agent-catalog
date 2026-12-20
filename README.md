@@ -34,7 +34,7 @@ On the first start the backend loads the committed Brevo catalog (415 actions), 
 | Public API coverage | **335/335** official operations (both Brevo specs together), 100% exact, 0 mismatches, 0 missing, 0 duplicates ([report](catalog/brevo/verification/report.md)). Checked by an independent verifier, live in CI. |
 | Private actions | found by an AI-guided explorer in the real web app (reads) and from HARs of changes made on purpose (writes), named and classified by an LLM, each with a redacted capture ([captures](evidence/brevo/captures)) |
 | Fresh agent | a new chat that knows only the catalog ran public and private actions over HTTP with my account. Every private endpoint refused the same call **without** the session (HTTP 401/403). [End-to-end report](evidence/brevo/e2e/report.md), [replays](evidence/brevo/replays). |
-| Replay | **162 of 415 actions** passed with a fresh agent as last run: 128/206 reads (66/75 private, 13/13 both, 49/118 public) and 34 writes (29 public, 1 both, 4 private). Each write is checked by a read in the product, and every test item was deleted. Most of the rest need an item a new free account does not have, or a paid plan ([why](#what-did-not-pass)). The numbers come from the catalog, the same as the UI: [summary](evidence/brevo/replay-batch/summary.md). |
+| Replay | **162 of 415 actions** passed with a fresh agent as last run: 128/206 reads (66/75 private, 13/13 both, 49/118 public) and 34 writes (29 public, 1 both, 4 private). Each write is checked by a read in the product, and every test item was deleted. Most of the rest need an item a new free account does not have, or a paid plan ([why](#what-did-not-pass-and-why)). The numbers come from the catalog, the same as the UI: [summary](evidence/brevo/replay-batch/summary.md). |
 | Safety | writes need approval (agent, UI, API), exploration never sends a write, credentials only go to the product's own domain, no keys, passwords or session data in the repo (personal data: see [Known gaps](#known-gaps-and-trade-offs)) |
 
 ## Other products
@@ -179,14 +179,15 @@ Write scenarios **change your account**: each one creates a test item, changes i
 
 ```bash
 uv run agentcatalog replay-batch --writes scenarios/brevo-writes.json           # 9 public scenarios
-uv run agentcatalog replay-batch --writes scenarios/brevo-private-writes.json   # 4 private: settings put back after, a view, a bulk delete
-uv run agentcatalog replay-batch --writes scenarios/brevo-writes-more.json      # 16 more (many need a paid plan)
-uv run agentcatalog replay-batch --writes scenarios/brevo-writes-extra.json     # 6 more, with the sender the account already has
+uv run agentcatalog replay-batch --writes scenarios/brevo-private-writes.json   # 3 private settings, put back after
+uv run agentcatalog replay-batch --writes scenarios/brevo-writes-more.json      # 19 more (many need a paid plan)
 ```
 
 If a scenario stops before its delete, the report says `CHECK BY HAND` and gives the test name (it starts with `replaytest`).
 
-<a id="what-did-not-pass"></a>**What did not pass, and why** (last full run on 2026-12-20, `gpt-5.4-nano`, catalog v26):
+### What did not pass, and why
+
+Last full run on 2026-12-20, `gpt-5.4-nano`, catalog v26.
 
 - **Not run:** most reads need an id the new account does not have (no workflow, deal or loyalty program), and the agent never invents one.
 - **Failed:** mostly the free plan or the account refuses the call: consent groups off, custom roles only for enterprise, external feeds 403, senders need an authenticated domain (DMARC). `deals_get_adeal` is `failed` only because its last check ran after the test deal was deleted (404).
