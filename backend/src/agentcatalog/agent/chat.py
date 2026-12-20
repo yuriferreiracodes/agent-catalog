@@ -131,7 +131,7 @@ class Chat(BaseModel):
     waiting: Waiting | None = None
     blocked: list[str] = Field(default_factory=list)  # writes sent back once for bad ids
     plan_approved: bool = False  # the user approved this request's plan: its writes run without a new click
-    plan_actions: list[str] = Field(default_factory=list)  # the actions of that plan
+    plan_actions: list[str] = Field(default_factory=list)  # the steps of that plan not run yet (one per step)
     facts: dict[str, Any] = Field(default_factory=dict)  # ChatItems from the FULL results (the LLM gets them cut)
     usage: Usage = Field(default_factory=Usage)
 
@@ -302,7 +302,9 @@ class Agent:
                 and action.effect == "write"
                 and not problems(refs)
             ):
-                # covered by the approved plan; a delete, a call outside the plan or with a warning still asks
+                # covered by the approved plan; a delete, a call outside the plan or with a warning still asks.
+                # Each step of the plan runs once: a second call of the same action is not what was approved.
+                chat.plan_actions.remove(action.id)
                 waiting.results[call_id] = await self._run_action(chat, action, args, confirmed=True, refs=refs)
                 if chat.steps[-1].outcome != "ok":
                     chat.plan_approved = False  # a failed step stops the plan: the next writes ask again

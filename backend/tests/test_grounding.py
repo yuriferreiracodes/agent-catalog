@@ -407,6 +407,22 @@ async def test_a_write_outside_the_plan_asks_again():
 
 
 @pytest.mark.anyio
+async def test_each_step_of_the_plan_runs_once():
+    """The plan said one contact: a second create of the same kind is not what the user approved."""
+    product = Newsletter()
+    second = {"body": {"email": "other@example.com", "listIds": [7]}}
+    llm = ScriptedLLM(
+        *plan_script(say(call("contacts_create", RIGHT, "w1")), say(call("contacts_create", second, "w2"))),
+    )
+    bot = agent(llm, product)
+    chat = new_chat("Acme", catalog(), llm.name)
+    await bot.send(chat, ASK)
+    await bot.confirm(chat, approve=True)
+    assert len(writes(product)) == 1 and chat.plan_actions == []
+    assert chat.waiting.pending[0].call_id == "w2"  # the extra write waits for the user
+
+
+@pytest.mark.anyio
 async def test_a_failed_step_stops_the_plan():
     product = Newsletter()
     bad_email = {"body": {"email": "not-an-email", "listIds": [7]}}
