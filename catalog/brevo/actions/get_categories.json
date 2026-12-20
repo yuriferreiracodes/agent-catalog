@@ -73,8 +73,10 @@
     "same_as": "ecommerce_get_categories"
   },
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-034047.89b050.get_categories.json",
+    "verified_at": "2026-12-20T03:40:47+00:00",
+    "note": "HTTP 200"
   }
 }

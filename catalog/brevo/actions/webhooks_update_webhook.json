@@ -265,8 +265,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184917.952b6e.webhooks_update_webhook.json",
-    "verified_at": "2026-12-19T18:49:17+00:00",
-    "note": "checked with webhooks_get_webhook: the item shows the new values"
+    "evidence": "evidence/brevo/replays/20261220-035543.af265b.webhooks_update_webhook.json",
+    "verified_at": "2026-12-20T03:55:43+00:00",
+    "note": "checked with webhooks_get_webhook: the item shows the 3 new value(s)"
   }
 }

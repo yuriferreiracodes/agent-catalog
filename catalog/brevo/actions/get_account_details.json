@@ -82,8 +82,10 @@
     "same_as": "account_get_account"
   },
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-034021.435238.get_account_details.json",
+    "verified_at": "2026-12-20T03:40:21+00:00",
+    "note": "HTTP 404"
   }
 }

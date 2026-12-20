@@ -130,8 +130,10 @@
     "same_as": "account_get_account"
   },
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-034201.215e83.get_forms_account_info.json",
+    "verified_at": "2026-12-20T03:42:01+00:00",
+    "note": "HTTP 200"
   }
 }

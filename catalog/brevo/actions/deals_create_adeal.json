@@ -98,8 +98,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-215416.08e217.deals_create_adeal.json",
-    "verified_at": "2026-12-19T21:54:16+00:00",
-    "note": "checked with deals_get_adeal: the new item (6b26fd0931232db1bf937f3d) can be read back with deals_get_adeal"
+    "evidence": "evidence/brevo/replays/20261220-035358.f6284e.deals_create_adeal.json",
+    "verified_at": "2026-12-20T03:53:58+00:00",
+    "note": "checked with deals_get_adeal: the new item (6b275156b985253c70eb2323) can be read back with deals_get_adeal"
   }
 }

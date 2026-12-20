@@ -1,0 +1,72 @@
+{
+  "id": "20261220-034115.583798.contacts_get_folders",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "contacts_get_folders",
+  "action_name": "Get all folders",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/contacts/folders",
+  "by_fresh_agent": true,
+  "chat": "0f1b4c7a3740",
+  "started_at": "2026-12-20T03:41:15+00:00",
+  "duration_ms": 701,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {}
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/contacts/folders",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "folders": [
+            {
+              "id": 13,
+              "name": "first folder",
+              "uniqueSubscribers": 0,
+              "totalSubscribers": 0,
+              "totalBlacklisted": 0
+            },
+            {
+              "id": 10,
+              "name": "Partners",
+              "uniqueSubscribers": 0,
+              "totalSubscribers": 0,
+              "totalBlacklisted": 0
+            },
+            {
+              "id": 1,
+              "name": "Your first folder",
+              "uniqueSubscribers": 0,
+              "totalSubscribers": 0,
+              "totalBlacklisted": 0
+            }
+          ],
+          "count": 3
+        }
+      }
+    }
+  ]
+}

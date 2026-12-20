@@ -1,0 +1,85 @@
+{
+  "id": "20261220-034206.1cce21.get_organization_config",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "get_organization_config",
+  "action_name": "Get organization config",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://crm-backend-api.brevo.com/crm/backend/organization/config",
+  "by_fresh_agent": true,
+  "chat": "a55723f17a47",
+  "started_at": "2026-12-20T03:42:06+00:00",
+  "duration_ms": 689,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://crm-backend-api.brevo.com/crm/backend/organization/config",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "en-US,en;q=0.9",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": 1,
+          "companyOrg": "***",
+          "crmOnboardingDone": false,
+          "crmFolderId": 0,
+          "listAttributes": [
+            {
+              "field": "SOBRENOME",
+              "fieldKey": "lastname",
+              "dataType": "text",
+              "show": null,
+              "order": null,
+              "IsRecurring": null,
+              "ProcessID": null
+            },
+            {
+              "field": "NOME",
+              "fieldKey": "firstname",
+              "dataType": "text",
+              "show": null,
+              "order": null,
+              "IsRecurring": null,
+              "ProcessID": null
+            },
+            {
+              "field": "SMS",
+              "fieldKey": null,
+              "dataType": "text",
+              "show": null,
+              "order": null,
+              "IsRecurring": null,
+              "ProcessID": null
+            },
+            "... 6 more"
+          ],
+          "dateFormat": "dd-mm-yyyy",
+          "TimeFormat": "24"
+        }
+      }
+    }
+  ]
+}

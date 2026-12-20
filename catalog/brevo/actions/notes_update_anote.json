@@ -199,8 +199,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184749.a6757c.notes_update_anote.json",
-    "verified_at": "2026-12-19T18:47:49+00:00",
-    "note": "checked with notes_get_anote: the item shows the new values"
+    "evidence": "evidence/brevo/replays/20261220-035446.425402.notes_update_anote.json",
+    "verified_at": "2026-12-20T03:54:46+00:00",
+    "note": "checked with notes_get_anote: the item shows the 1 new value(s)"
   }
 }

@@ -1,0 +1,95 @@
+{
+  "id": "20261220-034022.9724db.get_account_information",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "get_account_information",
+  "action_name": "Get account information (web app)",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://user-management-api.brevo.com/user/account/information",
+  "by_fresh_agent": true,
+  "chat": "2fb504f645ca",
+  "started_at": "2026-12-20T03:40:22+00:00",
+  "duration_ms": 791,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [
+    "(root): 'isPartnerForPushowl***' is a required property",
+    "(root): 'isSSO***' is a required property",
+    "(root): 'isTeamManagement***' is a required property",
+    "(root): 'isTeamScopePermissions***' is a required property",
+    "(root): 'isUserRoleManagement***' is a required property"
+  ],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "t": "***"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://user-management-api.brevo.com/user/account/information?t=***",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "en-US,en;q=0.9",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "userId": 13202883,
+          "userTokenId": "***",
+          "isEntV4SubAccount": false,
+          "organizationType": "***",
+          "isPushowlUser": false,
+          "accountInfo": {
+            "accountId": "***",
+            "email": "***",
+            "isOwner": true,
+            "canManagePlans": true,
+            "permissions": {
+              "organization_members": true,
+              "teams": true
+            }
+          },
+          "isEnterprise": false,
+          "isAgency": false,
+          "dateFormat": "dd-mm-yyyy",
+          "isPartnerForPushowlEnabled": true,
+          "isUserRoleManagementEnabled": false,
+          "isTeamManagementEnabled": false,
+          "isTeamScopePermissionsEnabled": false,
+          "isSSOEnabled": false,
+          "isChorusProUser": false,
+          "pricingVersion": "v5",
+          "userSeatInfo": {
+            "marketing": {
+              "is_plan_update_required": true,
+              "seats_to_adjust": 0
+            },
+            "sales": {
+              "is_plan_update_required": true,
+              "seats_to_adjust": 0
+            }
+          },
+          "isInternal": false
+        }
+      }
+    }
+  ]
+}

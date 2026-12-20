@@ -124,8 +124,10 @@
     "same_as": "segments_list_segments"
   },
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-034516.512772.list_segments.json",
+    "verified_at": "2026-12-20T03:45:16+00:00",
+    "note": "HTTP 200"
   }
 }

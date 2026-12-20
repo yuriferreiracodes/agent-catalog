@@ -1,0 +1,72 @@
+{
+  "id": "20261220-033748.b43441.deals_get_apipeline",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "deals_get_apipeline",
+  "action_name": "Get a pipeline",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/crm/pipeline/details/6b25a488abe57f3d4c0fc319",
+  "by_fresh_agent": true,
+  "chat": "181b0e65eb1b",
+  "started_at": "2026-12-20T03:37:48+00:00",
+  "duration_ms": 615,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "pipelineID": "***"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/pipeline/details/***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "pipeline": "***",
+            "pipeline_name": "Pipeline de oportunidades",
+            "stages": [
+              {
+                "id": "***",
+                "name": "Novo",
+                "winProbability": 100
+              },
+              {
+                "id": "***",
+                "name": "Em fase de qualificação",
+                "winProbability": 100
+              },
+              {
+                "id": "***",
+                "name": "Demo agendada",
+                "winProbability": 100
+              },
+              "... 4 more"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

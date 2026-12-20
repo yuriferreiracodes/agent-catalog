@@ -237,8 +237,8 @@
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221105.0fdaca.whats_app_campaigns_get_whats_app_templates.json",
-    "verified_at": "2026-12-19T22:11:05+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034852.82e989.whats_app_campaigns_get_whats_app_templates.json",
+    "verified_at": "2026-12-20T03:48:52+00:00",
     "note": "the product refused the credential (HTTP 403): check that it is valid and not expired"
   }
 }

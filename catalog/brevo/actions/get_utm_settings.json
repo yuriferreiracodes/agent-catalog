@@ -94,8 +94,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-223445.fa444f.get_utm_settings.json",
-    "verified_at": "2026-12-19T22:34:45+00:00",
+    "evidence": "evidence/brevo/replays/20261220-035849.671919.get_utm_settings.json",
+    "verified_at": "2026-12-20T03:58:49+00:00",
     "note": "HTTP 200"
   }
 }

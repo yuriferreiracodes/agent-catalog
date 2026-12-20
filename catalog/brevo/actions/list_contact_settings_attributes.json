@@ -69,8 +69,10 @@
     "same_as": "contacts_get_attributes"
   },
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-034443.9fb4fd.list_contact_settings_attributes.json",
+    "verified_at": "2026-12-20T03:44:43+00:00",
+    "note": "HTTP 200"
   }
 }

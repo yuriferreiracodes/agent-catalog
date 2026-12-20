@@ -1,0 +1,61 @@
+{
+  "id": "20261220-035819.ead396.deals_get_all_deals",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "deals_get_all_deals",
+  "action_name": "Get all deals",
+  "visibility": "both",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/crm/deals",
+  "by_fresh_agent": false,
+  "chat": null,
+  "started_at": "2026-12-20T03:58:19+00:00",
+  "duration_ms": 533,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "limit": 50
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/deals?limit=50",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "items": [],
+          "pager": {
+            "current": 1,
+            "limit": 50,
+            "from": 0,
+            "to": 50,
+            "count": 0,
+            "total": 0,
+            "max": 0
+          },
+          "refs": {}
+        }
+      }
+    }
+  ]
+}

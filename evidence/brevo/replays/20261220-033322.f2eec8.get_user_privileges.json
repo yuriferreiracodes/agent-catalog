@@ -1,0 +1,87 @@
+{
+  "id": "20261220-033322.f2eec8.get_user_privileges",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "get_user_privileges",
+  "action_name": "Get marketing user privileges",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://marketing-notification.brevo.com/marketing/user-privilege",
+  "by_fresh_agent": true,
+  "chat": "29f5ba0786aa",
+  "started_at": "2026-12-20T03:33:22+00:00",
+  "duration_ms": 586,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://marketing-notification.brevo.com/marketing/user-privilege",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "en-US,en;q=0.9",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "userPrivileges": {
+            "api": true,
+            "chat_assignment": true,
+            "chat_configure": true,
+            "chat_access": true,
+            "classic_crud": true,
+            "classic_send": true,
+            "contact_crud": true,
+            "contact_view": true,
+            "contact_import": true,
+            "contact_export": true,
+            "contact_list": true,
+            "contact_form": true,
+            "facebook_crud": true,
+            "facebook_send": true,
+            "landing_page": true,
+            "organization_members": true,
+            "reseller_board": true,
+            "sms_send": true,
+            "sms_crud": true,
+            "workflows_crud": true,
+            "workflows_activate": true,
+            "workflows_settings": true,
+            "template_crud": true,
+            "template_send": true,
+            "crm": true,
+            "companies_crud": true,
+            "companies_settings": true,
+            "companies_manage": true,
+            "crm_delete_deals": true,
+            "crm_reports": true,
+            "crm_settings": true,
+            "crm_manage": true,
+            "crm_crud": true
+          },
+          "account": {
+            "isOwner": true
+          }
+        }
+      }
+    }
+  ]
+}

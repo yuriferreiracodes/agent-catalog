@@ -549,7 +549,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/contacts/attributes/{attributeCategory}/{attributeName}",
-      "replay": "unverified"
+      "replay": "failed"
     },
     {
       "id": "contacts_delete_contact",
@@ -609,7 +609,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/{identifier}",
-      "replay": "passed"
+      "replay": "failed"
     },
     {
       "id": "contacts_get_contact_stats",
@@ -1009,7 +1009,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/deals/{id}",
-      "replay": "passed"
+      "replay": "failed"
     },
     {
       "id": "deals_get_all_deals",
@@ -1089,7 +1089,7 @@
       "effect": "write",
       "method": "PATCH",
       "path": "/crm/deals/{id}",
-      "replay": "passed"
+      "replay": "failed"
     },
     {
       "id": "delete_crm_attributes_id",
@@ -1719,7 +1719,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/account",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_account_apps_information",
@@ -1739,7 +1739,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/{id}/account",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "get_account_files",
@@ -1759,7 +1759,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/user/account/information",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_account_permissions",
@@ -1819,7 +1819,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/automation/catalog",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_automation_step_schema",
@@ -1829,7 +1829,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/automation/catalog/{type}/schema",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_categories",
@@ -1839,7 +1839,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/categories",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_client_info",
@@ -1989,7 +1989,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/forms-api/account",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_invitation_limit",
@@ -2149,7 +2149,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/transactionalSMS/templates",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "get_smtp_credentials",
@@ -2259,7 +2259,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/whatsapp-campaign/api/client/info",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "inbound_parsing_get_inbound_email_attachment",
@@ -2379,7 +2379,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contact/backend/settings/get-attributes",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "list_crm_accounts",
@@ -2479,7 +2479,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/segment/listing",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "list_tags",
@@ -2499,7 +2499,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/view/listing/visible",
-      "replay": "passed"
+      "replay": "failed"
     },
     {
       "id": "log_email_activity",
@@ -2509,7 +2509,7 @@
       "effect": "read",
       "method": "POST",
       "path": "/api/email/logs",
-      "replay": "unverified"
+      "replay": "passed"
     },
     {
       "id": "master_account_associate_an_ip_to_sub_accounts",

@@ -167,8 +167,8 @@
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-214931.d9ade3.list_email_templates.json",
-    "verified_at": "2026-12-19T21:49:31+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034445.1929a3.list_email_templates.json",
+    "verified_at": "2026-12-20T03:44:45+00:00",
     "note": "HTTP 424: do request with json response: {\"error\":\"parse request: invalid thumblink value: only 'true' is allowed\"}\n"
   }
 }

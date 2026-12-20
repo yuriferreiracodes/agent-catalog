@@ -194,8 +194,8 @@
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220608.06c2b4.ecommerce_get_the_iso4217_compliant_display_currency_code_for_your_brevo_account.json",
-    "verified_at": "2026-12-19T22:06:08+00:00",
+    "evidence": "evidence/brevo/replays/20261220-033926.40e112.ecommerce_get_the_iso4217_compliant_display_currency_code_for_your_brevo_account.json",
+    "verified_at": "2026-12-20T03:39:26+00:00",
     "note": "the product refused the credential (HTTP 403): check that it is valid and not expired"
   }
 }

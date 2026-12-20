@@ -147,8 +147,10 @@
     "same_as": "whats_app_campaigns_get_whats_app_config"
   },
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-034356.d33f8c.get_whatsapp_account_info.json",
+    "verified_at": "2026-12-20T03:43:56+00:00",
+    "note": "HTTP 200"
   }
 }

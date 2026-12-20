@@ -165,8 +165,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-215506.aec26f.tasks_create_atask.json",
-    "verified_at": "2026-12-19T21:55:06+00:00",
-    "note": "checked with tasks_get_atask: the new item (6b26fd3a0ef269f595e0c4cb) can be read back with tasks_get_atask"
+    "evidence": "evidence/brevo/replays/20261220-035516.4f07b6.tasks_create_atask.json",
+    "verified_at": "2026-12-20T03:55:16+00:00",
+    "note": "checked with tasks_get_atask: the new item (6b2751a43f954784ff3dbaa0) can be read back with tasks_get_atask"
   }
 }

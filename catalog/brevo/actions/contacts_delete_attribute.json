@@ -189,10 +189,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "unverified",
-    "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184610.6fa56e.contacts_delete_attribute.json",
-    "verified_at": "2026-12-19T18:46:10+00:00",
-    "note": "HTTP 204"
+    "status": "failed",
+    "by_fresh_agent": false,
+    "evidence": "evidence/brevo/replays/20261220-035718.b40294.contacts_delete_attribute.json",
+    "verified_at": "2026-12-20T03:57:18+00:00",
+    "note": "HTTP 404: Attribute not found"
   }
 }

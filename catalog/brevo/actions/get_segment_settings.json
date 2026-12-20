@@ -417,8 +417,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-223518.429dfe.get_segment_settings.json",
-    "verified_at": "2026-12-19T22:35:18+00:00",
+    "evidence": "evidence/brevo/replays/20261220-035911.855f01.get_segment_settings.json",
+    "verified_at": "2026-12-20T03:59:11+00:00",
     "note": "HTTP 200"
   }
 }

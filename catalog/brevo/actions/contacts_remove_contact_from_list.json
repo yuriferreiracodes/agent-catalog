@@ -218,8 +218,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-184543.23cc7b.contacts_remove_contact_from_list.json",
-    "verified_at": "2026-12-19T18:45:43+00:00",
+    "evidence": "evidence/brevo/replays/20261220-035224.739811.contacts_remove_contact_from_list.json",
+    "verified_at": "2026-12-20T03:52:24+00:00",
     "note": "checked with contacts_get_contacts_from_list: contacts_get_contacts_from_list no longer shows the 1 sent value(s)"
   }
 }

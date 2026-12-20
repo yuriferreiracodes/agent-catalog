@@ -28,8 +28,8 @@
   "replay": {
     "status": "unverified",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-223521.2b6f3b.update_apple_mpp_setting.json",
-    "verified_at": "2026-12-19T22:35:21+00:00",
+    "evidence": "evidence/brevo/replays/20261220-035916.5fa9a3.update_apple_mpp_setting.json",
+    "verified_at": "2026-12-20T03:59:16+00:00",
     "note": "HTTP 204"
   }
 }

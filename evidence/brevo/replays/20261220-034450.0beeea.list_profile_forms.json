@@ -1,0 +1,48 @@
+{
+  "id": "20261220-034450.0beeea.list_profile_forms",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "list_profile_forms",
+  "action_name": "List profile forms",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://editor-api.brevo.com/editor-api/profile-forms",
+  "by_fresh_agent": true,
+  "chat": "5878789277dd",
+  "started_at": "2026-12-20T03:44:50+00:00",
+  "duration_ms": 683,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://editor-api.brevo.com/editor-api/profile-forms",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "en-US,en;q=0.9",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "20261220-034733.47729e.transactional_emails_get_aggregated_smtp_report",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "transactional_emails_get_aggregated_smtp_report",
+  "action_name": "Get your transactional email activity aggregated over a period of time",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/smtp/statistics/aggregatedReport",
+  "by_fresh_agent": true,
+  "chat": "8e60ecb8c719",
+  "started_at": "2026-12-20T03:47:33+00:00",
+  "duration_ms": 611,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "days": 7
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/smtp/statistics/aggregatedReport?days=***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "range": "2026-12-13|2026-12-20",
+          "requests": 0,
+          "delivered": 0,
+          "hardBounces": 0,
+          "softBounces": 0,
+          "clicks": 0,
+          "uniqueClicks": 0,
+          "opens": 0,
+          "uniqueOpens": 0,
+          "spamReports": 0,
+          "blocked": 0,
+          "invalid": 0,
+          "unsubscribed": 0,
+          "loadedByProxy": 0,
+          "deferred": 0,
+          "error": 0
+        }
+      }
+    }
+  ]
+}

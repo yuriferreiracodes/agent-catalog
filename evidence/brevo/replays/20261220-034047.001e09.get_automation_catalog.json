@@ -1,0 +1,103 @@
+{
+  "id": "20261220-034047.001e09.get_automation_catalog",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "get_automation_catalog",
+  "action_name": "List automation trigger and step types",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/automation/catalog",
+  "by_fresh_agent": true,
+  "chat": "59cdc7caa3ff",
+  "started_at": "2026-12-20T03:40:47+00:00",
+  "duration_ms": 763,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/automation/catalog",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "triggers": [
+            {
+              "type": "added_to_lists",
+              "category": "contacts",
+              "description": "Starts when a contact is added to one of the lists."
+            },
+            {
+              "type": "removed_from_lists",
+              "category": "contacts",
+              "description": "Starts when a contact is removed from one of the lists."
+            },
+            {
+              "type": "contact_match_one_segment",
+              "category": "contacts",
+              "description": "Runs on a schedule for the contacts of a segment."
+            },
+            "... 8 more"
+          ],
+          "steps": [
+            {
+              "type": "send_email",
+              "category": "messaging",
+              "description": "Sends an email made from a template."
+            },
+            {
+              "type": "time_delay",
+              "category": "conditions",
+              "description": "Waits before the next step."
+            },
+            {
+              "type": "add_to_list",
+              "category": "contacts",
+              "description": "Adds the contact to lists."
+            },
+            "... 15 more"
+          ],
+          "unavailable_triggers": [
+            {
+              "type": "order_created",
+              "category": "ecommerce",
+              "requires": "ecommerce_activation",
+              "message": "order_created needs eCommerce, which is not set up for this account: connect a store in Brevo (eCommerce) first"
+            },
+            {
+              "type": "cart_updated",
+              "category": "ecommerce",
+              "requires": "ecommerce_activation",
+              "message": "cart_updated needs eCommerce, which is not set up for this account: connect a store in Brevo (eCommerce) first"
+            },
+            {
+              "type": "custom_event",
+              "category": "custom",
+              "requires": "first_event",
+              "message": "The account has not received any custom event yet. Custom events come from the account's website or app: install the Brevo tracker on the site, or send the event once with the Events API (events_creat..."
+            },
+            "... 33 more"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "20261220-034554.3527ab.master_account_get_the_list_of_all_the_sub_accounts_of_the_master_account",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "master_account_get_the_list_of_all_the_sub_accounts_of_the_master_account",
+  "action_name": "Get the list of all the sub-accounts of the master account.",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/corporate/subAccount",
+  "by_fresh_agent": true,
+  "chat": "51299a9efbeb",
+  "started_at": "2026-12-20T03:45:54+00:00",
+  "duration_ms": 496,
+  "outcome": "auth_failed",
+  "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "offset": 0,
+      "limit": 50
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/corporate/subAccount?offset=0&limit=50",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "Current account is not a corporate user",
+          "code": "permission_denied"
+        }
+      }
+    }
+  ]
+}

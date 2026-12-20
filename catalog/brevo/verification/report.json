@@ -308,10 +308,10 @@
       "private": 80
     },
     "by_replay_status": {
-      "passed": 153,
-      "failed": 31,
-      "not_run": 227,
-      "unverified": 4
+      "passed": 160,
+      "failed": 37,
+      "not_run": 216,
+      "unverified": 2
     }
   },
   "checked": {

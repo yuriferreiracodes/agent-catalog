@@ -151,8 +151,8 @@
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221114.593680.user_get_user_permission.json",
-    "verified_at": "2026-12-19T22:11:14+00:00",
+    "evidence": "evidence/brevo/replays/20261220-034836.4fcd55.user_get_user_permission.json",
+    "verified_at": "2026-12-20T03:48:36+00:00",
     "note": "HTTP 400"
   }
 }

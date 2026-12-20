@@ -1,0 +1,47 @@
+{
+  "id": "20261220-034626.92351c.program_get_lplist",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "program_get_lplist",
+  "action_name": "Get loyalty program list",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/loyalty/config/programs",
+  "by_fresh_agent": true,
+  "chat": "dc63f6b3388b",
+  "started_at": "2026-12-20T03:46:26+00:00",
+  "duration_ms": 608,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/loyalty/config/programs",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "items": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "20261220-034701.3cbece.tasks_get_all_task_types",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "tasks_get_all_task_types",
+  "action_name": "Get all task types",
+  "visibility": "both",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/crm/tasktypes",
+  "by_fresh_agent": true,
+  "chat": "27ddc66be32f",
+  "started_at": "2026-12-20T03:47:01+00:00",
+  "duration_ms": 640,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/tasktypes",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "id": "***",
+            "title": "Meeting"
+          },
+          {
+            "id": "***",
+            "title": "Deadline"
+          },
+          {
+            "id": "***",
+            "title": "Lunch"
+          },
+          "... 4 more"
+        ]
+      }
+    }
+  ]
+}

@@ -98,8 +98,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-224003.7fb151.create_view.json",
-    "verified_at": "2026-12-19T22:40:03+00:00",
-    "note": "checked with list_visible_views: the new item (109582) is in the list list_visible_views"
+    "evidence": "evidence/brevo/replays/20261220-035946.553662.create_view.json",
+    "verified_at": "2026-12-20T03:59:46+00:00",
+    "note": "checked with list_visible_views: the new item (109617) is in the list list_visible_views"
   }
 }

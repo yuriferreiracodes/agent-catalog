@@ -1,0 +1,48 @@
+{
+  "id": "20261220-034820.b6e043.user_get_custom_roles",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "user_get_custom_roles",
+  "action_name": "Get custom roles",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/organization/roles",
+  "by_fresh_agent": true,
+  "chat": "e3f830d4a8b4",
+  "started_at": "2026-12-20T03:48:20+00:00",
+  "duration_ms": 612,
+  "outcome": "auth_failed",
+  "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/organization/roles",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "forbidden",
+          "message": "custom roles are only available for enterprise sub-accounts"
+        }
+      }
+    }
+  ]
+}

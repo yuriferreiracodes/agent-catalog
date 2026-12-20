@@ -1,0 +1,47 @@
+{
+  "id": "20261220-034852.82e989.whats_app_campaigns_get_whats_app_templates",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "whats_app_campaigns_get_whats_app_templates",
+  "action_name": "Return all your created WhatsApp templates",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/whatsappCampaigns/template-list",
+  "by_fresh_agent": true,
+  "chat": "9205edf8cf8f",
+  "started_at": "2026-12-20T03:48:52+00:00",
+  "duration_ms": 627,
+  "outcome": "auth_failed",
+  "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/whatsappCampaigns/template-list",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "plan not eligible for using whatsapp"
+        }
+      }
+    }
+  ]
+}

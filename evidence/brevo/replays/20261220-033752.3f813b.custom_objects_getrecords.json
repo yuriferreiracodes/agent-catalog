@@ -1,0 +1,58 @@
+{
+  "id": "20261220-033752.3f813b.custom_objects_getrecords",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "custom_objects_getrecords",
+  "action_name": "Get the list of object records and total records count for an object.",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/objects/call/records",
+  "by_fresh_agent": true,
+  "chat": "181b0e65eb1b",
+  "started_at": "2026-12-20T03:37:52+00:00",
+  "duration_ms": 675,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "object_type": "call"
+    },
+    "query": {
+      "limit": 1,
+      "page_num": 1,
+      "sort": "desc",
+      "association": "false"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/objects/call/records?limit=1&page_num=***&sort=desc&association=false",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "count": 0,
+          "records": []
+        }
+      }
+    }
+  ]
+}
