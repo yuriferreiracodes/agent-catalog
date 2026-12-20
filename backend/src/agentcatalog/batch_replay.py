@@ -310,8 +310,12 @@ def write_report(directory: Path, report: BatchReport) -> Path:
     return path
 
 
-def write_summary(directory: Path) -> Path:
-    """All runs together: the latest result of each action (a run after a fix replaces the old result)."""
+def write_summary(directory: Path, actions: Iterable[Any]) -> Path:
+    """One table for the whole catalog: each action's replay status comes from the catalog itself (the same
+    source as the README and the UI), so the numbers always agree. The batch runs only add the agent's reason
+    and the run name. Results of actions that are no longer in the catalog are left out."""
+    catalog = sorted(actions, key=lambda a: a.id)
+    known = {a.id for a in catalog}
     latest: dict[str, dict[str, Any]] = {}
     usage: Counter = Counter()
     runs = sorted(p for p in directory.glob("*.json") if p.name != "summary.json")
@@ -320,44 +324,56 @@ def write_summary(directory: Path) -> Path:
         usage.update(data.get("usage") or {})
         for row in data["results"]:
             latest[row["action_id"]] = {**row, "run": path.stem}
-    rows = sorted(latest.values(), key=lambda r: r["action_id"])
-    by_visibility: dict[str, Counter] = {}
-    for row in rows:
-        kind = "read" if row.get("effect", "read") == "read" else "write"
-        by_visibility.setdefault(f"{kind}, {row['visibility']}", Counter())[row["status"]] += 1
+    gone = sorted(set(latest) - known)
+    by_kind: dict[str, Counter] = {}
+    for action in catalog:
+        kind = "read" if action.effect == "read" else "write"
+        by_kind.setdefault(f"{kind}, {action.visibility}", Counter())[action.replay.status] += 1
     statuses = ["passed", "unverified", "failed", "not_run"]
+    fresh = sum(1 for a in catalog if a.replay.status == "passed" and a.replay.by_fresh_agent)
     lines = [
-        "# Batch replay by fresh agents: summary",
+        "# Replay by fresh agents: summary",
         "",
-        f"{len(rows)} actions, latest result of each over {len(runs)} run(s) "
-        f"({', '.join(p.stem for p in runs)}). `passed` means a fresh agent ran it on a real account and the "
-        "product answered with data; `not_run` gives the agent's reason (most often: the account has no such item, "
-        "so there is no real id to use). Writes come from create-change-delete scenarios; a write passes only "
-        "when the app read the change back in the product.",
+        f"All {len(catalog)} catalog actions, with the replay status the catalog keeps (the same numbers as the "
+        f"README and the UI). {fresh} passed actions were run by a fresh agent. `passed` means the product "
+        "answered with data, and for a write that the app read the change back in the product. `not_run` gives "
+        "the agent's reason when a batch tried it (most often: the account has no such item, so there is no real "
+        f"id to use). Batch runs: {len(runs)} ({', '.join(p.stem for p in runs) or 'none'}).",
         "",
         "| Kind, visibility | " + " | ".join(statuses) + " | total |",
         "| --- | " + " | ".join("---" for _ in statuses) + " | --- |",
     ]
-    for visibility in sorted(by_visibility):
-        counts = by_visibility[visibility]
-        lines.append(
-            f"| {visibility} | " + " | ".join(str(counts[s]) for s in statuses) + f" | {sum(counts.values())} |"
-        )
-    total = Counter(r["status"] for r in rows)
-    lines.append("| **all** | " + " | ".join(f"**{total[s]}**" for s in statuses) + f" | **{len(rows)}** |")
+    for kind in sorted(by_kind):
+        counts = by_kind[kind]
+        lines.append(f"| {kind} | " + " | ".join(str(counts[s]) for s in statuses) + f" | {sum(counts.values())} |")
+    total = Counter(a.replay.status for a in catalog)
+    lines.append("| **all** | " + " | ".join(f"**{total[s]}**" for s in statuses) + f" | **{len(catalog)}** |")
     lines += [
         "",
-        f"LLM use over all runs: {usage.get('calls', 0)} calls, {usage.get('input_tokens', 0)} input tokens "
+        f"LLM use over all batch runs: {usage.get('calls', 0)} calls, {usage.get('input_tokens', 0)} input tokens "
         f"({usage.get('cached_input_tokens', 0)} cached), {usage.get('output_tokens', 0)} output tokens.",
-        "",
-        "| Action | Visibility | Result | Route | Reason / check | Evidence | Run |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
+    if gone:
+        lines += ["", f"Left out: {len(gone)} action(s) from older catalog versions ({', '.join(gone)})."]
     lines += [
-        f"| {r['action_id']} | {r['visibility']} | {r['status']} | {r['route']} | {_md(r['message'])} | "
-        f"{r['evidence']} | {r['run']} |"
-        for r in rows
+        "",
+        "Actions that were run, or that a batch tried:",
+        "",
+        "| Action | Visibility | Effect | Result | Fresh agent | Reason / check | Evidence | Batch run |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
+    for action in catalog:
+        row = latest.get(action.id)
+        replay = action.replay
+        if replay.status == "not_run" and not row:
+            continue
+        same = bool(row) and row["status"] == replay.status
+        reason = (row["message"] if same and row.get("message") else replay.note) or ""
+        evidence = replay.evidence.removeprefix(f"evidence/{directory.parent.name}/") if replay.evidence else ""
+        lines.append(
+            f"| {action.id} | {action.visibility} | {action.effect} | {replay.status} | "
+            f"{'yes' if replay.by_fresh_agent else 'no'} | {_md(reason)} | {evidence} | {row['run'] if row else ''} |"
+        )
     path = directory / "summary.md"
     path.write_text("\n".join(lines) + "\n")
     return path
