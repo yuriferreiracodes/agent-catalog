@@ -25,7 +25,7 @@ from agentcatalog.settings import get_settings
 
 OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 OPENAI_RESPONSES_URL = "https://api.openai.com/v1/responses"
-DEFAULT_MODEL = "gpt-5.4"
+DEFAULT_MODEL = "gpt-5.4-nano"  # 6/6 in the model check at about 1/8 of gpt-5.4: evidence/brevo/model-check/
 
 
 class LLMError(RuntimeError):
