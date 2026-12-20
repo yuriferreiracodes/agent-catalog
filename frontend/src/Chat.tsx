@@ -3,9 +3,21 @@ import type { FormEvent } from 'react'
 import { Bot, CircleX, Hand, ListChecks, ShieldAlert, LoaderCircle, MessageSquare, Plus, Search, Send, ShieldCheck, User, Wrench, Zap } from 'lucide-react'
 import { api, errorText } from './api'
 import type { Workspace } from './App'
-import { routeLabel } from './format'
+import { inlineMarkdown, routeLabel } from './format'
 import { ReplayById } from './ReplayView'
 import { Badge, Empty, ErrorAlert, MethodBadge, PageHead, ReplayBadge, VisibilityBadge } from './ui'
+
+/** The agent's words with its **bold** and `code` shown, not as raw marks (see inlineMarkdown). */
+function Answer({ text }: { text: string }) {
+  return (
+    <>
+      {inlineMarkdown(text).map((span, i) => {
+        const piece = span.code ? <code>{span.text}</code> : span.text
+        return span.bold ? <strong key={i}>{piece}</strong> : <span key={i}>{piece}</span>
+      })}
+    </>
+  )
+}
 
 type Step = {
   kind: 'user' | 'assistant' | 'search' | 'load' | 'action' | 'plan' | 'declined' | 'blocked' | 'error'
@@ -85,7 +97,9 @@ function StepView({ step, product }: { step: Step; product: string }) {
           <span className="avatar">
             <Bot size={16} />
           </span>
-          <div className="bubble">{step.text}</div>
+          <div className="bubble">
+            <Answer text={step.text} />
+          </div>
         </div>
       )
     case 'search':

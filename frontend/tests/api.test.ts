@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
 import { ApiError, allActions, allPages, api, errorText } from '../src/api.ts'
-import { duration, routeLabel, splitUrls } from '../src/format.ts'
+import { duration, inlineMarkdown, routeLabel, splitUrls } from '../src/format.ts'
 
 const realFetch = globalThis.fetch
 afterEach(() => {
@@ -87,4 +87,28 @@ test('allPages keeps the query of the path', async () => {
   const calls = serve(() => json([]))
   await allPages('/api/replays/acme?action_id=x', 200)
   assert.equal(calls[0].url, '/api/replays/acme?action_id=x&limit=200&offset=0')
+})
+
+test('inlineMarkdown shows bold and code, not the marks', () => {
+  assert.deepEqual(inlineMarkdown('I checked **ID 999999** with `contacts_get_contact`.'), [
+    { text: 'I checked ' },
+    { text: 'ID 999999', bold: true },
+    { text: ' with ' },
+    { text: 'contacts_get_contact', code: true },
+    { text: '.' },
+  ])
+  assert.deepEqual(inlineMarkdown('**Get `x`** done'), [
+    { text: 'Get ', bold: true },
+    { text: 'x', code: true, bold: true },
+    { text: ' done' },
+  ])
+})
+
+test('inlineMarkdown keeps text it does not read as typed', () => {
+  assert.deepEqual(inlineMarkdown('plain text'), [{ text: 'plain text' }])
+  assert.deepEqual(inlineMarkdown('2 ** 3 and a ` tick'), [{ text: '2 ** 3 and a ` tick' }])
+  // a mark is closed on the same line only; line breaks stay (the bubble keeps them)
+  assert.deepEqual(inlineMarkdown('**not\nbold**'), [{ text: '**not\nbold**' }])
+  // never markup: React gets plain strings
+  assert.deepEqual(inlineMarkdown('**<img src=x>**'), [{ text: '<img src=x>', bold: true }])
 })
