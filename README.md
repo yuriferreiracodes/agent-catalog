@@ -44,10 +44,11 @@ Only public discovery was run (private discovery needs an account). These catalo
 After the Quickstart, open http://localhost:5173:
 
 1. **Overview** — catalog counts, public API coverage, the public / private / both split, and the private actions a fresh agent replayed (with evidence). **Verify now** downloads the official specs again.
-2. **Connections** — enter `https://www.brevo.com`. The app finds the login methods and connects a **browser session**: **Sign in in a window** opens the login page in a window inside the app; sign in as usual and the app keeps the session by itself (or paste one request as cURL). This works before any discovery.
+2. **Connections** — enter `https://www.brevo.com`. The app finds the login methods. **API key** (public actions): paste your Brevo key, or put `BREVO_API_KEY` in `.env` and click **Use the key from the server environment**; the page says which key and where to get it. **Browser session** (private actions): **Sign in in a window** opens the login page in a window inside the app; sign in as usual and the app keeps the session by itself (or paste one request as cURL). This works before any discovery.
 3. **Discovery** — **Start discovery** builds the public catalog from `https://www.brevo.com` with live progress (about a minute). **Private discovery > Explore with my session** runs the AI explorer; writes are held back, so your data does not change.
-4. **Action Catalog** — filter **Public / Private / Both**, open an action, **Run this action** (for example a private one like `get_account_permissions`).
+4. **Action Catalog** — filter **Public / Private / Both**, open an action, **Run action** (for example a private one like `get_account_permissions`).
 5. **Agent Chat > New chat** — *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"*. The agent reads first, shows its plan, runs it after one **Approve**, and shows how each result was checked.
+6. **Replay the catalog on your account** (optional, costs LLM tokens) — `cd backend && uv run agentcatalog replay-batch`: fresh agents run every read action, and the Overview and Catalog then show your results. Writes and costs: see [Batch replay](#verifying-it-yourself).
 
 Or run the whole flow at once: `cd backend && uv run agentcatalog e2e --api http://localhost:8000` (add `--allow-writes --cleanup` for the Eduardo request).
 
