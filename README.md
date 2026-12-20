@@ -29,6 +29,16 @@ On the first start the backend loads the committed Brevo catalog (400 actions), 
 | Replay | **123 of 195 read actions** passed, each run by a fresh agent: 62/67 private, 16/18 both, 45/110 public. The rest: 42 had no real id to use (the free account has no workflow, deal, campaign...) and 30 were refused by the product (mostly the free plan). **Writes**: 29 write actions checked in the product, each test item deleted and read back as gone (404). **Private writes: 4** (`update_utm_settings`, `update_contacts_by_bulk_action`, `create_view`, `delete_view_order`), each run by a fresh agent and checked by a read. [Summary](evidence/brevo/replay-batch/summary.md). |
 | Safety | writes need approval (agent, UI, API), exploration never sends a write, credentials only go to the product's own domain, no secrets or personal data in the repo |
 
+## Other products
+
+Discovery has no Brevo-only code. To check it, I ran public discovery on products the app had never seen, from a clean clone (2026-12-20). Each catalog was compared with the product's own spec by the verifier:
+
+- **Resend** (`https://resend.com`): the spec was found from the URL alone. **83 actions, 100% exact**, PASS.
+- **Twilio** (`https://www.twilio.com`): the site does not link its specs (they are on GitHub), so nothing was found from the URL alone. With the spec URL (Discovery > Advanced, `twilio_api_v2010.json`): **197 actions, 100% exact**, PASS.
+- **MailerLite** (`https://www.mailerlite.com`): the spec was found from the URL alone (`api.mailerlite.com/swagger.json`), but it is **Swagger 2.0**, and the extractor reads only OpenAPI 3.x: 0 actions. See Known gaps.
+
+Only public discovery was run (private discovery needs an account). These catalogs are not committed. To run it: **Discovery > Start discovery** with the product URL, or `uv run agentcatalog discover <url>`.
+
 ## Walk through it
 
 After the Quickstart, open http://localhost:5173:
@@ -117,7 +127,10 @@ or `POST /api/catalogs/{product}/actions/{id}/run`.
 - **Grounding** (`agent/grounding.py`): every id in a write must come from a result in the chat, and when the user names an item ("the Newsletter **list**"), the id must point to the item with that name — otherwise the call goes back to the model once. The plan is checked the same way before the user sees it. Not product-specific.
 - Model: `LLM_MODEL` (default `gpt-5.4`). Smaller models looped or missed easy facts in testing.
 
-Example (live): *"Create a contact for Eduardo and add him to the Newsletter list"* — the agent reads the lists, sees there is no "Newsletter", asks, creates it after **Approve**, then creates Eduardo in it and reads each result back. (A new free account has no "Newsletter" list, so the agent asks instead of assuming.)
+Example (live): *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"* on an account with no "Newsletter" list. The agent reads the lists, the folders and the contact first. Then it shows **one plan**, with no question in text: create "Newsletter" in the existing folder, create Eduardo, add him to the list (or 2 steps, with the list given when it creates the contact). One **Approve** runs it, and each result is read back.
+
+- **5 of 5 live runs passed** (`gpt-5.4`, reasoning `medium`, 36–47 s per run), on a real account with the test contact and list deleted after each run. Checked in the product each time: one "Newsletter" list with 1 member, Eduardo exists, no new folder. These runs were by hand, not saved as evidence: see [PR #16](https://github.com/yuriferreiracodes/agent-catalog/pull/16).
+- `agentcatalog e2e --allow-writes --cleanup` runs the same request once and checks it outside the agent: [last report](evidence/brevo/e2e/report.md) (PASS).
 
 ## Catalog format
 
@@ -214,6 +227,7 @@ Full list and interactive docs: http://localhost:8000/docs. Discovery only calls
 - **Replay numbers depend on the account**: a new free account has no workflows, deals or campaigns, so many reads have no real id, and the free plan refuses more. I did not create data only to raise the number.
 - **LLM**: OpenAI only (`gpt-5.4` by default); without a key, exploration and naming fall back to rules and the chat agent is off.
 - **One product at a time** in the UI (the backend and CLI are multi-product).
+- **Swagger / OpenAPI 2.0 is not read** (only 3.x): the spec is found, but no action is extracted (MailerLite, see [Other products](#other-products)). Products that only link their spec from GitHub need the spec URL.
 
 ## What I would do with more time
 
@@ -223,6 +237,7 @@ Full list and interactive docs: http://localhost:8000/docs. Discovery only calls
 - **More replay coverage**: create sample data first (a workflow, a deal, a draft) so the reads that need an id can run.
 - **More LLM providers** (the client is one small module) and the token cost of each chat in the UI.
 - **Several products in the UI** (the backend and CLI already handle more than one).
+- **Read Swagger 2.0**: convert it to OpenAPI 3.x before extraction, with the verifier still reading the original spec on its own.
 
 ## Configuration
 
