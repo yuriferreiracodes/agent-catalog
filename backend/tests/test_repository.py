@@ -54,6 +54,8 @@ async def test_search_by_visibility_and_text(repo):
     assert [s.id for s in await repo.search("acme", visibility="private")] == ["web_stats"]
     assert [s.id for s in await repo.search("acme", text="stats")] == ["web_stats"]
     assert len(await repo.search("acme")) == 4
+    pages = [await repo.search("acme", limit=3, offset=o) for o in (0, 3)]  # a client reads page after page
+    assert [len(p) for p in pages] == [3, 1] and len({s.id for p in pages for s in p}) == 4
 
 
 async def test_unknown_things_raise_not_found(repo):

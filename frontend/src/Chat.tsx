@@ -154,6 +154,23 @@ export default function Chat({ ws }: { ws: Workspace }) {
     void end.current?.scrollIntoView({ block: 'nearest' })
   }, [chat, sending, busy])
 
+  // the open chat survives a reload (it is saved on the server, with a pending approval if there is one)
+  const saved = product ? `chat:${product}` : null
+  useEffect(() => {
+    const id = saved ? sessionStorage.getItem(saved) : null
+    if (!id) return
+    let stop = false
+    api<ChatView>(`/api/chats/${id}`)
+      .then((found) => !stop && setChat((current) => current ?? found))
+      .catch(() => saved && sessionStorage.removeItem(saved)) // gone: start a new one
+    return () => {
+      stop = true
+    }
+  }, [saved])
+  useEffect(() => {
+    if (saved && chat) sessionStorage.setItem(saved, chat.id)
+  }, [saved, chat])
+
   async function call(work: () => Promise<ChatView>) {
     setBusy(true)
     setError(null)
@@ -243,7 +260,7 @@ export default function Chat({ ws }: { ws: Workspace }) {
                   <div className="approve" role="alertdialog" aria-label="Approval needed">
                     <strong>
                       {chat.pending.some((p) => p.steps.length > 0)
-                        ? 'Approve this plan? The changes below run one after the other, without asking again.'
+                        ? 'Approve this plan? Each change below runs once, one after the other, without asking again.'
                         : `Approve ${chat.pending.length === 1 ? 'this action' : `these ${chat.pending.length} actions`}? They change data in your account.`}
                     </strong>
                     {chat.pending

@@ -38,7 +38,7 @@ SESSION_AUTH = AuthMethod(
     kind="session",
     location="cookie",
     description="The user's signed-in browser session (cookies). Private actions need it.",
-    how_to_get="Connect your account > Option 2: browser login.",
+    how_to_get="Connections > Browser session: sign in in a window, or paste one signed-in request as cURL.",
 )
 
 

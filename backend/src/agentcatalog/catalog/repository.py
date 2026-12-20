@@ -202,6 +202,7 @@ class CatalogRepository:
         visibility: Visibility | None = None,
         text: str | None = None,
         limit: int = 50,
+        offset: int = 0,
     ) -> list[ActionSummary]:
         number = (await self.get_version(product, version)).version
         query: dict[str, Any] = {"product": product, "version": number}
@@ -211,7 +212,7 @@ class CatalogRepository:
             query["$text"] = {"$search": text}
         cursor = self.actions.find(query, {"action": 1, "_id": 0})
         cursor = cursor.sort([("score", {"$meta": "textScore"})]) if text else cursor.sort("action_id", ASCENDING)
-        return [Action.model_validate(doc["action"]).summary() async for doc in cursor.limit(limit)]
+        return [Action.model_validate(doc["action"]).summary() async for doc in cursor.skip(offset).limit(limit)]
 
     async def get_action(self, product: str, action_id: str, version: int | None = None) -> Action:
         number = (await self.get_version(product, version)).version

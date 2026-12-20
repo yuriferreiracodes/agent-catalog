@@ -41,9 +41,10 @@ async def search_actions(
     q: Annotated[str | None, Query(max_length=200)] = None,
     version: int | None = None,
     limit: Annotated[int, Query(ge=1, le=500)] = 100,
+    offset: Annotated[int, Query(ge=0)] = 0,  # pages: a client reads until a page is short
 ) -> list[ActionSummary]:
     try:
-        return await repo.search(product, version=version, visibility=visibility, text=q, limit=limit)
+        return await repo.search(product, version=version, visibility=visibility, text=q, limit=limit, offset=offset)
     except NotFound as exc:
         raise _not_found(exc) from None
 
