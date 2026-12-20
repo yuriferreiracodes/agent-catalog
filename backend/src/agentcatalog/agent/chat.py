@@ -38,7 +38,7 @@ from agentcatalog.catalog.repository import CatalogRepository, NotFound
 from agentcatalog.connections.secrets import redactor
 from agentcatalog.llm import ChatLLM, LLMError
 from agentcatalog.replay.executor import Result
-from agentcatalog.replay.service import ReplayRecord, ReplayService, RunRequest
+from agentcatalog.replay.service import AgentRequest, ReplayRecord, ReplayService
 
 CHATS = "chats"
 MAX_ROUNDS = 20  # LLM calls per user message (search, read, plan, fix the plan...)
@@ -526,7 +526,7 @@ class ChatService:
         _, actions = await self.catalog.load_all(chat.product)
 
         async def run(action_id: str, inputs: dict[str, Any], confirmed: bool) -> tuple[ReplayRecord, Result]:
-            request = RunRequest(inputs=inputs, confirm=confirmed, by_fresh_agent=True)
+            request = AgentRequest(inputs=inputs, confirm=confirmed, chat=chat.id)
             return await self.replays.run_full(chat.product, action_id, request)
 
         return Agent(llm, actions, run)

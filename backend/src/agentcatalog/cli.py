@@ -265,7 +265,7 @@ def cmd_relink(args: argparse.Namespace) -> int:
 
 
 def cmd_run(args: argparse.Namespace) -> int:
-    """Run one action with the connected account (the vault in DATA_DIR), like a fresh agent would."""
+    """Run one action with the connected account (the vault in DATA_DIR). Not a fresh agent: only a chat is."""
     from agentcatalog.connections.secrets import SecretVault
     from agentcatalog.connections.service import credentials_for, default_client
     from agentcatalog.replay.checks import Check
@@ -278,7 +278,6 @@ def cmd_run(args: argparse.Namespace) -> int:
             route=args.route,
             confirm=args.yes,
             check=Check.model_validate_json(args.check) if args.check else None,
-            by_fresh_agent=args.fresh_agent,
         )
     except ValueError as exc:
         raise CliError(f"bad --inputs or --check: {exc}") from None
@@ -429,7 +428,6 @@ def main() -> None:
     rn.add_argument("--route", choices=["public", "private"], help="for `both` actions: API key or web app session")
     rn.add_argument("--yes", action="store_true", help="confirm an action that changes data")
     rn.add_argument("--check", help='JSON: {"action_id": ..., "inputs": {...}, "status": 404, "contains": [...]}')
-    rn.add_argument("--fresh-agent", action="store_true", help="mark the replay as done by a fresh agent")
     rn.add_argument("--show", action="store_true", help="print the redacted answer")
     rn.set_defaults(func=cmd_run)
 

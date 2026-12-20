@@ -1,6 +1,7 @@
 """The executor, the result checks and the replay evidence, against a fake product (no network)."""
 
 import json
+import uuid
 
 import httpx
 import pytest
@@ -10,7 +11,7 @@ from agentcatalog.catalog.invocation import Credentials
 from agentcatalog.catalog.model import Action, Parameter, Replay, RequestBody, Response
 from agentcatalog.replay.checks import Check, run_check, suggest_check
 from agentcatalog.replay.executor import Call, Executor, Result
-from agentcatalog.replay.service import RunRequest, execute, replaces_summary, write_replays
+from agentcatalog.replay.service import AgentRequest, RunRequest, execute, replaces_summary, write_replays
 from agentcatalog.verify.evidence_scan import scan_evidence
 
 from .factories import API_KEY, SESSION, action, contact_actions
@@ -256,7 +257,7 @@ def run(product, action_id, inputs, **request):
         by_id(actions)[action_id],
         actions,
         executor(product),
-        RunRequest(inputs=inputs, **request),
+        (AgentRequest if "chat" in request else RunRequest)(inputs=inputs, **request),
         sleep=lambda s: None,
     )
 
@@ -361,9 +362,12 @@ def test_failed_and_not_sent_runs_are_marked(product):
 # -- evidence --------------------------------------------------------------------------
 
 
+CHAT = uuid.uuid4().hex
+
+
 def test_replay_evidence_has_no_credentials_or_personal_data(product, tmp_path):
     records = [
-        run(product, "contacts_create", {"body": {"email": "eduardo@example.com"}}, confirm=True, by_fresh_agent=True),
+        run(product, "contacts_create", {"body": {"email": "eduardo@example.com"}}, confirm=True, chat=CHAT),
         run(product, "account_get", {}, route="public"),
         run(product, "account_get", {}, route="private"),
         run(product, "web_permissions", {}),
@@ -371,7 +375,8 @@ def test_replay_evidence_has_no_credentials_or_personal_data(product, tmp_path):
     text = "".join(r.model_dump_json() for r in records)
     for secret in (KEY, SID, "csrf-" + "t" * 20, OWNER, "Owner Person", "eduardo@example.com"):
         assert secret not in text
-    assert records[0].by_fresh_agent and records[0].inputs == {"body": {"email": "***"}}
+    assert records[0].by_fresh_agent and len(records[0].chat) == 12  # a full chat id would look like a token
+    assert records[0].inputs == {"body": {"email": "***"}}
     headers = records[0].samples[0]["request"]["headers"]
     assert headers["api-key"] == "***" and "cookie" not in {h.lower() for h in headers}
     assert write_replays(tmp_path / "replays", records) == 4

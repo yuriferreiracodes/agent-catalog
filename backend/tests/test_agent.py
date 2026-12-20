@@ -12,7 +12,7 @@ from agentcatalog.api.app import create_app
 from agentcatalog.api.deps import get_chat_llm
 from agentcatalog.catalog.model import Action, RequestBody
 from agentcatalog.llm import LLMError, OpenAIClient
-from agentcatalog.replay.service import RunRequest, execute_full
+from agentcatalog.replay.service import AgentRequest, execute_full
 
 from .factories import action, contact_actions, meta
 from .test_replay import KEY, FakeProduct, executor
@@ -100,7 +100,7 @@ def agent(llm, product, actions=None, **kwargs):
     records = []
 
     async def run(action_id, inputs, confirmed):
-        request = RunRequest(inputs=inputs, confirm=confirmed, by_fresh_agent=True)
+        request = AgentRequest(inputs=inputs, confirm=confirmed, chat="c0ffee00chat1234")
         found = execute_full("acme", 1, by_id[action_id], actions, executor(product), request, sleep=lambda s: None)
         records.append(found[0])
         return found
@@ -380,7 +380,7 @@ def test_chat_api(client, product):
     assert done["pending"] == [] and done["steps"][-1]["text"].startswith("Done")
     replays = client.get("/api/replays/acme").json()
     assert {r["action_id"] for r in replays} == {"contacts_get_lists", "contacts_create"}
-    assert all(r["by_fresh_agent"] for r in replays)
+    assert all(r["by_fresh_agent"] and r["chat"] == chat_id[:12] for r in replays)  # the chat that ran it
     assert client.get("/api/chats/unknown").status_code == 404
 
 

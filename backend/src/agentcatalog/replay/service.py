@@ -40,7 +40,13 @@ class RunRequest(BaseModel):
     confirm: bool = False  # required for actions that change data
     check: Check | None = None  # how to verify; default: found from the catalog
     auto_check: bool = True
-    by_fresh_agent: bool = False  # set by an agent that started with the catalog only
+
+
+class AgentRequest(RunRequest):
+    """A run asked by a chat agent. Only the server builds it (the chat service), never a client: the API takes
+    a `RunRequest`, so nobody can mark a run of their own as a fresh agent's."""
+
+    chat: str  # the chat that ran it: a fresh agent, which started with the catalog only
 
 
 class CheckRecord(BaseModel):
@@ -65,6 +71,7 @@ class ReplayRecord(BaseModel):
     route: Route
     endpoint: str
     by_fresh_agent: bool
+    chat: str | None = None  # the chat of the fresh agent that ran it (short id), for by_fresh_agent runs
     started_at: str
     duration_ms: int
     outcome: str
@@ -140,7 +147,8 @@ def build_record(
         effect=action.effect,
         route=result.route,
         endpoint=f"{result.call.request.method} {result.call.request.url.split('?')[0]}" if result.call else "",
-        by_fresh_agent=request.by_fresh_agent,
+        by_fresh_agent=isinstance(request, AgentRequest),
+        chat=request.chat[:12] if isinstance(request, AgentRequest) else None,  # a full id looks like a token
         started_at=started_at.isoformat(timespec="seconds"),
         duration_ms=duration_ms,
         outcome=result.outcome,

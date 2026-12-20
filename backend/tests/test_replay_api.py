@@ -37,6 +37,7 @@ def test_run_a_write_checks_it_saves_evidence_and_marks_the_action(client, produ
     assert asked.status_code == 200 and asked.json()["outcome"] == "needs_confirmation"
     assert product.sent == [] and client.get("/api/replays/acme").json() == []
 
+    # a client cannot say a run was a fresh agent's: only a chat can
     done = run(
         client, "contacts_create", inputs={"body": {"email": "eduardo@example.com"}}, confirm=True, by_fresh_agent=True
     )
@@ -46,11 +47,12 @@ def test_run_a_write_checks_it_saves_evidence_and_marks_the_action(client, produ
 
     replays = client.get("/api/replays/acme").json()
     assert [r["id"] for r in replays] == [record["id"]]
-    assert client.get(f"/api/replays/acme/{record['id']}").json()["by_fresh_agent"] is True
+    assert client.get(f"/api/replays/acme/{record['id']}").json()["by_fresh_agent"] is False
+    assert record["chat"] is None
     assert client.get("/api/replays/acme/nope").status_code == 404
 
     stored = client.get("/api/catalogs/acme/actions/contacts_create").json()["replay"]
-    assert stored["status"] == "passed" and stored["by_fresh_agent"]
+    assert stored["status"] == "passed" and not stored["by_fresh_agent"]
     assert stored["evidence"] == f"evidence/acme/replays/{record['id']}.json"
 
 
