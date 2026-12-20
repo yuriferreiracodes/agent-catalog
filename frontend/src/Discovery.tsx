@@ -107,6 +107,9 @@ function PrivateDiscovery({ ws }: { ws: Workspace }) {
   const { run, error, running, start } = useStart('private')
   const session = ws.connection?.session
   const sessionOk = !!session && !session.expired && session.test.ok
+  // with no catalog yet the app does not know the connection here: the server checks the session itself
+  const known = ws.connection !== null
+  const blocked = known && !sessionOk
 
   function explore(e: FormEvent) {
     e.preventDefault()
@@ -143,8 +146,8 @@ function PrivateDiscovery({ ws }: { ws: Workspace }) {
         <input value={productUrl} onChange={(e) => setProductUrl(e.target.value)} placeholder="https://www.example.com" />
       </label>
       <div className="grid cols-2">
-        <Panel title="AI-guided exploration" icon={<Bot size={16} />} actions={sessionOk ? <Badge tone="success">Session ready</Badge> : <Badge tone="warning">Needs a session</Badge>}>
-          {!sessionOk && (
+        <Panel title="AI-guided exploration" icon={<Bot size={16} />} actions={sessionOk ? <Badge tone="success">Session ready</Badge> : known ? <Badge tone="warning">Needs a session</Badge> : <Badge>Session checked on start</Badge>}>
+          {blocked && (
             <Alert tone="warning">
               Connect a browser session first.{' '}
               <button type="button" className="btn link" onClick={() => ws.go('connections')}>
@@ -208,7 +211,7 @@ function PrivateDiscovery({ ws }: { ws: Workspace }) {
               </ul>
             </details>
             <div className="row">
-              <button type="submit" className="btn primary" disabled={running || !sessionOk || !productUrl.trim()}>
+              <button type="submit" className="btn primary" disabled={running || blocked || !productUrl.trim()}>
                 <Play size={16} /> Explore with my session
               </button>
             </div>
