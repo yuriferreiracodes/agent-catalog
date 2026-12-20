@@ -9,6 +9,7 @@
   "route": "public",
   "endpoint": "PATCH https://api.brevo.com/v3/crm/tasks/6b26d21eb985253c70ea08b4",
   "by_fresh_agent": true,
+  "chat": null,
   "started_at": "2026-12-19T18:51:13+00:00",
   "duration_ms": 1388,
   "outcome": "ok",

@@ -9,6 +9,7 @@
   "route": "public",
   "endpoint": "GET https://api.brevo.com/v3/crm/pipeline/details/all",
   "by_fresh_agent": true,
+  "chat": null,
   "started_at": "2026-12-19T22:04:00+00:00",
   "duration_ms": 616,
   "outcome": "ok",

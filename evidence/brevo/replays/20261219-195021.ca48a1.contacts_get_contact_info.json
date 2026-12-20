@@ -9,6 +9,7 @@
   "route": "public",
   "endpoint": "GET https://api.brevo.com/v3/contacts/private%40delete.com",
   "by_fresh_agent": false,
+  "chat": null,
   "started_at": "2026-12-19T19:50:21+00:00",
   "duration_ms": 719,
   "outcome": "http_error",

@@ -9,6 +9,7 @@
   "route": "private",
   "endpoint": "GET https://email-campaigns-backend.brevo.com/email-campaign/api/config",
   "by_fresh_agent": true,
+  "chat": null,
   "started_at": "2026-12-19T21:45:22+00:00",
   "duration_ms": 709,
   "outcome": "ok",

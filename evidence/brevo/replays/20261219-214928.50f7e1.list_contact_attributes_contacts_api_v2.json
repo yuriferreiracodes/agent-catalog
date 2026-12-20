@@ -9,6 +9,7 @@
   "route": "private",
   "endpoint": "GET https://contacts-api-v2.brevo.com/v3/app/objects/contact/attributes",
   "by_fresh_agent": true,
+  "chat": null,
   "started_at": "2026-12-19T21:49:28+00:00",
   "duration_ms": 652,
   "outcome": "ok",
