@@ -175,8 +175,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221248.ae41b9.sms_campaigns_delete_sms_campaign.json",
-    "verified_at": "2026-12-19T22:12:48+00:00",
+    "evidence": "evidence/brevo/replays/20261220-214154.2bd150.sms_campaigns_delete_sms_campaign.json",
+    "verified_at": "2026-12-20T21:41:54+00:00",
     "note": "checked with sms_campaigns_get_sms_campaign: the item is gone"
   }
 }

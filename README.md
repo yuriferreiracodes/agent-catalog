@@ -7,8 +7,8 @@ Built to work on products it has never seen; [Brevo](https://www.brevo.com) is t
 **In short (Brevo, free account):**
 
 - **Public API:** 335/335 official operations, every schema exact, checked by an independent verifier in CI ([report](catalog/brevo/verification/report.md)).
-- **Private actions:** 80 found in the signed-in web app, each with a redacted capture; 70 replayed by a fresh agent (66 reads, 4 writes) ([captures](evidence/brevo/captures)).
-- **Fresh agent:** 162 of 415 actions passed in a new chat that knows only the catalog, each write checked in Brevo ([summary](evidence/brevo/replay-batch/summary.md)).
+- **Private actions:** 80 found in the signed-in web app, each with a redacted capture; 71 replayed by a fresh agent (67 reads, 4 writes) ([captures](evidence/brevo/captures)).
+- **Fresh agent:** 167 of 415 actions passed in a new chat that knows only the catalog, each write checked in Brevo ([summary](evidence/brevo/replay-batch/summary.md)).
 - **End-to-end:** the Eduardo request passes, checked in Brevo outside the agent ([report](evidence/brevo/e2e/report.md)).
 - **Generic:** the same discovery on Resend, Twilio and MailerLite: 100% exact ([Other products](#other-products)).
 
@@ -34,7 +34,7 @@ On the first start the backend loads the committed Brevo catalog (415 actions), 
 | Public API coverage | **335/335** official operations (both Brevo specs together), 100% exact, 0 mismatches, 0 missing, 0 duplicates ([report](catalog/brevo/verification/report.md)). Checked by an independent verifier, live in CI. |
 | Private actions | found by an AI-guided explorer in the real web app (reads) and from HARs of changes made on purpose (writes), named and classified by an LLM, each with a redacted capture ([captures](evidence/brevo/captures)) |
 | Fresh agent | a new chat that knows only the catalog ran public and private actions over HTTP with my account. Every private endpoint refused the same call **without** the session (HTTP 401/403). [End-to-end report](evidence/brevo/e2e/report.md), [replays](evidence/brevo/replays). |
-| Replay | **162 of 415 actions** passed with a fresh agent as last run: 128/206 reads (66/75 private, 13/13 both, 49/118 public) and 34 writes (29 public, 1 both, 4 private). Each write is checked by a read in the product, and every test item was deleted. Most of the rest need an item a new free account does not have, or a paid plan ([why](#what-did-not-pass-and-why)). The numbers come from the catalog, the same as the UI: [summary](evidence/brevo/replay-batch/summary.md). |
+| Replay | **167 of 415 actions** passed with a fresh agent as last run: 128/206 reads (67/75 private, 12/13 both, 49/118 public) and 39 writes (34 public, 1 both, 4 private). Each write is checked by a read in the product, and every test item was deleted. Most of the rest need an item a new free account does not have, or a paid plan ([why](#what-did-not-pass-and-why)). The numbers come from the catalog, the same as the UI: [summary](evidence/brevo/replay-batch/summary.md). |
 | Safety | writes need approval (agent, UI, API), exploration never sends a write, credentials only go to the product's own domain, no keys, passwords or session data in the repo (personal data: see [Known gaps](#known-gaps-and-trade-offs)) |
 
 ## Other products
@@ -193,7 +193,8 @@ Last full run on 2026-12-20, `gpt-5.4-nano`, catalog v26.
 - **Failed:** mostly the free plan or the account refuses the call: consent groups off, custom roles only for enterprise, external feeds 403, senders need an authenticated domain (DMARC). `deals_get_adeal` is `failed` only because its last check ran after the test deal was deleted (404).
 - **`unverified`:** HTTP 2xx, but there is nothing to read back (link/unlink, batch update, validate).
 - **Not tried on purpose:** writes that send email or SMS, or need a paid plan (see [Assumptions](#assumptions)).
-- With `gpt-5.4-nano`, `list_attribute_rules` needed a second try (a wrong `objectType` the first time), and the deal scenario stopped after the update, so the test deal was deleted by hand through the chat. Actions not run again keep their last run (some with `gpt-5.4`); each batch report names its model.
+- **Wrong inputs from the model:** with `gpt-5.4-nano`, a few reads failed because the model chose a wrong value, also on a second try: `companies_get_all_companies` (`page=0`), `transactional_emails_get_transac_emails_list` (no filter), `list_attribute_rules` (a wrong `objectType`). The two `balance_*` reads failed with a made-up id before reads were checked; now such a read is not sent, and their status keeps that last real run.
+- In an earlier run the deal scenario stopped after the update, so the test deal was deleted by hand through the chat. Actions not run again keep their last run (some with `gpt-5.4`); each batch report names its model.
 
 Each run writes one line per action (result, reason, evidence), and `summary.md` keeps the latest result per action: [evidence/brevo/replay-batch](evidence/brevo/replay-batch). When an action is not run, the agent's own reason is kept (for example "0 workflows, so no real workflowId"); it cannot invent an id: the read is not sent.
 

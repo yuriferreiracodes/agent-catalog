@@ -219,7 +219,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/loyalty/balance/programs/{pid}/balance-definitions",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "balance_get_balance_limit",
@@ -239,7 +239,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/loyalty/balance/programs/{pid}/contact-balances",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "balance_get_subscription_balances",
@@ -389,7 +389,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/companies",
-      "replay": "passed"
+      "replay": "failed"
     },
     {
       "id": "companies_get_company_attributes",
@@ -589,7 +589,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/contacts/attributes/{attributeType}/{multipleChoiceAttribute}/{multipleChoiceAttributeOption}",
-      "replay": "not_run"
+      "replay": "unverified"
     },
     {
       "id": "contacts_get_attributes",
@@ -609,7 +609,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/contacts/{identifier}",
-      "replay": "failed"
+      "replay": "passed"
     },
     {
       "id": "contacts_get_contact_stats",
@@ -1539,7 +1539,7 @@
       "effect": "write",
       "method": "PUT",
       "path": "/emailCampaigns/{campaignId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "email_campaigns_upload_image_to_gallery",
@@ -2349,7 +2349,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/crm/backend/attributes/rules",
-      "replay": "passed"
+      "replay": "failed"
     },
     {
       "id": "list_contact_attributes_contacts_api_v2",
@@ -2409,7 +2409,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/email-template/api/templates",
-      "replay": "failed"
+      "replay": "passed"
     },
     {
       "id": "list_event_dates",
@@ -2499,7 +2499,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/view/listing/visible",
-      "replay": "failed"
+      "replay": "passed"
     },
     {
       "id": "log_email_activity",
@@ -3399,7 +3399,7 @@
       "effect": "write",
       "method": "PUT",
       "path": "/smsCampaigns/{campaignId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "sms_campaigns_update_sms_campaign_status",
@@ -3579,7 +3579,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/smtp/blockedDomains",
-      "replay": "not_run"
+      "replay": "unverified"
     },
     {
       "id": "transactional_emails_create_smtp_template",
@@ -3589,7 +3589,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/smtp/templates",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_emails_delete_an_smtp_transactional_log",
@@ -3609,7 +3609,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/smtp/blockedDomains/{domain}",
-      "replay": "not_run"
+      "replay": "unverified"
     },
     {
       "id": "transactional_emails_delete_hardbounces",
@@ -3639,7 +3639,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/smtp/templates/{templateId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_emails_get_aggregated_smtp_report",
@@ -3739,7 +3739,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/smtp/emails",
-      "replay": "passed"
+      "replay": "failed"
     },
     {
       "id": "transactional_emails_post_preview_smtp_email_templates",
@@ -3749,7 +3749,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/smtp/template/preview",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "transactional_emails_send_test_template",
@@ -3789,7 +3789,7 @@
       "effect": "write",
       "method": "PUT",
       "path": "/smtp/templates/{templateId}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "transactional_sms_get_sms_events",

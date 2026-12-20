@@ -217,8 +217,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261220-061251.9650e3.contacts_get_lists.json",
-    "verified_at": "2026-12-20T06:12:51+00:00",
+    "evidence": "evidence/brevo/replays/20261220-231605.b229ce.contacts_get_lists.json",
+    "verified_at": "2026-12-20T23:16:05+00:00",
     "note": "HTTP 200"
   }
 }

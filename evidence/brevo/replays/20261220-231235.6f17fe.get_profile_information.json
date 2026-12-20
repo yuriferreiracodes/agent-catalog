@@ -1,0 +1,84 @@
+{
+  "id": "20261220-231235.6f17fe.get_profile_information",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "get_profile_information",
+  "action_name": "Get user profile information",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://onboarding-backend-api.brevo.com/profile/information",
+  "by_fresh_agent": true,
+  "chat": "1ebaa836d025",
+  "started_at": "2026-12-20T23:12:35+00:00",
+  "duration_ms": 673,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://onboarding-backend-api.brevo.com/profile/information",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "en-US,en;q=0.9",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "accountId": "***",
+          "accountOrigin": 2,
+          "address": {
+            "countryCode": "***",
+            "countryId": "***",
+            "locality": "***",
+            "postalCode": "***",
+            "stateCode": "***",
+            "streetAddress": "***"
+          },
+          "askedForNewsletter": false,
+          "clientId": 13202883,
+          "communicationOptions": null,
+          "companyInfo": {
+            "name": "***",
+            "websiteUrl": "***"
+          },
+          "email": "***",
+          "enterprise": false,
+          "fname": "Yuri",
+          "isAccessible": true,
+          "isConnectedAccount": false,
+          "isCorporate": false,
+          "isDpaAllowed": true,
+          "isOwner": true,
+          "isPasswordCreateAllowed": true,
+          "isPhoneChanged": false,
+          "isProfileComplete": true,
+          "isVatRequired": false,
+          "lname": "Ferreira",
+          "localization": "international",
+          "newSignupFlow": true,
+          "phoneNumber": "***",
+          "userUnvalidationStatus": 0,
+          "vatNumber": null
+        }
+      }
+    }
+  ]
+}

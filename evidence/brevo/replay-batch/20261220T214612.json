@@ -1,0 +1,62 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-20T21:46:12+00:00",
+  "model": "openai:gpt-5.4-nano",
+  "redacted": true,
+  "counts": {
+    "passed": 3
+  },
+  "extra_runs": 0,
+  "usage": {
+    "calls": 11,
+    "input_tokens": 138182,
+    "cached_input_tokens": 113664,
+    "output_tokens": 3829,
+    "reasoning_tokens": 2782
+  },
+  "results": [
+    {
+      "action_id": "email_campaigns_create_email_campaign",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with email_campaigns_get_email_campaign: the new item (11) can be read back with email_campaigns_get_email_campaign",
+      "evidence": "replays/20261220-214638.daeb04.email_campaigns_create_email_campaign.json",
+      "chat": "20d30c51",
+      "effect": "write"
+    },
+    {
+      "action_id": "email_campaigns_update_email_campaign",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with email_campaigns_get_email_campaign: the item shows the 1 new value(s)",
+      "evidence": "replays/20261220-214641.f0c98f.email_campaigns_update_email_campaign.json",
+      "chat": "20d30c51",
+      "effect": "write"
+    },
+    {
+      "action_id": "email_campaigns_delete_email_campaign",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with email_campaigns_get_email_campaign: the item is gone",
+      "evidence": "replays/20261220-214643.16abb9.email_campaigns_delete_email_campaign.json",
+      "chat": "20d30c51",
+      "effect": "delete"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "campaign update",
+      "request": "Create an email campaign named replaytest12202146x1 with the subject 'Test' and the HTML content '<p>test</p>', from my first sender, with no recipients. Only create the draft: do not send it, do not schedule it, do not send a test. Then change its subject to 'Test b', then delete the campaign.",
+      "writes": {
+        "email_campaigns_create_email_campaign": "passed",
+        "email_campaigns_update_email_campaign": "passed",
+        "email_campaigns_delete_email_campaign": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "20d30c51"
+    }
+  ]
+}

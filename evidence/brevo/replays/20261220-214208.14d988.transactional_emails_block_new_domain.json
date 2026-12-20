@@ -1,0 +1,52 @@
+{
+  "id": "20261220-214208.14d988.transactional_emails_block_new_domain",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "transactional_emails_block_new_domain",
+  "action_name": "Add a new domain to the list of blocked domains",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/smtp/blockedDomains",
+  "by_fresh_agent": true,
+  "chat": "3a21d81c0291",
+  "started_at": "2026-12-20T21:42:08+00:00",
+  "duration_ms": 663,
+  "outcome": "ok",
+  "message": "HTTP 201",
+  "sent": true,
+  "status": "unverified",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "domain": "***"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/smtp/blockedDomains",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "domain": "***"
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "20261220-231021.64d01d.get_account_analytics_info",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "get_account_analytics_info",
+  "action_name": "Get account analytics info (web app)",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://cdp-analytics-api.brevo.com/account",
+  "by_fresh_agent": true,
+  "chat": "d8ffacb2eae3",
+  "started_at": "2026-12-20T23:10:21+00:00",
+  "duration_ms": 694,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://cdp-analytics-api.brevo.com/account",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "en-US,en;q=0.9",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "org_id": 13202883,
+          "analytics_plan_type": "free",
+          "plan_name": "Free",
+          "pricing_version": "v5",
+          "analytics_enabled": false,
+          "new_analytics_dashboard": false
+        }
+      }
+    }
+  ]
+}

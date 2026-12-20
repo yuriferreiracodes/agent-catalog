@@ -260,8 +260,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-214812.24c5b8.balance_get_contact_balances.json",
+    "verified_at": "2026-12-20T21:48:12+00:00",
+    "note": "HTTP 400: Invalid loyalty program id: invalid format"
   }
 }

@@ -213,8 +213,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-214502.2bc1e3.transactional_emails_update_smtp_template.json",
+    "verified_at": "2026-12-20T21:45:02+00:00",
+    "note": "checked with transactional_emails_get_smtp_template: the item shows the 2 new value(s)"
   }
 }

@@ -132,8 +132,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "unverified",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-214211.81724f.transactional_emails_delete_blocked_domain.json",
+    "verified_at": "2026-12-20T21:42:11+00:00",
+    "note": "HTTP 204"
   }
 }

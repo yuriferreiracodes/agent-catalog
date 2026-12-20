@@ -1,0 +1,58 @@
+{
+  "id": "20261220-231237.06b843.get_sender_validation_status",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "get_sender_validation_status",
+  "action_name": "Get sender validation status",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/1/1/validate",
+  "by_fresh_agent": true,
+  "chat": "1ebaa836d025",
+  "started_at": "2026-12-20T23:12:37+00:00",
+  "duration_ms": 818,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [
+    "(root): 'sender_misconfigured_ips' is a required property",
+    "(root): 'sender_validation_status' is a required property"
+  ],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "senderId": "***",
+      "id": "1"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/1/1/validate",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "en-US,en;q=0.9",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "success": false
+        }
+      }
+    }
+  ]
+}

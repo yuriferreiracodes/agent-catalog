@@ -149,8 +149,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261220-034356.d33f8c.get_whatsapp_account_info.json",
-    "verified_at": "2026-12-20T03:43:56+00:00",
+    "evidence": "evidence/brevo/replays/20261220-231325.410fcf.get_whatsapp_account_info.json",
+    "verified_at": "2026-12-20T23:13:25+00:00",
     "note": "HTTP 200"
   }
 }

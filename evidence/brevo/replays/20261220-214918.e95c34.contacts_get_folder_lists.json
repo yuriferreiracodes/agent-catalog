@@ -1,0 +1,54 @@
+{
+  "id": "20261220-214918.e95c34.contacts_get_folder_lists",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "contacts_get_folder_lists",
+  "action_name": "Get lists in a folder",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/contacts/folders/13/lists",
+  "by_fresh_agent": true,
+  "chat": "a5d97418c337",
+  "started_at": "2026-12-20T21:49:18+00:00",
+  "duration_ms": 588,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "folderId": 13
+    },
+    "query": {
+      "limit": 50,
+      "offset": 0,
+      "sort": "desc"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/contacts/folders/13/lists?limit=50&offset=0&sort=desc",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {}
+      }
+    }
+  ]
+}

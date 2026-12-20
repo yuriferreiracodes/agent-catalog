@@ -1,0 +1,107 @@
+{
+  "id": "20261220-215831.9bce3d.deals_get_deal_attributes",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "deals_get_deal_attributes",
+  "action_name": "Get deal attributes",
+  "visibility": "both",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/crm/attributes/deals",
+  "by_fresh_agent": true,
+  "chat": "670a93824896",
+  "started_at": "2026-12-20T21:58:31+00:00",
+  "duration_ms": 674,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/attributes/deals",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "internalName": "deal_stage",
+            "attributeTypeName": "single-select",
+            "isRequired": false,
+            "label": "Fase de negociação",
+            "attributeOptions": [
+              {
+                "key": "***",
+                "value": "Novo",
+                "pipelineID": "***"
+              },
+              {
+                "key": "***",
+                "value": "Em fase de qualificação",
+                "pipelineID": "***"
+              },
+              {
+                "key": "***",
+                "value": "Demo agendada",
+                "pipelineID": "***"
+              },
+              "... 4 more"
+            ],
+            "isValueReadonly": false
+          },
+          {
+            "internalName": "pipeline",
+            "attributeTypeName": "single-select",
+            "isRequired": false,
+            "label": "Funil de vendas",
+            "attributeOptions": [
+              {
+                "key": "***",
+                "value": "Pipeline de oportunidades"
+              }
+            ],
+            "isValueReadonly": false
+          },
+          {
+            "internalName": "lost_reason",
+            "attributeTypeName": "single-select",
+            "isRequired": false,
+            "label": "Motivo da perda",
+            "attributeOptions": [
+              {
+                "key": "***",
+                "value": "Preço muito alto"
+              },
+              {
+                "key": "***",
+                "value": "Optado por um concorrente"
+              },
+              {
+                "key": "***",
+                "value": "Junk lead (Lead inútil)"
+              },
+              "... 2 more"
+            ],
+            "isValueReadonly": false
+          },
+          "... 14 more"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "20261220-214812.24c5b8.balance_get_contact_balances",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "balance_get_contact_balances",
+  "action_name": "Get balance list",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/loyalty/balance/programs/dummy/contact-balances",
+  "by_fresh_agent": true,
+  "chat": "41e018a592ba",
+  "started_at": "2026-12-20T21:48:12+00:00",
+  "duration_ms": 610,
+  "outcome": "http_error",
+  "message": "HTTP 400: Invalid loyalty program id: invalid format",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "pid": "dummy"
+    },
+    "query": {
+      "balanceDefinitionId": "dummy"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/loyalty/balance/programs/dummy/contact-balances?balanceDefinitionId=dummy",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "error": "Invalid loyalty program id: invalid format"
+        }
+      }
+    }
+  ]
+}

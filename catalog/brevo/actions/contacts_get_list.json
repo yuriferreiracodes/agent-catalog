@@ -369,8 +369,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261220-053053.f2843e.contacts_get_list.json",
-    "verified_at": "2026-12-20T05:30:53+00:00",
+    "evidence": "evidence/brevo/replays/20261220-214930.4be9aa.contacts_get_list.json",
+    "verified_at": "2026-12-20T21:49:30+00:00",
     "note": "HTTP 200"
   }
 }

@@ -1,0 +1,81 @@
+{
+  "id": "20261220-214154.2bd150.sms_campaigns_delete_sms_campaign",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "sms_campaigns_delete_sms_campaign",
+  "action_name": "Delete an SMS campaign",
+  "visibility": "public",
+  "effect": "delete",
+  "route": "public",
+  "endpoint": "DELETE https://api.brevo.com/v3/smsCampaigns/8",
+  "by_fresh_agent": true,
+  "chat": "57b2e1a83638",
+  "started_at": "2026-12-20T21:41:54+00:00",
+  "duration_ms": 1289,
+  "outcome": "ok",
+  "message": "HTTP 204",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": {
+    "action_id": "sms_campaigns_get_sms_campaign",
+    "reason": "the item is gone",
+    "expected_status": 404,
+    "expected_values": 0,
+    "passed": true,
+    "message": "checked with sms_campaigns_get_sms_campaign: the item is gone",
+    "problems": [],
+    "attempts": 1
+  },
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "campaignId": 8
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.brevo.com/v3/smsCampaigns/8",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": null
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/smsCampaigns/8",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "document_not_found",
+          "message": "campaign does not exist"
+        }
+      }
+    }
+  ]
+}

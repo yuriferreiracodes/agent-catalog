@@ -133,8 +133,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-214456.4ab17a.transactional_emails_delete_smtp_template.json",
+    "verified_at": "2026-12-20T21:44:56+00:00",
+    "note": "checked with transactional_emails_get_smtp_template: the item is gone"
   }
 }

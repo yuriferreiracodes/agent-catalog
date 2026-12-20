@@ -247,10 +247,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "passed",
+    "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261220-034827.866ada.transactional_emails_get_transac_emails_list.json",
-    "verified_at": "2026-12-20T03:48:27+00:00",
-    "note": "HTTP 200"
+    "evidence": "evidence/brevo/replays/20261220-215930.121425.transactional_emails_get_transac_emails_list.json",
+    "verified_at": "2026-12-20T21:59:30+00:00",
+    "note": "HTTP 400: Please pass atleast one of the following filters: email, messageId, templateId"
   }
 }

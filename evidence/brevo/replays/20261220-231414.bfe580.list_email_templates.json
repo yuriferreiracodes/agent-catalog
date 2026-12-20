@@ -1,0 +1,80 @@
+{
+  "id": "20261220-231414.bfe580.list_email_templates",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "list_email_templates",
+  "action_name": "List email templates",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://email-campaigns-backend.brevo.com/email-template/api/templates",
+  "by_fresh_agent": true,
+  "chat": "b44bd1665eb6",
+  "started_at": "2026-12-20T23:14:14+00:00",
+  "duration_ms": 620,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "page_number": 1,
+      "paging_limit": 20,
+      "sort_by": "id",
+      "sort_order": "desc",
+      "thumblink": true
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates?page_number=***&paging_limit=***&sort_by=id&sort_order=desc&thumblink=true",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "en-US,en;q=0.9",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "templates": [
+            {
+              "template_id": 4,
+              "name": "Modelo padrão - Acompanhamento de cancelamento de assinatura",
+              "editor_type": 4,
+              "thumblink": ""
+            },
+            {
+              "template_id": 3,
+              "name": "Modelo padrão – Confirmação final",
+              "editor_type": 4,
+              "thumblink": ""
+            },
+            {
+              "template_id": 2,
+              "name": "Confirmação Simples do Modelo Padrão",
+              "editor_type": 4,
+              "thumblink": ""
+            },
+            "... 1 more"
+          ],
+          "total_records": 4,
+          "total_pages": 1
+        }
+      }
+    }
+  ]
+}

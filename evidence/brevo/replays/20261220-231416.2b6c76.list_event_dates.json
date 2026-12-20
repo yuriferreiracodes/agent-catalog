@@ -1,0 +1,54 @@
+{
+  "id": "20261220-231416.2b6c76.list_event_dates",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "list_event_dates",
+  "action_name": "List event dates",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://onboarding-backend-api.brevo.com/events/dates",
+  "by_fresh_agent": true,
+  "chat": "b44bd1665eb6",
+  "started_at": "2026-12-20T23:14:16+00:00",
+  "duration_ms": 723,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "startDate": "***",
+      "endDate": "***",
+      "timezone": "America/Sao_Paulo"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://onboarding-backend-api.brevo.com/events/dates?startDate=***&endDate=***&timezone=***",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "en-US,en;q=0.9",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": []
+      }
+    }
+  ]
+}

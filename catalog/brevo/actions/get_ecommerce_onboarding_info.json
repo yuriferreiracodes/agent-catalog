@@ -57,8 +57,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261220-034126.990b68.get_ecommerce_onboarding_info.json",
-    "verified_at": "2026-12-20T03:41:26+00:00",
+    "evidence": "evidence/brevo/replays/20261220-231141.bbf355.get_ecommerce_onboarding_info.json",
+    "verified_at": "2026-12-20T23:11:41+00:00",
     "note": "HTTP 200"
   }
 }

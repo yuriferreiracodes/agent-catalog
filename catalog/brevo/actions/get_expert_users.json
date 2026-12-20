@@ -222,8 +222,8 @@
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261220-034127.17749b.get_expert_users.json",
-    "verified_at": "2026-12-20T03:41:27+00:00",
+    "evidence": "evidence/brevo/replays/20261220-231143.67b765.get_expert_users.json",
+    "verified_at": "2026-12-20T23:11:43+00:00",
     "note": "the product refused the credential (HTTP 401): check that it is valid and not expired"
   }
 }
