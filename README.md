@@ -230,7 +230,7 @@ Full list and interactive docs: http://localhost:8000/docs. Discovery only calls
 - **Read-back checks** need REST-like paths (`POST /things` + `GET /things/{id}`); otherwise the caller gives its own check, or the result is `unverified`.
 - **Sessions** come from the sign-in window or a copied cURL and expire; apps that keep the token in browser storage (not cookies) need the HAR or the recorder. No automated login (2FA, captchas).
 - **Replay numbers depend on the account**: a new free account has no workflows, deals or campaigns, so many reads have no real id, and the free plan refuses more. I did not create data only to raise the number.
-- **LLM**: OpenAI only (`gpt-5.4-nano` by default); without a key, exploration and naming fall back to rules and the chat agent is off.
+- **LLM**: OpenAI only (`gpt-5.4-nano` for the chat, `gpt-5.4` for private discovery); without a key, exploration and naming fall back to rules and the chat agent is off.
 - **One product at a time** in the UI (the backend and CLI are multi-product).
 - **Products that only link their spec from GitHub** need the spec URL (Twilio, see [Other products](#other-products)).
 - **`get_organization_currency_2`** (the v2 billing endpoint) has no capture of its own: an id clash in private discovery gave it the capture of `get_organization_currency`. The clash is fixed in code; the action needs a new capture on the account.

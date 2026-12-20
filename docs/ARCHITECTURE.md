@@ -87,6 +87,7 @@ The network guard is the last layer: every write call (POST/PUT/PATCH/DELETE), t
 - **Independent verifier.** It does its own download and `$ref` walking, so an extractor bug cannot hide by being copied into the check.
 - **LLM proposes, code decides.** The explorer's next step goes through `SafetyPolicy`; the agent's writes go through an approval held in code; inputs are validated against the schema before any request.
 - **Writes are held during exploration.** Discovery finds write actions from the requests the web app *tried* to send, without changing data. The cost: their answers are unknown until a real run.
+- **One model per job, chosen by a test.** The chat agent runs often, so it uses a small model (`LLM_MODEL`, `gpt-5.4-nano`: same answers as `gpt-5.4` at about 1/8 of the cost). Private discovery runs rarely and decides what goes in the catalog, so it uses a strong one (`LLM_DISCOVERY_MODEL`, `gpt-5.4`: the small model dropped most private actions as noise). See `evidence/brevo/model-check/report.md`.
 - **Two meta tools instead of hundreds of tools.** The agent searches and loads what it needs; tool schemas stay small and the model chooses from a short list.
 - **Redaction by default, checked twice.** Redaction is applied when evidence is written and again on export (idempotent), and the verifier scans the evidence with its own patterns.
 - **MongoDB + committed files.** MongoDB keeps versions, runs and history for the app; the committed JSON files are the reviewable export.
