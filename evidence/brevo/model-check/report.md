@@ -69,3 +69,17 @@ Cost = input × price + cached input × cached price + output (with reasoning) �
 ## How it was run
 
 The backend was restarted with each setting through a Docker Compose override (the `.env` file was not changed). For each question: `POST /api/chats`, then `POST /api/chats/{id}/messages`; the answer, the actions run and the LLM usage come from the chat. The database was backed up before and restored after, so these test chats are not in the catalog's replay evidence.
+
+## Naming private actions (second check)
+
+Private discovery also uses the model: to name each web app endpoint, to drop noise (tracking, UI) and to say if a public action does the same thing (`same_as`, which makes `both`). This call (`structured()`) has no reasoning. Checked on 2026-12-20 without the account: the 114 saved captures (93 endpoints) were named again the same way discovery does it (captures → endpoints → `describe_with_llm` → `classify`), in memory, and compared with catalog v26. The input is the same for every model.
+
+| Model | Reasoning in this call | Business actions dropped as noise (of 93) | `both` links the same as the catalog (of 14) | Cost |
+| --- | --- | --- | --- | --- |
+| `gpt-5.4` | none (as the app sends it) | **6** | **12/14** | $0.163 |
+| `gpt-5.4-nano` | none (as the app sends it) | **59** | **8/14** | $0.014 |
+| `gpt-5.4-nano` | medium | **13** | **7/14** | $0.023 |
+
+- With `gpt-5.4-nano`, discovery would drop most private actions: 59 of 93 endpoints were marked as noise, among them `get_account_permissions`, `get_plan_info`, `get_credit_and_plan_info`, `list_segments`, `get_utm_settings` and the write `delete_view_order`.
+- Reasoning helps nano (13 dropped), but it is still far from `gpt-5.4` (6 dropped, 12 of 14 links the same).
+- So `gpt-5.4-nano` is good for the chat agent (above), **not for naming private actions**. Naming runs rarely and costs little with `gpt-5.4` (about $0.16 for these 93 endpoints).
