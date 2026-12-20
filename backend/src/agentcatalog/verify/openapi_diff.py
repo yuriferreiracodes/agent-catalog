@@ -24,6 +24,7 @@ from agentcatalog.catalog.model import Action
 from agentcatalog.discovery.spec_finder import USER_AGENT, parse_spec
 from agentcatalog.discovery.url_guard import guarded_client
 from agentcatalog.verify.duplicates import Duplicate, find_duplicates
+from agentcatalog.verify.swagger2 import as_v3, is_v2, same_ref
 
 HTTP_METHODS = ("get", "post", "put", "patch", "delete")
 MAX_DEPTH = 40
@@ -118,7 +119,7 @@ class Walker:
         if isinstance(theirs, dict) and isinstance(theirs.get("$ref"), str):
             ref = theirs["$ref"]
             siblings = {k: v for k, v in theirs.items() if k != "$ref"}
-            if isinstance(ours, dict) and ours.get("$recursive") == ref:
+            if isinstance(ours, dict) and same_ref(str(ours.get("$recursive") or ""), ref):
                 ours_rest = {k: v for k, v in ours.items() if k != "$recursive"}
                 return self.compare(ours_rest, siblings, where, refs)
             if ref in refs:
@@ -301,6 +302,8 @@ def verify(actions: list[Action], official: list[tuple[str, dict[str, Any]]]) ->
     report.catalog_public_ops = len(public)
     declared: dict[tuple[str, str], list[tuple[str, Walker, dict[str, Any], dict[str, Any], dict[str, Any]]]] = {}
     for url, document in official:
+        if is_v2(document):  # Swagger 2.0: shown in OpenAPI 3 places by the verifier's own reading
+            document = as_v3(document)
         walker = Walker(document)
         for path, path_item in document.get("paths", {}).items():
             path_item = walker.deref(path_item)
