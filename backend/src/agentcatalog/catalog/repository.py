@@ -112,7 +112,12 @@ class CatalogRepository:
 
         if latest is not None:
             actions = await self._keep_replays(product, latest.version, actions)
-        number = (latest.version if latest else 0) + 1
+        if latest is not None:
+            number = latest.version + 1
+        else:
+            # an empty database that loads committed files keeps their number (v26 stays v26), so an export
+            # gives no diff and the UI shows the version the README talks about; anything else starts at 1
+            number = meta.version if source == "import" and meta.version else 1
         counts = count_by_visibility(actions)
         version = CatalogVersion(
             product=product,

@@ -25,6 +25,21 @@ async def test_same_actions_do_not_make_a_new_version(repo):
     assert len(await repo.list_versions("acme")) == 1
 
 
+async def test_import_into_an_empty_database_keeps_the_file_version(repo):
+    """The seed loads the committed catalog (v26): it must stay v26, and the next change makes v27."""
+    actions = contact_actions()
+    v26, created = await repo.save(meta().model_copy(update={"version": 26}), actions, source="import")
+    assert (v26.version, created, v26.meta.version) == (26, True, 26)
+    actions.append(action("lists_create", "POST", "/lists"))
+    v27, _ = await repo.save(meta(), actions, source="discover")
+    assert v27.version == 27
+
+
+async def test_a_discovery_into_an_empty_database_is_version_1_whatever_the_meta_says(repo):
+    version, _ = await repo.save(meta().model_copy(update={"version": 26}), contact_actions(), source="discover")
+    assert version.version == 1
+
+
 async def test_a_change_makes_a_new_version_and_old_one_is_kept(repo):
     actions = contact_actions()
     await repo.save(meta(), actions, source="discover")
