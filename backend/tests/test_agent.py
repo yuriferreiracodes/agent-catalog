@@ -334,18 +334,48 @@ def test_structured_calls_never_use_reasoning():
     assert seen["body"]["temperature"] == 0 and "reasoning" not in seen["body"]
 
 
-def test_default_llm_reads_the_reasoning_setting(monkeypatch):
+def test_chat_llm_reads_the_reasoning_setting(monkeypatch):
     from agentcatalog import llm as llm_module
     from agentcatalog.settings import Settings
 
     monkeypatch.setattr(llm_module, "get_settings", lambda: Settings(openai_api_key="sk-test", _env_file=None))
-    assert llm_module.default_llm().reasoning_effort == "medium"
+    assert llm_module.default_chat_llm().reasoning_effort == "medium"
     monkeypatch.setattr(
         llm_module,
         "get_settings",
         lambda: Settings(openai_api_key="sk-test", llm_reasoning_effort="", _env_file=None),
     )
-    assert llm_module.default_llm().reasoning_effort == ""
+    assert llm_module.default_chat_llm().reasoning_effort == ""
+
+
+def test_chat_and_discovery_use_their_own_model(monkeypatch):
+    """A small model is fine for the chat but drops most private actions in discovery (model check)."""
+    from agentcatalog import llm as llm_module
+    from agentcatalog.settings import Settings
+
+    monkeypatch.setattr(llm_module, "get_settings", lambda: Settings(openai_api_key="sk-test", _env_file=None))
+    assert llm_module.default_chat_llm().model == "gpt-5.4-nano"
+    assert llm_module.default_llm().model == "gpt-5.4"
+
+    settings = Settings(openai_api_key="sk-test", llm_model="chat-x", llm_discovery_model="disc-y", _env_file=None)
+    monkeypatch.setattr(llm_module, "get_settings", lambda: settings)
+    assert llm_module.default_chat_llm().model == "chat-x"
+    assert llm_module.default_llm().model == "disc-y"
+    # LLM_MODEL alone does not change discovery
+    settings = Settings(openai_api_key="sk-test", llm_model="chat-x", _env_file=None)
+    monkeypatch.setattr(llm_module, "get_settings", lambda: settings)
+    assert llm_module.default_llm().model == "gpt-5.4"
+
+
+def test_no_key_means_no_llm(monkeypatch):
+    from agentcatalog import llm as llm_module
+    from agentcatalog.settings import Settings
+
+    monkeypatch.setattr(llm_module, "get_settings", lambda: Settings(openai_api_key="", _env_file=None))
+    assert llm_module.default_llm() is None and llm_module.default_chat_llm() is None
+    other = Settings(openai_api_key="sk-test", llm_provider="other", _env_file=None)
+    monkeypatch.setattr(llm_module, "get_settings", lambda: other)
+    assert llm_module.default_llm() is None and llm_module.default_chat_llm() is None
 
 
 # -- API ------------------------------------------------------------------------------

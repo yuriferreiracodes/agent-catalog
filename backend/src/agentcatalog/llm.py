@@ -25,7 +25,8 @@ from agentcatalog.settings import get_settings
 
 OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 OPENAI_RESPONSES_URL = "https://api.openai.com/v1/responses"
-DEFAULT_MODEL = "gpt-5.4-nano"  # 6/6 in the model check at about 1/8 of gpt-5.4: evidence/brevo/model-check/
+DEFAULT_MODEL = "gpt-5.4-nano"  # chat: 6/6 in the model check at about 1/8 of gpt-5.4 (evidence/brevo/model-check/)
+DEFAULT_DISCOVERY_MODEL = "gpt-5.4"  # discovery: nano dropped 59 of 93 private endpoints as noise, gpt-5.4 6
 
 
 class LLMError(RuntimeError):
@@ -172,15 +173,23 @@ def chat_message(output: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
+def _key() -> str:
+    settings = get_settings()
+    key = settings.openai_api_key.get_secret_value() if settings.openai_api_key else ""
+    return key if settings.llm_provider == "openai" else ""
+
+
 def default_chat_llm() -> ChatLLM | None:
-    llm = default_llm()
-    return llm if isinstance(llm, OpenAIClient) else None
+    """The chat agent's LLM (`LLM_MODEL`, with reasoning), or None when there is no key (the chat is off)."""
+    settings = get_settings()
+    if not (key := _key()):
+        return None
+    return OpenAIClient(key, settings.llm_model or DEFAULT_MODEL, reasoning_effort=settings.llm_reasoning_effort)
 
 
 def default_llm() -> LLM | None:
-    """The configured LLM, or None when there is no key (callers then use rules)."""
-    settings = get_settings()
-    key = settings.openai_api_key.get_secret_value() if settings.openai_api_key else ""
-    if settings.llm_provider != "openai" or not key:
+    """Private discovery's LLM (`LLM_DISCOVERY_MODEL`): naming, noise, `same_as`, AI exploration. None when
+    there is no key (callers then use rules). Not the chat model: a small model drops most private actions."""
+    if not (key := _key()):
         return None
-    return OpenAIClient(key, settings.llm_model or DEFAULT_MODEL, reasoning_effort=settings.llm_reasoning_effort)
+    return OpenAIClient(key, get_settings().llm_discovery_model or DEFAULT_DISCOVERY_MODEL)
