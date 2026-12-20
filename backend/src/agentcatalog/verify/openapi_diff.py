@@ -145,7 +145,7 @@ class Walker:
             for i, (a, b) in enumerate(zip(ours, theirs, strict=True)):
                 problems += self.compare(a, b, f"{where}[{i}]", refs)
             return problems
-        if ours != theirs:
+        if ours != theirs or isinstance(ours, bool) != isinstance(theirs, bool):  # in Python, True == 1
             return [f"{where}: catalog {ours!r:.80} != official {theirs!r:.80}"]
         return []
 
@@ -169,12 +169,15 @@ class OperationCheck:
         walker: Walker,
         document: dict[str, Any],
         report: Report,
+        url: str = "",
     ):
         self.action, self.op, self.path_item = action, op, path_item
         self.walker, self.document, self.report = walker, document, report
+        self.url = url  # where the document was downloaded: a relative server URL is relative to it
 
     def run(self) -> None:
         self.metadata()
+        self.servers()
         self.parameters()
         self.request_body()
         self.responses()
@@ -220,6 +223,19 @@ class OperationCheck:
         if sorted(action.auth) != sorted(expected_auth):
             self.bad("security", f"{action.auth} != {expected_auth}")
 
+    def servers(self) -> None:
+        """The action calls one of the URLs the spec gives (operation, path or document servers, first level that
+        has any), with the default value of each `{variable}`."""
+        servers = self.op.get("servers") or self.path_item.get("servers") or self.document.get("servers") or []
+        allowed = set()
+        for server in servers:
+            url = str(server.get("url", ""))
+            for name, variable in (server.get("variables") or {}).items():
+                url = url.replace("{" + name + "}", str(variable.get("default", "")))
+            allowed.add(urljoin(self.url, url).rstrip("/"))
+        if allowed and self.action.base_url.rstrip("/") not in allowed:
+            self.bad("servers", f"{self.action.base_url} not in {sorted(allowed)}")
+
     def parameters(self) -> None:
         official: dict[tuple[str, str], dict[str, Any]] = {}
         for raw in self.path_item.get("parameters", []) + self.op.get("parameters", []):
@@ -253,6 +269,8 @@ class OperationCheck:
             self.bad("requestBody.required", f"{ours.required} != {official.get('required')}")
         if ours.description != official.get("description", ""):
             self.bad("requestBody.description", "differs")
+        if official.get("content") and ours.content_type not in official["content"]:
+            self.bad("requestBody.content_type", f"{ours.content_type} not in {sorted(official['content'])}")
         self.content("requestBody", ours.content, official.get("content", {}), "request_schemas")
 
     def responses(self) -> None:
@@ -306,7 +324,7 @@ def verify(actions: list[Action], official: list[tuple[str, dict[str, Any]]]) ->
         report.matched_ops += 1
         category.matched += 1
         before = len(report.mismatches)
-        OperationCheck(action, op, path_item, walker, document, report).run()
+        OperationCheck(action, op, path_item, walker, document, report, url).run()
         category.exact += len(report.mismatches) == before
     report.extra = sorted(f"{m} {p}" for (m, p) in public.keys() - declared.keys())
     return report
