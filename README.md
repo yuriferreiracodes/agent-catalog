@@ -117,7 +117,10 @@ or `POST /api/catalogs/{product}/actions/{id}/run`.
 - **Grounding** (`agent/grounding.py`): every id in a write must come from a result in the chat, and when the user names an item ("the Newsletter **list**"), the id must point to the item with that name — otherwise the call goes back to the model once. The plan is checked the same way before the user sees it. Not product-specific.
 - Model: `LLM_MODEL` (default `gpt-5.4`). Smaller models looped or missed easy facts in testing.
 
-Example (live): *"Create a contact for Eduardo and add him to the Newsletter list"* — the agent reads the lists, sees there is no "Newsletter", asks, creates it after **Approve**, then creates Eduardo in it and reads each result back. (A new free account has no "Newsletter" list, so the agent asks instead of assuming.)
+Example (live): *"Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list"* on an account with no "Newsletter" list. The agent reads the lists, the folders and the contact first. Then it shows **one plan**, with no question in text: create "Newsletter" in the existing folder, create Eduardo, add him to the list (or 2 steps, with the list given when it creates the contact). One **Approve** runs it, and each result is read back.
+
+- **5 of 5 live runs passed** (`gpt-5.4`, reasoning `medium`, 36–47 s per run), on a real account with the test contact and list deleted after each run. Checked in the product each time: one "Newsletter" list with 1 member, Eduardo exists, no new folder. These runs were by hand, not saved as evidence: see [PR #16](https://github.com/yuriferreiracodes/agent-catalog/pull/16).
+- `agentcatalog e2e --allow-writes --cleanup` runs the same request once and checks it outside the agent: [last report](evidence/brevo/e2e/report.md) (PASS).
 
 ## Catalog format
 
