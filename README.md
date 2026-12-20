@@ -223,6 +223,16 @@ Other commands: `import`, `export`, `versions`, `diff OLD NEW`, `discover-privat
 
 Full list and interactive docs: http://localhost:8000/docs. Discovery only calls public internet addresses; `localhost`, private networks and cloud metadata addresses are blocked.
 
+## Assumptions
+
+- **Free account.** I use a new free Brevo account, as the brief says. Some actions need a paid plan (sub-accounts, loyalty, SMS credits, WhatsApp). They are in the catalog, but they cannot pass a replay here.
+- **"Replayed" means a fresh agent.** An action counts only when a new chat, with only the catalog, runs it and the result is checked. A direct call does not count.
+- **No real messages.** The agent does not send emails, SMS or campaigns to real people in tests. Those actions are in the catalog, but not replayed.
+- **Test data is deleted.** Write tests make items with a test name and delete them after. I did not keep data only to make the numbers bigger.
+- **Both specs are the reference.** Brevo has two official specs. The catalog is the union, and each action is checked against the spec it came from.
+- **Private means the web app.** A private action is a call the signed-in web app makes that the public API does not have. If the public API does the same thing, it is `both`.
+- **One product at a time in the UI.** The backend and the CLI can hold more products.
+
 ## Known gaps and trade-offs
 
 - **Private writes** come from held-back requests (answers unknown until a real run) or a HAR where the change is made on purpose. Brevo has 4 private writes with a capture, a fresh-agent replay and a passing check. `update_apple_mpp_setting` ran but stays `unverified` (it sends no body, so there is nothing to read back).
