@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import time
 import uuid
 from collections.abc import Callable
@@ -294,9 +295,26 @@ def replaces_summary(current: Replay, status: str, by_fresh_agent: bool) -> bool
     return not (current.status == "passed" and current.by_fresh_agent and status == "passed" and not by_fresh_agent)
 
 
-def write_replays(directory: Path, records: list[ReplayRecord]) -> int:
-    """One file per replay (they are history: files are added, never rewritten)."""
+LINK = re.compile(r"replays/([\w.-]+?)\.json")
+
+
+def linked_replays(product_evidence: Path, actions: list[Action]) -> set[str]:
+    """Replay ids that a committed file points to: each action's last run, the e2e report and the
+    batch reports. Only these are evidence; MongoDB keeps every run."""
+    texts = [a.replay.evidence or "" for a in actions]
+    texts += [p.read_text() for p in product_evidence.rglob("*") if p.is_file() and p.parent.name != "replays"]
+    return {replay_id for text in texts for replay_id in LINK.findall(text)}
+
+
+def write_replays(directory: Path, records: list[ReplayRecord], keep: set[str] | None = None) -> int:
+    """One file per replay. With `keep`, only those are written and any other file is removed, so the
+    folder holds what something links to, not every run (a file still linked is never removed)."""
     directory.mkdir(parents=True, exist_ok=True)
+    records = [r for r in records if keep is None or r.id in keep]
     for record in records:
         (directory / f"{record.id}.json").write_text(record.model_dump_json(indent=2) + "\n")
+    if keep is not None:
+        for old in directory.glob("*.json"):
+            if old.stem not in keep:
+                old.unlink()
     return len(records)

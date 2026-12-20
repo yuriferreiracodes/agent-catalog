@@ -33,7 +33,7 @@ from agentcatalog.discovery.private_service import with_session_auth
 from agentcatalog.discovery.public import discover_public
 from agentcatalog.discovery.redact import redact_again
 from agentcatalog.discovery.service import known_private_actions
-from agentcatalog.replay.service import ReplayRepository, write_replays
+from agentcatalog.replay.service import ReplayRepository, linked_replays, write_replays
 from agentcatalog.settings import get_settings
 from agentcatalog.verify.evidence_scan import scan_evidence
 from agentcatalog.verify.report import render_markdown
@@ -91,10 +91,11 @@ async def _export(repo: CatalogRepository, product: str, store: CatalogStore, ve
     captures = await CaptureRepository(repo.versions.database).get(product, ids)
     captures = {k: redact_again(v) for k, v in captures.items()}
     missing = sorted(set(ids) - set(captures))
-    count = write_evidence(get_settings().evidence_dir / product / "captures", captures)
+    evidence = get_settings().evidence_dir / product
+    count = write_evidence(evidence / "captures", captures)
     replays = await ReplayRepository(repo.versions.database).list(product, limit=10_000)
-    written = write_replays(get_settings().evidence_dir / product / "replays", replays)
-    batches = get_settings().evidence_dir / product / "replay-batch"
+    written = write_replays(evidence / "replays", replays, keep=linked_replays(evidence, actions))
+    batches = evidence / "replay-batch"
     if batches.is_dir():  # the summary is built from the catalog, so it never disagrees with it
         from agentcatalog.batch_replay import write_summary
 
