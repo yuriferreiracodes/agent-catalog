@@ -182,8 +182,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "unverified",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-060938.9c5312.update_batch_contacts.json",
+    "verified_at": "2026-12-20T06:09:38+00:00",
+    "note": "HTTP 204"
   }
 }

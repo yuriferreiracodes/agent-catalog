@@ -1,0 +1,49 @@
+{
+  "id": "20261220-061453.65d364.delete_crm_attributes_id",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "delete_crm_attributes_id",
+  "action_name": "Delete an attribute",
+  "visibility": "public",
+  "effect": "delete",
+  "route": "public",
+  "endpoint": "DELETE https://api.brevo.com/v3/crm/attributes/replaytest12200605x1",
+  "by_fresh_agent": true,
+  "chat": "69ea30b8c28c",
+  "started_at": "2026-12-20T06:14:53+00:00",
+  "duration_ms": 502,
+  "outcome": "http_error",
+  "message": "HTTP 400",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "id": "replaytest12200605x1"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.brevo.com/v3/crm/attributes/replaytest12200605x1",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "handle HTTP: deleteattribute: get request data: invalid object_type: HTTP server code 400: get request data: invalid object_type"
+      }
+    }
+  ]
+}

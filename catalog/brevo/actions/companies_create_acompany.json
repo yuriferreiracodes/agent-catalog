@@ -157,8 +157,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261220-035441.69eb95.companies_create_acompany.json",
-    "verified_at": "2026-12-20T03:54:41+00:00",
-    "note": "checked with companies_get_acompany: the new item (6b27518131232db1bf943183) can be read back with companies_get_acompany"
+    "evidence": "evidence/brevo/replays/20261220-061123.2551b2.companies_create_acompany.json",
+    "verified_at": "2026-12-20T06:11:23+00:00",
+    "note": "checked with companies_get_acompany: the new item (6b27718b0ef269f595e1ccdb) can be read back with companies_get_acompany"
   }
 }

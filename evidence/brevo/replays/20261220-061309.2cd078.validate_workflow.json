@@ -1,0 +1,143 @@
+{
+  "id": "20261220-061309.2cd078.validate_workflow",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "validate_workflow",
+  "action_name": "Validate an automation workflow",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/automation/workflows/validate",
+  "by_fresh_agent": true,
+  "chat": "0a13e8382693",
+  "started_at": "2026-12-20T06:13:09+00:00",
+  "duration_ms": 669,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "unverified",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "name": "replaytest12200605x15",
+      "triggers": [
+        {
+          "type": "manual_trigger"
+        }
+      ],
+      "steps": [
+        {
+          "id": "step1",
+          "type": "time_delay",
+          "time_delay": {
+            "duration": "PT1M"
+          },
+          "next": "step2"
+        },
+        {
+          "id": "step2",
+          "type": "add_to_list",
+          "add_to_list": {
+            "lists": [
+              {
+                "id": 11,
+                "name": "VIP Customers"
+              }
+            ]
+          },
+          "next": "step3"
+        },
+        {
+          "id": "step3",
+          "type": "delete_contact",
+          "delete_contact": {},
+          "next": 0
+        }
+      ],
+      "status": "inactive"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/automation/workflows/validate",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "replaytest12200605x15",
+          "triggers": [
+            {
+              "type": "manual_trigger"
+            }
+          ],
+          "steps": [
+            {
+              "id": "step1",
+              "type": "time_delay",
+              "time_delay": {
+                "duration": "PT1M"
+              },
+              "next": "step2"
+            },
+            {
+              "id": "step2",
+              "type": "add_to_list",
+              "add_to_list": {
+                "lists": [
+                  {
+                    "id": 11,
+                    "name": "VIP Customers"
+                  }
+                ]
+              },
+              "next": "step3"
+            },
+            {
+              "id": "step3",
+              "type": "delete_contact",
+              "delete_contact": {},
+              "next": 0
+            }
+          ],
+          "status": "inactive"
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "valid": false,
+          "errors": [
+            {
+              "path": "status",
+              "code": "unknown_field",
+              "message": "unknown field \"status\": it is not part of the public request (see automation_get_step_schema)"
+            },
+            {
+              "path": "steps[2].next",
+              "code": "invalid_graph",
+              "message": "delete_contact must be the last step: its next must be null"
+            },
+            {
+              "path": "steps[2].next",
+              "code": "unknown_step",
+              "message": "no step has id \"0\""
+            },
+            "... 1 more"
+          ],
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

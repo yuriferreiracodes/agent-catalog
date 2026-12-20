@@ -1,0 +1,99 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-20T06:14:43+00:00",
+  "model": "openai:gpt-5.4-nano",
+  "redacted": true,
+  "counts": {
+    "failed": 1,
+    "passed": 1,
+    "unverified": 2
+  },
+  "extra_runs": 0,
+  "usage": {
+    "calls": 41,
+    "input_tokens": 203057,
+    "cached_input_tokens": 141312,
+    "output_tokens": 9588,
+    "reasoning_tokens": 7875
+  },
+  "results": [
+    {
+      "action_id": "delete_crm_attributes_id",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400",
+      "evidence": "replays/20261220-061453.65d364.delete_crm_attributes_id.json",
+      "chat": "69ea30b8",
+      "effect": "delete"
+    },
+    {
+      "action_id": "domains_delete_domain",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with domains_get_domain_configuration: the item is gone",
+      "evidence": "replays/20261220-061524.f741b3.domains_delete_domain.json",
+      "chat": "edc96f79",
+      "effect": "delete"
+    },
+    {
+      "action_id": "contacts_delete_attribute",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 204",
+      "evidence": "replays/20261220-061545.12ece6.contacts_delete_attribute.json",
+      "chat": "0d7d5628",
+      "effect": "delete"
+    },
+    {
+      "action_id": "contacts_delete_attribute",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 204",
+      "evidence": "replays/20261220-061606.3439a4.contacts_delete_attribute.json",
+      "chat": "2a8b1a5f",
+      "effect": "delete"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "crm attribute",
+      "request": "Delete the deal attribute whose label is replaytest12200605x1. Delete nothing else.",
+      "writes": {
+        "delete_crm_attributes_id": "failed"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "69ea30b8"
+    },
+    {
+      "name": "domain",
+      "request": "Delete the sender domain replaytest12200605x11.example.com. Delete nothing else.",
+      "writes": {
+        "domains_delete_domain": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "edc96f79"
+    },
+    {
+      "name": "contact attribute",
+      "request": "Delete the normal contact attribute REPLAYTEST12200605X10. Delete nothing else.",
+      "writes": {
+        "contacts_delete_attribute": "unverified"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "0d7d5628"
+    },
+    {
+      "name": "firstname attribute",
+      "request": "Delete the normal contact attribute FIRSTNAME. Delete nothing else.",
+      "writes": {
+        "contacts_delete_attribute": "unverified"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "2a8b1a5f"
+    }
+  ]
+}

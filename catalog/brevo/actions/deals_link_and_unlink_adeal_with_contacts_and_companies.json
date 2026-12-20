@@ -111,8 +111,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "unverified",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-061203.974e60.deals_link_and_unlink_adeal_with_contacts_and_companies.json",
+    "verified_at": "2026-12-20T06:12:03+00:00",
+    "note": "HTTP 204"
   }
 }

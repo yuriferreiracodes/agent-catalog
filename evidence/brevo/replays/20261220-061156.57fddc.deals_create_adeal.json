@@ -1,0 +1,102 @@
+{
+  "id": "20261220-061156.57fddc.deals_create_adeal",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "deals_create_adeal",
+  "action_name": "Create a deal",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/crm/deals",
+  "by_fresh_agent": true,
+  "chat": "92b273be6775",
+  "started_at": "2026-12-20T06:11:56+00:00",
+  "duration_ms": 1484,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": {
+    "action_id": "deals_get_adeal",
+    "reason": "the new item (6b2771ad31232db1bf948755) can be read back with deals_get_adeal",
+    "expected_status": null,
+    "expected_values": 1,
+    "passed": true,
+    "message": "checked with deals_get_adeal: the new item (6b2771ad31232db1bf948755) can be read back with deals_get_adeal",
+    "problems": [],
+    "attempts": 1
+  },
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "name": "replaytest12200605x14",
+      "attributes": {}
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/crm/deals",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "replaytest12200605x14",
+          "attributes": {}
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "***"
+        }
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/crm/deals/***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "***",
+          "attributes": {
+            "created_at": "2026-12-20T06:11:57Z",
+            "deal_name": "replaytest12200605x14",
+            "deal_owner": "***",
+            "deal_stage": "***",
+            "last_updated_date": "2026-12-20T06:11:57Z",
+            "number_of_contacts": 0,
+            "pipeline": "***",
+            "stage_updated_at": "2026-12-20T06:11:57Z"
+          },
+          "linkedContactsIds": [],
+          "linkedCompaniesIds": [],
+          "createdBy": "***",
+          "companyTimelineEnabledFrom": null,
+          "refs": {}
+        }
+      }
+    }
+  ]
+}

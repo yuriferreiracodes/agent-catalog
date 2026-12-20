@@ -1,0 +1,98 @@
+{
+  "id": "20261220-061248.f591b1.get_automation_step_schema",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "get_automation_step_schema",
+  "action_name": "Get the fields of a trigger or step type",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/automation/catalog/custom_event/schema",
+  "by_fresh_agent": true,
+  "chat": "0a13e8382693",
+  "started_at": "2026-12-20T06:12:48+00:00",
+  "duration_ms": 608,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "type": "custom_event"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/automation/catalog/custom_event/schema",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "additionalProperties": false,
+          "description": "Starts when the account receives this custom event for the contact. The event must already be known to the account (the catalog's event_names); an account that has not received one yet finds custom_ev...",
+          "properties": {
+            "contact_filter": {
+              "description": "Only contacts matching this filter when the event happens start the automation (contact attributes, lists, segments). Take contact_filter or contact_filter_ref from automation_generate_filter with tou...",
+              "type": "object",
+              "x-lookup": "automation_generate_filter"
+            },
+            "contact_filter_ref": {
+              "description": "The filter_ref automation_generate_filter returned for this trigger (touchpoint trigger_contact), instead of contact_filter. It expires after 24 hours; the workflow reads back with the filter itself.",
+              "type": "string",
+              "x-lookup": "automation_generate_filter"
+            },
+            "event_name": {
+              "description": "Name of the custom event, for example checkout_started.",
+              "maxLength": 100,
+              "type": "string"
+            },
+            "filter": {
+              "description": "Only events matching this filter start the automation (event property conditions, such as an amount or a name). automation_generate_filter can't make this filter yet (unsupported_source): leave it out...",
+              "type": "object"
+            },
+            "filter_ref": {
+              "description": "A filter_ref of automation_generate_filter, instead of filter: it can't make one for this event yet (unsupported_source), so leave it out.",
+              "type": "string"
+            },
+            "id": {
+              "description": "Optional. In an update, the integer id of an existing trigger (GET returns it) keeps that trigger; without an id, or with another label, the trigger is new.",
+              "minimum": 0,
+              "pattern": "^[A-Za-z0-9_-]{1,32}$",
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "type": {
+              "const": "custom_event",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "event_name"
+          ],
+          "title": "custom_event",
+          "type": "object",
+          "x-category": "custom",
+          "x-kind": "trigger"
+        }
+      }
+    }
+  ]
+}

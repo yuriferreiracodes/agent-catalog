@@ -272,8 +272,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-060901.d4261a.contacts_update_contact.json",
+    "verified_at": "2026-12-20T06:09:01+00:00",
+    "note": "checked with contacts_get_contact_info: the item can still be read"
   }
 }

@@ -1,0 +1,9 @@
+{
+  "about": "Deletes what brevo-writes-more.json left on 2026-12-20 (run it with --tag replaytest12200605): items made by a write that passed but whose scenario stopped before its delete. Each delete is checked by reading the item back (404). FIRSTNAME is here because the account had no such attribute (it uses NOME/SOBRENOME), so the agent created it for the contact update scenario.",
+  "scenarios": [
+    {"name": "crm attribute", "request": "Delete the deal attribute whose label is {base}x1. Delete nothing else."},
+    {"name": "domain", "request": "Delete the sender domain {base}x11.example.com. Delete nothing else."},
+    {"name": "contact attribute", "request": "Delete the normal contact attribute REPLAYTEST12200605X10. Delete nothing else."},
+    {"name": "firstname attribute", "request": "Delete the normal contact attribute FIRSTNAME. Delete nothing else."}
+  ]
+}

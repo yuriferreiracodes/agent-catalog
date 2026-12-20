@@ -243,8 +243,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-061019.071663.domains_create_domain.json",
+    "verified_at": "2026-12-20T06:10:19+00:00",
+    "note": "check with domains_get_domain_configuration failed"
   }
 }

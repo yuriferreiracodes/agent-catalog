@@ -1,0 +1,81 @@
+{
+  "id": "20261220-061524.f741b3.domains_delete_domain",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "domains_delete_domain",
+  "action_name": "Delete a sender domain",
+  "visibility": "public",
+  "effect": "delete",
+  "route": "public",
+  "endpoint": "DELETE https://api.brevo.com/v3/senders/domains/replaytest12200605x11.example.com",
+  "by_fresh_agent": true,
+  "chat": "edc96f797808",
+  "started_at": "2026-12-20T06:15:24+00:00",
+  "duration_ms": 1301,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": {
+    "action_id": "domains_get_domain_configuration",
+    "reason": "the item is gone",
+    "expected_status": 404,
+    "expected_values": 0,
+    "passed": true,
+    "message": "checked with domains_get_domain_configuration: the item is gone",
+    "problems": [],
+    "attempts": 1
+  },
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "domainName": "***"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.brevo.com/v3/senders/domains/replaytest12200605x11.example.com",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": null
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/senders/domains/replaytest12200605x11.example.com",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "document_not_found",
+          "message": "Domain does not exist"
+        }
+      }
+    }
+  ]
+}

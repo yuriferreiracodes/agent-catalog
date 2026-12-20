@@ -1,0 +1,92 @@
+{
+  "id": "20261220-061301.f0e10e.get_automation_step_schema",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "get_automation_step_schema",
+  "action_name": "Get the fields of a trigger or step type",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/automation/catalog/delete_contact/schema",
+  "by_fresh_agent": true,
+  "chat": "0a13e8382693",
+  "started_at": "2026-12-20T06:13:01+00:00",
+  "duration_ms": 608,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "type": "delete_contact"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/automation/catalog/delete_contact/schema",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "additionalProperties": false,
+          "description": "Deletes the contact and its data from the account; this cannot be undone. It must be the last step (next null). Its object is empty: {}.",
+          "properties": {
+            "delete_contact": {
+              "additionalProperties": false,
+              "description": "Deletes the contact and its data from the account; this cannot be undone. It must be the last step (next null). Its object is empty: {}.",
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "id": {
+              "description": "Your label for this step, unique in the request; next refers to it. In an update, the integer id of an existing step keeps that step; any other label adds a new one.",
+              "minimum": 0,
+              "pattern": "^[A-Za-z0-9_-]{1,32}$",
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "next": {
+              "description": "Id or label of the following step, or null for the last step.",
+              "type": [
+                "string",
+                "integer",
+                "null"
+              ]
+            },
+            "type": {
+              "const": "delete_contact",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "delete_contact",
+            "... 1 more"
+          ],
+          "title": "delete_contact",
+          "type": "object",
+          "x-category": "contacts",
+          "x-kind": "step"
+        }
+      }
+    }
+  ]
+}

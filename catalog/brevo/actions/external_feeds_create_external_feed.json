@@ -192,8 +192,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-060638.3fd868.external_feeds_create_external_feed.json",
+    "verified_at": "2026-12-20T06:06:38+00:00",
+    "note": "the product refused the credential (HTTP 403): check that it is valid and not expired"
   }
 }

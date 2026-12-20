@@ -1,0 +1,63 @@
+{
+  "id": "20261220-060638.3fd868.external_feeds_create_external_feed",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "external_feeds_create_external_feed",
+  "action_name": "Create external feed",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/feeds",
+  "by_fresh_agent": true,
+  "chat": "2242382adda3",
+  "started_at": "2026-12-20T06:06:38+00:00",
+  "duration_ms": 660,
+  "outcome": "auth_failed",
+  "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "name": "replaytest12200605x3",
+      "url": "https://example.com/replaytest12200605x3.json",
+      "authType": "***",
+      "cache": true,
+      "maxRetries": 5
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/feeds",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "replaytest12200605x3",
+          "url": "https://example.com/replaytest12200605x3.json",
+          "authType": "***",
+          "cache": true,
+          "maxRetries": 5
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "permission_denied",
+          "message": "This feature is only available to customers with an Enterprise plan. To enable it, please contact your customer success manager."
+        }
+      }
+    }
+  ]
+}

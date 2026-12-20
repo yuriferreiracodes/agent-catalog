@@ -177,8 +177,8 @@
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261220-034820.b6e043.user_get_custom_roles.json",
-    "verified_at": "2026-12-20T03:48:20+00:00",
+    "evidence": "evidence/brevo/replays/20261220-060759.1cc28d.user_get_custom_roles.json",
+    "verified_at": "2026-12-20T06:07:59+00:00",
     "note": "the product refused the credential (HTTP 403): check that it is valid and not expired"
   }
 }

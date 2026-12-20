@@ -1,0 +1,120 @@
+{
+  "id": "20261220-061019.071663.domains_create_domain",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "domains_create_domain",
+  "action_name": "Create a new sender domain",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/senders/domains",
+  "by_fresh_agent": true,
+  "chat": "eb1475cc5835",
+  "started_at": "2026-12-20T06:10:19+00:00",
+  "duration_ms": 5236,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [
+    "dns_records: 'dkim_record' is a required property",
+    "id: '6b27714c89139890b803f7cb' is not of type 'integer'"
+  ],
+  "verification": {
+    "action_id": "domains_get_domain_configuration",
+    "reason": "the new item (6b27714c89139890b803f7cb) can be read back with domains_get_domain_configuration",
+    "expected_status": null,
+    "expected_values": 1,
+    "passed": false,
+    "message": "check with domains_get_domain_configuration failed",
+    "problems": [
+      "HTTP 404: Domain does not exist"
+    ],
+    "attempts": 3
+  },
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "name": "***"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/senders/domains",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "***"
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "***",
+          "domain_name": "***",
+          "domain_provider": "Cloudflare",
+          "message": "Domain added successfully. To authenticate it, add following DNS records",
+          "dns_records": {
+            "dkim1Record": {
+              "type": "CNAME",
+              "value": "***",
+              "host_name": "brevo1._domainkey",
+              "status": false
+            },
+            "dkim2Record": {
+              "type": "CNAME",
+              "value": "***",
+              "host_name": "brevo2._domainkey",
+              "status": false
+            },
+            "brevo_code": {
+              "type": "TXT",
+              "value": "brevo-code:***",
+              "host_name": "replaytest12200605x11",
+              "status": false
+            },
+            "dmarc_record": {
+              "type": "TXT",
+              "value": "v=DMARC1; p=none; rua=***",
+              "host_name": "_dmarc.replaytest12200605x11",
+              "status": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/senders/domains/***",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "document_not_found",
+          "message": "Domain does not exist"
+        }
+      }
+    }
+  ]
+}

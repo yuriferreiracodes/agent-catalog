@@ -174,8 +174,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-061524.f741b3.domains_delete_domain.json",
+    "verified_at": "2026-12-20T06:15:24+00:00",
+    "note": "checked with domains_get_domain_configuration: the item is gone"
   }
 }

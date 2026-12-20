@@ -315,8 +315,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-061319.9a71e2.email_editor_convert_html.json",
+    "verified_at": "2026-12-20T06:13:19+00:00",
+    "note": "HTTP 422: the HTML could not be converted to a drag-and-drop design"
   }
 }

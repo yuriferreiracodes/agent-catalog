@@ -359,7 +359,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/crm/attributes",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "companies_delete_acompany",
@@ -419,7 +419,7 @@
       "effect": "write",
       "method": "PATCH",
       "path": "/companies/link-unlink/{id}",
-      "replay": "not_run"
+      "replay": "unverified"
     },
     {
       "id": "companies_update_acompany",
@@ -549,7 +549,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/contacts/attributes/{attributeCategory}/{attributeName}",
-      "replay": "failed"
+      "replay": "unverified"
     },
     {
       "id": "contacts_delete_contact",
@@ -739,7 +739,7 @@
       "effect": "write",
       "method": "PUT",
       "path": "/contacts/attributes/{attributeCategory}/{attributeName}",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "contacts_update_contact",
@@ -749,7 +749,7 @@
       "effect": "write",
       "method": "PUT",
       "path": "/contacts/{identifier}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "contacts_update_folder",
@@ -1079,7 +1079,7 @@
       "effect": "write",
       "method": "PATCH",
       "path": "/crm/deals/link-unlink/{id}",
-      "replay": "not_run"
+      "replay": "unverified"
     },
     {
       "id": "deals_update_adeal",
@@ -1099,7 +1099,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/crm/attributes/{id}",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "delete_view_order",
@@ -1129,7 +1129,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/senders/domains",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "domains_delete_domain",
@@ -1139,7 +1139,7 @@
       "effect": "delete",
       "method": "DELETE",
       "path": "/senders/domains/{domainName}",
-      "replay": "not_run"
+      "replay": "passed"
     },
     {
       "id": "domains_get_domain_configuration",
@@ -1149,7 +1149,7 @@
       "effect": "read",
       "method": "GET",
       "path": "/senders/domains/{domainName}",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "domains_get_domains",
@@ -1559,7 +1559,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/smtp/template/convert-html",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "email_editor_create_template",
@@ -1619,7 +1619,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/feeds",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "external_feeds_delete_external_feed",
@@ -3249,7 +3249,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/senders",
-      "replay": "not_run"
+      "replay": "failed"
     },
     {
       "id": "senders_delete_sender",
@@ -3869,7 +3869,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/contacts/batch",
-      "replay": "not_run"
+      "replay": "unverified"
     },
     {
       "id": "update_contacts_by_bulk_action",
@@ -4029,7 +4029,7 @@
       "effect": "write",
       "method": "POST",
       "path": "/automation/workflows/validate",
-      "replay": "not_run"
+      "replay": "unverified"
     },
     {
       "id": "wallet_get_wallet_pass_install_url",

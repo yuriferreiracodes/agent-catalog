@@ -213,8 +213,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261220-035219.00855b.contacts_create_contact.json",
-    "verified_at": "2026-12-20T03:52:19+00:00",
-    "note": "checked with contacts_get_contact_info: the new item (22) can be read back with contacts_get_contact_info"
+    "evidence": "evidence/brevo/replays/20261220-061159.09cf2e.contacts_create_contact.json",
+    "verified_at": "2026-12-20T06:11:59+00:00",
+    "note": "checked with contacts_get_contact_info: the new item (27) can be read back with contacts_get_contact_info"
   }
 }

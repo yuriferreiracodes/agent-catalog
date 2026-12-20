@@ -1,0 +1,71 @@
+{
+  "id": "20261220-061518.7a0906.domains_get_domains",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "domains_get_domains",
+  "action_name": "Get the list of all sender domains",
+  "visibility": "both",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/senders/domains",
+  "by_fresh_agent": true,
+  "chat": "edc96f797808",
+  "started_at": "2026-12-20T06:15:18+00:00",
+  "duration_ms": 627,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/senders/domains",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "domains": [
+            {
+              "id": "***",
+              "domain_name": "***",
+              "authenticated": false,
+              "verified": false,
+              "validationRequest": null,
+              "verifier": null,
+              "authenticator": null,
+              "creator": {
+                "id": "***",
+                "email": "***",
+                "method": null,
+                "creationDate": "2026-12-20T06:10:20+00:00"
+              },
+              "ip": null,
+              "provider": "Cloudflare",
+              "authentication_source": null,
+              "dc_status": null,
+              "records": null
+            }
+          ],
+          "count": 1,
+          "current_page": 1,
+          "total_pages": 1
+        }
+      }
+    }
+  ]
+}

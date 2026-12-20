@@ -160,8 +160,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-181914.f1deee.deals_get_deal_attributes.json",
-    "verified_at": "2026-12-19T18:19:14+00:00",
+    "evidence": "evidence/brevo/replays/20261220-061448.b672b7.deals_get_deal_attributes.json",
+    "verified_at": "2026-12-20T06:14:48+00:00",
     "note": "HTTP 200"
   }
 }
