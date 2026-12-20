@@ -133,7 +133,7 @@ or `POST /api/catalogs/{product}/actions/{id}/run`.
 
 - **Actions become tools as the chat goes on.** A catalog has hundreds of actions — too many tools for one call. The agent starts with `search_actions(query)` and `use_actions(ids)`; each action it loads becomes a real tool whose parameters are the action's input schema (up to 12 at a time).
 - **Reads run at once. Anything that changes data waits for the user** (**Approve and run** / **Decline**). The check is in code, not in the prompt. An approved plan runs each of its steps once: a step cannot run again without a new approval.
-- **Grounding** (`agent/grounding.py`): every id in a write must come from a result in the chat, and when the user names an item ("the Newsletter **list**"), the id must point to the item with that name — otherwise the call goes back to the model once. The plan is checked the same way before the user sees it. Not product-specific.
+- **Grounding** (`agent/grounding.py`): every id in a write must come from a result in the chat, and when the user names an item ("the Newsletter **list**"), the id must point to the item with that name — otherwise the call goes back to the model once. The plan is checked the same way before the user sees it. A read is checked too: an id it sends (also a short path id like `{pid}`) must come from the chat or from the user, or the read is not sent. Not product-specific.
 - Models, one per job (each one chosen by a [model check](evidence/brevo/model-check/report.md)):
   - **Chat agent and replay: `LLM_MODEL`**, default `gpt-5.4-nano` with reasoning `medium`. On 3 known questions: `gpt-5.4` 6/6, `gpt-5.4-nano` 6/6 at about 1/8 of the cost, `gpt-5.4-mini` 5/6, `gpt-5.4-mini` with reasoning `low` 4/6 (one wrong answer). Keep reasoning at `medium`. Older models (`gpt-4.1-mini`) missed easy facts.
   - **Private discovery: `LLM_DISCOVERY_MODEL`**, default `gpt-5.4` (naming web app calls, dropping noise, public/private links, AI exploration). Naming the 114 saved captures again, `gpt-5.4-nano` dropped 59 of 93 endpoints as noise; `gpt-5.4` dropped 6 and kept 12 of 14 links. Discovery runs rarely, so the stronger model costs cents.
@@ -189,13 +189,13 @@ If a scenario stops before its delete, the report says `CHECK BY HAND` and gives
 
 Last full run on 2026-12-20, `gpt-5.4-nano`, catalog v26.
 
-- **Not run:** most reads need an id the new account does not have (no workflow, deal or loyalty program), and the agent never invents one.
+- **Not run:** most reads need an id the new account does not have (no workflow, deal or loyalty program), and the agent never invents one (a read with an id the chat never showed is not sent).
 - **Failed:** mostly the free plan or the account refuses the call: consent groups off, custom roles only for enterprise, external feeds 403, senders need an authenticated domain (DMARC). `deals_get_adeal` is `failed` only because its last check ran after the test deal was deleted (404).
 - **`unverified`:** HTTP 2xx, but there is nothing to read back (link/unlink, batch update, validate).
 - **Not tried on purpose:** writes that send email or SMS, or need a paid plan (see [Assumptions](#assumptions)).
 - With `gpt-5.4-nano`, `list_attribute_rules` needed a second try (a wrong `objectType` the first time), and the deal scenario stopped after the update, so the test deal was deleted by hand through the chat. Actions not run again keep their last run (some with `gpt-5.4`); each batch report names its model.
 
-Each run writes one line per action (result, reason, evidence), and `summary.md` keeps the latest result per action: [evidence/brevo/replay-batch](evidence/brevo/replay-batch). When an action is not run, the agent's own reason is kept (for example "0 workflows, so no real workflowId"); it never invents an id.
+Each run writes one line per action (result, reason, evidence), and `summary.md` keeps the latest result per action: [evidence/brevo/replay-batch](evidence/brevo/replay-batch). When an action is not run, the agent's own reason is kept (for example "0 workflows, so no real workflowId"); it cannot invent an id: the read is not sent.
 
 ## Project layout
 

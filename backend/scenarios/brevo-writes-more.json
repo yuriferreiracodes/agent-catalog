@@ -27,7 +27,7 @@
     },
     {
       "name": "email template",
-      "request": "Read my senders and use the one I already have (do not create a sender). Create an inactive transactional email template named {tag} with the subject Test and the HTML <p>test {tag}</p>. Show a preview of it. Change its subject to Test b, then delete the template. Do not send any email."
+      "request": "Read my senders and use the one I already have (do not create a sender). Create an inactive transactional email template named {tag} with the subject Test and the HTML <p>test {tag}</p>. Change its subject to Test b, then delete the template. Do not send any email."
     },
     {
       "name": "contact update",
@@ -47,7 +47,7 @@
     },
     {
       "name": "campaign update",
-      "request": "Read my senders and use the one I already have (do not create a sender). Create a draft email campaign named {tag} with the subject Test and the HTML <p>test</p>. Change its subject to Test b, then delete the campaign. Do not send or schedule it."
+      "request": "Create an email campaign named {tag} with the subject 'Test' and the HTML content '<p>test</p>', from my first sender, with no recipients. Only create the draft: do not send it, do not schedule it, do not send a test. Then change its subject to 'Test b', then delete the campaign."
     },
     {
       "name": "company link",

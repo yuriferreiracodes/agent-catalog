@@ -31,6 +31,7 @@ from agentcatalog.agent.grounding import (
     plan_steps,
     problems,
     summarize,
+    unseen,
 )
 from agentcatalog.agent.tools import MAX_LOADED, META_TOOLS, action_tool, search, summary, tool_name
 from agentcatalog.catalog.model import Action
@@ -329,6 +330,12 @@ class Agent:
                 note = "You already ran this read with the same inputs. Same result below: use it, do not repeat."
                 waiting.results[call_id] = f"{note}\n{self._reads[key]}"
                 return
+            if found := unseen(args, self._items(chat, waiting), self._said(chat)):
+                chat.steps.append(Step(kind="blocked", action_id=action.id, text="; ".join(found)))
+                waiting.results[call_id] = _json(
+                    {"outcome": "blocked", "message": "not run: fix the ids", "problems": found}
+                )
+                return
             waiting.results[call_id] = self._reads[key] = await self._run_action(chat, action, args, confirmed=False)
 
     def _plan(self, chat: Chat, call_id: str, args: dict[str, Any], waiting: Waiting) -> None:
@@ -338,7 +345,7 @@ class Agent:
             waiting.results[call_id] = _json({"error": "a plan needs at least one step"})
             return
         effects = {a.id: a.effect for a in self.actions}
-        said = " ".join(str(m.get("content") or "") for m in chat.messages if m.get("role") == "user")
+        said = self._said(chat)
         kinds = {a.id: created_kind(a.method, a.path) for a in self.actions}
         found = check_plan(steps, self._items(chat, waiting), effects, said, kinds)
         if found:
@@ -374,12 +381,14 @@ class Agent:
         this_round = [{"role": "tool", "tool_call_id": k, "content": v} for k, v in waiting.results.items()]
         return ChatItems.from_messages(chat.messages + this_round, base=ChatItems.load(chat.facts))
 
+    @staticmethod
+    def _said(chat: Chat) -> str:
+        return " ".join(str(m.get("content") or "") for m in chat.messages if m.get("role") == "user")
+
     @classmethod
     def _refs(cls, chat: Chat, waiting: Waiting, args: dict[str, Any]) -> list[Ref]:
         """The write's ids against everything read so far, this round's reads included."""
-        items = cls._items(chat, waiting)
-        said = " ".join(str(m.get("content") or "") for m in chat.messages if m.get("role") == "user")
-        return check(args, items, said)
+        return check(args, cls._items(chat, waiting), cls._said(chat))
 
     def _nudge(self, chat: Chat) -> str | None:
         """A note for a model that stops in text where it should plan; at most one per request.
