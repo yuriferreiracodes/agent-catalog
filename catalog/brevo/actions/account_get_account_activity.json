@@ -193,8 +193,8 @@
   "replay": {
     "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-220002.3e6d1c.account_get_account_activity.json",
-    "verified_at": "2026-12-19T22:00:02+00:00",
+    "evidence": "evidence/brevo/replays/20261220-024352.e5ad4b.account_get_account_activity.json",
+    "verified_at": "2026-12-20T02:43:52+00:00",
     "note": "HTTP 400: Upgrade to Enterprise plan to access this API."
   }
 }

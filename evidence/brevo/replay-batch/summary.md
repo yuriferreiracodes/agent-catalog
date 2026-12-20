@@ -1,6 +1,6 @@
 # Replay by fresh agents: summary
 
-All 415 catalog actions, with the replay status the catalog keeps (the same numbers as the README and the UI). 153 passed actions were run by a fresh agent. `passed` means the product answered with data, and for a write that the app read the change back in the product. `not_run` gives the agent's reason when a batch tried it (most often: the account has no such item, so there is no real id to use). Batch runs: 12 (20261219T181304, 20261219T183149, 20261219T184243, 20261219T185044, 20261219T214407, 20261219T215314, 20261219T215346, 20261219T215936, 20261219T221137, 20261219T223438, 20261219T223835, 20261219T223943).
+All 415 catalog actions, with the replay status the catalog keeps (the same numbers as the README and the UI). 152 passed actions were run by a fresh agent. `passed` means the product answered with data, and for a write that the app read the change back in the product. `not_run` gives the agent's reason when a batch tried it (most often: the account has no such item, so there is no real id to use). Batch runs: 12 (20261219T181304, 20261219T183149, 20261219T184243, 20261219T185044, 20261219T214407, 20261219T215314, 20261219T215346, 20261219T215936, 20261219T221137, 20261219T223438, 20261219T223835, 20261219T223943).
 
 | Kind, visibility | passed | unverified | failed | not_run | total |
 | --- | --- | --- | --- | --- | --- |
@@ -20,11 +20,11 @@ Actions that were run, or that a batch tried:
 
 | Action | Visibility | Effect | Result | Fresh agent | Reason / check | Evidence | Batch run |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| account_get_account | both | read | passed | yes | HTTP 200 | replays/20261219-220707.4f4faa.account_get_account.json | 20261219T181304 |
-| account_get_account_activity | public | read | failed | yes | HTTP 400: Upgrade to Enterprise plan to access this API. | replays/20261219-220002.3e6d1c.account_get_account_activity.json | 20261219T215936 |
+| account_get_account | both | read | passed | yes | HTTP 200 | replays/20261220-024351.29aee3.account_get_account.json | 20261219T181304 |
+| account_get_account_activity | public | read | failed | yes | HTTP 400: Upgrade to Enterprise plan to access this API. | replays/20261220-024352.e5ad4b.account_get_account_activity.json | 20261219T215936 |
 | automation_get_workflow | public | read | not_run | no | automation_list_workflows returned no workflows, so there was no real workflowId to use. |  | 20261219T215936 |
 | automation_get_workflow_metrics | public | read | not_run | no | automation_list_workflows returned no workflows, so there was no real workflowId to use. |  | 20261219T215936 |
-| automation_list_workflows | public | read | passed | yes | HTTP 200 | replays/20261219-220404.d485f7.automation_list_workflows.json | 20261219T215936 |
+| automation_list_workflows | public | read | passed | yes | HTTP 200 | replays/20261220-024352.71e3c6.automation_list_workflows.json | 20261219T215936 |
 | balance_get_active_balances_api | public | read | not_run | no | program_get_lplist returned no loyalty programs, so there was no real pid/balanceDefinitionId to use. |  | 20261219T215936 |
 | balance_get_balance_definition | public | read | not_run | no | program_get_lplist returned no loyalty programs, so there was no real pid/bdid to use. |  | 20261219T215936 |
 | balance_get_balance_definition_list | public | read | not_run | no | program_get_lplist returned no loyalty programs, so there was no real pid to use. |  | 20261219T215936 |
@@ -32,35 +32,35 @@ Actions that were run, or that a batch tried:
 | balance_get_contact_balances | public | read | not_run | no | no loyalty program existed, so no real pid/balanceDefinitionId could be sourced. |  | 20261219T215936 |
 | balance_get_subscription_balances | public | read | not_run | no | although a real contact ID 1 exists, program_get_lplist returned no loyalty programs, so there was no real pid to use. |  | 20261219T215936 |
 | balance_get_transaction_history_api | public | read | not_run | no | program_get_lplist returned 0 loyalty programs, so there was no real pid to use. |  | 20261219T215936 |
-| branding_get_brand | public | read | passed | yes | HTTP 200 | replays/20261219-220102.be9fc3.branding_get_brand.json | 20261219T215936 |
-| branding_get_social_icons | public | read | passed | yes | HTTP 200 | replays/20261219-220102.c6b99e.branding_get_social_icons.json | 20261219T215936 |
+| branding_get_brand | public | read | passed | yes | HTTP 200 | replays/20261220-024426.d94b70.branding_get_brand.json | 20261219T215936 |
+| branding_get_social_icons | public | read | passed | yes | HTTP 200 | replays/20261220-024427.62fa24.branding_get_social_icons.json | 20261219T215936 |
 | companies_create_acompany | public | write | passed | yes | checked with companies_get_acompany: the new item (***) can be read back with companies_get_acompany | replays/20261219-215356.36d206.companies_create_acompany.json | 20261219T215346 |
 | companies_delete_acompany | public | delete | passed | yes | checked with companies_get_acompany: the item is gone | replays/20261219-221409.8c8bba.companies_delete_acompany.json | 20261219T221137 |
 | companies_get_acompany | public | read | passed | yes | HTTP 200 | replays/20261219-221358.c56eb3.companies_get_acompany.json | 20261219T215936 |
-| companies_get_all_companies | both | read | passed | yes | HTTP 200 | replays/20261219-221355.f03352.companies_get_all_companies.json | 20261219T181304 |
-| companies_get_company_attributes | public | read | passed | yes | HTTP 200 | replays/20261219-220045.f876ff.companies_get_company_attributes.json | 20261219T215936 |
+| companies_get_all_companies | both | read | passed | yes | HTTP 200 | replays/20261220-024428.12694a.companies_get_all_companies.json | 20261219T181304 |
+| companies_get_company_attributes | public | read | passed | yes | HTTP 200 | replays/20261220-024429.e9780a.companies_get_company_attributes.json | 20261219T215936 |
 | companies_update_acompany | public | write | passed | yes | checked with companies_get_acompany: the item shows the new values | replays/20261219-184641.0f4e2c.companies_update_acompany.json | 20261219T184243 |
 | consent_groups_get_consent_group | public | read | not_run | no | get_consent_groups_status showed consent groups disabled, and no real consent-group id was available to use. |  | 20261219T215936 |
-| consent_groups_get_consent_groups | public | read | failed | yes | the product refused the credential (HTTP 403): check that it is valid and not expired | replays/20261219-220046.a42673.consent_groups_get_consent_groups.json | 20261219T215936 |
-| contacts_add_contact_to_list | public | write | passed | yes | checked with contacts_get_contacts_from_list: contacts_get_contacts_from_list shows the 1 sent value(s) | replays/20261219-184540.f8dab1.contacts_add_contact_to_list.json | 20261219T184243 |
+| consent_groups_get_consent_groups | public | read | failed | yes | the product refused the credential (HTTP 403): check that it is valid and not expired | replays/20261220-024429.7c149e.consent_groups_get_consent_groups.json | 20261219T215936 |
+| contacts_add_contact_to_list | public | write | passed | yes | checked with contacts_get_contacts_from_list: contacts_get_contacts_from_list shows the 1 sent value(s) | replays/20261220-024318.b2b273.contacts_add_contact_to_list.json | 20261219T184243 |
 | contacts_create_attribute | public | write | unverified | yes | HTTP 201 | replays/20261219-184608.eef88b.contacts_create_attribute.json | 20261219T184243 |
-| contacts_create_contact | public | write | passed | yes | checked with contacts_get_contact_info: the new item (12) can be read back with contacts_get_contact_info | replays/20261219-215153.be50ac.contacts_create_contact.json | 20261219T184243 |
+| contacts_create_contact | public | write | passed | yes | checked with contacts_get_contact_info: the new item (12) can be read back with contacts_get_contact_info | replays/20261220-024310.c9216a.contacts_create_contact.json | 20261219T184243 |
 | contacts_create_folder | public | write | passed | yes | checked with contacts_get_folder: the new item (13) can be read back with contacts_get_folder | replays/20261219-184359.7e8450.contacts_create_folder.json | 20261219T184243 |
-| contacts_create_list | public | write | passed | yes | checked with contacts_get_list: the new item (15) can be read back with contacts_get_list | replays/20261219-215150.542d8d.contacts_create_list.json | 20261219T184243 |
+| contacts_create_list | public | write | passed | yes | checked with contacts_get_list: the new item (15) can be read back with contacts_get_list | replays/20261220-024315.7c7637.contacts_create_list.json | 20261219T184243 |
 | contacts_delete_attribute | public | delete | unverified | yes | HTTP 204 | replays/20261219-184610.6fa56e.contacts_delete_attribute.json | 20261219T184243 |
 | contacts_delete_contact | public | delete | passed | yes | checked with contacts_get_contact_info: the item is gone | replays/20261219-194206.ab7ebf.contacts_delete_contact.json | 20261219T184243 |
 | contacts_delete_folder | public | delete | passed | yes | checked with contacts_get_folder: the item is gone | replays/20261219-184301.59a808.contacts_delete_folder.json | 20261219T184243 |
 | contacts_delete_list | both | delete | passed | yes | checked with contacts_get_list: the item is gone | replays/20261219-184551.fd3df5.contacts_delete_list.json | 20261219T184243 |
-| contacts_get_attributes | both | read | passed | yes | HTTP 200 | replays/20261219-215145.d5e5bf.contacts_get_attributes.json | 20261219T181304 |
-| contacts_get_contact_info | public | read | passed | yes | HTTP 200 | replays/20261219-220045.77f93c.contacts_get_contact_info.json | 20261219T215936 |
+| contacts_get_attributes | both | read | passed | yes | HTTP 200 | replays/20261220-024430.c2f13e.contacts_get_attributes.json | 20261219T181304 |
+| contacts_get_contact_info | public | read | passed | no | HTTP 200 | replays/20261220-024322.d3eac7.contacts_get_contact_info.json | 20261219T215936 |
 | contacts_get_contact_stats | public | read | passed | yes | HTTP 200 | replays/20261219-220050.37a9ec.contacts_get_contact_stats.json | 20261219T215936 |
-| contacts_get_contacts | both | read | passed | yes | HTTP 200 | replays/20261219-221103.e32f4a.contacts_get_contacts.json | 20261219T181304 |
+| contacts_get_contacts | both | read | passed | yes | HTTP 200 | replays/20261220-024205.e7488c.contacts_get_contacts.json | 20261219T181304 |
 | contacts_get_contacts_from_list | public | read | passed | yes | HTTP 200 | replays/20261219-220047.ad6bd5.contacts_get_contacts_from_list.json | 20261219T215936 |
 | contacts_get_folder | public | read | passed | yes | HTTP 200 | replays/20261219-184336.acd83d.contacts_get_folder.json | 20261219T215936 |
 | contacts_get_folder_lists | public | read | passed | yes | HTTP 200 | replays/20261219-181536.3fc76a.contacts_get_folder_lists.json | 20261219T215936 |
-| contacts_get_folders | public | read | passed | yes | HTTP 200 | replays/20261219-220327.2266fa.contacts_get_folders.json | 20261219T215936 |
+| contacts_get_folders | public | read | passed | yes | HTTP 200 | replays/20261220-024303.5e63d4.contacts_get_folders.json | 20261219T215936 |
 | contacts_get_list | public | read | passed | yes | HTTP 200 | replays/20261219-220158.935e62.contacts_get_list.json | 20261219T215936 |
-| contacts_get_lists | both | read | passed | yes | HTTP 200 | replays/20261219-220136.e5a98a.contacts_get_lists.json | 20261219T181304 |
+| contacts_get_lists | both | read | passed | yes | HTTP 200 | replays/20261220-024300.d0cd25.contacts_get_lists.json | 20261219T181304 |
 | contacts_get_segments | public | read | passed | yes | HTTP 200 | replays/20261219-220839.d6bcb6.contacts_get_segments.json | 20261219T215936 |
 | contacts_remove_contact_from_list | public | write | passed | yes | checked with contacts_get_contacts_from_list: contacts_get_contacts_from_list no longer shows the 1 sent value(s) | replays/20261219-184543.23cc7b.contacts_remove_contact_from_list.json | 20261219T184243 |
 | contacts_update_folder | public | write | passed | yes | checked with contacts_get_folder: the item shows the new values | replays/20261219-184258.e7ab7b.contacts_update_folder.json | 20261219T184243 |
@@ -108,17 +108,17 @@ Actions that were run, or that a batch tried:
 | files_get_file_details | public | read | not_run | no | files_get_all_files returned HTTP 200 with no files, so there was no real file id to use. |  | 20261219T215936 |
 | get_account_apps_information | private | read | passed | yes | HTTP 200 | replays/20261219-215105.574eea.get_account_apps_information.json | 20261219T214407 |
 | get_account_files | private | read | failed | yes | HTTP 404 | replays/20261219-214443.ef102a.get_account_files.json | 20261219T214407 |
-| get_account_permissions | private | read | passed | yes | HTTP 200 | replays/20261219-215101.9b7df4.get_account_permissions.json | 20261219T214407 |
+| get_account_permissions | private | read | passed | yes | HTTP 200 | replays/20261220-024221.d20eb0.get_account_permissions.json | 20261219T214407 |
 | get_account_settings_account_management_backend | private | read | passed | yes | HTTP 200 | replays/20261219-214430.f98f66.get_account_settings_account_management_backend.json | 20261219T214407 |
 | get_agent_organization | private | read | passed | yes | HTTP 200 | replays/20261219-214431.6c9c6c.get_agent_organization.json | 20261219T214407 |
 | get_ai_assistant_organization_info | private | read | passed | yes | HTTP 200 | replays/20261219-214431.f5a86e.get_ai_assistant_organization_info.json | 20261219T214407 |
-| get_auth_info | private | read | passed | yes | HTTP 200 | replays/20261219-214432.c8aaab.get_auth_info.json | 20261219T214407 |
-| get_client_info | private | read | passed | yes | HTTP 200 | replays/20261219-215637.5ba230.get_client_info.json | 20261219T214407 |
+| get_auth_info | private | read | passed | yes | HTTP 200 | replays/20261220-024227.2e096c.get_auth_info.json | 20261219T214407 |
+| get_client_info | private | read | passed | yes | HTTP 200 | replays/20261220-024222.5e246d.get_client_info.json | 20261219T214407 |
 | get_consent_groups_status | private | read | passed | yes | HTTP 200 | replays/20261219-220033.78b18f.get_consent_groups_status.json | 20261219T214407 |
 | get_contact_association_paths | private | read | passed | yes | HTTP 200 | replays/20261219-214434.ab51e5.get_contact_association_paths.json | 20261219T214407 |
 | get_contacts_settings | private | read | passed | yes | HTTP 200 | replays/20261219-214516.da98fc.get_contacts_settings.json | 20261219T214407 |
 | get_conversion_goals_config | private | read | passed | yes | HTTP 200 | replays/20261219-214517.39b754.get_conversion_goals_config.json | 20261219T214407 |
-| get_credit_and_plan_info | private | read | passed | yes | HTTP 200 | replays/20261219-215106.02a086.get_credit_and_plan_info.json | 20261219T214407 |
+| get_credit_and_plan_info | private | read | passed | yes | HTTP 200 | replays/20261220-024231.ce5f40.get_credit_and_plan_info.json | 20261219T214407 |
 | get_crm_account_settings | private | read | passed | yes | HTTP 200 | replays/20261219-214519.ee4680.get_crm_account_settings.json | 20261219T214407 |
 | get_custom_objects_plan | private | read | passed | yes | HTTP 200 | replays/20261219-220405.9286b6.get_custom_objects_plan.json | 20261219T214407 |
 | get_custom_objects_schema | private | read | passed | yes | HTTP 200 | replays/20261219-220406.372ca5.get_custom_objects_schema.json | 20261219T214407 |
@@ -127,15 +127,15 @@ Actions that were run, or that a batch tried:
 | get_expert_users | private | read | failed | yes | the product refused the credential (HTTP 401): check that it is valid and not expired | replays/20261219-214523.b417a7.get_expert_users.json | 20261219T214407 |
 | get_folder_details | private | read | failed | yes | HTTP 400: invalid service: contacts | replays/20261219-214716.711530.get_folder_details.json | 20261219T214407 |
 | get_forms | private | read | passed | yes | HTTP 200 | replays/20261219-214715.1b261e.get_forms.json | 20261219T214407 |
-| get_invitation_limit | private | read | passed | yes | HTTP 200 | replays/20261219-215104.ab1538.get_invitation_limit.json | 20261219T214407 |
+| get_invitation_limit | private | read | passed | yes | HTTP 200 | replays/20261220-024225.5eeeb9.get_invitation_limit.json | 20261219T214407 |
 | get_loyalty_programs | private | read | passed | yes | HTTP 200 | replays/20261219-220837.7eb222.get_loyalty_programs.json | 20261219T214407 |
 | get_organization_config | private | read | passed | yes | HTTP 200 | replays/20261219-214559.d4859f.get_organization_config.json | 20261219T214407 |
 | get_organization_currency | private | read | passed | yes | HTTP 200 | replays/20261219-214559.666875.get_organization_currency.json | 20261219T214407 |
 | get_organization_currency_2 | private | read | passed | yes | HTTP 200 | replays/20261219-214614.8e372f.get_organization_currency_2.json | 20261219T214407 |
-| get_organization_info | private | read | passed | yes | HTTP 200 | replays/20261219-214601.988285.get_organization_info.json | 20261219T214407 |
-| get_plan_info | private | read | passed | yes | HTTP 200 | replays/20261219-215102.ed9568.get_plan_info.json | 20261219T214407 |
-| get_plan_manager_info | private | read | passed | yes | HTTP 200 | replays/20261219-214602.cb2c28.get_plan_manager_info.json | 20261219T214407 |
-| get_profile_information | private | read | passed | yes | HTTP 200 | replays/20261219-215105.a3eed3.get_profile_information.json | 20261219T214407 |
+| get_organization_info | private | read | passed | yes | HTTP 200 | replays/20261220-024225.3de28c.get_organization_info.json | 20261219T214407 |
+| get_plan_info | private | read | passed | yes | HTTP 200 | replays/20261220-024222.9c5637.get_plan_info.json | 20261219T214407 |
+| get_plan_manager_info | private | read | passed | yes | HTTP 200 | replays/20261220-024124.df0778.get_plan_manager_info.json | 20261219T214407 |
+| get_profile_information | private | read | passed | yes | HTTP 200 | replays/20261220-024226.8d6e58.get_profile_information.json | 20261219T214407 |
 | get_segment_properties | private | read | passed | yes | HTTP 200 | replays/20261219-215743.618ae1.get_segment_properties.json | 20261219T214407 |
 | get_segment_settings | private | read | passed | yes | HTTP 200 | replays/20261219-223518.429dfe.get_segment_settings.json |  |
 | get_sender_validation_status | private | read | passed | yes | HTTP 200 | replays/20261219-214808.cc9d0e.get_sender_validation_status.json | 20261219T214407 |
@@ -146,8 +146,8 @@ Actions that were run, or that a batch tried:
 | get_two_factor_authentication_setup | private | read | passed | yes | HTTP 200 | replays/20261219-214750.131809.get_two_factor_authentication_setup.json | 20261219T214407 |
 | get_unified_segment_events | private | read | passed | yes | HTTP 200 | replays/20261219-214751.27b2c0.get_unified_segment_events.json | 20261219T214407 |
 | get_user_info_transactional_app_backend | private | read | passed | yes | HTTP 200 | replays/20261219-214752.6a348f.get_user_info_transactional_app_backend.json | 20261219T214407 |
-| get_user_permissions | private | read | passed | yes | HTTP 200 | replays/20261219-214900.5706ed.get_user_permissions.json | 20261219T214407 |
-| get_user_privileges | private | read | passed | yes | HTTP 200 | replays/20261219-215103.174cf7.get_user_privileges.json | 20261219T214407 |
+| get_user_permissions | private | read | passed | yes | HTTP 200 | replays/20261220-024224.a113f4.get_user_permissions.json | 20261219T214407 |
+| get_user_privileges | private | read | passed | yes | HTTP 200 | replays/20261220-024223.ca0d89.get_user_privileges.json | 20261219T214407 |
 | get_utm_settings | private | read | passed | yes | HTTP 200 | replays/20261219-223445.fa444f.get_utm_settings.json | 20261219T214407 |
 | get_validation_info | private | read | passed | yes | HTTP 200 | replays/20261219-214902.2c86ec.get_validation_info.json | 20261219T214407 |
 | inbound_parsing_get_inbound_email_attachment | public | read | not_run | no | inbound_parsing_get_inbound_email_events returned HTTP 200 with events: [], so there was no real attachment downloadToken. |  | 20261219T215936 |
@@ -193,7 +193,7 @@ Actions that were run, or that a batch tried:
 | process_get_processes | public | read | passed | yes | HTTP 200 | replays/20261219-220747.21e17c.process_get_processes.json | 20261219T215936 |
 | program_create_new_lp | public | write | failed | yes | the product refused the credential (HTTP 401): check that it is valid and not expired | replays/20261219-215925.c9fa6c.program_create_new_lp.json | 20261219T215346 |
 | program_get_loyalty_program_info | public | read | not_run | no | loyalty program list returned 0 items, so no real pid was available. |  | 20261219T215936 |
-| program_get_lplist | public | read | passed | yes | HTTP 200 | replays/20261219-221151.f321cb.program_get_lplist.json | 20261219T215936 |
+| program_get_lplist | public | read | passed | yes | HTTP 200 | replays/20261220-024431.5c7fc0.program_get_lplist.json | 20261219T215936 |
 | program_get_parameter_subscription_info | public | read | not_run | no | needs a real pid, but both loyalty-program list reads returned no programs in the account. |  | 20261219T215936 |
 | reward_get_code_count | public | read | not_run | no | needs real pid and cpid, but there is no loyalty program to source them from. |  | 20261219T215936 |
 | reward_get_reward_information | public | read | not_run | no | needs real pid and rid, but there is no loyalty program/reward to source them from. |  | 20261219T215936 |
