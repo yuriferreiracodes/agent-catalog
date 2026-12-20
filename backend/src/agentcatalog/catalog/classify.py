@@ -93,11 +93,14 @@ def compatible(captured: Action, public: Action) -> bool:
     return not (captured.effect == "read" and mine and theirs and not mine & theirs)
 
 
-def _score(captured: Action, public: Action) -> tuple[int, float, bool]:
+def _score(captured: Action, public: Action) -> tuple[bool, int, float, bool]:
+    """A link that was already checked (the web app half of a `both` action, given again by a new public
+    discovery) wins, so a new run does not move links around."""
+    before = bool(captured.replay_hints.get("linked_before")) and captured.replay_hints.get("same_as") == public.id
     shared = len(response_fields(captured) & response_fields(public))
     a, b = path_words(captured.path), path_words(public.path)
     jaccard = len(a & b) / len(a | b) if a | b else 0.0
-    return shared, jaccard, captured.replay_hints.get("same_as") == public.id
+    return before, shared, jaccard, captured.replay_hints.get("same_as") == public.id
 
 
 def endpoint_of(method: str, base_url: str, path: str) -> tuple[str, str, str]:
@@ -126,7 +129,7 @@ def classify(public: list[Action], private: list[Action]) -> list[Action]:
     for action in merged:
         by_method.setdefault(action.method, []).append((path_signature(action.path), action))
 
-    candidates: list[tuple[tuple[int, float, bool], str, str, int, Action]] = []
+    candidates: list[tuple[tuple[bool, int, float, bool], str, str, int, Action]] = []
     for index, captured in enumerate(private):
         options = []
         same_as = by_id.get(captured.replay_hints.get("same_as") or "")
@@ -142,7 +145,7 @@ def classify(public: list[Action], private: list[Action]) -> list[Action]:
     owner: dict[str, tuple[str, str, str]] = {a.id: e for a in merged if (e := _current_endpoint(a))}
     endpoint_owner = {e: public_id for public_id, e in owner.items()}
     folded: dict[int, Action] = {}
-    for _rank, _, _, index, match in sorted(candidates, key=lambda c: (-c[0][0], -c[0][1], -c[0][2], c[1], c[2])):
+    for _rank, _, _, index, match in sorted(candidates, key=lambda c: (*(-x for x in c[0]), c[1], c[2])):
         if index in folded:
             continue
         captured = private[index]
@@ -162,14 +165,13 @@ def classify(public: list[Action], private: list[Action]) -> list[Action]:
         if match is not None:
             match.visibility = "both"
             match.sources += [s for s in captured.sources if s not in match.sources]
-            match.replay_hints = {
-                **captured.replay_hints,
-                **match.replay_hints,
-                # the web app's own URL, so the action can also run with a session
-                "private_endpoint": {"base_url": captured.base_url, "path": captured.path},
-            }
+            hints = {**captured.replay_hints, **match.replay_hints}
+            hints.pop("linked_before", None)  # only a marker for this merge
+            # the web app's own URL, so the action can also run with a session
+            match.replay_hints = {**hints, "private_endpoint": {"base_url": captured.base_url, "path": captured.path}}
             continue
-        action = captured.model_copy(deep=True, update={"visibility": "private"})
+        hints = {k: v for k, v in captured.replay_hints.items() if k != "linked_before"}
+        action = captured.model_copy(deep=True, update={"visibility": "private", "replay_hints": hints})
         if action.id in taken_ids:  # never shadow a public action id
             action.id = f"private_{action.id}"
         taken_ids.add(action.id)

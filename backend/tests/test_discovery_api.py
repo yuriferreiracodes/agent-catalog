@@ -127,6 +127,9 @@ def test_private_actions_survive_a_new_public_discovery(api, mongo_settings):
         assert run["result"]["counts"] == {"total": 5, "public": 4, "private": 1}
         # private actions are not compared with the public spec
         assert run["result"]["verification_ok"] is True
+        # the spec has no session login, but the private action needs one: it stays in the catalog
+        latest, _ = client.portal.call(repo.load_all, "acme")
+        assert "session" in {m.id for m in latest.meta.auth_methods}
 
 
 def test_both_actions_stay_both_after_a_new_public_discovery(api):

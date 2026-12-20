@@ -42,6 +42,15 @@ SESSION_AUTH = AuthMethod(
 )
 
 
+def with_session_auth(meta: CatalogMeta, actions: list[Action]) -> CatalogMeta:
+    """A catalog with web app actions needs the session login method: without it the executor has no way to
+    send the session, and every private action fails after a new public discovery."""
+    needs = any("session" in a.auth or a.replay_hints.get("private_endpoint") for a in actions)
+    if not needs or any(m.id == "session" for m in meta.auth_methods):
+        return meta
+    return meta.model_copy(update={"auth_methods": [*meta.auth_methods, SESSION_AUTH]})
+
+
 PRIVATE_HINTS = {"private_endpoint", "same_as", "calls_seen", "sent_during_capture", "headers_seen"}
 
 
@@ -151,8 +160,7 @@ async def save_private(
     keep_ids(old_private, result, meta.slug)
     noise = {endpoint_key(*_split_key(k)) for k in result.noise}
     merged = classify(public, merge_private(old_private, result.actions, noise))
-    auth = meta.auth_methods + ([SESSION_AUTH] if all(m.id != "session" for m in meta.auth_methods) else [])
-    meta = meta.model_copy(update={"generated_at": now_iso(), "auth_methods": auth})
+    meta = with_session_auth(meta.model_copy(update={"generated_at": now_iso()}), merged)
     version, created = await catalog.save(meta, merged, source="capture")
     await captures.save(meta.slug, result.captures)
     return version, created, result

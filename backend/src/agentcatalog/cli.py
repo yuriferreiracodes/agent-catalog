@@ -29,6 +29,7 @@ from agentcatalog.catalog.store import CatalogStore, catalog_root, product_dirs
 from agentcatalog.catalog.sync import export_catalog, import_catalog
 from agentcatalog.discovery.capture import load_har
 from agentcatalog.discovery.evidence import CaptureRepository, capture_ids, write_evidence
+from agentcatalog.discovery.private_service import with_session_auth
 from agentcatalog.discovery.public import discover_public
 from agentcatalog.discovery.redact import redact_again
 from agentcatalog.discovery.service import known_private_actions
@@ -67,13 +68,13 @@ def cmd_discover(args: argparse.Namespace) -> int:
         # keep private actions found earlier (captures are not re-run by this command)
         private = [a for a in store.load_all() if a.visibility == "private"] if store.exists() else []
         actions = classify(public, private)
-        store.save(meta, actions)
+        store.save(with_session_auth(meta, actions), actions)
         print(f"saved {len(actions)} actions to {store.dir} (files only)")
         return 0
 
     async def work(repo: CatalogRepository) -> int:
         actions = classify(public, await known_private_actions(repo, meta.slug))
-        version, created = await repo.save(meta, actions, source="discover")
+        version, created = await repo.save(with_session_auth(meta, actions), actions, source="discover")
         state = "new version" if created else "no changes, kept version"
         print(f"{version.product}: {state} {version.version} ({version.counts.get('total', 0)} actions) in MongoDB")
         await _export(repo, version.product, store)

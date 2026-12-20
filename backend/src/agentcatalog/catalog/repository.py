@@ -68,6 +68,17 @@ def action_hash(action: Action) -> str:
     return hashlib.sha256(canonical.encode()).hexdigest()
 
 
+CALL_FIELDS = {"method", "base_url", "path", "parameters", "request_body", "auth", "effect"}
+
+
+def call_hash(action: Action) -> str:
+    """What is sent when the action runs. A replay result stays valid while this is the same, even when the
+    action's name, description or sources change (a second spec that documents it, a new capture)."""
+    content = action.model_dump(by_alias=True, exclude_none=True, include=CALL_FIELDS)
+    content["private_endpoint"] = action.replay_hints.get("private_endpoint")
+    return hashlib.sha256(json.dumps(content, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
 def catalog_hash(action_hashes: dict[str, str]) -> str:
     joined = "\n".join(f"{k}:{v}" for k, v in sorted(action_hashes.items()))
     return hashlib.sha256(joined.encode()).hexdigest()
@@ -100,7 +111,7 @@ class CatalogRepository:
             return latest, False
 
         if latest is not None:
-            actions = await self._keep_replays(product, latest.version, actions, hashes)
+            actions = await self._keep_replays(product, latest.version, actions)
         number = (latest.version if latest else 0) + 1
         counts = count_by_visibility(actions)
         version = CatalogVersion(
@@ -121,20 +132,21 @@ class CatalogRepository:
         await self.versions.insert_one(version.model_dump())
         return version, True
 
-    async def _keep_replays(
-        self, product: str, version: int, actions: list[Action], hashes: dict[str, str]
-    ) -> list[Action]:
-        """An action that did not change keeps its last replay result in the new version."""
+    async def _keep_replays(self, product: str, version: int, actions: list[Action]) -> list[Action]:
+        """An action whose call did not change keeps its last replay result in the new version."""
         cursor = self.actions.find(
             {"product": product, "version": version, "action.replay.status": {"$ne": "not_run"}},
-            {"action_id": 1, "hash": 1, "action.replay": 1},
+            {"action_id": 1, "action": 1},
         )
-        replays = {doc["action_id"]: (doc["hash"], doc["action"]["replay"]) async for doc in cursor}
+        replays = {}
+        async for doc in cursor:
+            old = Action.model_validate(doc["action"])
+            replays[doc["action_id"]] = (call_hash(old), old.replay)
         kept = []
         for action in actions:
             found = replays.get(action.id)
-            if found and found[0] == hashes[action.id] and action.replay.status == "not_run":
-                action = action.model_copy(update={"replay": Replay.model_validate(found[1])})
+            if found and found[0] == call_hash(action) and action.replay.status == "not_run":
+                action = action.model_copy(update={"replay": found[1]})
             kept.append(action)
         return kept
 

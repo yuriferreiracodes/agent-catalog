@@ -93,3 +93,19 @@ async def test_import_export_round_trip(repo, tmp_path):
     # importing the export again changes nothing
     again, created = await import_catalog(repo, target)
     assert (again.version, created) == (1, False)
+
+
+async def test_a_replay_stays_while_the_call_is_the_same(repo):
+    """A second spec that documents the action adds a source: the replay result is still true."""
+    from agentcatalog.catalog.model import Replay, Source
+
+    passed = Replay(status="passed", by_fresh_agent=True, evidence="evidence/acme/replays/x.json")
+    actions = [a.model_copy(update={"replay": passed}) for a in contact_actions()]
+    await repo.save(meta(), actions, source="discover")
+
+    again = contact_actions()  # a new discovery: no replay yet, one more source, one changed call
+    again[0].sources.append(Source(kind="openapi", ref="https://acme.test/older.yml"))
+    again[1] = again[1].model_copy(update={"path": "/v2/contacts/{identifier}"})
+    v2, _ = await repo.save(meta(), again, source="discover")
+    found = {a.id: a.replay.status for a in (await repo.load_all("acme", v2.version))[1]}
+    assert found == {"contacts_create": "passed", "contacts_get": "not_run", "contacts_delete": "passed"}
