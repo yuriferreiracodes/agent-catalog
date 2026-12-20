@@ -35,6 +35,7 @@ backend/   Python 3.12, FastAPI, uv
     verify/       openapi_diff.py (compare with the official spec), duplicates.py, report.py (JSON + Markdown),
                   service.py (run + store verifications), evidence_scan.py (no secrets / personal data in evidence)
     connections/  secrets.py (encrypted vault, log redaction), probe.py (test a key or session, cURL parser),
+                  browser_login.py (sign-in window: Chromium on TigerVNC, shown through noVNC),
                   service.py (connect, status in MongoDB without secrets, credentials for the executor)
     replay/       executor.py (action + inputs -> one HTTP call, safety checks, errors), checks.py (read the
                   result back in the product), service.py (replay records in MongoDB -> evidence files)

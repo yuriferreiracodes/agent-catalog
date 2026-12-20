@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
-import { Cookie, KeyRound, RefreshCw, ShieldCheck, Trash } from 'lucide-react'
+import { AppWindow, Cookie, KeyRound, RefreshCw, ShieldCheck, Trash } from 'lucide-react'
 import { api, errorText } from './api'
 import type { Workspace } from './App'
 import type { CheckInfo, ConnectionStatus } from './types'
@@ -104,6 +104,116 @@ function ApiKeyForm({ option, status, onSaved }: { option: ApiAuthOption; status
   )
 }
 
+type BrowserLoginStatus = {
+  product: string | null
+  state: 'idle' | 'starting' | 'waiting' | 'connected' | 'failed' | 'cancelled'
+  detail: string
+  viewer_url: string | null
+  tried: number
+  last_refusal: string
+}
+
+/** Sign in inside a browser window the server opens (shown here through noVNC); the app keeps the session it sees. */
+function BrowserLoginForm({ options, status, onSaved }: { options: AuthOptions; status: ConnectionStatus; onSaved: (s: ConnectionStatus) => void }) {
+  const [login, setLogin] = useState<BrowserLoginStatus | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const timer = useRef<number | null>(null)
+  const base = `/api/connections/${status.product}/browser-login`
+  const active = login?.state === 'starting' || login?.state === 'waiting'
+
+  const stopPolling = () => {
+    if (timer.current !== null) window.clearInterval(timer.current)
+    timer.current = null
+  }
+
+  const poll = useCallback(() => {
+    stopPolling()
+    timer.current = window.setInterval(() => {
+      void api<BrowserLoginStatus>(base)
+        .then(async (found) => {
+          setLogin(found)
+          if (found.state === 'starting' || found.state === 'waiting') return
+          stopPolling()
+          if (found.state === 'connected') onSaved(await api<ConnectionStatus>(`/api/connections/${status.product}`))
+        })
+        .catch((e: unknown) => setError(errorText(e)))
+    }, 1500)
+  }, [base, onSaved, status.product])
+
+  useEffect(() => {
+    // a window may already be open (page reloaded): show it again
+    void api<BrowserLoginStatus>(base).then((found) => {
+      if (found.state === 'starting' || found.state === 'waiting') {
+        setLogin(found)
+        poll()
+      }
+    })
+    return stopPolling
+  }, [base, poll])
+
+  async function start() {
+    if (!options.browser.login_url) return
+    setError(null)
+    try {
+      setLogin(await api<BrowserLoginStatus>(base, { method: 'POST', body: JSON.stringify({ login_url: options.browser.login_url, product_url: options.product_url }) }))
+      poll()
+    } catch (e) {
+      setError(errorText(e))
+    }
+  }
+
+  async function cancel() {
+    stopPolling()
+    setLogin(await api<BrowserLoginStatus>(base, { method: 'DELETE' }))
+  }
+
+  if (!options.browser.login_url) return null
+  return (
+    <div className="stack">
+      <div className="row">
+        {active ? (
+          <button type="button" className="btn" onClick={() => void cancel()}>
+            Cancel
+          </button>
+        ) : (
+          <button type="button" className="btn primary" onClick={() => void start()}>
+            <AppWindow size={16} /> Sign in in a window
+          </button>
+        )}
+        <span className="muted small">
+          {!login || login.state === 'idle'
+            ? 'Opens the login page here. Sign in as usual; the app keeps the session by itself.'
+            : login.state === 'waiting'
+              ? 'Sign in in the window that opened over this page.'
+              : `${login.state}: ${login.detail}`}
+        </span>
+      </div>
+      {login?.state === 'waiting' && login.viewer_url && (
+        <>
+          <div className="scrim" />
+          <div className="login-modal" role="dialog" aria-modal="true" aria-label="Sign-in window">
+            <div className="login-modal-head">
+              <div className="grow stack tight">
+                <h2>Sign in to {status.product}</h2>
+                <span className="muted small">
+                  The app checks the requests this window sends ({login.tried} so far) and closes it once one proves the session.
+                </span>
+                {login.last_refusal && <span className="muted small wrap-any">Last request not accepted: {login.last_refusal}</span>}
+              </div>
+              <button type="button" className="btn" onClick={() => void cancel()}>
+                Cancel
+              </button>
+            </div>
+            <iframe title="Sign-in window" src={login.viewer_url} className="login-modal-screen" />
+          </div>
+        </>
+      )}
+      {login?.state === 'failed' && <Alert tone="danger">{login.detail}</Alert>}
+      <ErrorAlert error={error} />
+    </div>
+  )
+}
+
 function SessionForm({ options, status, onSaved }: { options: AuthOptions; status: ConnectionStatus; onSaved: (s: ConnectionStatus) => void }) {
   const [curl, setCurl] = useState('')
   const [hours, setHours] = useState(8)
@@ -199,7 +309,7 @@ function LoginMethods({ options }: { options: AuthOptions }) {
         <li>
           <strong>Browser session</strong>{' '}
           <span className="muted small">
-            web app API{options.browser.login_url ? ` · sign in at ${options.browser.login_url}` : ''}, then paste one request as cURL
+            web app API{options.browser.login_url ? ` · sign in at ${options.browser.login_url}` : ''} in a window here, or paste one request as cURL
           </span>{' '}
           <Badge tone="success">Supported</Badge>
         </li>
@@ -267,7 +377,11 @@ function ConnectionPanels({ options, status, setStatus, busy }: { options: AuthO
           </dl>
         )}
         {/* no catalog needed: the product's domain comes from the URL above */}
-        <SessionForm options={options} status={status} onSaved={setStatus} />
+        <BrowserLoginForm options={options} status={status} onSaved={setStatus} />
+        <details className="box">
+          <summary>Or paste a signed-in request (cURL)</summary>
+          <SessionForm options={options} status={status} onSaved={setStatus} />
+        </details>
       </Panel>
     </div>
   )

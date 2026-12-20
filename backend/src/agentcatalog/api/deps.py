@@ -6,6 +6,7 @@ from fastapi import Request
 
 from agentcatalog.agent.chat import ChatService
 from agentcatalog.catalog.repository import CatalogRepository
+from agentcatalog.connections.browser_login import BrowserLogin
 from agentcatalog.connections.service import ConnectionService
 from agentcatalog.discovery.describe import DescribeFn, default_describe
 from agentcatalog.discovery.evidence import CaptureRepository
@@ -66,6 +67,10 @@ def get_llm() -> LLM | None:
 
 def get_connections(request: Request) -> ConnectionService:
     return request.app.state.connections
+
+
+def get_browser_login(request: Request) -> BrowserLogin:
+    return request.app.state.browser_login
 
 
 def get_replays(request: Request) -> ReplayService:

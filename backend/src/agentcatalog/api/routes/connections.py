@@ -11,10 +11,11 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field, field_validator
 
-from agentcatalog.api.deps import get_catalog_repo, get_connections
+from agentcatalog.api.deps import get_browser_login, get_catalog_repo, get_connections
 from agentcatalog.api.routes.discovery import normalize_url
 from agentcatalog.catalog.model import product_slug
 from agentcatalog.catalog.repository import CatalogRepository, NotFound
+from agentcatalog.connections.browser_login import BrowserLogin, BrowserLoginStatus, LoginError
 from agentcatalog.connections.service import (
     SESSION_HOURS_DEFAULT,
     SESSION_HOURS_MAX,
@@ -24,9 +25,11 @@ from agentcatalog.connections.service import (
 )
 from agentcatalog.discovery.auth_detect import AuthOptions, detect_auth_options
 from agentcatalog.discovery.public import product_name
+from agentcatalog.discovery.url_guard import BlockedURL
 
 router = APIRouter(prefix="/api/connections", tags=["connections"])
 Connections = Annotated[ConnectionService, Depends(get_connections)]
+Login = Annotated[BrowserLogin, Depends(get_browser_login)]
 
 
 class ApiKeyIn(BaseModel):
@@ -45,6 +48,12 @@ class SessionIn(BaseModel):
     @classmethod
     def strip(cls, value: str) -> str:
         return value.strip()
+
+
+class BrowserLoginIn(BaseModel):
+    login_url: str = Field(max_length=2048)
+    hours: int = Field(default=SESSION_HOURS_DEFAULT, ge=1, le=SESSION_HOURS_MAX)
+    product_url: str | None = Field(default=None, max_length=2048)
 
 
 def _bad(exc: Exception) -> HTTPException:
@@ -100,6 +109,37 @@ async def connect_session(product: str, body: SessionIn, connections: Connection
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
     except ConnectError as exc:
         raise _bad(exc) from None
+
+
+@router.post("/{product}/browser-login")
+async def start_browser_login(product: str, body: BrowserLoginIn, login: Login) -> BrowserLoginStatus:
+    """Open the login page in a browser window shown in the page (noVNC); the user signs in there,
+    and the first signed-in request the window sends is tested and saved like a pasted cURL."""
+    url = None
+    if body.product_url:
+        try:
+            url = normalize_url(body.product_url)
+        except ValueError as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc)) from None
+    try:
+        return await login.start(product, body.login_url, body.hours, url)
+    except NotFound as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
+    except LoginError as exc:
+        raise _bad(exc) from None
+    except BlockedURL as exc:
+        raise _bad(exc) from None
+
+
+@router.get("/{product}/browser-login")
+async def browser_login_status(product: str, login: Login) -> BrowserLoginStatus:
+    found = login.status()
+    return found if found.product == product else BrowserLoginStatus(product=product)
+
+
+@router.delete("/{product}/browser-login")
+async def cancel_browser_login(product: str, login: Login) -> BrowserLoginStatus:
+    return login.cancel()
 
 
 @router.post("/{product}/test")

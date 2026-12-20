@@ -35,7 +35,7 @@ in data (`catalog/brevo`, `evidence/brevo`) and in the end-to-end test scenario.
 | --- | --- | --- |
 | Public discovery | `discovery/spec_finder.py`, `openapi_extract.py`, `public.py` | From a product URL: find developer docs, follow links to OpenAPI documents, one action per operation with every parameter, request and response schema copied as documented. |
 | Verifier | `verify/` | Downloads the official specs again with its own code and compares them with the catalog, action by action and schema by schema; finds duplicates; scans the evidence for secrets and personal data. Independent from the extractor on purpose. |
-| Connections | `connections/` | Login methods of a product; API key or browser session (a copied cURL), tested before saving; Fernet-encrypted vault; log redaction. |
+| Connections | `connections/` | Login methods of a product; API key or browser session (a sign-in window shown through noVNC, or a copied cURL), tested before saving; Fernet-encrypted vault; log redaction. |
 | Private discovery | `discovery/capture.py`, `endpoints.py`, `schema_infer.py`, `describe.py`, `private.py`, `redact.py`, `evidence.py` | Network calls of the signed-in web app → product API calls → endpoints (method + path template) → inferred schemas → business actions named and classified by an LLM (or rules) → redacted captures. |
 | Exploration | `discovery/recorder.py`, `ai_explorer.py`, `safety.py` | Headless Chromium with the session. Follow links, or an LLM picks the next step on each screen (structured output). A product-agnostic safety policy decides; every write call is recorded but not sent. |
 | Classification | `catalog/classify.py` | `public` (API only), `private` (web app only), `both` (the web app calls a documented action, matched by path or by the LLM's `same_as`). |
@@ -49,7 +49,7 @@ in data (`catalog/brevo`, `evidence/brevo`) and in the end-to-end test scenario.
 
 ## Data flow of one private action
 
-1. The user connects a session (cURL copied from DevTools). The app accepts it only if the request returns data **with** the cookies and **not without** them.
+1. The user connects a session (signs in in the app's window, or copies a cURL from DevTools). The app accepts it only if the request returns data **with** the cookies and **not without** them.
 2. Exploration (or a HAR / recording) gives raw network calls. They stay in memory.
 3. Calls to the product's own API become endpoints; values are inferred into JSON Schemas; the LLM sees value-free outlines and names the business action, marks noise, and says if a public action does the same (`same_as`).
 4. The action is saved in a new catalog version; its capture is redacted (cookies dropped, auth headers `***`, values under sensitive keys and inside sensitive objects `***`, emails/tokens hidden, the owner's personal values hidden) and stored.

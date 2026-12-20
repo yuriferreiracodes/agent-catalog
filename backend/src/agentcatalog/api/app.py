@@ -22,6 +22,7 @@ from agentcatalog.api.db import Mongo
 from agentcatalog.api.routes import catalog, chat, connections, discovery, private_discovery, replays
 from agentcatalog.catalog.repository import CatalogRepository
 from agentcatalog.catalog.store import CatalogStore, product_dirs
+from agentcatalog.connections.browser_login import BrowserLogin
 from agentcatalog.connections.secrets import SecretVault, install_log_redaction
 from agentcatalog.connections.service import ConnectionService, credentials_for, default_client
 from agentcatalog.discovery.evidence import CaptureRepository
@@ -58,6 +59,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.captures = CaptureRepository(mongo.db)
         vault = SecretVault(settings.data_dir, settings.secret_key.get_secret_value() if settings.secret_key else None)
         app.state.connections = ConnectionService(mongo.db, app.state.catalog, vault)
+        app.state.browser_login = BrowserLogin(app.state.connections, settings.browser_viewer_url)
         app.state.replays = ReplayService(
             app.state.catalog,
             ReplayRepository(mongo.db),
@@ -85,6 +87,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         else:
             log.warning("MongoDB not reachable at startup; /api/health will report it")
         yield
+        app.state.browser_login.cancel()
         await mongo.close()
 
     app = FastAPI(title="agent-catalog", version="0.1.0", lifespan=lifespan)
