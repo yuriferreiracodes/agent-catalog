@@ -208,7 +208,7 @@ Full list and interactive docs: http://localhost:8000/docs. Discovery only calls
 - **Private writes** come from held-back requests (answers unknown until a real run) or a HAR where the change is made on purpose. Brevo has 4 private writes with a capture, a fresh-agent replay and a passing check. `update_apple_mpp_setting` ran but stays `unverified` (it sends no body, so there is nothing to read back).
 - **`both` actions through the web app** send path values only; the web app's own query and body fields are not known well enough to send public inputs there.
 - **Read-back checks** need REST-like paths (`POST /things` + `GET /things/{id}`); otherwise the caller gives its own check, or the result is `unverified`.
-- **Sessions** come from the sign-in window or a copied cURL and expire; Google sign-in may refuse the window (use the product's own password); apps that keep the token in browser storage (not cookies) need the HAR or the recorder. No automated login (2FA, captchas).
+- **Sessions** come from the sign-in window or a copied cURL and expire; apps that keep the token in browser storage (not cookies) need the HAR or the recorder. No automated login (2FA, captchas).
 - **Replay numbers depend on the account**: a new free account has no workflows, deals or campaigns, so many reads have no real id, and the free plan refuses more. I did not create data only to raise the number.
 - **LLM**: OpenAI only (`gpt-5.4` by default); without a key, exploration and naming fall back to rules and the chat agent is off.
 - **One product at a time** in the UI (the backend and CLI are multi-product).
