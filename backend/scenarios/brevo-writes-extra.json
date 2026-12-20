@@ -1,0 +1,29 @@
+{
+  "about": "More safe write scenarios for a free Brevo account, for public writes with no run yet. Same rules as brevo-writes.json: each one creates a test item, changes it and deletes it, in plain words for a fresh agent; {tag} becomes a unique test name ({TAG} in capitals). Earlier template and campaign scenarios asked for a new sender, and a free account cannot add one; these use the sender the account already has. Nothing is sent: no campaign, no test email, no SMS.",
+  "scenarios": [
+    {
+      "name": "transactional template",
+      "request": "Read my senders and use the one I already have (do not create a sender). Create an inactive transactional email template named {tag} with the subject Test and the HTML <p>test {tag}</p>. Show a preview of it. Change its subject to Test b, then delete the template. Do not send any email."
+    },
+    {
+      "name": "email campaign update",
+      "request": "Read my senders and use the one I already have (do not create a sender). Create a draft email campaign named {tag} with the subject Test and the HTML <p>test</p>. Change its subject to Test b, then delete the campaign. Do not send or schedule it."
+    },
+    {
+      "name": "sms campaign update",
+      "request": "Create a draft SMS campaign named {tag} with the sender Test and the content Test {tag}. Change its content to Test {tag} b, then delete the campaign. Do not send or schedule it."
+    },
+    {
+      "name": "blocked domain",
+      "request": "Block the domain {tag}.example.com for transactional emails, then unblock it."
+    },
+    {
+      "name": "multiple-choice attribute",
+      "request": "Create a contact attribute named {TAG} of type multiple-choice with the options One and Two. Delete the option Two, then delete the attribute."
+    },
+    {
+      "name": "event",
+      "request": "Create the contact {tag}@example.com. Track a custom event named {tag}_viewed for this contact. Then delete the contact."
+    }
+  ]
+}

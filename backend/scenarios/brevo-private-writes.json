@@ -1,5 +1,5 @@
 {
-  "about": "Private writes (the web app's own API, with the browser session) for a fresh agent, each checked in the product by the app. A settings change creates nothing, so there is nothing to clean. A contacts table view can only be removed from the tabs in the web app (it stays as a hidden view), so it is not deleted.",
+  "about": "Private writes (the web app's own API, with the browser session) for a fresh agent, each checked in the product by the app. A settings change creates nothing, so there is nothing to clean. A contacts table view can only be removed from the tabs in the web app (it stays as a hidden view), so it is not deleted. The bulk delete scenario makes its own test contact first.",
   "scenarios": [
     {
       "name": "utm settings",
@@ -12,6 +12,10 @@
     {
       "name": "contacts table view",
       "request": "Use only the web app's private actions (visibility private). Create a contacts table view named {tag}, then remove it from my visible tabs."
+    },
+    {
+      "name": "contact bulk delete",
+      "request": "Create the contact {tag}@example.com. Then delete it with the web app's private bulk action on contacts (visibility private), not with the public delete."
     }
   ]
 }
