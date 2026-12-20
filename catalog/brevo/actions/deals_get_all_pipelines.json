@@ -88,6 +88,10 @@
       "operation_id": "deals_getAllPipelines"
     },
     {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
+    },
+    {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_pipeline_details.json"
     }

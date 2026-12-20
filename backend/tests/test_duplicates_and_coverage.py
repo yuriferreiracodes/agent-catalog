@@ -69,3 +69,34 @@ def test_operation_declared_in_two_official_documents_is_counted_once():
     assert report.ok
     assert report.official_ops == 4
     assert len(report.official_repeats) == 4
+
+
+def test_each_action_is_checked_against_the_spec_it_came_from():
+    """Two specs declare the same operation with other words: the action is compared with its own source."""
+    import copy
+
+    from agentcatalog.catalog.model import Source
+
+    other = copy.deepcopy(SPEC)
+    for item in other["paths"].values():
+        for op in item.values():
+            if isinstance(op, dict) and "summary" in op:
+                op["summary"] = "written another way"
+    acts = catalog()
+    for a in acts:
+        a.sources = [Source(kind="openapi", ref="https://x/b.json"), *a.sources]  # copied from b.json
+    assert verify(acts, [("https://x/a.json", other), ("https://x/b.json", SPEC)]).ok
+    # the same catalog, said to be copied from a.json, does not match a.json
+    for a in acts:
+        a.sources = [Source(kind="openapi", ref="https://x/a.json")]
+    report = verify(acts, [("https://x/a.json", other), ("https://x/b.json", SPEC)])
+    assert not report.ok and any(m.where == "summary" for m in report.mismatches)
+
+
+def test_an_operation_only_in_the_second_spec_is_still_required():
+    import copy
+
+    extra = copy.deepcopy(SPEC)
+    extra["paths"] = {"/sms": {"post": {"summary": "Send an SMS", "responses": {"201": {"description": "sent"}}}}}
+    report = verify(catalog(), [("https://x/a.json", SPEC), ("https://x/b.json", extra)])
+    assert report.official_ops == 5 and report.missing == ["POST /sms"]

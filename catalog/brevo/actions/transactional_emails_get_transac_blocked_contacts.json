@@ -224,6 +224,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/email-api.json",
       "operation_id": "transactionalEmails_getTransacBlockedContacts"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getTransacBlockedContacts"
     }
   ],
   "replay_hints": {},

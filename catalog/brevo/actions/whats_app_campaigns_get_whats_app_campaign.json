@@ -367,6 +367,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
       "operation_id": "whatsAppCampaigns_getWhatsAppCampaign"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getWhatsAppCampaign"
     }
   ],
   "replay_hints": {},

@@ -90,6 +90,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
       "operation_id": "branding_upsertSocialIcon"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "upsertSocialIcon"
     }
   ],
   "replay_hints": {},

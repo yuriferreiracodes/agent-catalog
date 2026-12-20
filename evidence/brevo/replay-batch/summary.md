@@ -1,16 +1,16 @@
 # Replay by fresh agents: summary
 
-All 404 catalog actions, with the replay status the catalog keeps (the same numbers as the README and the UI). 153 passed actions were run by a fresh agent. `passed` means the product answered with data, and for a write that the app read the change back in the product. `not_run` gives the agent's reason when a batch tried it (most often: the account has no such item, so there is no real id to use). Batch runs: 12 (20261219T181304, 20261219T183149, 20261219T184243, 20261219T185044, 20261219T214407, 20261219T215314, 20261219T215346, 20261219T215936, 20261219T221137, 20261219T223438, 20261219T223835, 20261219T223943).
+All 415 catalog actions, with the replay status the catalog keeps (the same numbers as the README and the UI). 153 passed actions were run by a fresh agent. `passed` means the product answered with data, and for a write that the app read the change back in the product. `not_run` gives the agent's reason when a batch tried it (most often: the account has no such item, so there is no real id to use). Batch runs: 12 (20261219T181304, 20261219T183149, 20261219T184243, 20261219T185044, 20261219T214407, 20261219T215314, 20261219T215346, 20261219T215936, 20261219T221137, 20261219T223438, 20261219T223835, 20261219T223943).
 
 | Kind, visibility | passed | unverified | failed | not_run | total |
 | --- | --- | --- | --- | --- | --- |
 | read, both | 13 | 0 | 0 | 0 | 13 |
 | read, private | 59 | 1 | 4 | 11 | 75 |
-| read, public | 48 | 0 | 26 | 41 | 115 |
+| read, public | 48 | 0 | 26 | 44 | 118 |
 | write, both | 1 | 0 | 0 | 0 | 1 |
 | write, private | 4 | 1 | 0 | 0 | 5 |
-| write, public | 28 | 2 | 1 | 164 | 195 |
-| **all** | **153** | **4** | **31** | **216** | **404** |
+| write, public | 28 | 2 | 1 | 172 | 203 |
+| **all** | **153** | **4** | **31** | **227** | **415** |
 
 LLM use over all batch runs: 717 calls, 9140399 input tokens (6772608 cached), 172154 output tokens.
 

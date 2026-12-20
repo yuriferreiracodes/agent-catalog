@@ -261,6 +261,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/ecommerce.json",
       "operation_id": "coupons_getCouponCollections"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getCouponCollections"
     }
   ],
   "replay_hints": {},

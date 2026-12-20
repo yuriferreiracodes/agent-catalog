@@ -181,6 +181,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/loyalty.json",
       "operation_id": "program_deleteContactSubscription"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "deleteContactSubscription"
     }
   ],
   "replay_hints": {},

@@ -309,6 +309,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/loyalty.json",
       "operation_id": "tier_getTierGroup"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getTierGroup"
     }
   ],
   "replay_hints": {},

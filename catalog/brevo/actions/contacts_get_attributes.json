@@ -181,6 +181,11 @@
       "operation_id": "contacts_getAttributes"
     },
     {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getAttributes"
+    },
+    {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_contact_attributes_for_crm.json"
     },

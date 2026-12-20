@@ -224,6 +224,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "contacts_updateAttribute"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "updateAttribute"
     }
   ],
   "replay_hints": {},

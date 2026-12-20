@@ -72,6 +72,10 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/sales-crm.json",
       "operation_id": "deals_importDealsCreationAndUpdation"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
     }
   ],
   "replay_hints": {},

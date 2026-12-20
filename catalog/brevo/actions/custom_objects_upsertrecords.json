@@ -108,6 +108,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/object-management.json",
       "operation_id": "customObjects_upsertrecords"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "upsertrecords"
     }
   ],
   "replay_hints": {},

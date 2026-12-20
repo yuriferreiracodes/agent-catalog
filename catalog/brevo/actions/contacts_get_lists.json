@@ -187,6 +187,11 @@
       "operation_id": "contacts_getLists"
     },
     {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getLists"
+    },
+    {
       "kind": "capture",
       "ref": "evidence/brevo/captures/list_segment_lists.json"
     },

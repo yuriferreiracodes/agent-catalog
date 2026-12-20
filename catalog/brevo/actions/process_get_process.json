@@ -231,6 +231,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "process_getProcess"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getProcess"
     }
   ],
   "replay_hints": {},

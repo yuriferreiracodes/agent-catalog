@@ -191,6 +191,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/contact-management.json",
       "operation_id": "consentGroups_createConsentGroup"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "createConsentGroup"
     }
   ],
   "replay_hints": {},

@@ -2,9 +2,10 @@
   "meta": {
     "product": "Brevo",
     "product_url": "https://brevo.com",
-    "generated_at": "2026-12-19T22:34:21+00:00",
+    "generated_at": "2026-12-20T01:54:52+00:00",
     "spec_sources": [
-      "https://developers.brevo.com/openapi.json"
+      "https://developers.brevo.com/openapi.json",
+      "https://api.brevo.com/v3/swagger_definition_v3.yml"
     ],
     "auth_methods": [
       {
@@ -24,6 +25,14 @@
         "how_to_get": ""
       },
       {
+        "id": "partner-key",
+        "kind": "apiKey",
+        "location": "header",
+        "name": "partner-key",
+        "description": "The partner key should be passed in the request headers as `partner-key` along with `api-key` pair for successful authentication of partner (Optional).",
+        "how_to_get": ""
+      },
+      {
         "id": "session",
         "kind": "session",
         "location": "cookie",
@@ -33,13 +42,13 @@
       }
     ],
     "counts": {
-      "total": 404,
+      "total": 415,
       "both": 14,
-      "public": 310,
+      "public": 321,
       "private": 80
     },
-    "version": 25,
-    "content_hash": "40a76d3acc180386c51486f0f19dacc80fc39d213a332ddf7a5ffc3a9744ff24"
+    "version": 26,
+    "content_hash": "add1fe58efd9ffb9107efbe38ae61e2b6374be1fb65342e06459c8012320c2f4"
   },
   "actions": [
     {
@@ -923,6 +932,16 @@
       "replay": "passed"
     },
     {
+      "id": "create_workflow",
+      "name": "Create an automation workflow",
+      "category": "Automation",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/automation/workflows",
+      "replay": "not_run"
+    },
+    {
       "id": "custom_objects_batch_delete_object_records",
       "name": "Delete multiple object records (up to 1000) asynchronously",
       "category": "customObjects",
@@ -1071,6 +1090,16 @@
       "method": "PATCH",
       "path": "/crm/deals/{id}",
       "replay": "passed"
+    },
+    {
+      "id": "delete_crm_attributes_id",
+      "name": "Delete an attribute",
+      "category": "companies",
+      "visibility": "public",
+      "effect": "delete",
+      "method": "DELETE",
+      "path": "/crm/attributes/{id}",
+      "replay": "not_run"
     },
     {
       "id": "delete_view_order",
@@ -1783,6 +1812,26 @@
       "replay": "passed"
     },
     {
+      "id": "get_automation_catalog",
+      "name": "List automation trigger and step types",
+      "category": "Automation",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/automation/catalog",
+      "replay": "not_run"
+    },
+    {
+      "id": "get_automation_step_schema",
+      "name": "Get the fields of a trigger or step type",
+      "category": "Automation",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/automation/catalog/{type}/schema",
+      "replay": "not_run"
+    },
+    {
       "id": "get_categories",
       "name": "Get categories (web app)",
       "category": "ecommerce",
@@ -2091,6 +2140,16 @@
       "method": "GET",
       "path": "/sms/client/{clientId}/status",
       "replay": "passed"
+    },
+    {
+      "id": "get_smstemplates",
+      "name": "Return all your created SMS templates",
+      "category": "SMS Templates",
+      "visibility": "public",
+      "effect": "read",
+      "method": "GET",
+      "path": "/transactionalSMS/templates",
+      "replay": "not_run"
     },
     {
       "id": "get_smtp_credentials",
@@ -2813,6 +2872,16 @@
       "replay": "passed"
     },
     {
+      "id": "patch_crm_attributes_id",
+      "name": "Update an attribute",
+      "category": "companies",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PATCH",
+      "path": "/crm/attributes/{id}",
+      "replay": "not_run"
+    },
+    {
       "id": "payments_create_payment_request",
       "name": "Create a payment request",
       "category": "payments",
@@ -3160,6 +3229,16 @@
       "effect": "write",
       "method": "PATCH",
       "path": "/segments/{segmentId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "send_transac_sms",
+      "name": "Send SMS message to a mobile number",
+      "category": "Transactional SMS",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/transactionalSMS/sms",
       "replay": "not_run"
     },
     {
@@ -3783,6 +3862,16 @@
       "replay": "unverified"
     },
     {
+      "id": "update_batch_contacts",
+      "name": "Update multiple contacts",
+      "category": "Contacts",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/contacts/batch",
+      "replay": "not_run"
+    },
+    {
       "id": "update_contacts_by_bulk_action",
       "name": "Run bulk action on contacts",
       "category": "contacts",
@@ -3801,6 +3890,26 @@
       "method": "PATCH",
       "path": "/settings/utm-settings",
       "replay": "passed"
+    },
+    {
+      "id": "update_workflow",
+      "name": "Update an automation workflow",
+      "category": "Automation",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/automation/workflows/{workflowId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "update_workflow_status",
+      "name": "Update the status of an automation workflow",
+      "category": "Automation",
+      "visibility": "public",
+      "effect": "write",
+      "method": "PUT",
+      "path": "/automation/workflows/{workflowId}/status",
+      "replay": "not_run"
     },
     {
       "id": "user_create_custom_role",
@@ -3910,6 +4019,16 @@
       "effect": "write",
       "method": "PUT",
       "path": "/organization/roles/{roleId}",
+      "replay": "not_run"
+    },
+    {
+      "id": "validate_workflow",
+      "name": "Validate an automation workflow",
+      "category": "Automation",
+      "visibility": "public",
+      "effect": "write",
+      "method": "POST",
+      "path": "/automation/workflows/validate",
       "replay": "not_run"
     },
     {

@@ -75,6 +75,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/marketing-campaigns.json",
       "operation_id": "branding_updateBrandWebsite"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "updateBrandWebsite"
     }
   ],
   "replay_hints": {},

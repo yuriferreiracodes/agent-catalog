@@ -1,0 +1,233 @@
+{
+  "id": "get_smstemplates",
+  "name": "Return all your created SMS templates",
+  "description": "",
+  "category": "SMS Templates",
+  "visibility": "public",
+  "effect": "read",
+  "method": "GET",
+  "base_url": "https://api.brevo.com/v3",
+  "path": "/transactionalSMS/templates",
+  "auth": [
+    "api-key",
+    "partner-key"
+  ],
+  "parameters": [
+    {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Number of documents returned per page",
+      "schema": {
+        "default": 50,
+        "format": "int64",
+        "maximum": 100,
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Index of the first document in the page",
+      "schema": {
+        "default": 0,
+        "format": "int64",
+        "type": "integer"
+      }
+    },
+    {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "description": "Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed",
+      "schema": {
+        "default": "desc",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "type": "string"
+      }
+    }
+  ],
+  "responses": {
+    "200": {
+      "description": "transactional sms templates informations",
+      "content": {
+        "application/json": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "description": "Count of transactional sms templates",
+              "example": 1,
+              "format": "int64",
+              "type": "integer"
+            },
+            "templates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "description": "ID of the template",
+                    "example": 4,
+                    "format": "int64",
+                    "type": "integer"
+                  },
+                  "name": {
+                    "description": "Name of the template",
+                    "example": "Order Confirmation - EN",
+                    "type": "string"
+                  },
+                  "short_url_enabled": {
+                    "description": "URL shortening is enabled",
+                    "type": "boolean",
+                    "example": false
+                  },
+                  "message": {
+                    "description": "message content for the sms",
+                    "example": "Thanks for your order !",
+                    "type": "string"
+                  },
+                  "compliance": {
+                    "type": "object",
+                    "description": "Manage US compliance",
+                    "properties": {
+                      "compliance_toggle": {
+                        "type": "boolean",
+                        "description": "US compliance is enabled.",
+                        "example": true
+                      },
+                      "organisation_prefix": {
+                        "type": "string",
+                        "description": "A recognizable prefix will ensure your audience knows who you are. Recommended by the U.S. carriers.",
+                        "example": "BREVO"
+                      },
+                      "stop_keyword": {
+                        "type": "string",
+                        "description": "Instructions to unsubscribe from future communications. Must include STOP keyword.",
+                        "example": "STOP"
+                      }
+                    }
+                  },
+                  "encryption": {
+                    "type": "boolean",
+                    "description": "Enable Unicode encryption."
+                  },
+                  "unicode_sms": {
+                    "type": "boolean",
+                    "description": "Support unicode characters in the sms.",
+                    "example": true
+                  },
+                  "media_file": {
+                    "type": "string",
+                    "example": "brv-logo.png",
+                    "description": "file name of the media."
+                  },
+                  "media_file_size": {
+                    "type": "string",
+                    "example": 39752,
+                    "description": "file size in bytes."
+                  },
+                  "media_url": {
+                    "type": "string",
+                    "example": "https://img-st2.mailinblue.com/1232/images/content_library/original/69282fe28f55fd22de6e0cf9.png",
+                    "description": "URL of the image."
+                  },
+                  "createdAt": {
+                    "description": "Creation UTC date-time of the template (YYYY-MM-DDTHH:mm:ss.SSSZ)",
+                    "example": "2025-05-01T12:30:00Z",
+                    "type": "string"
+                  },
+                  "updatedAt": {
+                    "description": "Creation UTC date-time of the template (YYYY-MM-DDTHH:mm:ss.SSSZ)",
+                    "example": "2025-05-01T12:30:00Z",
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "400": {
+      "description": "bad request",
+      "content": {
+        "application/json": {
+          "properties": {
+            "code": {
+              "description": "Error code displayed in case of a failure",
+              "enum": [
+                "invalid_parameter",
+                "missing_parameter",
+                "out_of_range",
+                "campaign_processing",
+                "campaign_sent",
+                "document_not_found",
+                "not_enough_credits",
+                "permission_denied",
+                "duplicate_parameter",
+                "duplicate_request",
+                "method_not_allowed",
+                "unauthorized",
+                "account_under_validation",
+                "not_acceptable",
+                "bad_request",
+                "unprocessable_entity",
+                "Domain does not exist",
+                "Contact email not found",
+                "Attribute not found",
+                "Category id not found",
+                "Invalid parameters passed",
+                "Record(s) for identifier not found",
+                "Returned when query params are invalid",
+                "Returned when invalid data posted",
+                "Feed not found",
+                "Campaign ID not found",
+                "api-key not found",
+                "DMARC policy requires domain authentication",
+                "DNS records not properly configured",
+                "Invalid OTP code provided",
+                "OTP code has expired",
+                "Domain already exists in your account",
+                "The sum of all IP weights must equal 100",
+                "Authentication failed",
+                "Insufficient credits",
+                "Request already processed"
+              ],
+              "example": "method_not_allowed",
+              "type": "string"
+            },
+            "message": {
+              "description": "Readable message associated to the failure",
+              "example": "POST Method is not allowed on this path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  },
+  "deprecated": false,
+  "sources": [
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getSMSTemplates"
+    }
+  ],
+  "replay_hints": {},
+  "replay": {
+    "status": "not_run",
+    "by_fresh_agent": false,
+    "note": ""
+  }
+}

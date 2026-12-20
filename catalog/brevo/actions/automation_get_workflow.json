@@ -415,6 +415,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/automation.json",
       "operation_id": "automation_getWorkflow"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getWorkflow"
     }
   ],
   "replay_hints": {},

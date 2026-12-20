@@ -306,6 +306,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/email-api.json",
       "operation_id": "emailEditor_convertHtml"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "convertHtml"
     }
   ],
   "replay_hints": {},

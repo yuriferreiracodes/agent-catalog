@@ -126,6 +126,11 @@
       "operation_id": "contacts_deleteList"
     },
     {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "deleteList"
+    },
+    {
       "kind": "capture",
       "ref": "evidence/brevo/captures/delete_list.json"
     }

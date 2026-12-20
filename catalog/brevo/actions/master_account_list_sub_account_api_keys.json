@@ -257,6 +257,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "masterAccount_listSubAccountApiKeys"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "listSubAccountApiKeys"
     }
   ],
   "replay_hints": {},

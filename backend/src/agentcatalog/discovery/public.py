@@ -27,13 +27,18 @@ def discover_public(
         result = finder.from_urls(spec_urls) if spec_urls else finder.discover(product_url)
     actions, auth = merge_public(result.specs, emit)
     emit("extract", f"Extracted {len(actions)} public actions from {len(result.specs)} specs", count=len(actions))
-    # verify fetches these again later: the index page if there was one, else the spec itself
-    index_urls = sorted({s.index_url for s in result.specs if s.index_url})
+    # verify fetches these again later, in the same order (the first spec that declares an operation is the
+    # one the action comes from): each index page once, and each spec that was not found through an index
+    sources: list[str] = []
+    for spec in result.specs:
+        url = spec.index_url or spec.url
+        if url not in sources:
+            sources.append(url)
     meta = CatalogMeta(
         product=product_name(product_url),
         product_url=product_url if urlparse(product_url).scheme else f"https://{product_url}",
         generated_at=now_iso(),
-        spec_sources=index_urls or [s.url for s in result.specs],
+        spec_sources=sources,
         auth_methods=auth,
     )
     return meta, actions

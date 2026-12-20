@@ -453,6 +453,10 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/conversations.json",
       "operation_id": "conversations_getAMessage"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
     }
   ],
   "replay_hints": {},

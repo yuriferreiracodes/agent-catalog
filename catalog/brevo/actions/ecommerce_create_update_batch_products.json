@@ -220,6 +220,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/ecommerce.json",
       "operation_id": "ecommerce_createUpdateBatchProducts"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "createUpdateBatchProducts"
     }
   ],
   "replay_hints": {},

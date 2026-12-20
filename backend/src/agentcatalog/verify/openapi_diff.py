@@ -269,36 +269,44 @@ class OperationCheck:
             )
 
 
+def _spec_of(action: Action) -> str | None:
+    """The spec the action was taken from: its first OpenAPI source."""
+    return next((s.ref for s in action.sources if s.kind == "openapi"), None)
+
+
 def verify(actions: list[Action], official: list[tuple[str, dict[str, Any]]]) -> Report:
+    """Every operation of every official document, against the catalog. An operation declared in more than one
+    document (a product may publish two specs) is compared with the document its action names as its source,
+    so each action is checked against the spec it was copied from; the other declarations are listed as info."""
     report = Report(duplicates=find_duplicates(actions))
     public = {(a.method, a.path): a for a in actions if a.visibility in ("public", "both")}
     report.catalog_public_ops = len(public)
-    seen: set[tuple[str, str]] = set()
-    for _url, document in official:
+    declared: dict[tuple[str, str], list[tuple[str, Walker, dict[str, Any], dict[str, Any], dict[str, Any]]]] = {}
+    for url, document in official:
         walker = Walker(document)
         for path, path_item in document.get("paths", {}).items():
             path_item = walker.deref(path_item)
             for method in HTTP_METHODS:
-                if method not in path_item:
-                    continue
-                key = (method.upper(), path)
-                if key in seen:
-                    report.official_repeats.append(f"{key[0]} {key[1]}")
-                    continue
-                seen.add(key)
-                op = path_item[method]
-                category = report.by_category.setdefault((op.get("tags") or ["general"])[0], CategoryCoverage())
-                category.official += 1
-                report.official_ops += 1
-                action = public.get(key)
-                if action is None:
-                    report.missing.append(f"{key[0]} {key[1]}")
-                    category.missing += 1
-                    continue
-                report.matched_ops += 1
-                category.matched += 1
-                before = len(report.mismatches)
-                OperationCheck(action, op, path_item, walker, document, report).run()
-                category.exact += len(report.mismatches) == before
-    report.extra = sorted(f"{m} {p}" for (m, p) in public.keys() - seen)
+                if method in path_item:
+                    declared.setdefault((method.upper(), path), []).append(
+                        (url, walker, document, path_item, path_item[method])
+                    )
+    for key, places in declared.items():
+        action = public.get(key)
+        source = _spec_of(action) if action else None
+        url, walker, document, path_item, op = next((p for p in places if p[0] == source), places[0])
+        report.official_repeats += [f"{key[0]} {key[1]} (also in {other[0]})" for other in places if other[0] != url]
+        category = report.by_category.setdefault((op.get("tags") or ["general"])[0], CategoryCoverage())
+        category.official += 1
+        report.official_ops += 1
+        if action is None:
+            report.missing.append(f"{key[0]} {key[1]}")
+            category.missing += 1
+            continue
+        report.matched_ops += 1
+        category.matched += 1
+        before = len(report.mismatches)
+        OperationCheck(action, op, path_item, walker, document, report).run()
+        category.exact += len(report.mismatches) == before
+    report.extra = sorted(f"{m} {p}" for (m, p) in public.keys() - declared.keys())
     return report

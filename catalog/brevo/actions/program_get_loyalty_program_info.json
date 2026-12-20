@@ -220,6 +220,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/loyalty.json",
       "operation_id": "program_getLoyaltyProgramInfo"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getLoyaltyProgramInfo"
     }
   ],
   "replay_hints": {},

@@ -102,7 +102,7 @@ def render_markdown(data: dict[str, Any]) -> str:
             for d in data["duplicates"][:MAX_LISTED]
         ]
     if data["official_repeats"]:
-        lines += ["", "## Declared twice in the official specs (info)", ""]
+        lines += ["", f"## Declared in more than one official spec (info, {len(data['official_repeats'])})", ""]
         lines += [f"- {m}" for m in data["official_repeats"][:MAX_LISTED]]
     if data["mismatches"]:
         lines += ["", f"## Mismatches (first {MAX_LISTED})", ""]

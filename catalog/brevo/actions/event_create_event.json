@@ -285,6 +285,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/events.json",
       "operation_id": "event_createEvent"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "createEvent"
     }
   ],
   "replay_hints": {},

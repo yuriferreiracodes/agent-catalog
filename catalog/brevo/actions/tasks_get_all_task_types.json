@@ -106,6 +106,10 @@
       "operation_id": "tasks_getAllTaskTypes"
     },
     {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml"
+    },
+    {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_task_types.json"
     },

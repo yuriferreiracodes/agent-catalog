@@ -213,6 +213,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/ecommerce.json",
       "operation_id": "coupons_updateCouponCollection"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "updateCouponCollection"
     }
   ],
   "replay_hints": {},

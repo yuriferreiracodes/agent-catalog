@@ -116,6 +116,11 @@
       "kind": "openapi",
       "ref": "https://developers.brevo.com/openapi/accounts-and-settings.json",
       "operation_id": "webhooks_exportWebhooksHistory"
+    },
+    {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "exportWebhooksHistory"
     }
   ],
   "replay_hints": {},

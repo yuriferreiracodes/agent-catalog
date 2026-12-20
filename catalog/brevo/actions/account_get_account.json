@@ -350,6 +350,11 @@
       "operation_id": "account_getAccount"
     },
     {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getAccount"
+    },
+    {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_external_feed_account_info.json"
     }

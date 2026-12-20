@@ -142,6 +142,11 @@
       "operation_id": "user_getInvitedUsersList"
     },
     {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getInvitedUsersList"
+    },
+    {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_invited_users_list.json"
     }

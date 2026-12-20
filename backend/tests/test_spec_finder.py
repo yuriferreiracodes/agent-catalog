@@ -99,3 +99,21 @@ def test_a_blocked_host_is_reported_once():
     with SpecFinder(client=client, emit=lambda stage, msg, **_: events.append(stage)) as finder:
         finder.discover("http://localhost:8000")
     assert events.count("blocked") == 6  # localhost + 5 guessed doc subdomains, once each
+
+
+def test_an_index_and_a_second_spec_given_by_the_user_are_both_kept_in_order():
+    """A product that publishes two specs: the catalog reads both, and verify fetches both again."""
+    from agentcatalog.discovery.public import discover_public
+
+    older = spec("Older", "/sms")
+    routes = {**ROUTES, "https://api.acme.test/older.yml": ({}, yaml.safe_dump(older))}
+
+    def two_specs(request: httpx.Request) -> httpx.Response:
+        found = routes.get(str(request.url))
+        return httpx.Response(200, headers=found[0], text=found[1]) if found else httpx.Response(404)
+
+    client = httpx.Client(transport=httpx.MockTransport(two_specs))
+    urls = ["https://developers.acme.test/openapi.json", "https://api.acme.test/older.yml"]
+    meta, actions = discover_public("acme.test", spec_urls=urls, client=client)
+    assert meta.spec_sources == urls
+    assert sorted(a.path for a in actions) == ["/contacts", "/invoices", "/sms"]

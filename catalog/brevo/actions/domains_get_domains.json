@@ -183,6 +183,11 @@
       "operation_id": "domains_getDomains"
     },
     {
+      "kind": "openapi",
+      "ref": "https://api.brevo.com/v3/swagger_definition_v3.yml",
+      "operation_id": "getDomains"
+    },
+    {
       "kind": "capture",
       "ref": "evidence/brevo/captures/get_domains_list.json"
     },
