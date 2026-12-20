@@ -156,12 +156,25 @@ uv run agentcatalog e2e --api http://localhost:8000 --allow-writes --cleanup   #
 
 It checks that the connection works, that the public catalog still matches the official spec, that a fresh agent answers with public and then private actions (each private endpoint then refuses the same call without credentials), and — with writes — that Eduardo really exists and is in a list named "Newsletter", read back independently of the agent. Report: [evidence/brevo/e2e/report.md](evidence/brevo/e2e/report.md).
 
-**Batch replay** — measures how much of the catalog a fresh agent can really run, 10 read actions per new chat (writes always declined):
+**Batch replay** — measures how much of the catalog a fresh agent can really run, 10 read actions per new chat (writes always declined).
+
+Before you start: the app is running, and your account is connected on the **Connections** page (the API key for public actions, the browser session for private actions). Without them, actions come back `not connected`. The status in the catalog then shows *your* last run; until you run it, you see the runs that came with the repo.
 
 ```bash
 uv run agentcatalog replay-batch --limit 10          # a small run; the report shows the LLM token cost
-uv run agentcatalog replay-batch                     # all read actions (~15 min)
+uv run agentcatalog replay-batch                     # all read actions (~15 min, about US$ 0.45 with gpt-5.4-nano)
+uv run agentcatalog replay-batch --ids contacts_get_lists,get_utm_settings   # run some again
 ```
+
+Write scenarios **change your account**: each one creates a test item, changes it and deletes it (checked: the item reads back 404). None sends email or SMS. Run them only on a test account:
+
+```bash
+uv run agentcatalog replay-batch --writes scenarios/brevo-writes.json           # 9 public scenarios
+uv run agentcatalog replay-batch --writes scenarios/brevo-private-writes.json   # 3 private settings, put back after
+uv run agentcatalog replay-batch --writes scenarios/brevo-writes-more.json      # 16 more (many need a paid plan)
+```
+
+If a scenario stops before its delete, the report says `CHECK BY HAND` and gives the test name (it starts with `replaytest`).
 
 Each run writes one line per action (result, reason, evidence), and `summary.md` keeps the latest result per action: [evidence/brevo/replay-batch](evidence/brevo/replay-batch). When an action is not run, the agent's own reason is kept (for example "0 workflows, so no real workflowId"); it never invents an id.
 
