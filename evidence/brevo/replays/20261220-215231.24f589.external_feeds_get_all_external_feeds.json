@@ -1,0 +1,48 @@
+{
+  "id": "20261220-215231.24f589.external_feeds_get_all_external_feeds",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "external_feeds_get_all_external_feeds",
+  "action_name": "Get all external feeds",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/feeds",
+  "by_fresh_agent": true,
+  "chat": "e7d55ff4fc05",
+  "started_at": "2026-12-20T21:52:31+00:00",
+  "duration_ms": 661,
+  "outcome": "auth_failed",
+  "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/feeds",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "permission_denied",
+          "message": "This feature is only available to customers with an Enterprise plan. To enable it, please contact your customer success manager."
+        }
+      }
+    }
+  ]
+}

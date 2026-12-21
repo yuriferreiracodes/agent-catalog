@@ -1,0 +1,113 @@
+{
+  "id": "20261220-214451.0f0106.transactional_emails_create_smtp_template",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "transactional_emails_create_smtp_template",
+  "action_name": "Create an email template",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/smtp/templates",
+  "by_fresh_agent": true,
+  "chat": "92b8cf738ddc",
+  "started_at": "2026-12-20T21:44:51+00:00",
+  "duration_ms": 1326,
+  "outcome": "ok",
+  "message": "HTTP 201",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": {
+    "action_id": "transactional_emails_get_smtp_template",
+    "reason": "the new item (9) can be read back with transactional_emails_get_smtp_template",
+    "expected_status": null,
+    "expected_values": 2,
+    "passed": true,
+    "message": "checked with transactional_emails_get_smtp_template: the new item (9) can be read back with transactional_emails_get_smtp_template",
+    "problems": [],
+    "attempts": 1
+  },
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "sender": {
+        "id": "***"
+      },
+      "subject": "Test",
+      "templateName": "Do",
+      "htmlContent": "<p>Do template</p>",
+      "isActive": false
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/smtp/templates",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "sender": {
+            "id": "***"
+          },
+          "subject": "Test",
+          "templateName": "Do",
+          "htmlContent": "<p>Do template</p>",
+          "isActive": false
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": 9
+        }
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/smtp/templates/9",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": 9,
+          "name": "***",
+          "subject": "Test",
+          "isActive": false,
+          "testSent": false,
+          "sender": {
+            "name": "***",
+            "email": "***",
+            "id": "***"
+          },
+          "replyTo": "[DEFAULT_REPLY_TO]",
+          "toField": "",
+          "tag": "",
+          "htmlContent": "<p>Do template</p>",
+          "createdAt": "2026-12-20T22:44:52.000Z",
+          "modifiedAt": "2026-12-20T22:44:52.000Z",
+          "doiTemplate": false
+        }
+      }
+    }
+  ]
+}

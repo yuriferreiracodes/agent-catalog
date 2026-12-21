@@ -18,6 +18,10 @@ is asked to approve it. It knows nothing about any product:
 The agent sends a write with a problem back to the model once. If the model sends the
 same call again, it goes to the user with the warning on the approval card.
 
+`unseen` checks a read before it is sent: an id it sends must come from the chat too, also
+the short path ids that `ID_FIELD` does not match (`{pid}`, `{bdid}`, `{uuid}`). A read with an
+invented id is never sent: the model gets the reason instead of a 404.
+
 `check_plan` does the same for a whole plan before the user sees it: every step must be
 an action of the catalog, and every item a step needs must already exist (the chat has
 read it) or be created by an earlier step. So "add Eduardo to Newsletter" without a step
@@ -35,6 +39,7 @@ from pydantic import BaseModel
 NAME_KEYS = ("name", "title", "label")
 ID_FIELD = re.compile(r"(^id$|^ids$|_ids?$|[a-z0-9](Id|Ids|ID|IDs)$)")
 SUFFIX = re.compile(r"(_ids?|Ids?|IDs?)$")
+PATH_ID = re.compile(r"ids?$", re.IGNORECASE)  # a path value named like an id: {id}, {listId}, {pid}, {uuid}
 MAX_WALK = 2_000
 MAX_VALUE = 200
 MAX_VALUES = 5_000  # texts kept per chat
@@ -159,7 +164,7 @@ class ChatItems:
                     if kind:
                         self.kinds.setdefault(name.casefold(), kind)
             for key, child in value.items():
-                if ID_FIELD.search(key) and key != "id":
+                if (ID_FIELD.search(key) or PATH_ID.search(key)) and key != "id":
                     for v in child if isinstance(child, list) else [child]:
                         if (text := _id_text(v)) is not None:
                             self.seen.add(text)
@@ -204,6 +209,23 @@ def check(inputs: dict[str, Any], items: ChatItems, user_text: str) -> list[Ref]
             )
         refs.append(Ref(field=field, id=item_id, name=name, warning=warning))
     return refs
+
+
+def unseen(inputs: dict[str, Any], items: ChatItems, user_text: str) -> list[str]:
+    """For a read: ids that no result in this chat showed and the user did not give."""
+    path = inputs.get("path") if isinstance(inputs.get("path"), dict) else {}
+    pairs = [(field, _id_text(v)) for field, v in path.items() if PATH_ID.search(field)]
+    pairs += references({"query": inputs.get("query"), "body": inputs.get("body")})
+    said = user_text.casefold()
+    return [
+        f"{field} {value} was not read in this chat and the user did not give it: read the item first, never invent ids"
+        for field, value in pairs
+        if value is not None
+        and value not in items.seen
+        and value not in items.names
+        and value.casefold() not in items.values
+        and value.casefold() not in said
+    ]
 
 
 def problems(refs: list[Ref]) -> list[str]:

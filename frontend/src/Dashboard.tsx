@@ -14,7 +14,7 @@ type Overview = { verification: VerificationDetail | null; actions: ActionSummar
 async function fetchOverview(product: string): Promise<Overview> {
   const [actions, replays, verification] = await Promise.all([
     allActions<ActionSummary>(product),
-    allPages<ReplayRecord>(`/api/replays/${product}`, 200), // every run: the metric counts all of them
+    allPages<ReplayRecord>(`/api/replays/${product}`, 200), // every run: the table shows each counted action's latest fresh-agent pass
     api<VerificationDetail>(`/api/catalogs/${product}/verifications/latest`).catch(() => null),
   ])
   return { verification, actions, replays }
@@ -30,11 +30,13 @@ function Metric({ label, value, sub, tone }: { label: string; value: string | nu
   )
 }
 
-// latest passing run per private action, done by a fresh agent through the web app session
-function freshPrivateRuns(replays: ReplayRecord[]): ReplayRecord[] {
+// private actions whose last run passed (the catalog status, as in the README), each with the
+// latest passing run by a fresh agent through the web app session
+function freshPrivateRuns(replays: ReplayRecord[], actions: ActionSummary[]): ReplayRecord[] {
+  const passed = new Set(actions.filter((a) => a.visibility === 'private' && a.replay === 'passed').map((a) => a.id))
   const seen = new Map<string, ReplayRecord>()
   for (const r of replays) {
-    if (r.visibility !== 'public' && r.route === 'private' && r.by_fresh_agent && r.status === 'passed' && !seen.has(r.action_id)) {
+    if (passed.has(r.action_id) && r.route === 'private' && r.by_fresh_agent && r.status === 'passed' && !seen.has(r.action_id)) {
       seen.set(r.action_id, r)
     }
   }
@@ -62,7 +64,7 @@ export default function Dashboard({ ws }: { ws: Workspace }) {
     }
   }, [product])
 
-  const freshPrivate = useMemo(() => freshPrivateRuns(data?.replays ?? []), [data])
+  const freshPrivate = useMemo(() => freshPrivateRuns(data?.replays ?? [], data?.actions ?? []), [data])
 
   async function verifyNow() {
     if (!product) return

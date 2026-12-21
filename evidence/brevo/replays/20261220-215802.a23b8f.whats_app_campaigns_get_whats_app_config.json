@@ -1,0 +1,47 @@
+{
+  "id": "20261220-215802.a23b8f.whats_app_campaigns_get_whats_app_config",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "whats_app_campaigns_get_whats_app_config",
+  "action_name": "Get your WhatsApp API account information",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/whatsappCampaigns/config",
+  "by_fresh_agent": true,
+  "chat": "7cc9d8e8bf07",
+  "started_at": "2026-12-20T21:58:02+00:00",
+  "duration_ms": 838,
+  "outcome": "auth_failed",
+  "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/whatsappCampaigns/config",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "plan not eligible for using whatsapp"
+        }
+      }
+    }
+  ]
+}

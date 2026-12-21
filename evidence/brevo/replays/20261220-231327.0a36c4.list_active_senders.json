@@ -1,0 +1,59 @@
+{
+  "id": "20261220-231327.0a36c4.list_active_senders",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "list_active_senders",
+  "action_name": "List active senders",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/active",
+  "by_fresh_agent": true,
+  "chat": "2a3169a957ef",
+  "started_at": "2026-12-20T23:13:27+00:00",
+  "duration_ms": 755,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/active",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "en-US,en;q=0.9",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "senders_details": [
+            {
+              "unique_id": "***",
+              "mongo_id": "***",
+              "from_name": "***",
+              "from_email": "***",
+              "sign_domain": "***",
+              "dmarc_compliance": "***"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

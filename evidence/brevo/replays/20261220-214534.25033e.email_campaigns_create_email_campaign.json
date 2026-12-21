@@ -1,0 +1,75 @@
+{
+  "id": "20261220-214534.25033e.email_campaigns_create_email_campaign",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "email_campaigns_create_email_campaign",
+  "action_name": "Create an email campaign",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/emailCampaigns",
+  "by_fresh_agent": true,
+  "chat": "38996f344e0a",
+  "started_at": "2026-12-20T21:45:34+00:00",
+  "duration_ms": 706,
+  "outcome": "http_error",
+  "message": "HTTP 400: There are no contacts associated with the given recipients info",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "name": "***",
+      "sender": {
+        "id": "***"
+      },
+      "recipients": {
+        "listIds": [
+          11
+        ]
+      },
+      "subject": "Test",
+      "htmlContent": "<p>test</p>"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/emailCampaigns",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "***",
+          "sender": {
+            "id": "***"
+          },
+          "recipients": {
+            "listIds": [
+              11
+            ]
+          },
+          "subject": "Test",
+          "htmlContent": "<p>test</p>"
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "code": "invalid_parameter",
+          "message": "There are no contacts associated with the given recipients info"
+        }
+      }
+    }
+  ]
+}

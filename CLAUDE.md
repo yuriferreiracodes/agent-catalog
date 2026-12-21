@@ -42,7 +42,7 @@ backend/   Python 3.12, FastAPI, uv
     replay/       executor.py (action + inputs -> one HTTP call, safety checks, errors), checks.py (read the
                   result back in the product), service.py (replay records in MongoDB -> evidence files)
     agent/        tools.py (search_actions, use_actions, actions as LLM tools), chat.py (agent loop, approvals,
-                  chats in MongoDB), grounding.py (every id of a write must come from the chat and match what the user named)
+                  chats in MongoDB), grounding.py (every id of a write or a read must come from the chat; a write's item must match what the user named)
     settings.py   all config from env vars
     llm.py        LLM client: structured outputs and tool calling (OpenAI); `default_chat_llm()` (LLM_MODEL, chat)
                   and `default_llm()` (LLM_DISCOVERY_MODEL, private discovery)

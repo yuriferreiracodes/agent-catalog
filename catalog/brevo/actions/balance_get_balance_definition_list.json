@@ -360,8 +360,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "failed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-214811.0765ea.balance_get_balance_definition_list.json",
+    "verified_at": "2026-12-20T21:48:11+00:00",
+    "note": "HTTP 422: Invalid loyalty program id"
   }
 }

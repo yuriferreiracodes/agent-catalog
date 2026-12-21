@@ -1,0 +1,151 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-20T21:58:15+00:00",
+  "model": "openai:gpt-5.4-nano",
+  "redacted": true,
+  "counts": {
+    "passed": 12,
+    "failed": 1
+  },
+  "extra_runs": 0,
+  "usage": {
+    "calls": 8,
+    "input_tokens": 63716,
+    "cached_input_tokens": 20992,
+    "output_tokens": 3464,
+    "reasoning_tokens": 2331
+  },
+  "results": [
+    {
+      "action_id": "account_get_account",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-215825.ad3522.account_get_account.json",
+      "chat": "670a9382",
+      "effect": "read"
+    },
+    {
+      "action_id": "companies_get_all_companies",
+      "visibility": "both",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400: page value should be greater than 0",
+      "evidence": "replays/20261220-215826.2eaa4c.companies_get_all_companies.json",
+      "chat": "670a9382",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_attributes",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-215827.8bbb67.contacts_get_attributes.json",
+      "chat": "670a9382",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_contacts",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-215828.ebe0c0.contacts_get_contacts.json",
+      "chat": "670a9382",
+      "effect": "read"
+    },
+    {
+      "action_id": "contacts_get_lists",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-215828.3a0b10.contacts_get_lists.json",
+      "chat": "670a9382",
+      "effect": "read"
+    },
+    {
+      "action_id": "deals_get_all_deals",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-215829.0293a6.deals_get_all_deals.json",
+      "chat": "670a9382",
+      "effect": "read"
+    },
+    {
+      "action_id": "deals_get_all_pipelines",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-215830.fb529b.deals_get_all_pipelines.json",
+      "chat": "670a9382",
+      "effect": "read"
+    },
+    {
+      "action_id": "deals_get_deal_attributes",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-215831.9bce3d.deals_get_deal_attributes.json",
+      "chat": "670a9382",
+      "effect": "read"
+    },
+    {
+      "action_id": "domains_get_domains",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-215831.d7572e.domains_get_domains.json",
+      "chat": "670a9382",
+      "effect": "read"
+    },
+    {
+      "action_id": "email_campaigns_get_email_campaigns",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-215832.d5a86d.email_campaigns_get_email_campaigns.json",
+      "chat": "670a9382",
+      "effect": "read"
+    },
+    {
+      "action_id": "segments_list_segment_folders",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-215843.bb829e.segments_list_segment_folders.json",
+      "chat": "e7731c9f",
+      "effect": "read"
+    },
+    {
+      "action_id": "tasks_get_all_task_types",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-215844.b9297f.tasks_get_all_task_types.json",
+      "chat": "e7731c9f",
+      "effect": "read"
+    },
+    {
+      "action_id": "user_get_invited_users_list",
+      "visibility": "both",
+      "status": "passed",
+      "route": "public",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-215844.d181d5.user_get_invited_users_list.json",
+      "chat": "e7731c9f",
+      "effect": "read"
+    }
+  ],
+  "scenarios": []
+}

@@ -1,0 +1,55 @@
+{
+  "id": "20261220-215345.f19c98.process_get_process",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "process_get_process",
+  "action_name": "Get process details",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/processes/7",
+  "by_fresh_agent": true,
+  "chat": "ad69a789c3cb",
+  "started_at": "2026-12-20T21:53:45+00:00",
+  "duration_ms": 654,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [
+    "name: 'LIST_USERS_DELETE' is not one of ['IMPORTUSER', 'SEARCH_EXPORT_USERS', 'TRANS-CALC', 'TRANS-GLOBAL-CALC', 'CAMPAIGN_PROCESSING', 'LIST_EXPORT', 'CONTACT_EXPORT']"
+  ],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "processId": 7
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/processes/7",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": 7,
+          "status": "completed",
+          "name": "LIST_USERS_DELETE"
+        }
+      }
+    }
+  ]
+}

@@ -121,8 +121,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "unverified",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-214208.14d988.transactional_emails_block_new_domain.json",
+    "verified_at": "2026-12-20T21:42:08+00:00",
+    "note": "HTTP 201"
   }
 }

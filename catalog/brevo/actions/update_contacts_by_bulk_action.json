@@ -102,8 +102,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-203447.52f2b3.update_contacts_by_bulk_action.json",
-    "verified_at": "2026-12-19T20:34:47+00:00",
+    "evidence": "evidence/brevo/replays/20261220-231115.0b50e2.update_contacts_by_bulk_action.json",
+    "verified_at": "2026-12-20T23:11:15+00:00",
     "note": "checked with contacts_get_contact_info: the item is gone"
   }
 }

@@ -1,0 +1,257 @@
+{
+  "id": "20261220-215239.ffbc17.get_automation_step_schema",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "get_automation_step_schema",
+  "action_name": "Get the fields of a trigger or step type",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/automation/catalog/send_email/schema",
+  "by_fresh_agent": true,
+  "chat": "e7d55ff4fc05",
+  "started_at": "2026-12-20T21:52:39+00:00",
+  "duration_ms": 614,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "type": "send_email"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/automation/catalog/send_email/schema",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "additionalProperties": false,
+          "description": "Sends an email. The template is copied for this automation, so later edits to the source template do not change it. On update, changing only sender, reply_to, tags, frequency_cap, send_window, cc or b...",
+          "properties": {
+            "id": {
+              "description": "Your label for this step, unique in the request; next refers to it. In an update, the integer id of an existing step keeps that step; any other label adds a new one.",
+              "minimum": 0,
+              "pattern": "^[A-Za-z0-9_-]{1,32}$",
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "next": {
+              "description": "Id or label of the following step, or null for the last step.",
+              "type": [
+                "string",
+                "integer",
+                "null"
+              ]
+            },
+            "send_email": {
+              "additionalProperties": false,
+              "description": "***",
+              "properties": {
+                "bcc": {
+                  "additionalProperties": false,
+                  "description": "***",
+                  "properties": {
+                    "contact_attribute": {
+                      "description": "***",
+                      "type": "***",
+                      "x-lookup": "***"
+                    },
+                    "emails": {
+                      "description": "***",
+                      "items": {
+                        "type": "***"
+                      },
+                      "type": "***",
+                      "x-lookup": "***"
+                    }
+                  },
+                  "required": [],
+                  "type": "***"
+                },
+                "cc": {
+                  "additionalProperties": false,
+                  "description": "***",
+                  "properties": {
+                    "contact_attribute": {
+                      "description": "***",
+                      "type": "***",
+                      "x-lookup": "***"
+                    },
+                    "emails": {
+                      "description": "***",
+                      "items": {
+                        "type": "***"
+                      },
+                      "type": "***",
+                      "x-lookup": "***"
+                    }
+                  },
+                  "required": [],
+                  "type": "***"
+                },
+                "event_data": {
+                  "additionalProperties": false,
+                  "description": "***",
+                  "properties": {
+                    "event_name": {
+                      "description": "***",
+                      "type": "***"
+                    },
+                    "mode": {
+                      "description": "***",
+                      "enum": [
+                        "***",
+                        "***"
+                      ],
+                      "type": "***"
+                    },
+                    "source": {
+                      "description": "***",
+                      "type": "***"
+                    }
+                  },
+                  "required": [
+                    "***"
+                  ],
+                  "type": "***"
+                },
+                "frequency_cap": {
+                  "description": "***",
+                  "type": "***"
+                },
+                "reply_to": {
+                  "description": "***",
+                  "type": "***"
+                },
+                "send_window": {
+                  "additionalProperties": false,
+                  "description": "***",
+                  "properties": {
+                    "best_time": {
+                      "description": "***",
+                      "type": "***"
+                    },
+                    "days": {
+                      "description": "***",
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "day": {
+                            "description": "***",
+                            "enum": [
+                              "***",
+                              "***",
+                              "***",
+                              "... 4 more"
+                            ],
+                            "type": "***"
+                          },
+                          "from": {
+                            "description": "***",
+                            "type": "***"
+                          },
+                          "to": {
+                            "description": "***",
+                            "type": "***"
+                          }
+                        },
+                        "required": [
+                          "***",
+                          "***",
+                          "***"
+                        ],
+                        "type": "***"
+                      },
+                      "type": "***"
+                    },
+                    "exact_date_time": {
+                      "description": "***",
+                      "type": "***"
+                    },
+                    "timezone": {
+                      "description": "***",
+                      "type": "***"
+                    }
+                  },
+                  "required": [],
+                  "type": "***"
+                },
+                "sender": {
+                  "additionalProperties": false,
+                  "description": "***",
+                  "properties": {
+                    "email": {
+                      "description": "***",
+                      "type": "***",
+                      "x-lookup": "***"
+                    },
+                    "name": {
+                      "description": "***",
+                      "type": "***"
+                    }
+                  },
+                  "required": [
+                    "***"
+                  ],
+                  "type": "***",
+                  "x-lookup": "***"
+                },
+                "tags": {
+                  "description": "***",
+                  "items": {
+                    "type": "***"
+                  },
+                  "type": "***"
+                },
+                "template_id": {
+                  "description": "***",
+                  "minimum": "***",
+                  "type": "***",
+                  "x-lookup": "***"
+                }
+              },
+              "required": [
+                "***"
+              ],
+              "type": "***"
+            },
+            "type": {
+              "const": "send_email",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "send_email",
+            "... 1 more"
+          ],
+          "title": "send_email",
+          "type": "object",
+          "x-category": "messaging",
+          "x-kind": "step"
+        }
+      }
+    }
+  ]
+}

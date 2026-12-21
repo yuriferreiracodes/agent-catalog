@@ -1,0 +1,56 @@
+{
+  "id": "20261220-214044.2efddb.transactional_emails_post_preview_smtp_email_templates",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "transactional_emails_post_preview_smtp_email_templates",
+  "action_name": "Generate the rendered preview of transactional template",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/smtp/template/preview",
+  "by_fresh_agent": true,
+  "chat": "532cb2b9ad7c",
+  "started_at": "2026-12-20T21:40:44+00:00",
+  "duration_ms": 673,
+  "outcome": "http_error",
+  "message": "HTTP 400: Contact not found",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "templateId": 7,
+      "params": {}
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/smtp/template/preview",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "templateId": 7,
+          "params": {}
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "Contact not found"
+        }
+      }
+    }
+  ]
+}

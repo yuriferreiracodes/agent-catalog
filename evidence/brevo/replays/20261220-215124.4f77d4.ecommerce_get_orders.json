@@ -1,0 +1,48 @@
+{
+  "id": "20261220-215124.4f77d4.ecommerce_get_orders",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "ecommerce_get_orders",
+  "action_name": "Get order details",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/orders",
+  "by_fresh_agent": true,
+  "chat": "727815a43d96",
+  "started_at": "2026-12-20T21:51:24+00:00",
+  "duration_ms": 619,
+  "outcome": "auth_failed",
+  "message": "the product refused the credential (HTTP 403): check that it is valid and not expired",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/orders",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "Your eCommerce section is not yet activated.",
+          "code": "permission_denied"
+        }
+      }
+    }
+  ]
+}

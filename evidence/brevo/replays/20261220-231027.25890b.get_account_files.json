@@ -1,0 +1,60 @@
+{
+  "id": "20261220-231027.25890b.get_account_files",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "get_account_files",
+  "action_name": "Get account files",
+  "visibility": "private",
+  "effect": "read",
+  "route": "private",
+  "endpoint": "GET https://content-library-api.brevo.com/9ee591c5-aa5d-42d2-b303-c7e975dfe8fe/files",
+  "by_fresh_agent": true,
+  "chat": "d8ffacb2eae3",
+  "started_at": "2026-12-20T23:10:27+00:00",
+  "duration_ms": 610,
+  "outcome": "http_error",
+  "message": "HTTP 404",
+  "sent": true,
+  "status": "failed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "id": "***"
+    },
+    "query": {
+      "exclude": "folders",
+      "folderPath": "/",
+      "limit": 50,
+      "offset": 0,
+      "orderDir": "desc",
+      "sortField": "created"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://content-library-api.brevo.com/***/files?exclude=folders&folderPath=***&limit=50&offset=0&orderDir=desc&sortField=created",
+        "headers": {
+          "accept": "*/*",
+          "accept-language": "en-US,en;q=0.9",
+          "origin": "https://app.brevo.com",
+          "referer": "https://app.brevo.com/",
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": ""
+        },
+        "body": null
+      }
+    }
+  ]
+}

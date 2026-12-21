@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import time
 import uuid
 from collections.abc import Callable
@@ -294,9 +295,27 @@ def replaces_summary(current: Replay, status: str, by_fresh_agent: bool) -> bool
     return not (current.status == "passed" and current.by_fresh_agent and status == "passed" and not by_fresh_agent)
 
 
-def write_replays(directory: Path, records: list[ReplayRecord]) -> int:
-    """One file per replay (they are history: files are added, never rewritten)."""
+LINK = re.compile(r"replays/([\w.-]+?)\.json")
+
+
+def linked_replays(product_evidence: Path, actions: list[Action]) -> set[str]:
+    """Replay ids that something committed points to: each action's last run, the e2e report and the
+    batch reports. Only these are evidence; MongoDB keeps every run."""
+    linked = {Path(a.replay.evidence).stem for a in actions if a.replay.evidence}
+    for path in product_evidence.rglob("*"):
+        # reports only: a stray screenshot or *.har in the folder is never read
+        if path.suffix in {".md", ".json"} and path.parent.name != "replays":
+            linked.update(LINK.findall(path.read_text(errors="replace")))
+    return linked
+
+
+def write_replays(directory: Path, records: list[ReplayRecord], keep: set[str]) -> int:
+    """One file per linked replay; a file nothing links to any more is removed (like `write_evidence`)."""
     directory.mkdir(parents=True, exist_ok=True)
+    for stale in directory.glob("*.json"):
+        if stale.stem not in keep:
+            stale.unlink()
+    records = [r for r in records if r.id in keep]
     for record in records:
         (directory / f"{record.id}.json").write_text(record.model_dump_json(indent=2) + "\n")
     return len(records)

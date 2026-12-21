@@ -1,0 +1,61 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-20T21:59:12+00:00",
+  "model": "openai:gpt-5.4-nano",
+  "redacted": true,
+  "counts": {
+    "not_run": 2,
+    "failed": 2
+  },
+  "extra_runs": 1,
+  "usage": {
+    "calls": 7,
+    "input_tokens": 47009,
+    "cached_input_tokens": 31744,
+    "output_tokens": 3811,
+    "reasoning_tokens": 3319
+  },
+  "results": [
+    {
+      "action_id": "balance_get_balance_definition_list",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no loyalty programs found in /loyalty/config/programs, so {pid} is unavailable",
+      "evidence": "",
+      "chat": "ce45493c",
+      "effect": "read"
+    },
+    {
+      "action_id": "balance_get_contact_balances",
+      "visibility": "public",
+      "status": "not_run",
+      "route": "",
+      "message": "no loyalty programs/balance definition {pid}/{balanceDefinitionId} available, so it can’t be called",
+      "evidence": "",
+      "chat": "ce45493c",
+      "effect": "read"
+    },
+    {
+      "action_id": "companies_get_all_companies",
+      "visibility": "both",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400: page value should be greater than 0",
+      "evidence": "replays/20261220-215928.0d0826.companies_get_all_companies.json",
+      "chat": "ce45493c",
+      "effect": "read"
+    },
+    {
+      "action_id": "transactional_emails_get_transac_emails_list",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400: Please pass atleast one of the following filters: email, messageId, templateId",
+      "evidence": "replays/20261220-215930.121425.transactional_emails_get_transac_emails_list.json",
+      "chat": "ce45493c",
+      "effect": "read"
+    }
+  ],
+  "scenarios": []
+}

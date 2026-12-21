@@ -19,9 +19,10 @@ from agentcatalog.agent.grounding import (
     problems,
     references,
     summarize,
+    unseen,
     user_named,
 )
-from agentcatalog.catalog.model import RequestBody
+from agentcatalog.catalog.model import Parameter, RequestBody
 
 from .factories import action
 from .test_agent import ScriptedLLM, agent, call, catalog, say
@@ -136,6 +137,26 @@ def test_the_same_check_works_for_any_kind_of_item(field, items_key, named, othe
     seen = items(read("a", {items_key: [{"id": 1, "name": other}, {"id": 2, "name": named}]}))
     assert problems(check({"body": {field: 2}}, seen, ask)) == []
     assert f"is '{other}', but the user did not name it" in problems(check({"body": {field: 1}}, seen, ask))[0]
+
+
+# -- reads ------------------------------------------------------------------------------
+
+
+def test_a_read_with_an_invented_path_id_is_caught():
+    """The real case: `{pid}` is an id, though `ID_FIELD` does not match it."""
+    found = unseen({"path": {"pid": "dummy"}, "query": {"balanceDefinitionId": "dummy"}}, items(), "my points?")
+    assert len(found) == 2 and "pid dummy was not read in this chat" in found[0]
+
+
+def test_a_read_with_ids_from_the_chat_or_the_user_passes():
+    seen = items(read("a", {"programs": [{"pid": 41, "name": "Gold"}], "templates": [{"id": "t-9"}]}))
+    assert unseen({"path": {"pid": 41}, "query": {"templateId": "T-9"}}, seen, "") == []
+    assert unseen({"path": {"uuid": "ab12"}}, items(), "show feed ab12") == []
+
+
+def test_a_path_value_that_is_not_an_id_is_free():
+    """A step type or an email in the path is not an item id: it is not checked."""
+    assert unseen({"path": {"type": "time_delay", "email": "e@example.com"}}, items(), "") == []
 
 
 # -- in the agent -------------------------------------------------------------------------
@@ -709,3 +730,18 @@ def test_the_whole_request_is_checked_even_when_the_account_has_no_item_of_that_
     """With no list at all, "list" is still a known kind (the lists answer was empty)."""
     shrunk = plan({"action_id": "contacts_create", "text": "Create eduardo@example.com", "creates": "x"})
     assert "leaves out the list 'Newsletter'" in check_plan(shrunk, items(read("a", {"lists": []})), EFFECTS, ASK)[0]
+
+
+@pytest.mark.anyio
+async def test_a_read_with_an_invented_id_is_never_sent():
+    pid = Parameter(name="pid", location="path", required=True, schema={"type": "string"})
+    programs = action("programs_get", "GET", "/programs/{pid}", parameters=[pid])
+    product = FakeProduct()
+    llm = ScriptedLLM(say(call("programs_get", {"path": {"pid": "dummy"}})), say(text="No program to read."))
+    chat = new_chat("Acme", [programs], llm.name)
+    await agent(llm, product, [programs]).send(chat, "How many points do my members have?")
+
+    assert product.sent == []  # the product never saw the made-up id
+    assert next(s for s in chat.steps if s.kind == "blocked").action_id == "programs_get"
+    answer = llm.last_tool_results(1)[-1]
+    assert answer["outcome"] == "blocked" and "never invent ids" in answer["problems"][0]

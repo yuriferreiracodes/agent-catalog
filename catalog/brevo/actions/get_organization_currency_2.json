@@ -55,8 +55,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261220-034207.5923ed.get_organization_currency_2.json",
-    "verified_at": "2026-12-20T03:42:07+00:00",
+    "evidence": "evidence/brevo/replays/20261220-231232.82db9e.get_organization_currency_2.json",
+    "verified_at": "2026-12-20T23:12:32+00:00",
     "note": "HTTP 200"
   }
 }

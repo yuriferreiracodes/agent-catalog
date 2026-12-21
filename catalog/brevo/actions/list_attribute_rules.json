@@ -120,10 +120,10 @@
     "headers_seen": []
   },
   "replay": {
-    "status": "passed",
+    "status": "failed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261220-034953.e4ac64.list_attribute_rules.json",
-    "verified_at": "2026-12-20T03:49:53+00:00",
-    "note": "HTTP 200"
+    "evidence": "evidence/brevo/replays/20261220-231344.fa6354.list_attribute_rules.json",
+    "verified_at": "2026-12-20T23:13:44+00:00",
+    "note": "HTTP 400: get request data: object type is not valid"
   }
 }

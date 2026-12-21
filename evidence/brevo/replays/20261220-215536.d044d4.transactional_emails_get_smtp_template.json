@@ -1,0 +1,69 @@
+{
+  "id": "20261220-215536.d044d4.transactional_emails_get_smtp_template",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "transactional_emails_get_smtp_template",
+  "action_name": "Returns the template information",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/smtp/templates/4",
+  "by_fresh_agent": true,
+  "chat": "04e28278f375",
+  "started_at": "2026-12-20T21:55:36+00:00",
+  "duration_ms": 610,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [
+    "sender/id: 1 is not of type 'string'"
+  ],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "path": {
+      "templateId": 4
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/smtp/templates/4",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": 4,
+          "name": "***",
+          "subject": "Você cancelou sua assinatura com sucesso",
+          "isActive": true,
+          "testSent": false,
+          "sender": {
+            "name": "***",
+            "email": "***",
+            "id": "***"
+          },
+          "replyTo": "[DEFAULT_REPLY_TO]",
+          "toField": "",
+          "tag": "followup",
+          "htmlContent": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:...",
+          "createdAt": "2026-12-19T18:37:00.000Z",
+          "modifiedAt": "2026-12-19T18:37:00.000Z",
+          "doiTemplate": false
+        }
+      }
+    }
+  ]
+}

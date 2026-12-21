@@ -11,7 +11,14 @@ from agentcatalog.catalog.invocation import Credentials
 from agentcatalog.catalog.model import Action, Parameter, Replay, RequestBody, Response
 from agentcatalog.replay.checks import Check, run_check, suggest_check
 from agentcatalog.replay.executor import Call, Executor, Result
-from agentcatalog.replay.service import AgentRequest, RunRequest, execute, replaces_summary, write_replays
+from agentcatalog.replay.service import (
+    AgentRequest,
+    RunRequest,
+    execute,
+    linked_replays,
+    replaces_summary,
+    write_replays,
+)
 from agentcatalog.verify.evidence_scan import scan_evidence
 
 from .factories import API_KEY, SESSION, action, contact_actions
@@ -379,8 +386,24 @@ def test_replay_evidence_has_no_credentials_or_personal_data(product, tmp_path):
     assert records[0].inputs == {"body": {"email": "***"}}
     headers = records[0].samples[0]["request"]["headers"]
     assert headers["api-key"] == "***" and "cookie" not in {h.lower() for h in headers}
-    assert write_replays(tmp_path / "replays", records) == 4
+    assert write_replays(tmp_path / "replays", records, keep={r.id for r in records}) == 4
     assert scan_evidence(tmp_path) == []
+
+
+def test_export_keeps_only_linked_replays(product, tmp_path):
+    """Old runs leave the folder; a file something links to stays, even if MongoDB no longer has it."""
+    a, b, c = (run(product, "account_get", {}, route="public") for _ in range(3))
+    evidence = tmp_path / "evidence"
+    (evidence / "e2e").mkdir(parents=True)
+    (evidence / "e2e" / "report.md").write_text(f"- replays/{b.id}.json\n- replays/linked-but-gone.json")
+    replays = evidence / "replays"
+    write_replays(replays, [a, b, c], keep={a.id, b.id, c.id})
+    (replays / "linked-but-gone.json").write_text("{}")
+    action = by_id(catalog())["account_get"]
+    action.replay.evidence = a.evidence_path
+
+    assert write_replays(replays, [a, b, c], keep=linked_replays(evidence, [action])) == 2
+    assert sorted(p.stem for p in replays.glob("*.json")) == sorted([a.id, b.id, "linked-but-gone"])
 
 
 class Lists(FakeProduct):

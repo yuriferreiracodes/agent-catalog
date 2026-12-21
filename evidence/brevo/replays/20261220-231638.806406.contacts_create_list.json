@@ -1,0 +1,97 @@
+{
+  "id": "20261220-231638.806406.contacts_create_list",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "contacts_create_list",
+  "action_name": "Create a list",
+  "visibility": "public",
+  "effect": "write",
+  "route": "public",
+  "endpoint": "POST https://api.brevo.com/v3/contacts/lists",
+  "by_fresh_agent": true,
+  "chat": "74b3aa8c4086",
+  "started_at": "2026-12-20T23:16:38+00:00",
+  "duration_ms": 1309,
+  "outcome": "ok",
+  "message": "HTTP 201",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": {
+    "action_id": "contacts_get_list",
+    "reason": "the new item (25) can be read back with contacts_get_list",
+    "expected_status": null,
+    "expected_values": 2,
+    "passed": true,
+    "message": "checked with contacts_get_list: the new item (25) can be read back with contacts_get_list",
+    "problems": [],
+    "attempts": 1
+  },
+  "redacted": true,
+  "inputs": {
+    "body": {
+      "folderId": 13,
+      "name": "Newsletter"
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/contacts/lists",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***",
+          "content-type": "application/json"
+        },
+        "body": {
+          "folderId": 13,
+          "name": "Newsletter"
+        }
+      },
+      "sent": true,
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": 25
+        }
+      }
+    },
+    {
+      "role": "check",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/contacts/lists/25",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": 25,
+          "name": "Newsletter",
+          "startDate": "2026-06-21T01:16:39.598+02:00",
+          "endDate": "2026-12-21T00:16:39.598+01:00",
+          "totalBlacklisted": 0,
+          "totalSubscribers": 0,
+          "uniqueSubscribers": 0,
+          "folderId": 13,
+          "createdAt": "2026-12-21T01:16:38.000+01:00",
+          "campaignStats": [],
+          "dynamicList": false
+        }
+      }
+    }
+  ]
+}

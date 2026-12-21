@@ -194,8 +194,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "unverified",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-214232.8115c0.contacts_delete_multi_attribute_options.json",
+    "verified_at": "2026-12-20T21:42:32+00:00",
+    "note": "HTTP 204"
   }
 }

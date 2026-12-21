@@ -1,0 +1,72 @@
+{
+  "id": "20261220-215617.805d43.transactional_emails_get_smtp_templates",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "transactional_emails_get_smtp_templates",
+  "action_name": "Get the list of email templates",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/smtp/templates",
+  "by_fresh_agent": true,
+  "chat": "a289fb42c7fd",
+  "started_at": "2026-12-20T21:56:17+00:00",
+  "duration_ms": 652,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {
+    "query": {
+      "limit": 1,
+      "offset": 0
+    }
+  },
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/smtp/templates?limit=1&offset=0",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "count": 4,
+          "templates": [
+            {
+              "id": 4,
+              "name": "***",
+              "subject": "Você cancelou sua assinatura com sucesso",
+              "isActive": true,
+              "testSent": false,
+              "sender": {
+                "name": "***",
+                "email": "***",
+                "id": "***"
+              },
+              "replyTo": "[DEFAULT_REPLY_TO]",
+              "toField": "",
+              "tag": "followup",
+              "htmlContent": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:...",
+              "createdAt": "2026-12-19T18:37:00.000Z",
+              "modifiedAt": "2026-12-19T18:37:00.000Z"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

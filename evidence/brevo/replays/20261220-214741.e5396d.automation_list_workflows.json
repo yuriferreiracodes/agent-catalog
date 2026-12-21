@@ -1,0 +1,48 @@
+{
+  "id": "20261220-214741.e5396d.automation_list_workflows",
+  "product": "brevo",
+  "catalog_version": 26,
+  "action_id": "automation_list_workflows",
+  "action_name": "List automation workflows",
+  "visibility": "public",
+  "effect": "read",
+  "route": "public",
+  "endpoint": "GET https://api.brevo.com/v3/automation/workflows",
+  "by_fresh_agent": true,
+  "chat": "30e84ad65e94",
+  "started_at": "2026-12-20T21:47:41+00:00",
+  "duration_ms": 598,
+  "outcome": "ok",
+  "message": "HTTP 200",
+  "sent": true,
+  "status": "passed",
+  "schema_problems": [],
+  "verification": null,
+  "redacted": true,
+  "inputs": {},
+  "samples": [
+    {
+      "role": "action",
+      "request": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/automation/workflows",
+        "headers": {
+          "accept": "application/json",
+          "api-key": "***"
+        },
+        "body": null
+      },
+      "sent": true,
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "total_workflows_count": 0,
+          "workflows": []
+        }
+      }
+    }
+  ]
+}

@@ -240,8 +240,10 @@
   ],
   "replay_hints": {},
   "replay": {
-    "status": "not_run",
-    "by_fresh_agent": false,
-    "note": ""
+    "status": "passed",
+    "by_fresh_agent": true,
+    "evidence": "evidence/brevo/replays/20261220-214152.117efe.sms_campaigns_update_sms_campaign.json",
+    "verified_at": "2026-12-20T21:41:52+00:00",
+    "note": "checked with sms_campaigns_get_sms_campaign: the item shows the 1 new value(s)"
   }
 }

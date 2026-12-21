@@ -197,8 +197,8 @@
   "replay": {
     "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261219-221305.1810ad.email_campaigns_delete_email_campaign.json",
-    "verified_at": "2026-12-19T22:13:05+00:00",
+    "evidence": "evidence/brevo/replays/20261220-214643.16abb9.email_campaigns_delete_email_campaign.json",
+    "verified_at": "2026-12-20T21:46:43+00:00",
     "note": "checked with email_campaigns_get_email_campaign: the item is gone"
   }
 }

@@ -57,10 +57,10 @@
     "headers_seen": []
   },
   "replay": {
-    "status": "failed",
+    "status": "passed",
     "by_fresh_agent": true,
-    "evidence": "evidence/brevo/replays/20261220-035935.ff591b.list_visible_views.json",
-    "verified_at": "2026-12-20T03:59:35+00:00",
-    "note": "HTTP 400"
+    "evidence": "evidence/brevo/replays/20261220-231446.8dbee9.list_visible_views.json",
+    "verified_at": "2026-12-20T23:14:46+00:00",
+    "note": "HTTP 200"
   }
 }

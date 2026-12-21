@@ -1,0 +1,172 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-20T21:39:54+00:00",
+  "model": "openai:gpt-5.4-nano",
+  "redacted": true,
+  "counts": {
+    "passed": 4,
+    "failed": 1,
+    "unverified": 5
+  },
+  "extra_runs": 0,
+  "usage": {
+    "calls": 55,
+    "input_tokens": 480276,
+    "cached_input_tokens": 344064,
+    "output_tokens": 18087,
+    "reasoning_tokens": 13334
+  },
+  "results": [
+    {
+      "action_id": "transactional_emails_create_smtp_template",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with transactional_emails_get_smtp_template: the new item (7) can be read back with transactional_emails_get_smtp_template",
+      "evidence": "replays/20261220-214041.afd257.transactional_emails_create_smtp_template.json",
+      "chat": "532cb2b9",
+      "effect": "write"
+    },
+    {
+      "action_id": "transactional_emails_post_preview_smtp_email_templates",
+      "visibility": "public",
+      "status": "failed",
+      "route": "public",
+      "message": "HTTP 400: Contact not found",
+      "evidence": "replays/20261220-214044.2efddb.transactional_emails_post_preview_smtp_email_templates.json",
+      "chat": "532cb2b9",
+      "effect": "write"
+    },
+    {
+      "action_id": "sms_campaigns_create_sms_campaign",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with sms_campaigns_get_sms_campaign: the new item (8) can be read back with sms_campaigns_get_sms_campaign",
+      "evidence": "replays/20261220-214149.2c40b1.sms_campaigns_create_sms_campaign.json",
+      "chat": "57b2e1a8",
+      "effect": "write"
+    },
+    {
+      "action_id": "sms_campaigns_update_sms_campaign",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with sms_campaigns_get_sms_campaign: the item shows the 1 new value(s)",
+      "evidence": "replays/20261220-214152.117efe.sms_campaigns_update_sms_campaign.json",
+      "chat": "57b2e1a8",
+      "effect": "write"
+    },
+    {
+      "action_id": "sms_campaigns_delete_sms_campaign",
+      "visibility": "public",
+      "status": "passed",
+      "route": "public",
+      "message": "checked with sms_campaigns_get_sms_campaign: the item is gone",
+      "evidence": "replays/20261220-214154.2bd150.sms_campaigns_delete_sms_campaign.json",
+      "chat": "57b2e1a8",
+      "effect": "delete"
+    },
+    {
+      "action_id": "transactional_emails_block_new_domain",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 201",
+      "evidence": "replays/20261220-214208.14d988.transactional_emails_block_new_domain.json",
+      "chat": "3a21d81c",
+      "effect": "write"
+    },
+    {
+      "action_id": "transactional_emails_delete_blocked_domain",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 204",
+      "evidence": "replays/20261220-214211.81724f.transactional_emails_delete_blocked_domain.json",
+      "chat": "3a21d81c",
+      "effect": "delete"
+    },
+    {
+      "action_id": "contacts_create_attribute",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 201",
+      "evidence": "replays/20261220-214229.72fca3.contacts_create_attribute.json",
+      "chat": "cf8bdeed",
+      "effect": "write"
+    },
+    {
+      "action_id": "contacts_delete_multi_attribute_options",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 204",
+      "evidence": "replays/20261220-214232.8115c0.contacts_delete_multi_attribute_options.json",
+      "chat": "cf8bdeed",
+      "effect": "delete"
+    },
+    {
+      "action_id": "contacts_delete_attribute",
+      "visibility": "public",
+      "status": "unverified",
+      "route": "public",
+      "message": "HTTP 204",
+      "evidence": "replays/20261220-214234.ebf3be.contacts_delete_attribute.json",
+      "chat": "cf8bdeed",
+      "effect": "delete"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "email template",
+      "request": "Read my senders and use the one I already have (do not create a sender). Create an inactive transactional email template named replaytest12202139x1 with the subject Test and the HTML <p>test replaytest12202139x1</p>. Show a preview of it. Change its subject to Test b, then delete the template. Do not send any email.",
+      "writes": {
+        "transactional_emails_create_smtp_template": "passed",
+        "transactional_emails_post_preview_smtp_email_templates": "failed"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "532cb2b9"
+    },
+    {
+      "name": "campaign update",
+      "request": "Read my senders and use the one I already have (do not create a sender). Create a draft email campaign named replaytest12202139x2 with the subject Test and the HTML <p>test</p>. Change its subject to Test b, then delete the campaign. Do not send or schedule it.",
+      "writes": {},
+      "cleanup": "nothing to clean: only changes, no item was created",
+      "chat": "0ef88d60"
+    },
+    {
+      "name": "sms campaign update",
+      "request": "Create a draft SMS campaign named replaytest12202139x3 with the sender Test and the content Test replaytest12202139x3. Change its content to Test replaytest12202139x3 b, then delete the campaign. Do not send or schedule it.",
+      "writes": {
+        "sms_campaigns_create_sms_campaign": "passed",
+        "sms_campaigns_update_sms_campaign": "passed",
+        "sms_campaigns_delete_sms_campaign": "passed"
+      },
+      "cleanup": "checked: gone (404)",
+      "chat": "57b2e1a8"
+    },
+    {
+      "name": "blocked domain",
+      "request": "Block the domain replaytest12202139x4.example.com for transactional emails, then unblock it.",
+      "writes": {
+        "transactional_emails_block_new_domain": "unverified",
+        "transactional_emails_delete_blocked_domain": "unverified"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "3a21d81c"
+    },
+    {
+      "name": "multiple-choice attribute",
+      "request": "Create a contact attribute named REPLAYTEST12202139X5 of type multiple-choice with the options One and Two. Delete the option Two, then delete the attribute.",
+      "writes": {
+        "contacts_create_attribute": "unverified",
+        "contacts_delete_multi_attribute_options": "unverified",
+        "contacts_delete_attribute": "unverified"
+      },
+      "cleanup": "CHECK BY HAND: a delete did not pass or did not run",
+      "chat": "cf8bdeed"
+    }
+  ]
+}

@@ -1,0 +1,772 @@
+{
+  "product": "brevo",
+  "started_at": "2026-12-20T23:10:06+00:00",
+  "model": "openai:gpt-5.4-nano",
+  "redacted": true,
+  "counts": {
+    "passed": 67,
+    "failed": 5,
+    "not_run": 3
+  },
+  "extra_runs": 6,
+  "usage": {
+    "calls": 100,
+    "input_tokens": 1447890,
+    "cached_input_tokens": 1090560,
+    "output_tokens": 29120,
+    "reasoning_tokens": 22384
+  },
+  "results": [
+    {
+      "action_id": "get_account_analytics_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231021.64d01d.get_account_analytics_info.json",
+      "chat": "d8ffacb2",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_account_apps_information",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231023.59a48c.get_account_apps_information.json",
+      "chat": "d8ffacb2",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_account_details",
+      "visibility": "private",
+      "status": "failed",
+      "route": "private",
+      "message": "HTTP 404",
+      "evidence": "replays/20261220-231024.8118aa.get_account_details.json",
+      "chat": "d8ffacb2",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_account_files",
+      "visibility": "private",
+      "status": "failed",
+      "route": "private",
+      "message": "HTTP 404",
+      "evidence": "replays/20261220-231027.25890b.get_account_files.json",
+      "chat": "d8ffacb2",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_account_information",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231029.06798b.get_account_information.json",
+      "chat": "d8ffacb2",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_account_permissions",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231032.567911.get_account_permissions.json",
+      "chat": "d8ffacb2",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_account_settings_account_management_backend",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231034.ff537b.get_account_settings_account_management_backend.json",
+      "chat": "d8ffacb2",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_agent_organization",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231036.14b3c8.get_agent_organization.json",
+      "chat": "d8ffacb2",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_ai_assistant_organization_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231037.dcbf56.get_ai_assistant_organization_info.json",
+      "chat": "d8ffacb2",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_auth_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231016.1e0955.get_auth_info.json",
+      "chat": "d8ffacb2",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_categories",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231056.5e46c0.get_categories.json",
+      "chat": "566620e7",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_client_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231053.16169a.get_client_info.json",
+      "chat": "566620e7",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_consent_groups_status",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231058.415ac2.get_consent_groups_status.json",
+      "chat": "566620e7",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_contact_association_paths",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231059.10954e.get_contact_association_paths.json",
+      "chat": "566620e7",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_contacts_settings",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231101.a6df63.get_contacts_settings.json",
+      "chat": "566620e7",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_conversion_goals_config",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231103.34e634.get_conversion_goals_config.json",
+      "chat": "566620e7",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_credit_and_plan_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231107.746f5f.get_credit_and_plan_info.json",
+      "chat": "566620e7",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_crm_account_settings",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231109.28197f.get_crm_account_settings.json",
+      "chat": "566620e7",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_custom_objects_plan",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231111.68793d.get_custom_objects_plan.json",
+      "chat": "566620e7",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_custom_objects_schema",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231112.940b00.get_custom_objects_schema.json",
+      "chat": "566620e7",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_ecommerce_onboarding_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231141.bbf355.get_ecommerce_onboarding_info.json",
+      "chat": "8023b6b1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_email_campaign_config",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231142.53d755.get_email_campaign_config.json",
+      "chat": "8023b6b1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_expert_users",
+      "visibility": "private",
+      "status": "failed",
+      "route": "private",
+      "message": "the product refused the credential (HTTP 401): check that it is valid and not expired",
+      "evidence": "replays/20261220-231143.67b765.get_expert_users.json",
+      "chat": "8023b6b1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_folder_details",
+      "visibility": "private",
+      "status": "failed",
+      "route": "private",
+      "message": "HTTP 400: invalid service: contacts",
+      "evidence": "replays/20261220-231135.088c07.get_folder_details.json",
+      "chat": "8023b6b1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_forms",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231138.e5e6c2.get_forms.json",
+      "chat": "8023b6b1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_forms_account_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231143.63aa57.get_forms_account_info.json",
+      "chat": "8023b6b1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_invitation_limit",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231144.9d0cb3.get_invitation_limit.json",
+      "chat": "8023b6b1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_loyalty_programs",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231145.7c0665.get_loyalty_programs.json",
+      "chat": "8023b6b1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_organization_config",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231146.733d0f.get_organization_config.json",
+      "chat": "8023b6b1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_organization_currency",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231147.51c4e2.get_organization_currency.json",
+      "chat": "8023b6b1",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_organization_currency_2",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231232.82db9e.get_organization_currency_2.json",
+      "chat": "1ebaa836",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_organization_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231232.cfceee.get_organization_info.json",
+      "chat": "1ebaa836",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_paginated_segment_count",
+      "visibility": "private",
+      "status": "not_run",
+      "route": "",
+      "message": "invalid_input: “request body type text/plain is not supported yet”",
+      "evidence": "",
+      "chat": "1ebaa836",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_plan_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231233.6916ef.get_plan_info.json",
+      "chat": "1ebaa836",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_plan_manager_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231234.5c3330.get_plan_manager_info.json",
+      "chat": "1ebaa836",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_profile_information",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231235.6f17fe.get_profile_information.json",
+      "chat": "1ebaa836",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_segment_count",
+      "visibility": "private",
+      "status": "not_run",
+      "route": "",
+      "message": "invalid_input: “request body type text/plain is not supported yet”",
+      "evidence": "",
+      "chat": "1ebaa836",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_segment_properties",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231235.01c291.get_segment_properties.json",
+      "chat": "1ebaa836",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_segment_settings",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231236.a174eb.get_segment_settings.json",
+      "chat": "1ebaa836",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_sender_validation_status",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231237.06b843.get_sender_validation_status.json",
+      "chat": "1ebaa836",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_sms_client_status",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231303.92268a.get_sms_client_status.json",
+      "chat": "1b70eb83",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_smtp_credentials",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231304.3f90f2.get_smtp_credentials.json",
+      "chat": "1b70eb83",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_smtp_keys",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231304.c27a32.get_smtp_keys.json",
+      "chat": "1b70eb83",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_ticketing_user_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231305.047329.get_ticketing_user_info.json",
+      "chat": "1b70eb83",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_two_factor_authentication_setup",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231306.de2ab2.get_two_factor_authentication_setup.json",
+      "chat": "1b70eb83",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_unified_segment_events",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231307.1ff8bb.get_unified_segment_events.json",
+      "chat": "1b70eb83",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_user_info_transactional_app_backend",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231307.745982.get_user_info_transactional_app_backend.json",
+      "chat": "1b70eb83",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_user_permissions",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231308.e8fea2.get_user_permissions.json",
+      "chat": "1b70eb83",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_user_privileges",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231309.25cdb5.get_user_privileges.json",
+      "chat": "1b70eb83",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_utm_settings",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231310.de48c8.get_utm_settings.json",
+      "chat": "1b70eb83",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_validation_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231321.5f65aa.get_validation_info.json",
+      "chat": "2a3169a9",
+      "effect": "read"
+    },
+    {
+      "action_id": "get_whatsapp_account_info",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231325.410fcf.get_whatsapp_account_info.json",
+      "chat": "2a3169a9",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_active_senders",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231327.0a36c4.list_active_senders.json",
+      "chat": "2a3169a9",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_agent_chats",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231329.1420c1.list_agent_chats.json",
+      "chat": "2a3169a9",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_ai_agents_settings",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231330.f898cd.list_ai_agents_settings.json",
+      "chat": "2a3169a9",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_all_contact_owners",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231332.2a6f31.list_all_contact_owners.json",
+      "chat": "2a3169a9",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_attribute_group_views",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231343.eba02e.list_attribute_group_views.json",
+      "chat": "2a3169a9",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_attribute_rules",
+      "visibility": "private",
+      "status": "failed",
+      "route": "private",
+      "message": "HTTP 400: get request data: object type is not valid",
+      "evidence": "replays/20261220-231344.fa6354.list_attribute_rules.json",
+      "chat": "2a3169a9",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_contact_attributes_contacts_api_v2",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231348.8c106f.list_contact_attributes_contacts_api_v2.json",
+      "chat": "2a3169a9",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_contact_folders",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231350.77de92.list_contact_folders.json",
+      "chat": "2a3169a9",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_contact_settings_attributes",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231405.45cc66.list_contact_settings_attributes.json",
+      "chat": "b44bd166",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_crm_accounts",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231406.5869e2.list_crm_accounts.json",
+      "chat": "b44bd166",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_crm_attributes",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231408.67ffda.list_crm_attributes.json",
+      "chat": "b44bd166",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_email_templates",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231414.bfe580.list_email_templates.json",
+      "chat": "b44bd166",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_event_dates",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231416.2b6c76.list_event_dates.json",
+      "chat": "b44bd166",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_events",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231419.46e184.list_events.json",
+      "chat": "b44bd166",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_hidden_views",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231421.34cd6b.list_hidden_views.json",
+      "chat": "b44bd166",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_lists_and_segments",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231423.bd1275.list_lists_and_segments.json",
+      "chat": "b44bd166",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_pipeline_templates",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231425.743ac9.list_pipeline_templates.json",
+      "chat": "b44bd166",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_profile_forms",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231426.3b2749.list_profile_forms.json",
+      "chat": "b44bd166",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_segments",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231443.aa571a.list_segments.json",
+      "chat": "28b684ea",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_tags",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231444.f354bc.list_tags.json",
+      "chat": "28b684ea",
+      "effect": "read"
+    },
+    {
+      "action_id": "list_visible_views",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 200",
+      "evidence": "replays/20261220-231446.8dbee9.list_visible_views.json",
+      "chat": "28b684ea",
+      "effect": "read"
+    },
+    {
+      "action_id": "log_email_activity",
+      "visibility": "private",
+      "status": "passed",
+      "route": "private",
+      "message": "HTTP 201",
+      "evidence": "replays/20261220-231448.7d58a1.log_email_activity.json",
+      "chat": "28b684ea",
+      "effect": "read"
+    },
+    {
+      "action_id": "search_segment_query_results",
+      "visibility": "private",
+      "status": "not_run",
+      "route": "",
+      "message": "invalid_input: “request body type text/plain is not supported yet”",
+      "evidence": "",
+      "chat": "28b684ea",
+      "effect": "read"
+    }
+  ],
+  "scenarios": []
+}
