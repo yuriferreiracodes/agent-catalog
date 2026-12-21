@@ -96,7 +96,7 @@ export default function Dashboard({ ws }: { ws: Workspace }) {
 
   const report = fresh ?? data.verification
   const s = report?.summary
-  const captured = data.actions.filter((a) => a.visibility !== 'public').length
+  const captured = data.actions.filter((a) => a.visibility === 'private').length
   const verified = data.actions.filter((a) => a.replay === 'passed').length
   const total = version.counts.total ?? 0
   const cats = report ? Object.entries(report.by_category).sort((a, b) => b[1].official - a[1].official) : []
